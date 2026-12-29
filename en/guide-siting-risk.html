@@ -68,8 +68,8 @@
 <!-- scripts/build_guides.py が scripts/data/guides/guide-siting-risk.en.md から作る頁（手で直さない） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -110,6 +110,7 @@ li{margin-bottom:8px}
 .guide-cols ul{list-style:none;margin:0;padding:0}
 .guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
 .guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-rest{margin:16px 0 0}.guide-rest summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}.guide-rest h3{font-size:1em;margin:18px 0 4px}
 .guide-cols .note{font-size:.85em;color:var(--text-light)}
 .faq-item{border-bottom:1px solid var(--border);padding:20px 0}
 .faq-item:last-child{border-bottom:none}
@@ -177,7 +178,7 @@ li{margin-bottom:8px}
     "@id": "https://www.scix.co.jp/#organization"
   },
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-27",
   "image": {
     "@type": "ImageObject",
     "url": "https://www.scix.co.jp/img/ogp-m-en.png",
@@ -231,37 +232,37 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 1,
       "url": "https://www.scix.co.jp/en/column-four-labels",
-      "name": "Regulation, tax and siting for grid-scale battery storage plants"
+      "name": "Battery storage regulation in Japan: law, tax and siting"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "url": "https://www.scix.co.jp/en/column-noise",
-      "name": "Noise at battery storage plants"
+      "name": "Battery storage noise in Japan: dB limits at night"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "url": "https://www.scix.co.jp/en/column-hazard-eal",
-      "name": "Measuring storage site disaster risk as expected annual loss (EAL)"
+      "name": "Battery storage site risk: expected annual loss (EAL)"
     },
     {
       "@type": "ListItem",
       "position": 4,
       "url": "https://www.scix.co.jp/en/column-om",
-      "name": "Maintaining and replacing equipment at a battery storage plant"
+      "name": "BESS O&M in Japan: who fixes a stopped plant?"
     },
     {
       "@type": "ListItem",
       "position": 5,
       "url": "https://www.scix.co.jp/en/column-bess-insurance",
-      "name": "Insurance for battery storage plants"
+      "name": "BESS insurance in Japan: 6 covers to get quotes for"
     },
     {
       "@type": "ListItem",
       "position": 6,
       "url": "https://www.scix.co.jp/en/column-buyer-check",
-      "name": "Is that \"accepted\" status real?"
+      "name": "BESS due diligence in Japan: check the grid rights"
     }
   ]
 }
@@ -309,19 +310,19 @@ li{margin-bottom:8px}
 <p class="guide-more">Read more → <a href="/en/column-four-labels" target="_top">Regulation, tax and siting for grid-scale battery storage plants — Four laws, four separate labels</a></p>
 <h2 id="g2">2. Noise — the night-time standard is what gets missed</h2>
 <p>Battery cells themselves make no noise. The sound comes from the cooling systems that keep the cells at temperature, and from the fans inside the PCS. Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. The more machines you line up, the higher the combined level. Even for the single PCS in our example, the sound needs about 100 m to fall to 45 dB, the night-time target.</p>
-<p>Grid-scale batteries run 24 hours, and "shut down at night" effectively isn't an option. A cooling unit's fan is a regulated “specified facility” under the Noise Regulation Act if its motor is 7.5 kW or more (3.75 kW or more under Shizuoka Prefecture's ordinance), and daytime standards of 45–70 dB tighten to 40–65 dB at night. For a battery storage plant, the notification goes not to the city but to the national government's regional industrial safety office, and work cannot start until 30 days after it is accepted.</p>
+<p>Grid-scale batteries run 24 hours, and "shut down at night" effectively isn't an option. A cooling unit's fan is a regulated “specified facility” under the Noise Regulation Act if its motor is 7.5 kW or more (3.75 kW or more under Shizuoka Prefecture's ordinance), and daytime standards of 45–70 dB tighten to 40–65 dB at night. For a battery storage plant, the notification under the Noise Regulation Act goes not to the city but to the national government's regional industrial safety office, and work cannot start until 30 days after it is accepted. Notifications under prefectural or city ordinances are separate, so ask the city.</p>
 <p>There are four measures to weigh at the design stage: low-noise equipment, layout, sound barriers, and operating-hour control (a last resort, because of the revenue impact). Boundary levels can be predicted with an ISO 9613-2 simulation. And the biggest reason noise problems escalate is insufficient explanation — hold briefings, set up a contact point, and monitor after start-up. How far around the site you must explain differs by city: 100 m in Hamamatsu, about 300 m in Fukushima.</p>
 <p class="guide-more">Read more → <a href="/en/column-noise" target="_top">Noise at battery storage plants — where the sound comes from, and how many decibels are allowed at night</a> / <a href="/en/column-noise-schedule" target="_top">Paperwork and lead times before construction</a> / <a href="/en/column-noise-measure" target="_top">Measuring noise at a battery storage plant</a></p>
 <h2 id="g3">3. Hazard — measure Expected Annual Loss, not the color on the map</h2>
 <p>A flood hazard map is a life-safety (evacuation) map under the Flood Control Act; what it draws is the worst case at an annual exceedance probability of 1/1000 or less. Use its colors as a yes/no filter and you don't remove risk, you just trade it for another one, such as hillside sites with landslide risk and earthwork.</p>
-<p>MLIT publishes flood risk maps that show the depth of water on the same land for rain that comes once in 10, 30, 50 and 100 years, plus the river's planned scale (108 river systems, mainly rivers the national government manages). Combined with the damage ratios in the national flood-control manual (the Flood Control Economic Survey Manual, July 2025 edition), a location hazard becomes an expected annual loss (EAL) in yen. In our example calculation (2 MW / 8 MWh, a rebuild cost of ¥576 million, illustrative probability bands for a riverside site), the EAL comes to about ¥26.6 million a year; raising the equipment base by 1 m cuts it by about 60%, to about ¥10.4 million a year.</p>
+<p>MLIT publishes flood risk maps that show the depth of water on the same land for rain that comes once in 10, 30, 50 and 100 years, plus the river's planned scale (108 river systems, mainly rivers the national government manages). Combined with the damage ratios in the national flood-control manual (the Flood Control Economic Survey Manual, July 2025 edition), a location hazard becomes an expected annual loss (EAL) in yen. In our example calculation (2 MW / 8 MWh, a rebuild cost of ¥576 million, illustrative probability bands for a riverside site), the EAL comes to about ¥26.6 million a year; raising the equipment base by 1 m cuts it by about 60%, to about ¥10.3 million a year.</p>
 <p>Two zones stay out however you quantify them: the building-collapse inundation zone and the Special Landslide Hazard Zone. When a candidate address arrives, check those two first on the Overlay Hazard Map; if it falls inside, stop there. A site that survives is checked against 12 items on maps in a single day.</p>
 <p class="guide-more">Read more → <a href="/en/column-hazard-eal" target="_top">Measure the disaster risk of a battery storage site by expected annual loss (EAL)</a> / <a href="/en/column-hazard-eal-calc" target="_top">A 2MW battery storage plant by a river, in yen</a> / <a href="/en/column-hazard-eal-check" target="_top">Checking one candidate battery storage site in one day</a></p>
 <h2 id="g4">4. When the plant stops, who fixes it — the O&amp;M gap</h2>
 <p>Four parties are involved: the operating company (aggregator), the licensed chief electrical engineer, the equipment manufacturers and the maintenance company. The aggregator faces the market on the assumption the equipment is running, the chief engineer supervises safety, and each manufacturer looks only inside its own equipment. The law includes the battery side in that supervision, but supervising is not repairing: fixing the batteries or the PCS is not among the engineer's duties. The job of first working out whether the battery, the PCS or the EMS is at fault stays empty unless the maintenance contract names someone.</p>
-<p>Communications are the most exposed. A "comms fault" on the EMS means different instructions depending on whether the router or the fiber line went down, and if the as-built documentation was never handed over, no one can fix it at the moment of failure.</p>
-<p>A stop costs more than lost trading. By our calculation, a 2 MW plant stopped for one day loses about ¥200,000–¥550,000 of revenue at November 2026 levels. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&amp;M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.</p>
-<div class="source">Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.</div>
+<p>Communications are the most exposed. A "comms fault" on the EMS means different instructions depending on whether the router or the fiber line went down, and if the as-built documentation was never handed over, no one can fix it at the moment of failure. If a fire, smoke, gas or temperature alarm came up before the line was lost, or if you cannot tell, call 119 (the fire service) before anyone tries to fix it. If you are far away, call the fire headquarters of the plant's town, on a number noted in advance, because 119 connects to the fire service near the caller. If you do not have that number, call 119.</p>
+<p>A stop costs more than lost trading. By our calculation, a 2 MW plant stopped for one day loses about ¥190,000–¥480,000 of revenue at November 2026 levels. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&amp;M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.</p>
+<div class="source">Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. On 26 and 27 December 2026 we corrected the revenue figures from our calculation (see "<a href="/en/column-bess-earnings" target="_top">Where, and how much, can a 2MW battery storage plant earn?</a>").</div>
 <p class="guide-more">Read more → <a href="/en/column-om" target="_top">Maintaining and replacing equipment at a battery storage plant ― when it stops, who fixes it?</a> / <a href="/en/column-om-downtime" target="_top">What a battery storage plant loses when it stops</a> / <a href="/en/column-om-network" target="_top">When a battery storage plant loses communications, who fixes it?</a></p>
 <h2 id="g5">5. Insurance — six layers, and keep the evidence</h2>
 <p>The "movables + business interruption" package used for solar may fall short as it stands. Whether a storage plant's main equipment falls within a movables policy is decided by the "items not covered" clause in the policy wording, so ask to see that clause before requesting a quote. For the operating phase, get quotes for six covers: property, machinery, business interruption, liability, cyber and theft.</p>
@@ -330,7 +331,7 @@ li{margin-bottom:8px}
 <p class="guide-more">Read more → <a href="/en/column-bess-insurance" target="_top">Insurance for battery storage plants ― get quotes for six covers, and submit seven items</a> / <a href="/en/column-bess-insurance-amount" target="_top">The sum insured for a battery storage plant</a> / <a href="/en/column-bess-insurance-claim" target="_top">After an accident at a battery storage plant, until the insurance money arrives</a></p>
 <h2 id="g6">6. Before you buy, check on site — neighbors, noise, delivery, ground</h2>
 <p>This is the domain most often missed in desk-based document checks and most bitterly disputed after purchase.</p>
-<p>For community consent, open up "we've briefed them": when, to whom, what was explained, with invitations, attendance records, minutes and consent forms — and whose consent it is. For noise, a cutoff like "◯ m from a home and I can buy it" doesn't work. Look instead at three things: a predictive calculation against the night-time standard, whether the mitigation is folded into design and cost, and evidence of resident briefing and adjacent landowners' consent. The walk-away line is a night-time exceedance that mitigation can't resolve.</p>
+<p>For community consent, open up "we've briefed them": when, to whom, what was explained, with invitations, attendance records, minutes and consent forms — and whose consent it is. For noise, a cutoff like "◯ m from a home and I can buy it" doesn't work. Look instead at three things: a predictive calculation against the night-time standard, whether the mitigation is folded into design and cost, and evidence of resident briefing and adjacent landowners' consent (we found no national law that requires this consent; some cities ask for it under their own rules). There are two walk-away lines. One is a city or town ordinance that bans battery storage plants at that spot. Takatori Town in Nara Prefecture has banned them within a radius of 100 m of a house where people live since 16 September 2026. The other is a night-time exceedance that mitigation can't fix. Ask the city or town first whether it has a rule on distance from homes.</p>
 <p>Check the delivery route too (large battery containers weigh tens of tons and travel on 16-m-class trailers; one 2,000 kVA transformer weighs about 5 to 6 tons), the ground and hazards, and dated site photos. Only when coordinates, parcel number, photo and actual conditions all match can you talk about "that land."</p>
 <p class="guide-more">Read more → <a href="/en/column-buyer-check" target="_top">Is that “accepted” status real? — check the grid rights on paper before you buy</a></p>
 
@@ -338,38 +339,115 @@ li{margin-bottom:8px}
 <h2>Columns in this guide (6)</h2>
 <p class="note">Each column gives the data window and sources for its figures.</p>
 <ul>
-<li><a href="/en/column-four-labels" target="_top">Regulation, tax and siting for grid-scale battery storage plants</a></li>
-<li><a href="/en/column-noise" target="_top">Noise at battery storage plants</a></li>
-<li><a href="/en/column-hazard-eal" target="_top">Measuring storage site disaster risk as expected annual loss (EAL)</a></li>
-<li><a href="/en/column-om" target="_top">Maintaining and replacing equipment at a battery storage plant</a></li>
-<li><a href="/en/column-bess-insurance" target="_top">Insurance for battery storage plants</a></li>
-<li><a href="/en/column-buyer-check" target="_top">Is that &quot;accepted&quot; status real?</a></li>
+<li><a href="/en/column-four-labels" target="_top">Battery storage regulation in Japan: law, tax and siting</a></li>
+<li><a href="/en/column-noise" target="_top">Battery storage noise in Japan: dB limits at night</a></li>
+<li><a href="/en/column-hazard-eal" target="_top">Battery storage site risk: expected annual loss (EAL)</a></li>
+<li><a href="/en/column-om" target="_top">BESS O&amp;M in Japan: who fixes a stopped plant?</a></li>
+<li><a href="/en/column-bess-insurance" target="_top">BESS insurance in Japan: 6 covers to get quotes for</a></li>
+<li><a href="/en/column-buyer-check" target="_top">BESS due diligence in Japan: check the grid rights</a></li>
 </ul>
+<details class="guide-rest"><summary>More, in reading order (53)</summary>
+<h3>The site: noise and natural hazards</h3>
+<ul>
+<li><a href="/en/column-noise-measure" target="_top">Measuring battery storage noise in Japan</a></li>
+<li><a href="/en/column-noise-schedule" target="_top">BESS noise filings in Japan: paperwork and lead times</a></li>
+<li><a href="/en/column-noise-distance" target="_top">BESS noise by distance: how far to 45 dB at night</a></li>
+<li><a href="/en/column-noise-local" target="_top">Battery storage noise in Japan: briefing the neighbours</a></li>
+<li><a href="/en/column-land-zoning" target="_top">Battery storage in Japan&#x27;s Urbanization Control Areas</a></li>
+</ul>
+<h3>The grid: connection cost and curtailment</h3>
+<ul>
+<li><a href="/en/column-grid" target="_top">Grid connection cost for battery storage in Japan</a></li>
+<li><a href="/en/column-grid-space" target="_top">Japan grid capacity maps: how to read spare capacity</a></li>
+<li><a href="/en/column-grid-charging" target="_top">Battery charging restrictions on Japan&#x27;s grid</a></li>
+<li><a href="/en/column-nonfirm" target="_top">Non-firm grid connection in Japan: battery curtailment</a></li>
+</ul>
+<h3>Equipment and operation: JC-STAR, O&amp;M, insurance, aggregators</h3>
+<ul>
+<li><a href="/en/column-jcstar-2027" target="_top">JC-STAR label holders: 406 products, all ★1</a></li>
+<li><a href="/en/column-aggregators-roster" target="_top">Battery aggregator filing in Japan, and EPRX membership</a></li>
+<li><a href="/en/column-aggregators-volume" target="_top">Battery aggregators&#x27; &quot;X MW&quot; in Japan: planned or running?</a></li>
+<li><a href="/en/column-aggregators-switching" target="_top">Changing battery aggregator in Japan: the plant may stop</a></li>
+</ul>
+<h3>Equipment: cubicles and transformers</h3>
+<ul>
+<li><a href="/en/column-cubicle-transformer" target="_top">BESS substation equipment and PCS in Japan</a></li>
+<li><a href="/en/column-cubicle-transformer-protection" target="_top">What is islanding? Protection at battery storage plants</a></li>
+<li><a href="/en/column-cubicle-transformer-standards" target="_top">JIS vs IEC switchgear for battery storage in Japan</a></li>
+<li><a href="/en/column-cubicle-transformer-ehv" target="_top">Extra-high-voltage BESS substation equipment in Japan</a></li>
+<li><a href="/en/column-cubicle-transformer-efficiency" target="_top">Japan Top Runner transformer standard, April 2026</a></li>
+<li><a href="/en/column-cubicle-transformer-life" target="_top">Oil-immersed transformer life: 30 years, replace at 20</a></li>
+<li><a href="/en/column-cubicle-transformer-inrush" target="_top">Transformer inrush current: what it is and 4 measures</a></li>
+<li><a href="/en/column-cubicle-transformer-grounding" target="_top">Class B grounding for battery plant transformers in Japan</a></li>
+<li><a href="/en/column-cubicle-transformer-clearance" target="_top">Cubicle clearance at Japanese battery storage plants</a></li>
+<li><a href="/en/column-cubicle-transformer-disaster" target="_top">Protecting battery plant transformers in Japan from quakes</a></li>
+<li><a href="/en/column-cubicle-transformer-oil" target="_top">Transformer oil as a hazardous material in Japan</a></li>
+<li><a href="/en/column-cubicle-transformer-renewal" target="_top">Transformer and cubicle replacement: a 20-year plan</a></li>
+<li><a href="/en/column-cubicle-transformer-world" target="_top">Global transformer shortage: 2.5–3 years in the US</a></li>
+<li><a href="/en/column-cubicle-transformer-import" target="_top">Imported transformers and switchgear for BESS in Japan</a></li>
+<li><a href="/en/column-cubicle-transformer-monitoring" target="_top">Transformer condition monitoring at battery plants</a></li>
+<li><a href="/en/column-cubicle-transformer-sst" target="_top">Solid-state transformers (SST), amorphous cores, plant oil</a></li>
+<li><a href="/en/column-cubicle-transformer-cubicle" target="_top">What is a cubicle (MV switchgear) at a battery plant?</a></li>
+<li><a href="/en/column-cubicle-transformer-transformer" target="_top">Transformer losses at a battery plant: 2,000kVA compared</a></li>
+<li><a href="/en/column-cubicle-transformer-siting" target="_top">Transformer delivery to a battery site in Japan</a></li>
+<li><a href="/en/column-cubicle-transformer-law" target="_top">Japan&#x27;s laws on battery storage equipment: 4 filings</a></li>
+<li><a href="/en/column-cubicle-transformer-supply" target="_top">Transformer lead times in Japan, 2026</a></li>
+<li><a href="/en/column-cubicle-transformer-future" target="_top">BESS skids: cubicle, PCS and transformer in one unit</a></li>
+</ul>
+<h3>Revenue: the price cap and saturation</h3>
+<ul>
+<li><a href="/en/column-price-cap" target="_top">What is the price cap in Japan&#x27;s balancing market?</a></li>
+<li><a href="/en/column-price-cap-why" target="_top">Why Japan cut its balancing market price cap to ¥10</a></li>
+<li><a href="/en/column-price-cap-after" target="_top">After Japan&#x27;s ¥10 balancing cap: prices and payments</a></li>
+<li><a href="/en/column-price-cap-next" target="_top">Japan balancing market cap: will it fall to ¥7.21?</a></li>
+<li><a href="/en/column-bidding-ceiling-costs" target="_top">Fixed-cost adder in Japan: costs in, income out</a></li>
+<li><a href="/en/column-bidding-ceiling-recovery" target="_top">Fixed-cost recovery in Japan: the bid ceiling drops to ¥0.33</a></li>
+<li><a href="/en/column-bidding-ceiling-review" target="_top">Japan balancing market monitoring in FY2027</a></li>
+<li><a href="/en/column-balancing-saturation-pumped" target="_top">Pumped hydro contracts and Japan&#x27;s balancing market</a></li>
+<li><a href="/en/column-balancing-saturation-grid" target="_top">Japan&#x27;s interconnection lines: when areas link up</a></li>
+<li><a href="/en/column-balancing-saturation" target="_top">Are batteries saturating Japan&#x27;s balancing market?</a></li>
+<li><a href="/en/column-somosomo-16" target="_top">Battery storage revenue outlook in Japan</a></li>
+</ul>
+<h3>Low-voltage projects</h3>
+<ul>
+<li><a href="/en/column-low-voltage" target="_top">Low-voltage battery storage in Japan (under 50 kW)</a></li>
+<li><a href="/en/column-low-voltage-cost" target="_top">Low-voltage battery grid cost in Japan: Kansai&#x27;s guide</a></li>
+<li><a href="/en/column-low-voltage-safety" target="_top">Low-voltage battery storage in Japan: safety filings</a></li>
+<li><a href="/en/column-low-voltage-apply" target="_top">Low-voltage battery storage in Japan: who applies</a></li>
+<li><a href="/en/column-low-voltage-utilities" target="_top">Low-voltage battery applications by utility in Japan</a></li>
+<li><a href="/en/column-low-voltage-split" target="_top">Splitting low-voltage battery sites in Japan: the rule</a></li>
+<li><a href="/en/column-low-voltage-market" target="_top">Low-voltage battery revenue in Japan: bundling to 1 MW</a></li>
+</ul>
+</details>
 </section>
 
 <section id="faq">
 <h2>Frequently asked questions</h2>
 <div class="faq-item">
   <div class="faq-q">How loud is a grid-scale battery storage site?</div>
-  <div class="faq-a"><p>Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. For the single PCS in our example, the sound needs about 100 m to fall to 45 dB at night, and more units need more distance. Night-time limits are 40–65 dB. (→ /en/column-noise)</p></div>
+  <div class="faq-a"><p>Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. For the single PCS in our example, the sound needs about 100 m to fall to 45 dB at night, and more units need more distance. Night-time limits are 40–65 dB.</p>
+<p class="guide-more">Read more → <a href="/en/column-noise" target="_top">Battery storage noise in Japan: dB limits at night</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">How do you prevent noise trouble at a battery storage site?</div>
-  <div class="faq-a"><p>Weigh four measures at the design stage — low-noise equipment, layout, sound barriers and operating-hour control — and check the boundary level with a simulation. Walls and layout are hard to change once the plant is built. Since insufficient explanation is the biggest reason disputes escalate, hold briefings, set up a contact point and monitor after start-up. (→ /en/column-noise)</p></div>
+  <div class="faq-a"><p>Weigh four measures at the design stage — low-noise equipment, layout, sound barriers and operating-hour control — and check the boundary level with a simulation. Walls and layout are hard to change once the plant is built. Since insufficient explanation is the biggest reason disputes escalate, hold briefings, set up a contact point and monitor after start-up.</p>
+<p class="guide-more">Read more → <a href="/en/column-noise" target="_top">Battery storage noise in Japan: dB limits at night</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">Can a site inside a flood hazard area still be used?</div>
-  <div class="faq-a"><p>Color alone doesn't decide it. Read inundation depths by probability from the multi-stage maps and compare the EAL with the cost of raising the site and the insurance terms. The building-collapse inundation zone and the Special Landslide Hazard Zone, however, are a veto. (→ /en/column-hazard-eal)</p></div>
+  <div class="faq-a"><p>Color alone doesn't decide it. Read inundation depths by probability from the multi-stage maps and compare the EAL with the cost of raising the site and the insurance terms. The building-collapse inundation zone and the Special Landslide Hazard Zone, however, are a veto.</p>
+<p class="guide-more">Read more → <a href="/en/column-hazard-eal" target="_top">Battery storage site risk: expected annual loss (EAL)</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">What insurance does a battery storage plant need?</div>
-  <div class="faq-a"><p>The solar "movables + BI" package may fall short as it stands; whether the plant's main equipment is covered is decided by the "items not covered" clause. Get quotes for six covers (property, machinery, BI, liability, cyber, theft) from two or more agents or brokers that have insured batteries before, with the sum insured at the rebuild cost. (→ /en/column-bess-insurance)</p></div>
+  <div class="faq-a"><p>The solar "movables + BI" package may fall short as it stands; whether the plant's main equipment is covered is decided by the "items not covered" clause. Get quotes for six covers (property, machinery, BI, liability, cyber, theft) from two or more agents or brokers that have insured batteries before, with the sum insured at the rebuild cost.</p>
+<p class="guide-more">Read more → <a href="/en/column-bess-insurance" target="_top">BESS insurance in Japan: 6 covers to get quotes for</a></p></div>
 </div>
 </section>
 
 <div class="cta-section" data-scix-guide-cta="end">
 <h2>What to do next</h2>
-<ul><li><strong>If you are buying</strong> — projects that hold a connection study response are for sale on Chikudensho Market, open to view without registration: project name, prefecture and city, scale, voltage, how to buy, procedural stage, expected start of operation and photos. For each project we write up and hand over the distance to occupied buildings and the expected noise at the site boundary.<br>→ <a href="https://dealroom.scix.co.jp/en" target="_top" data-cta="end" data-cta-target="market">See projects on Chikudensho Market</a></li><li><strong>If you are selling</strong> — we either buy the project ourselves or introduce you to a buyer. We take projects that hold a connection study response, rights with interconnection approval, and operating storage plants. We do not buy or lease land alone.<br>→ <a href="/en/contact" target="_top" data-cta="end" data-cta-target="contact">Request a free sale assessment</a></li></ul>
+<ul><li><strong>If you are buying</strong> — projects that hold a connection study response are for sale on Chikudensho Market, open to view without registration: project name, prefecture and city, scale, voltage, how to buy, procedural stage, expected start of operation and photos. We show the distance to occupied buildings for each project.<br>→ <a href="https://dealroom.scix.co.jp/en" target="_top" data-cta="end" data-cta-target="market">See projects on Chikudensho Market</a></li><li><strong>If you are selling</strong> — we either buy the project ourselves or introduce you to a buyer. We take projects that hold a connection study response, rights with interconnection approval, and operating storage plants. We do not buy or lease land alone.<br>→ <a href="/en/contact?intent=seller" target="_top" data-cta="end" data-cta-target="contact">Request a free sale valuation</a></li></ul>
 </div>
 
 </div>
@@ -389,6 +467,9 @@ li{margin-bottom:8px}
   .scix-footer-company a:hover { color: #C49A3C; }
   .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
 </style>
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>Disclaimer of the Electric Power Reserve eXchange (EPRX), full text. Anyone who uses this page is deemed to have agreed to it</summary><div class="eprx-terms-b"><p>This page contains figures that ScienceX processed from data EPRX publishes on its website. Below is the full text of the EPRX disclaimer in Japanese, followed by a translation for reference. The Japanese text governs. “This website” in the disclaimer means the EPRX website.</p><div lang="ja"><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div><p>Translation for reference (the Japanese text governs)</p><p>The Electric Power Reserve eXchange, a general incorporated association (hereinafter “EPRX”), endeavors to ensure that the content published on this website is accurate. However, EPRX makes no representation or warranty whatsoever that the information on this website is complete or accurate. EPRX is also not liable for any damage arising from your use of, or inability to use, this information, or from your use of this website.</p><p>EPRX may change or discontinue the structure, terms of use, URLs, content and other elements of this website without notice. It may also suspend or discontinue the operation of this website without notice.</p><p>Note: To use the public data on this website for commercial purposes (excluding personal use and use within an organization), you must enter into an agreement with EPRX in advance. In addition, automated bulk collection of the data (scraping, etc.) always requires EPRX's prior consent. If you wish to use the data in these ways, please contact EPRX through its inquiry form.</p><p>Anyone who uses this page is deemed to have agreed to it.</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
 
@@ -409,7 +490,7 @@ li{margin-bottom:8px}
         BIZMARKS Nihonbashi Kayabacho<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+        <div class="representative"><a href="/en/nakashima">Shinya Nakashima, Ph.D. (Eng.), Representative Director</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>

@@ -182,14 +182,14 @@ def render_list(ps, generated_at):
 
 
 def render_new_line(ps):
-    """トップに出す1行。直近の新着があれば件数と ID、無ければ空（行ごと消える）。"""
+    """トップに出す1行。直近の新着があれば件数と ID、無ければ空（行ごと消える）。行き先はマーケットの一覧の新着順（?sort=new）。"""
     import datetime
     today = datetime.date.today()
     fresh = sorted((p for p in ps if is_new(p, today)), key=lambda p: p.get("firstSeen") or "", reverse=True)
     if not fresh:
         return ""
     ids = "・".join(_esc(p.get("id") or "") for p in fresh[:4]) + (" ほか" if len(fresh) > 4 else "")
-    return (f'<a target="_top" href="https://dealroom.scix.co.jp/" style="color:inherit">'
+    return (f'<a target="_top" href="https://dealroom.scix.co.jp/?sort=new" style="color:inherit">'
             f'この{NEW_DAYS}日の新着 {len(fresh)}件（{ids}）</a>')
 
 
@@ -202,23 +202,23 @@ CARDS_N = 12
 MARKET_ORIGIN = "https://dealroom.scix.co.jp"
 CARD_ART = {"高圧": ("hv", "/img/market/deals.svg"), "特別高圧": ("ehv", "/img/market/how.svg"), "低圧": ("lv", "/img/market/wants.svg")}
 # 電力の手続きの段（projects.json の status の3値）→ 帯の長さ（%）。マーケットの8段のうち、接続検討の回答・工事費負担金・完工の位置
-STATUS_PCT = {"接続検討回答済": 13, "負担金確定": 75, "連系済": 88}
+STATUS_PCT = {"接続検討なし（低圧）": 0, "接続検討回答済": 13, "負担金確定": 75, "連系済": 88}
 CARD_TEXT = {
     "ja": {"vol": {"高圧": "高圧", "特別高圧": "特別高圧", "低圧": "低圧"}, "pick": "新着", "none": "所在県 確認中",
            "name": lambda pref, v, mw: f"{pref}の{v}案件", "loc": lambda pref, area: f"{pref}（{area}管内）" if area else pref,
            "scheme": {"完成渡し": "完成渡し", "権利譲渡": "権利渡し", "権利渡し": "権利渡し"},
            "out": "出力", "cap": "容量", "cod": "連系の見込み", "now": "電力の手続き",
-           "status": {"接続検討回答済": "接続検討 回答あり", "負担金確定": "負担金 確定", "連系済": "連系済み"}},
+           "status": {"接続検討なし（低圧）": "接続検討なし（低圧）", "接続検討回答済": "接続検討 回答あり", "負担金確定": "負担金 確定", "連系済": "連系済み"}},
     "en": {"vol": {"高圧": "High voltage", "特別高圧": "Extra-high voltage", "低圧": "Low voltage"}, "pick": "New", "none": "Prefecture to be confirmed",
            "name": lambda pref, v, mw: f"{v} project in {pref}", "loc": lambda pref, area: f"{pref} ({area} area)" if area else pref,
            "scheme": {"完成渡し": "Sold on completion", "権利譲渡": "Rights transfer", "権利渡し": "Rights transfer"},
            "out": "Output", "cap": "Capacity", "cod": "Grid connection", "now": "Grid procedure",
-           "status": {"接続検討回答済": "Connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}},
+           "status": {"接続検討なし（低圧）": "No grid study needed", "接続検討回答済": "Connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}},
     "zh": {"vol": {"高圧": "高压", "特別高圧": "特别高压", "低圧": "低压"}, "pick": "新上架", "none": "所在县待确认",
            "name": lambda pref, v, mw: f"{pref}的{v}项目", "loc": lambda pref, area: f"{pref}（{area}区域）" if area else pref,
-           "scheme": {"完成渡し": "竣工后转让", "権利譲渡": "权利转让", "権利渡し": "权利转让"},
+           "scheme": {"完成渡し": "完工交付", "権利譲渡": "权利转让", "権利渡し": "权利转让"},
            "out": "输出功率", "cap": "容量", "cod": "并网预期", "now": "电力手续",
-           "status": {"接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费已确定", "連系済": "已并网"}},
+           "status": {"接続検討なし（低圧）": "低压无需接入系统研究", "接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费已确定", "連系済": "已并网"}},
 }
 
 

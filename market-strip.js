@@ -23,19 +23,19 @@
 
    2026-11-25（2）広げた（GA4・日本・直近7日: 表示が多いのにマーケットへ送れていない、帯の無い頁。コラムの半分の比べは変えない）:
      ・会社案内 /company … 「3つの入口」の段のすぐ後（代表メッセージの段の前）に案件の帯
-     ・買い手向けの頁 /transfer・/investors・/for/major・/for/sme、読み物の残り /qa・/faq・/glossary … 終わり（下の案内の段の前・無ければ最後の段の前・無ければ下の帯の前）に案件の帯
+     ・買い手向けの頁 /transfer・/investors、読み物の残り /qa・/glossary … 終わり（下の案内の段の前・無ければ最後の段の前・無ければ下の帯の前）に案件の帯
      ・柱の頁 /guide-<slug> … 本文の終わり（「次にすること」の前・2026-12-17 まではこのテーマのコラムの段の前）に案件の帯
-     ・売りたい方の頁 /sourcing … 「売り方は2つ」の段のすぐ後に、買主のリクエストの帯（header.js が window.SCIX_STRIP.kind='needs' を渡す）
+     ・売りたい方の頁 /sourcing … 頁の終わりに、買主のリクエストの帯（header.js が window.SCIX_STRIP.kind='needs' を渡す）
        中身: 見出し「いま買主が探している蓄電所」・札3枚（口の並びの頭から）・「買主のリクエストをすべて見る →」。
              札は 買主の属性（資本・上場の区分・業種）と、決まった選択肢の行（エリア・電圧・買い方・運転開始・電力の手続き）だけ。価格・社名・自由に書いた文は出さない（口も返さない）。
              「この買主に提案する →」はマーケットの /needs?need=<番号>（ログイン中の売主はそのまま提案の窓・ログイン前は一覧）。
        元: 蓄電所マーケットのログイン前の買主のリクエストの口 /api/open/needs（マーケットの /needs の頁がログイン前に読む口と同じ）。
-     ・出さない頁: /grid-storage・/fund・入力のフォームの頁・/partners・報道の頁・方針の頁・広告の着地の頁・中国語・トップ
+     ・出さない頁: /fund・入力のフォームの頁・/partners・報道の頁・方針の頁・中国語・トップ
    2026-11-25（2b）: 売り案件の市場データ /market-data にも案件の帯（置き場は下の 2026-12-17）。
 
    2026-11-25（3）英語の頁と、送信後の頁（header.js が window.SCIX_STRIP.lang='en'・kind を渡す）:
-     ・英語の頁: /en/knowledge・/en/research とその下・/en/company・/en/qa・/en/faq・/en/glossary・/en/guide-<slug>・（英語のコラムは 2026-12-02 から出さない）
-       /en/market-data・/en/market-entry-guide・/en/primer・/en/thanks に、英語の案件の帯。差す所は日本語の頁と同じ決め方（/en を外した道で見る）。
+     ・英語の頁: /en/knowledge・/en/research とその下・/en/company・/en/qa・/en/glossary・/en/guide-<slug>・（英語のコラムは 2026-12-02 から出さない）
+       /en/market-data・/en/market-entry-guide・/en/thanks に、英語の案件の帯。差す所は日本語の頁と同じ決め方（/en を外した道で見る）。
        元: カードの口 ?lang=en（英語の名前 name と場所 placeEn が返る）。英語で返らない欄は出さない（場所が無ければ空・名前に日本語の字が残る物は使わない・
        渡し方と電力の手続きの段は、決まった言葉の表に当たる物だけ英語で出す）。言葉はトップの英語のカード（/site-cards.js の T.en）と同じ、
        見出しはマーケットの英語の入口の見出し「Battery storage projects on sale now」、下のリンクは英語のトップと同じ「See all projects →」（マーケットの /en へ）。
@@ -308,7 +308,7 @@
       var kc = LANG === 'en' ? first('div.cta') : null;   // 英語のナレッジの入口は、終わりの問い合わせの箱の前（箱は頁の幅いっぱいの段なので、帯も段として差す）
       return kc ? { before: kc, wrap: 'sec' } : null;
     }
-    if (path === '/market-entry-guide' || path === '/primer') {   // 海外の買い手向けの読み物（英語だけ）: 本文の終わり（関連の欄の前）
+    if (path === '/market-entry-guide') {   // 海外の買い手向けの読み物（英語だけ）: 本文の終わり（関連の欄の前）
       var ge = first('div.related, div.related-box, h2#topics');
       return ge ? { before: ge, wrap: '' } : null;
     }

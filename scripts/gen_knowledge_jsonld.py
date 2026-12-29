@@ -168,7 +168,7 @@ def freshness(hub_src: str, index_path: Path, write: bool) -> str:
     cards = ja_cards()
     count = toc.article_count("ja")      # 棚の「◯本」の合計と同じ（枝番の記事も1記事）
     dated = by_date([c for c in cards if c["date"]])
-    latest = dated[0]["date"] if dated else ""
+    latest = toc.latest_date("ja")       # 連載に足した頁も数える（本編だけで見ると、足した日が古く出る）
 
     # 全N記事 in title / meta / og / twitter
     head_end = hub_src.find("</head>")

@@ -11,11 +11,15 @@
      mainEntityOfPage・image は図を決めた本だけ）・出典の書き方・配信先の頁・蓄電所マーケットの入口（?src=newsroom）が入るか。
   4. 本物（リポジトリの今の中身）: 決まりに触れていないか・頁と sitemap がデータとずれていないか・本文を持つ本は頁と sitemap の行と一覧からのリンクがあり、
      頁にしない本は一覧の題が配信先へ向くか・頁に配信先の画像や計測の印が残っていないか。
-  5. メディアでの紹介（2026-12-11）: 行の点検（形・記事の住所は外の媒体だけ・元になった発表・題と媒体の名前に載せない物が無い）・
-     転載の見分け・記事の頁の確かめ・段の字（行の数・記事へのリンクと元の発表へのリンク・行が無ければ段を出さない）。本物の行と頁も同じに見る。
+  5. メディアでの紹介（2026-12-11・2026-12-29 に発表の掲載も）: 行の点検（形・種類・住所は外の媒体だけ・元の発表・載せない物が無い）・
+     編集部の記事と名乗る転載が止まるか・媒体ごとの並びと表記ゆれ・3本から先を畳む・種類の札・リンク・足す命令（まとめて足す・直す・外す・受けない訳）・
+     代表の頁に掲載を混ぜないか。本物の行と頁も同じに見る。
   6. 同じ発表を2つの配信先で出した本（2026-12-13）: 1本ごとの頁どうしで題（title）が重ならないか（点検が止めるか・本物の頁の <title> に重なりが無いか）。
      add は、題がもう在る行と同じ本を足す時に、後から足す方を一覧の行だけ（nopage）にするか。題が重ならない本・先の本が頁にしない本の時は今までどおりか。
      頁をやめた住所の転送（vercel.json の /newsroom/…）は、恒久で、行き先に頁があり、出どころに頁も sitemap の行も残っていないか。
+  7. 計算の元のファイル（Excel と PDF・2026-12-24）: files の無い本の頁は1文字も変わらないか・在る本だけ段とリンク（種類と大きさ）が出るか。
+     禁じる拡張子・大きすぎる・載せない字が中に在る（シート・コメント・図の題・名前の定義・式・数の見せ方・隣のセルに分かれた字）・隠したシート・マクロ・
+     外への接続・画像・手元の道・作成者違い・迷子のファイル・住所の違い が止まるか。add は落ちたファイルだけ付けず、本は足すか。
 使い方: python3 scripts/selftest_newsroom.py   （合わなければ 1）
 """
 from __future__ import annotations
@@ -29,6 +33,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_newsroom as B  # noqa: E402
+import newsroom_files as NF  # noqa: E402
 import newsroom_pages as NP  # noqa: E402
 
 bad = []
@@ -109,6 +114,8 @@ def t_rules():
         "中国電力ネットワーク株式会社のお知らせ（6月8日付）によると、揚水発電所（約15万kW）が止まる計画です。北海道の市場では一次調整力の申し込みが最少でした。",
         "負担金 支払済のカードが85件、本回答ありが44件です。",
         "蓄電池向けなどの特殊な仕様が入ると、納期は6〜10か月かかります。標準仕様の機器も同様です。",   # 「仕様」「同様」の「様」は敬称ではない
+        "利用者の皆様がこれらの情報を使用されたことについて、責任を負うものではありません。",   # 「皆様」は人の名前ではない（取引所の決まった断り書き）
+        "その日の空模様で、太陽光の量が変わります。",   # 「空模様」は人の名前ではない
     ]
     for g in good:
         ok(NP.body_problems(body_of(g)) == [], f"通るはずの文が止まった: {g[:30]} → {NP.body_problems(body_of(g))}")
@@ -119,7 +126,8 @@ def t_rules():
         "実績": "成約は12件になりました。", "取扱高": "取扱高は50億に達しました。", "取引先": "取引先は30社です。",
         "先行買取": "当社が先行買取します。", "地番": "所在は字見本123番4です。", "市区町村": "見本県見本市の2MWの案件です。",
         "案件の番号": "HV-000 を新しく載せました。", "特高の番号": "SHV-000 は販売中です。",
-        "人の名前": "担当の見本様からお聞きしました。", "人の名前（さん）": "見本さんに伺いました。", "人の名前（仕様の後）": "標準仕様について、見本様に伺いました。",
+        "人の名前": "担当の見本様からお聞きしました。", "人の名前（さん）": "見本さんに伺いました。", "人の名前（姓）": "山田様に伺いました。", "人の名前（姓と名）": "田中太郎様に伺いました。", "人の名前（皆の付く姓）": "皆川様に伺いました。", "人の名前（空模様の後）": "空模様について、見本様に伺いました。",
+        "人の名前（皆様の後）": "利用者の皆様と、見本様に伺いました。", "人の名前（仕様の後）": "標準仕様について、見本様に伺いました。",
         "メール": "問い合わせは sample@example.co.jp まで。",
         "電話": "窓口は 090-0000-0000 です。", "会社名": "売主は株式会社見本です。", "合同会社": "見本エナジー合同会社の案件です。",
         "座標": "位置は 35.0000, 135.0000 です。", "社内の語": "元付から聞いた話です。",
@@ -193,7 +201,8 @@ def t_page():
     ok('href="https://dealroom.scix.co.jp/catalog/area/chugoku?src=newsroom" data-cta="body"' in text, "話題に合う蓄電所マーケットの入口（本文が指す入口）")
     ok('href="/research/flash/jepx-daily.csv" download' in text and "当サイトへの掲載" in text, "関係するデータ（CSV）・当サイトへ載せた日")
     ok("utm_" not in text and "prcdn" not in text and "link_counter" not in text, "計測の印・配信先の画像・数え口が頁に無い")
-    ok(NP.market_entry(rec(page="https://dealroom.scix.co.jp/needs"), {"blocks": []}, "ja") == "https://dealroom.scix.co.jp/needs?src=newsroom", "入口: 関係する頁がマーケット")
+    ok(NP.market_entry(rec(page="https://dealroom.scix.co.jp/needs"), {"blocks": []}, "ja") == "https://dealroom.scix.co.jp/?src=newsroom", "入口: ボタンの字は「案件を見る」なので、案件の一覧でない頁（買主のリクエスト）は選ばずトップ")
+    ok(NP.market_entry(rec(page="https://dealroom.scix.co.jp/catalog/type/rights"), {"blocks": []}, "ja") == "https://dealroom.scix.co.jp/catalog/type/rights?src=newsroom", "入口: 関係する頁がマーケットの案件の一覧")
     ok(NP.market_entry(r, {"blocks": []}, "ja") == "https://dealroom.scix.co.jp/?src=newsroom" and NP.market_entry(r, {"blocks": []}, "en") == "https://dealroom.scix.co.jp/en?src=newsroom", "入口: 無ければトップ")
     ok(NP.market_entry(r, {"blocks": [], "market": "https://dealroom.scix.co.jp/catalog/voltage/ehv"}, "ja").endswith("/catalog/voltage/ehv?src=newsroom"), "入口: 本で決めた入口が先")
 
@@ -285,7 +294,7 @@ def t_same():
         try:
             with contextlib.redirect_stdout(out):
                 rc = B.cmd_add(argparse.Namespace(outlet=other[base["outlet"]], url=fake[base["outlet"]], title=title, page=base["page"],
-                                                  date=base["date"], lang=B.lang_of(base), alt=None, image=None, market=None, no_fetch=False, html=None))
+                                                  date=base["date"], lang=B.lang_of(base), alt=None, image=None, market=None, no_fetch=False, html=None, file=[]))
         except SystemExit as ex:
             rc = f"止まった: {ex}"
         finally:
@@ -306,10 +315,165 @@ def t_same():
            f"add: 先の本が頁にしない本（nopage）なら、後から足す本は今までどおり rc={rc} new={new}")
 
 
-def t_media():
-    """「メディアでの紹介」の段（当社の発表をもとに媒体が書いた記事の行。scripts/data/newsroom/media.json）。"""
-    import html as H
+def book(path, cells=(("管区", "月の値"), ("北海道", 134)), sheet="はじめに", state="visible", author="Dr. Shinya Nakashima", company="ScienceX Inc.",
+         names="", styles="", fmt=0, formula="", links="", extra=None):
+    """試しの Excel（標準の zipfile だけで作る）。extra＝足す部品 {名前: 中身}。"""
+    import zipfile
+    from xml.sax.saxutils import escape
+    M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    rows = "".join("<row>" + "".join(f'<c t="inlineStr"><is><t>{escape(v)}</t></is></c>' if isinstance(v, str) else f'<c s="{fmt}"><v>{v}</v></c>' for v in row) + "</row>" for row in cells)
+    if formula:
+        rows += f"<row><c><f>{escape(formula)}</f><v>1</v></c></row>"
+    parts = {
+        "[Content_Types].xml": '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>',
+        "xl/workbook.xml": f'<workbook {M}><sheets><sheet name="見本" sheetId="1"/><sheet name="{escape(sheet)}" sheetId="2" state="{state}"/></sheets>{names}</workbook>',
+        "xl/worksheets/sheet1.xml": f"<worksheet {M}><sheetData>{rows}</sheetData></worksheet>",
+        "xl/worksheets/_rels/sheet1.xml.rels": f'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{links.replace("REL", R)}</Relationships>',
+        "xl/styles.xml": f"<styleSheet {M}>{styles}</styleSheet>",
+        "docProps/core.xml": f'<cp xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator>{author}</dc:creator></cp>',
+        "docProps/app.xml": f"<Properties><Company>{company}</Company></Properties>"}
+    parts.update(extra or {})
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, t in parts.items():
+            z.writestr(n, t)
+    return path
+
+
+def t_files():
+    """計算の元のファイル（newsroom_files.py）。試しのファイルは一時の置き場に作り、リポジトリには書かない。"""
+    import argparse
+    import contextlib
+    import copy
+    import io
     import tempfile
+    from unittest import mock
+    A = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+    M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    with tempfile.TemporaryDirectory() as d:
+        x = os.path.join(d, "prtimes-Mihon_202612.xlsx")
+        P = lambda **kw: NF.file_problems(book(x, **kw))  # noqa: E731
+        ok(P() == [], f"ファイル: 通るはずの Excel が止まった {P()}")
+        ok(P(cells=[("1kWあたり年10,361円", "出典: 電力広域的運営推進機関")], formula="B5-$B$7") == [], "ファイル: 公表の値段と、場所の指し方（$B$7）は通る")
+        ng = {
+            "シートの字": ("人の名前", dict(cells=[("担当の見本様",)])),
+            "隣のセルに分かれた値段": ("価格", dict(cells=[("合計", 3200, "万円")])),
+            "隣のセルに分かれた県と市": ("市区町村", dict(cells=[("見本県", "見本市")])),
+            "数の見せ方（¥）": ("価格", dict(fmt=1, styles='<numFmts><numFmt numFmtId="170" formatCode="&quot;¥&quot;#,##0"/></numFmts><cellXfs><xf numFmtId="0"/><xf numFmtId="170"/></cellXfs>')),
+            "数の見せ方（通貨の番号）": ("価格", dict(fmt=1, styles='<cellXfs><xf numFmtId="0"/><xf numFmtId="6"/></cellXfs>')),
+            "式の中の字": ("手数料", dict(formula='IF(B2>1,"手数料は別","")')),
+            "シートの名前": ("取引の実績", dict(sheet="成約の一覧")),
+            "コメント": ("会社の名前", dict(extra={"xl/comments/comment1.xml": f"<comments {M}><commentList><comment><text><r><t>売主は株式会</t></r><r><t>社見本</t></r></text></comment></commentList></comments>"})),
+            "コメントを書いた人": ("連絡先（メール）", dict(extra={"xl/persons/person1.xml": '<personList><person displayName="sample@example.co.jp"/></personList>'})),
+            "図の題": ("手数料", dict(extra={"xl/charts/chart1.xml": f"<c {A}><a:p><a:r><a:t>手数</a:t></a:r><a:r><a:t>料の推移</a:t></a:r></a:p></c>"})),
+            "図の説明": ("案件の番号", dict(extra={"xl/drawings/drawing1.xml": '<d><cNvPr id="1" name="図" descr="HV-000 の位置"/></d>'})),
+            "名前の定義": ("手数料", dict(names="<definedNames><definedName name=\"仲介料\">見本!$A$1</definedName></definedNames>")),
+            "緯度・経度の欄": ("緯度・経度", dict(cells=[("緯度", "経度"), (35.0001, 135.0001)])),
+            "隠したシート": ("隠したシート", dict(state="hidden")), "深く隠したシート": ("隠したシート", dict(state="veryHidden")),
+            "マクロ": ("マクロ", dict(extra={"xl/vbaProject.bin": "x"})),
+            "外のブック": ("外への接続", dict(extra={"xl/externalLinks/externalLink1.xml": "<x/>"})),
+            "外への接続": ("外への接続", dict(extra={"xl/connections.xml": "<x/>"})),
+            "外の図": ("外への接続", dict(links='<Relationship Id="r1" Type="REL/image" Target="https://example.com/a.png" TargetMode="External"/>')),
+            "外を読む式": ("外を読みに行く式", dict(formula='WEBSERVICE("https://example.com")')),
+            "画像": ("中身を読めない画像", dict(extra={"xl/media/image1.png": "x"})),
+            "知らない部品": ("検査で読めない部品", dict(extra={"xl/richData/x.xml": "<x/>"})),
+            "手元の道": ("手元の道", dict(cells=[("/Users/mihon/a.xlsx",)])),
+            "手元の道へのリンク": ("手元の道", dict(links='<Relationship Id="r1" Type="REL/hyperlink" Target="file:///C:/a.xlsx" TargetMode="External"/>')),
+            "作成者": ("作成者", dict(author="openpyxl")), "会社": ("会社が", dict(company="")),
+        }
+        for name, (word, kw) in ng.items():
+            hit = P(**kw)
+            ok(any(word in w for w in hit), f"ファイル: 止まるはずの Excel が通った（{name}）: {hit}")
+        with open(os.path.join(d, "ng.txt"), "w", encoding="utf-8") as f:
+            f.write("MihonWord\n")
+        with mock.patch.dict(os.environ, {NP.NG_FILE_ENV: f.name}):
+            hit = P(cells=[("mihon word の表",)])
+            ok(any("倉の外" in w for w in hit) and "mihon" not in " ".join(hit).lower(), f"ファイル: 倉の外の語は、間に空白が在っても止め、語は出さない {hit}")
+
+        put = lambda name, raw: (open(os.path.join(d, name), "wb").write(raw), os.path.join(d, name))[1]  # noqa: E731
+        ok(any("だけ" in w for w in NF.file_problems(put("a.csv", b"x"))) and any("だけ" in w for w in NF.file_problems(put("a.xlsm", b"x"))), "ファイル: xlsx と pdf だけ")
+        ok(any("大きすぎる" in w for w in NF.file_problems(put("b.xlsx", b"0" * (NF.MAX_BYTES + 1)))), "ファイル: 大きすぎる物は止める")
+        ok(any("開けない" in w for w in NF.file_problems(put("c.xlsx", b"x"))) and any("開けない" in w for w in NF.file_problems(put("c.pdf", b"x"))), "ファイル: 形の違う物は止める")
+        ok(NF.file_problems(os.path.join(d, "nai.xlsx")) == ["ファイルが無い"], "ファイル: 無い物は訳を返す")
+
+        # pdf: 道具の無い所では「見ていない」を残して通す・動く部品と手元の道は道具が無くても止める
+        pdf = b"%PDF-1.7\n1 0 obj<</Type/Catalog>>endobj\n"
+        keep, NF.NOTES[:] = list(NF.NOTES), []
+        with mock.patch.object(NF, "_tool", lambda n: ""):
+            ok(NF.file_problems(put("d.pdf", pdf)) == [] and any("見ていない" in n and "d.pdf" in n for n in NF.NOTES), f"PDF: 道具が無い所では「見ていない」と出す {NF.NOTES}")
+            ok(NF.file_problems(put("e.pdf", pdf + b"<</S/JavaScript/JS(x)>>")) and NF.file_problems(put("e.pdf", pdf + b"(file:///Users/mihon)")), "PDF: 動く部品・手元の道は、道具が無くても止める")
+        NF.NOTES[:] = keep
+        info = "Author:   Dr. Shinya Nakashima, ScienceX Inc.\nPages: 1\n"
+
+        def tool(text, meta=info):
+            return mock.patch.object(NF, "_tool", lambda n: "/x/" + n), mock.patch.object(
+                NF.subprocess, "run", lambda cmd, **kw: argparse.Namespace(returncode=0, stdout=(text if "pdftotext" in cmd[0] else meta).encode("utf-8")))
+        for name, word, text, meta in (("ふつうの字", "", "容量市場の追加オークションの結果をまとめた表です。", info), ("載せない字", "手数料", "この表の数字に、仲介の手数料は入っていません。", info),
+                                       ("折り返しで切れた字", "手数料", "この表の数字に、仲介の手数\n料は入っていません。", info), ("絵だけ", "字が取れない", "\f", info),
+                                       ("作成者", "作成者", "容量市場の追加オークションの結果をまとめた表です。", "Author: x\n")):
+            t1, t2 = tool(text, meta)
+            with t1, t2:
+                hit = NF.file_problems(put("f.pdf", pdf))
+            ok((hit == []) if not word else any(word in w for w in hit), f"PDF: {name}: {hit}")
+
+        # 名前・大きさ・付け方・住所・迷子
+        ok([NF.web_name(n) for n in ("/a/prtimes-mihon-202612.xlsx", "見本 A_1.PDF", "見本.xlsx")] == ["mihon-202612.xlsx", "a-1.pdf", "data.xlsx"], "ファイル: 住所に使える名前")
+        ok([NF.size_text(n) for n in (300, 24400, 1572864)] == ["1KB", "24KB", "1.5MB"], "ファイル: 大きさの字")
+        r = rec()
+        ex = NP.extract("prtimes", PT)
+        b = {"id": r["id"], "source": r["url"], "published": ex["published"], "posted": "2026-12-06", "title": r["title"], "subtitle": ex["subtitle"], "blocks": ex["blocks"]}
+        plain = NP.render_page(r, b, ctx(r))
+        ok(NF.entry_problems(b, NP.slug_of(r), d) == [] and "計算の元のデータ" not in plain and 'id="files"' not in plain, "files の無い本: 点検は空・段を出さない")
+        ok(NP.render_page(r, b, dict(ctx(r), files=NF.rows(b, d))) == plain, "files の無い本の頁は1文字も変わらない")
+        book(x)
+        b2 = copy.deepcopy(b)
+        done, miss = NF.attach(b2, NP.slug_of(r), [x, put("a.csv", b"x"), os.path.join(d, "nai.pdf")], d, "ja")
+        href = "/newsroom/files/2026-12-04-prtimes-23/mihon-202612.xlsx"
+        ok(done == [href] and [n for n, _w in miss] == ["a.csv", "nai.pdf"] and b2["files"] == [{"href": href, "kind": "xlsx", "label": "計算の元の数と図"}], f"付けた物と付けなかった物 {done} {miss} {b2.get('files')}")
+        ok(set(b2) <= B.BODY_KEYS and NF.entry_problems(b2, NP.slug_of(r), d) == [], f"付けた本の点検 {NF.entry_problems(b2, NP.slug_of(r), d)}")
+        t2 = NP.render_page(r, b2, dict(ctx(r), files=NF.rows(b2, d)))
+        li = f'<li><a href="{href}" download>計算の元の数と図</a>（Excel・{NF.size_text(os.path.getsize(x))}）</li>'
+        ok(li in t2 and "計算の元のデータ" in t2 and t2.index(li) < t2.index("関係する頁とデータ") and B.page_problems(t2, r, b2) == [], "ファイル付きの頁: 段・リンク・種類と大きさ")
+        a, z = t2.index('<h3 class="md-s" id="files">'), t2.index('<h3 class="md-s">関係する頁とデータ')
+        ok(t2[:a] + t2[z:] == plain, "ファイル付きの頁は、足した段のほかは同じ字")
+        was = NF.digest(b2, d)
+        ok(NF.attach(b2, NP.slug_of(r), [x], d, "ja")[0] == [href] and len(b2["files"]) == 1 and NF.digest(b2, d) == was and was[0][0] == href, "同じ名前の物は置き替える（増えない）")
+        ok(NF.strays([href], d) == [] and NF.strays([], d) == [href[1:]], "迷子のファイル（どの頁からも指されていない）を見つける")
+        f0 = b2["files"][0]
+        for name, files in (("別の本の置き場", [dict(f0, href=href.replace("-23/", "-24/"))]), ("ファイルが無い", [dict(f0, href=href.replace("mihon", "nai"))]), ("種類違い", [dict(f0, kind="pdf")]),
+                            ("上の置き場へ出る", [dict(f0, href="/newsroom/files/2026-12-04-prtimes-23/../x.xlsx")]), ("持たない欄", [dict(f0, x=1)]), ("空", []), ("字に載せない物", [dict(f0, label="手数料の表")]),
+                            ("5つ", [dict(f0, href=href.replace("mihon", "m%d" % i)) for i in range(5)]), ("同じ住所", [f0, f0])):
+            ok(NF.entry_problems(dict(b, files=files), NP.slug_of(r), d), f"files の点検: 止まるはずが通った（{name}）")
+        book(os.path.join(d, href[1:]), state="hidden")
+        ok(NF.entry_problems(b2, NP.slug_of(r), d), "置いた後のファイルも、中身を見る")
+
+        # add の動き: 落ちたファイルは付けず、本は足す。1本の頁にならない本には付けず、訳を出す
+        real = B.load()
+        base = next(q for q in real["releases"] if B.has_page(q) and q["outlet"] == "valuepress")
+        good, hidden = book(os.path.join(d, "good.xlsx")), book(os.path.join(d, "hidden.xlsx"), state="hidden")
+
+        def add(why):
+            bodies, out = [], io.StringIO()
+            with mock.patch.multiple(B, ROOT=d, load=lambda: copy.deepcopy(real), save=lambda _d: None, problems=lambda _d: [], media_problems=lambda *_a: [], build=lambda check: 0,
+                                     fetch_ok=lambda *_a: ("", "<html></html>"), make_body=lambda q, t, **kw: ({"id": q["id"]}, why), save_body=bodies.append,
+                                     has_page=lambda q: bool(bodies)), contextlib.redirect_stdout(out):
+                rc = B.cmd_add(argparse.Namespace(outlet="prtimes", url="https://prtimes.com/main/html/rd/p/000009999.000195288.html", title="試しの題　ほかと重ならない", page=base["page"],
+                                                  date=base["date"], lang="ja", alt=None, image=None, market=None, no_fetch=False, html=None, file=[good, hidden]))
+            return rc, bodies, out.getvalue()
+        rc, bodies, out = add([])
+        ok(rc == 0 and [f["href"].split("/")[-1] for f in bodies[0]["files"]] == ["good.xlsx"] and "ファイルを付けない: hidden.xlsx: 隠したシート" in out and "1本の頁: " in out, f"add: 落ちた物だけ付けない {rc} {bodies} {out!r}")
+        rc, bodies, out = add(["載せない物: x"])
+        ok(rc == 0 and not bodies and out.count("ファイルを付けない: ") == 2 and "1本の頁が無い" in out, f"add: 1本の頁にならない本には付けず、訳を出す {out!r}")
+
+
+def t_media():
+    """「メディアでの紹介」の段（当社の発表が載った媒体の頁の行。編集部の記事と、発表の掲載。scripts/data/newsroom/media.json）。"""
+    import contextlib
+    import copy
+    import html as H
+    import io
+    import tempfile
+    from unittest import mock
     T = "2026-12-31"
     a = rec()                                                             # 1本の頁がある発表（下で has_page を差し替える）
     nop = rec(id="2026-12-05-valuepress-385099", date="2026-12-05", outlet="valuepress", url="https://www.value-press.com/pressrelease/385099", title="頁の無い発表")
@@ -330,9 +494,14 @@ def t_media():
         "配信先の頁（PR TIMES）": dict(row, url="https://prtimes.jp/main/html/rd/p/000000023.000195288.html"),
         "配信先の頁（PR TIMES の新しいホスト）": dict(row, url="https://prtimes.com/main/html/rd/p/000000023.000195288.html"),
         "配信先の頁（ValuePress!）": dict(row, url="https://www.value-press.com/pressrelease/385012"),
-        "一覧に無い発表": dict(row, release="2026-12-04-prtimes-000000099-000195288"), "元の発表が無い": {k: v for k, v in row.items() if k != "release"},
+        "一覧に無い発表": dict(row, release="2026-12-04-prtimes-000000099-000195288"), "元の発表が空": dict(row, release=""),
         "題が無い": dict(row, title=" "), "媒体の名前が無い": dict(row, outlet=""), "持たない欄（記事の要約）": dict(row, summary="記事の要約"),
-        "言葉": dict(row, lang="zh"),
+        "言葉": dict(row, lang="zh"), "種類": dict(row, kind="reprint"),
+        "掲載で元の発表が無い": {k: v for k, v in dict(row, kind="carried").items() if k != "release"},
+        "編集部の記事で、一覧に無い発表": dict(row, kind="article", release="x"),
+        "発表の題のままなのに編集部の記事": dict(row, title=a["title"]),
+        "掲載でも、配信元の頁": dict(row, kind="carried", url="https://prtimes.jp/main/html/rd/p/000000023.000195288.html"),
+        "掲載でも、題に手数料": dict(row, kind="carried", title="蓄電所の売買、手数料は3%"),
         "題に手数料": dict(row, title="蓄電所の売買、手数料は3%"), "題に額": dict(row, title="蓄電所、1件あたり3億円で売買"),
         "題に会社の名前": dict(row, title="株式会社見本が蓄電所を売却"), "題に人の名前": dict(row, title="見本さんに聞く蓄電所の買い方"),
         "題に案件の番号": dict(row, title="HV-000 が販売中"), "題に市区町村": dict(row, title="見本県見本市の蓄電所が売りに"),
@@ -340,6 +509,10 @@ def t_media():
     }
     for name, x in stop.items():
         ok(B.media_problems({"items": [x]}, d, today=T), f"メディア: 止まるはずの行が通った（{name}）")
+    ok(B.media_problems({"items": [{k: v for k, v in row.items() if k != "release"}]}, d, today=T) == [], "メディア: 編集部の記事は、元の発表を決められなければ省ける")
+    ok(B.media_problems({"items": [dict(row, kind="carried", title=a["title"])]}, d, today=T) == [], "メディア: 発表の掲載は、発表の題のままで通る")
+    long = dict(d, releases=[dict(a, title="系統用蓄電池の売り案件を、4〜9月にエリアごとに数えた結果を公表")])
+    ok(B.media_problems({"items": [dict(row, title=long["releases"][0]["title"].replace("〜", "～") + " - 見本新聞")]}, long, today=T), "メディア: 発表の題に媒体の名前が付いただけの題も、編集部の記事にしない")
     ok(any("url が重なる" in w for w in B.media_problems({"items": [row, dict(row, id="2026-12-10-mihon-0002")]}, d, today=T)), "メディア: 同じ記事は1回だけ")
     ok(any("id が重なる" in w for w in B.media_problems({"items": [row, dict(row, url=row["url"] + "?p=2")]}, d, today=T)), "メディア: id は重ならない")
     x = dict(row, title="蓄電所の「相場」の頁を公開")
@@ -351,6 +524,8 @@ def t_media():
 
     # 行の id
     ok(B.media_id("2026-12-10", "https://project.mihon.co.jp/ms/atcl/19/news/00001/06276/") == "2026-12-10-mihon-06276", "メディア: id（ホストの名前と住所の末尾）")
+    for u in ("https://www.mihon.jp/jc/article?k=000000124.000195288&g=prt", "https://news.mihon.jp/article/prtimes_000000124_000195288/", "https://www.mihon.jp/news/article/Prtimes_2026-12-28-195288-124/"):
+        ok(B.media_id("2026-12-28", u) == "2026-12-28-mihon-124", f"メディア: id（発表の番号が住所に在る掲載） {B.media_id('2026-12-28', u)}")
     ok(B.media_id("2026-12-01", "https://www.mihon-business.jp/news/77219301-ddc2-4ba5", {"2026-12-01-mihon-business-77219301"}) == "2026-12-01-mihon-business-77219301-2",
        "メディア: id が重なれば番号を足す")
 
@@ -374,40 +549,128 @@ def t_media():
         ok("題" in B.article_ok(row["url"], "頁に無い題", body, put("a.html", article)), "メディア: 題が頁に無ければ足さない")
         ok("当社の名前" in B.article_ok(row["url"], row["title"], body, put("b.html", head + "<p>当社の名前が出てこない記事。</p></body></html>")),
            "メディア: 当社の名前が頁に無ければ足さない")
-        ok("転載" in B.article_ok(row["url"], row["title"], body, put("c.html", reprint)), "メディア: 転載は足さない")
+        ok("転載" in B.article_ok(row["url"], row["title"], body, put("c.html", reprint)), "メディア: 転載は、編集部の記事としては足さない")
+        ok(B.article_ok(row["url"], row["title"], body, put("c.html", reprint), kind="carried") == "", "メディア: 転載は、発表の掲載としてなら通る")
+        ok("当社の名前" in B.article_ok(row["url"], row["title"], body, put("b.html", head + "</body></html>"), kind="carried"), "メディア: 掲載も、当社の名前が頁に無ければ足さない")
         ok(B.article_ok(row["url"], row["title"], body, os.path.join(td, "none.html")) != "", "メディア: 読めない頁は足さない")
 
     # 段の字（作り物の行）
     rows = [row,
             dict(row, id="2026-12-06-mihon-0002", date="2026-12-06", url="https://news.mihon.example.jp/atcl/0002/", title='頁の無い発表の記事 A&B <試し> "引用"', release=nop["id"]),
-            dict(row, id="2026-12-12-mihon-0003", date="2026-12-12", url="https://en.mihon.example.com/news/0003", title="An article in English", release=en["id"], lang="en")]
-    ok(B.media_problems({"items": rows}, d, today=T) == [], f"メディア: 作り物の3行 {B.media_problems({'items': rows}, d, today=T)}")
+            dict(row, id="2026-12-12-mihon-0003", date="2026-12-12", url="https://en.mihon.example.com/news/0003", outlet="Mihon Wire", title="An article in English", release=en["id"], lang="en"),
+            {k: v for k, v in dict(row, id="2026-12-11-mihon-0004", date="2026-12-11", url="https://news.mihon.example.jp/atcl/0004/", title="元の発表を決められない記事").items() if k != "release"}]
+    ok(B.media_problems({"items": rows}, d, today=T) == [], f"メディア: 作り物の行 {B.media_problems({'items': rows}, d, today=T)}")
     keep = B.has_page
     B.has_page = lambda r: r["id"] in (a["id"], en["id"])
     try:
         ja, e2 = B.render(d, "ja", media={"items": rows}), B.render(d, "en", media={"items": rows})
         none = B.render(d, "ja", media={"items": []})
+        many = [dict(row, id=f"2026-12-{10 + i % 9}-m{i}", date=f"2026-12-{10 + i % 9}", url=f"https://m{i % 30}.example.jp/{i}", outlet=f"見本媒体{i % 30}",
+                     title=a["title"], kind="carried") for i in range(1500)]
+        big = B.media_html({"items": many}, d, "ja")
     finally:
         B.has_page = keep
     sec = lambda t: t.split('<section class="md" id="media">', 1)[1].split("</section>", 1)[0]   # noqa: E731
-    ok('id="media"' not in none and "#media" not in none and "メディアでの紹介" not in none, "メディア: 行が無ければ段も目次の札も出さない")
-    for text, h2, chip in ((ja, "メディアでの紹介", "メディアでの紹介"), (e2, "In the media", "In the media")):
+    ok('id="media"' not in none and "#media" not in none and "メディアでの紹介" not in none and ".mo-top" not in none, "メディア: 行が無ければ段も目次の札も見た目も出さない")
+    for text, h2 in ((ja, "メディアでの紹介"), (e2, "In the media")):
+        p = sec(text)
         ok(text.count('<section class="md" id="media">') == 1 and text.index('id="media"') < text.index('id="releases"'), "メディア: 段は1つ・プレスリリースの一覧の前")
-        ok(f'<h2 class="md-h">{h2}</h2>' in sec(text) and f'<li><a href="#media">{chip}</a></li><li><a href="#releases">' in text, "メディア: 見出しと目次の札")
-        ok(sec(text).count('<li id="media-') == 3 and len(re.findall(r'href="', sec(text))) == 9, "メディア: 行の数・リンクは行ごとに3つ（題・記事・元の発表）")
-        ids = re.findall(r'<li id="media-([^"]+)"', sec(text))
-        ok(ids == ["2026-12-12-mihon-0003", "2026-12-10-mihon-0001", "2026-12-06-mihon-0002"], f"メディア: 新しい日付から {ids}")
-        ok(f'<a class="nr-t" href="{row["url"]}" rel="noopener" lang="ja">{row["title"]}</a>' in sec(text), "メディア: 題は記事の題のまま・記事へのリンクは外へ（rel=noopener）")
-        ok(len(re.findall(r'href="https://[^"]+" rel="noopener"', sec(text))) == 6 and 'target="' not in sec(text), "メディア: 外へのリンクの作法（rel=noopener）")
-        ok('頁の無い発表の記事 A&amp;B &lt;試し&gt; &quot;引用&quot;</a>' in sec(text) and "<試し>" not in text, "メディア: 題の字はそのまま出さずに escape する")
+        ok(f'<h2 class="md-h">{h2}</h2>' in p and f'<li><a href="#media">{h2}</a></li><li><a href="#releases">' in text, "メディア: 見出しと目次の札")
+        ids = re.findall(r'<li id="media-([^"]+)"', p)
+        ok(ids == ["2026-12-11-mihon-0004", "2026-12-10-mihon-0001", "2026-12-06-mihon-0002", "2026-12-12-mihon-0003"], f"メディア: 媒体ごとに、新しい順 {ids}")
+        ok(re.findall(r'<li><a href="#([^"]+)"><b>([^<]+)</b>', p) == [("mo-example", row["outlet"]), ("mo-example-2", "Mihon Wire")] or
+           re.findall(r'<li><a href="#([^"]+)"><b>([^<]+)</b>', p) == [("mo-example-2", row["outlet"]), ("mo-example", "Mihon Wire")], "メディア: 頭に媒体の名前・住所は重ならない")
+        ok(all(p.count(f'id="{x}"') == 1 for x in re.findall(r'href="#([^"]+)"', p)), "メディア: 媒体の名前を押した先の段が在る")
+        ok(f'<a href="{row["url"]}" rel="noopener"' in p and f'>{row["title"]}</a>' in p, "メディア: 題は媒体の頁の字のまま・外へのリンク（rel=noopener）")
+        ok(len(re.findall(r'href="https://[^"]+" rel="noopener"', p)) == 4 and len(re.findall(r'href="https?://', p)) == 4 and 'target="' not in p, "メディア: 外へのリンクは行ごとに1つ")
+        ok("頁の無い発表の記事 A&amp;B &lt;試し&gt; &quot;引用&quot;</a>" in p and "<試し>" not in text, "メディア: 題の字はそのまま出さずに escape する")
         ok('"numberOfItems": 3' in text and "mihon.example" not in text.split("</head>", 1)[0], "メディア: 構造化データ（発表の一覧）は変えない")
-    ok('<a href="/newsroom/2026-12-04-prtimes-23">元になった当社の発表を見る →</a>' in sec(ja) and f'<a href="/newsroom#{nop["id"]}">元になった当社の発表を見る →</a>' in sec(ja),
+        no_rel = p.split('id="media-2026-12-11-mihon-0004"', 1)[1].split("</li>", 1)[0]
+        ok(no_rel.count("<a ") == 1, "メディア: 元の発表の無い記事には、発表へのリンクを出さない")
+    ok('<a href="/newsroom/2026-12-04-prtimes-23">元の発表 →</a>' in sec(ja) and f'<a href="/newsroom#{nop["id"]}">元の発表 →</a>' in sec(ja),
        "メディア: 元の発表へのリンク（1本の頁・頁の無い発表は一覧の行）")
-    ok('<span class="nr-lang">英語の記事</span>' in sec(ja) and sec(ja).count('class="nr-lang"') == 1 and "記事を読む ↗" in sec(ja), "メディア: 日本語の頁の添え書き")
-    ok(sec(e2).count('<span class="nr-lang">Japanese article</span>') == 2 and "Read the article ↗" in sec(e2) and row["outlet"] in sec(e2), "メディア: 英語の頁は媒体の名前と題が原文のまま・添え書きだけ英語")
-    ok('<a href="/newsroom/2026-12-04-prtimes-23">Our release behind this article (Japanese) →</a>' in sec(e2)
-       and '<a href="/en/newsroom/2026-12-06-prtimes-31">Our release behind this article →</a>' in sec(e2)
-       and f'<a href="/en/newsroom#{nop["id"]}">' in sec(e2), "メディア: 英語の頁の、元の発表へのリンク")
+    ok(sec(ja).count("<i>編集部の記事</i>") == 3 and sec(ja).count("<i>編集部の記事・英語</i>") == 1 and "編集部の記事 3本</span><span>最新 2026年12月11日</span>" in sec(ja), "メディア: 日本語の頁の種類の札・本数・最新の日")
+    ok(sec(e2).count("<i>Outlet&#x27;s article (Japanese)</i>") == 3 and "3 written by the outlet</span><span>Latest: December 11, 2026</span>" in sec(e2), "メディア: 英語の頁の種類の札・本数・最新の日")
+    ok('<a href="/newsroom/2026-12-04-prtimes-23">Our release (Japanese) →</a>' in sec(e2)
+       and '<a href="/en/newsroom/2026-12-06-prtimes-31">Our release →</a>' in sec(e2) and f'<a href="/en/newsroom#{nop["id"]}">' in sec(e2), "メディア: 英語の頁の、元の発表へのリンク")
+
+    # 並びの順・表記ゆれ・畳む行・大きさ
+    def mk(i, outlet, host, kind="carried", day=20):
+        return dict(row, id=f"2026-12-{day}-x{i}", date=f"2026-12-{day}", url=f"https://{host}/{i}", outlet=outlet, kind=kind, title="掲載の題")
+    mix = ([mk(i, "見本ポータル", "portal.example.jp") for i in range(5)] + [mk(10, "見本専門紙", "senmon.example.jp", "article", 11)]
+           + [mk(20, "時事通信", "www.jiji.com"), mk(21, "時事ドットコム", "www.jiji.com"), mk(22, "朝日新聞", "www.asahi.com"), mk(23, "Ｉｎｆｏｓｅｅｋ", "a.example.jp"), mk(24, "見本 紙", "b.example.jp"), mk(25, "見本紙", "b.example.jp"),
+              mk(26, "共同通信PRワイヤー", "kyodonewsprwire.example.jp")])
+    g = B.outlet_groups({"items": mix})
+    ok([x["name"] for x in g][:4] == ["朝日新聞デジタル", "時事ドットコム", "見本専門紙", "見本ポータル"], f"メディア: 並び＝全国紙と通信社→編集部の記事が在る媒体→本数 {[x['name'] for x in g]}")
+    ok(len(g[1]["rows"]) == 2 and any(x["name"] == "Infoseekニュース" for x in g) and sum(len(x["rows"]) for x in g) == len(mix), "メディア: 表記ゆれは1つの媒体に寄せる・行は落とさない")
+    ok(len([x for x in g if B.outlet_key(x["name"]) == "見本紙"]) == 1 and all(x["name"] != "共同通信" for x in g), "メディア: 空白だけの違いは同じ媒体・配信の会社を通信社の名前で出さない")
+    ok(len({x["key"] for x in g}) == len(g) and all(re.fullmatch(r"[a-z0-9-]+", x["key"]) for x in g), "メディア: 段の住所の字は重ならない")
+    g3 = [x["name"] for x in B.outlet_groups({"items": [mk(40 + i, "Dellows News", "news.dellows.jp", "article") for i in range(6)] + [mk(50 + i, "見本ポータル", "portal.example.jp") for i in range(9)]
+                                             + [mk(60, "見本日報", "nippo.example.jp"), mk(61, "環境ビジネス", "www.kankyo-business.jp", "article"), mk(62, "毎日新聞", "mainichi.jp")]})]
+    ok(g3 == ["毎日新聞", "環境ビジネスオンライン", "見本日報", "見本ポータル", "Dellows News"], f"メディア: 書き直しの媒体とポータルは、本数が多くても新聞と専門の媒体の下 {g3}")
+    pr = {x["outlet"] for x in B.person_rows({"items": [mk(70, "Dellows News", "news.dellows.jp", "article"), mk(71, "環境ビジネス", "www.kankyo-business.jp", "article"), mk(72, "毎日新聞", "mainichi.jp"),
+                                                        mk(73, "見本専門紙", "s.example.jp", "article")]})}
+    ok(pr == {"環境ビジネス", "見本専門紙"}, f"メディア: 代表の頁は編集部の記事だけ・書き直しの媒体は出さない {pr}")
+    keys = [o[2] for o in B.OUTLET_NAMES]
+    names = [B.outlet_key(n) for o in B.OUTLET_NAMES for n in {B.outlet_key(x): x for x in (o[0], *o[5])}]
+    ok(len(set(keys)) == len(keys) and len(set(names)) == len(names), "メディア: 媒体の名前の表に、重なりが無い")
+    h = B.media_html({"items": mix}, dict(d, releases=[a]), "ja")
+    port = h.split('<h4>見本ポータル', 1)[1].split("</div>", 1)[0]
+    ok(port.split("<details>")[0].count("<li ") == 1 and port.split("<details>")[1].count("<li ") == 4 and "ほか4本を見る" in port, "メディア: ポータルは1本だけ見せ、残りは畳む（字は HTML に在る）")
+    asa = B.media_html({"items": [mk(80 + i, "朝日新聞", "www.asahi.com") for i in range(5)]}, dict(d, releases=[a]), "ja")
+    ok(asa.split("<details>")[0].count("<li id=") == 3 and "ほか2本を見る" in asa, "メディア: 新聞は3本まで見せ、残りは畳む")
+    ok(h.count("<i>当社の発表の掲載</i>") == len(mix) - 1 and "当社の発表の掲載 2本" in h, "メディア: 掲載には「当社の発表の掲載」と出す")
+    ok("<img" not in h and big.count("<li id=") == 1500 and len(big.encode()) < 1500 * 700, f"メディア: 1500行でも1行700バイトまで（{len(big.encode()) // 1500}）")
+
+    # 発表の題のままの掲載は、題に額や「相場」が在っても通す（同じ頁の一覧にもう出ている字）。題が違う物・編集部の記事・媒体の名前は、今までどおり見る
+    ng = dict(a, title="蓄電所の売り案件の相場を集計しました　仕入値は1,638万円")
+    nd = dict(d, releases=[ng])
+    pr = lambda **k: B.media_problems({"items": [dict(row, kind="carried", title=ng["title"], release=ng["id"], **k)]}, nd, T)  # noqa: E731
+    ok(B.media_text_problems({"title": ng["title"], "outlet": "x"}) and pr() == [], f"メディア: 一覧と同じ題の掲載は通す {pr()}")
+    more = [B.media_problems({"items": [dict(row, kind=k, title=t, outlet=o, release=ng["id"])]}, nd, T) for k, t, o in
+            (("carried", ng["title"].replace("1,638", "1,641"), "見本紙"), ("article", "相場は1,641万円", "見本紙"), ("carried", ng["title"], "仕入値新聞"))]
+    ok(all(more), f"メディア: 題が違う掲載・編集部の記事・媒体の名前は見る {more}")
+
+    # 足す命令（作り物の置き場。ネットにも本物のファイルにも触らない）
+    def tool(rows, items=(), drop=(), extra=()):
+        store = {"items": copy.deepcopy(list(items))}
+        rel, saved, person = copy.deepcopy(d), [], []
+        with tempfile.TemporaryDirectory() as td:
+            f = os.path.join(td, "rows.json")
+            json.dump(rows, open(f, "w", encoding="utf-8"), ensure_ascii=False)
+            argv = ["build_newsroom.py", "media-add"] + (["--from", f] if rows is not None else []) + (["--drop", *drop] if drop else []) + list(extra)
+            out = io.StringIO()
+            with mock.patch.multiple(B, load=lambda: rel, load_media=lambda: store, save=lambda _d: None, save_media=lambda m: saved.append(copy.deepcopy(m["items"])),
+                                     build=lambda check: 0, person_pages=lambda: person.append(1) or 0, today_jst=lambda: T,
+                                     read_outlet=lambda *_a: (_ for _ in ()).throw(AssertionError("頁を読みに行った"))), \
+                    mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(out):
+                rc = B.main()
+        n = {k: int(v) for k, v in re.findall(r"^(\S+) (\d+)$", out.getvalue(), re.M)}
+        return rc, (saved[-1] if saved else None), n, out.getvalue(), len(person)
+    new = {k: v for k, v in row.items() if k != "id"}
+    car = dict(new, url="https://www.jiji.com/jc/article?k=000000023.000195288&g=prt", outlet="時事ドットコム", title=a["title"], kind="carried")
+    rc, got, n, text, per = tool([car, dict(new, title="蓄電所の売買、手数料は3%"), new, "字", dict(car, url="https://x.example.jp/1", allow=[]), dict(car, url="https://prtimes.jp/x")])
+    ok(rc == 0 and n == {"足した": 2, "直した": 0, "外した": 0, "受けなかった": 4, "変わりなし": 0} and len(got) == 2, f"メディア: まとめて足す・受けなかった行が在っても残りは足す {rc} {n}")
+    ok("受けない欄がある: allow" in text and "書かない語" in text and all(k in B.MEDIA_KEYS for x in got for k in x) and got[0]["kind"] == "carried" and per == 1, f"メディア: 受けなかった訳を出す・機械の allow は受けない {text}")
+    old = [dict(car, id="2026-12-10-jiji-1"), row]
+    rc, got, n, _t, per = tool([dict(car, title=a["title"] + "（直し）", outlet="別の名前")], old)
+    ok(rc == 0 and n["直した"] == 1 and got[0]["title"].endswith("（直し）") and got[0]["id"] == "2026-12-10-jiji-1" and got[0]["outlet"] == "時事ドットコム" and per == 0,
+       "メディア: 同じ住所は題と日だけ書き換え・id は動かない・掲載だけなら代表の頁は書かない")
+    rc, got, n, _t, _p = tool([car, new], old)
+    ok(rc == 0 and got is None and n["変わりなし"] == 2 and n["足した"] == 0, "メディア: 変わりが無ければ何も書かない")
+    rc, got, n, text, per = tool(None, old, drop=[row["id"], "無い-id"])
+    ok(rc == 0 and [x["id"] for x in got] == ["2026-12-10-jiji-1"] and n["外した"] == 1 and n["受けなかった"] == 1 and "外す行が無い" in text and per == 1, "メディア: 行を外す・無い id は訳を出す")
+    one = ["--outlet", "時事ドットコム", "--url", car["url"], "--title", a["title"], "--date", car["date"], "--release", a["id"], "--no-fetch"]
+    rc, got, n, _t, _p = tool(None, extra=one + ["--kind", "carried"])
+    ok(rc == 0 and got[0]["kind"] == "carried" and got[0]["release"] == a["id"], "メディア: 1行だけの形に --kind")
+    rc, got, n, _t, _p = tool(None, extra=one)
+    ok(rc == 1 and got is None and n["受けなかった"] == 1, "メディア: 発表の題のまま、編集部の記事としては足せない（1行だけの形は rc 1）")
+
+    # 代表の頁に出すのは、編集部の記事だけ
+    import build_person as BP
+    with mock.patch.object(BP.NR, "load_media", lambda: {"items": [row, dict(car, id="2026-12-10-jiji-1")]}):
+        h = BP.media_html("ja")
+    ok(row["title"] in h and "jiji.com" not in h and h.count("<li>") == 1, "メディア: 代表の頁の「媒体の記事」に、発表の掲載を混ぜない")
 
     # 本物（リポジトリの今の行と頁）
     d, m = B.load(), B.load_media()
@@ -421,17 +684,20 @@ def t_media():
         if not items or probs:
             continue
         part = sec(text)
-        ok(len(re.findall(r'href="', part)) == 3 * len(items), f"本物のメディアの段（{lg}）: リンクは行ごとに3つだけ")
         for x in items:
-            u = H.escape(x["url"], quote=True)
-            ok(f'<a class="nr-t" href="{u}" rel="noopener" lang="{x.get("lang", "ja")}">{H.escape(x["title"], quote=True)}</a>' in part, f"本物のメディアの段（{lg}）: 題と記事へのリンク {x['id']}")
-            rel = by_id[x["release"]]
-            src = NP.page_path(rel) if B.has_page(rel) else f"{B.PATHS[lg]}#{rel['id']}"
-            ok(f'<a href="{src}">' in part, f"本物のメディアの段（{lg}）: 元の発表へのリンク {x['id']}")
+            li = part.split(f'<li id="media-{x["id"]}">', 1)[-1].split("</li>", 1)[0]
+            ok(f'<a href="{H.escape(x["url"], quote=True)}" rel="noopener"' in li and f'>{H.escape(x["title"], quote=True)}</a>' in li, f"本物のメディアの段（{lg}）: 題と媒体の頁へのリンク {x['id']}")
+            ok(f'<i>{H.escape(B.L[lg]["med_kind"][x.get("kind", "article")], quote=True)}' in li, f"本物のメディアの段（{lg}）: 種類の札 {x['id']}")
+            rel = by_id.get(x.get("release"))
+            if rel:
+                ok(f'<a href="{NP.page_path(rel) if B.has_page(rel) else B.PATHS[lg] + "#" + rel["id"]}">' in li, f"本物のメディアの段（{lg}）: 元の発表へのリンク {x['id']}")
         seen = H.unescape(re.sub(r"<[^>]+>", " ", part))
         for al in [al for x in items for al in x.get("allow", [])]:
             seen = seen.replace(al["text"], " ")
-        hit = NP.body_problems({"title": seen, "subtitle": "", "blocks": []}) + ([B.NG.search(seen).group(0)] if B.NG.search(seen) else [])
+        for x in items:                                      # 発表の題のままの掲載は、下の一覧にもう出ている字
+            if B.listed_title(x, by_id.get(x.get("release"))):
+                seen = seen.replace(x["title"], " ")
+        hit = [w for t in seen.split("\n") for w in NP.body_problems({"title": t, "subtitle": "", "blocks": []})] + ([B.NG.search(seen).group(0)] if B.NG.search(seen) else [])
         ok(hit == [], f"本物のメディアの段（{lg}）: 載せない物 {hit}")
     return len(items)
 
@@ -495,8 +761,11 @@ def main():
     t_page()
     t_hosts()
     t_same()
+    t_files()
     nm = t_media()
     n = t_real()
+    for n in NF.NOTES:
+        print(n)
     for b in bad:
         print("NG:", b)
     print(f"selftest_newsroom: {'NG ' + str(len(bad)) + ' 件' if bad else 'OK'}（本物の頁 {n} 本・メディアでの紹介 {nm} 行）")

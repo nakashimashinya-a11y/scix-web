@@ -35,14 +35,14 @@ def read(rel):
 pages = sorted(os.path.relpath(p, ROOT) for pat in ("column-*.html", "zh-column-*.html", "en/column-*.html", "guide-*.html", "zh-guide-*.html", "en/guide-*.html")
                for p in glob.glob(os.path.join(ROOT, pat)))
 pages += [p for p in ("knowledge.html", "en/knowledge.html", "zh-knowledge.html", "glossary.html", "en/glossary.html", "zh-glossary.html", "qa.html", "en/qa.html", "zh-qa.html",
-                      "faq.html", "en/faq.html", "zh-faq.html", "en/primer.html", "zh-primer.html", "en/market-entry-guide.html") if os.path.isfile(os.path.join(ROOT, p))]
+                      "en/market-entry-guide.html") if os.path.isfile(os.path.join(ROOT, p))]
 MARKS = ("scix-entry-top:begin", "scix-mid-cta:begin", "scix-midcta", 'class="guide-cta-top"', "scix-g:cta-mid", 'data-cta="mid"', 'data-cta="top"', 'data-cta="hub-mid"')
 ok("読む頁が在る", len(pages) > 250, str(len(pages)))
 for m in MARKS:
     hit = [p for p in pages if m in read(p)]
     ok("途中の宣伝 %s が無い" % m, not hit, str(hit[:5]))
 # 1つ目の節の後の箱（この記事の用語）に、マーケット・売却査定へのリンクが無い
-hit = [p for p in pages if any("dealroom.scix.co.jp" in g or "/sell-form" in g for g in re.findall(r"<aside data-scix-guide\b.*?</aside>", read(p), flags=re.S))]
+hit = [p for p in pages if any("dealroom.scix.co.jp" in g or "/sourcing" in g for g in re.findall(r"<aside data-scix-guide\b.*?</aside>", read(p), flags=re.S))]
 ok("「この記事の用語」の箱に宣伝が無い", not hit, str(hit[:5]))
 
 # コラムの終わりの1行は、監修の欄のすぐ前（よくある質問・出典・関連の記事の後ろ）
@@ -59,7 +59,7 @@ for rel in ("research/flash/index.html", "en/research/flash/index.html"):
 for rel in ("research/index.html", "en/research/index.html"):
     h = read(rel)
     body = h[h.index('<section class="hero'):h.index("<footer")]
-    ok("[%s] 蓄電所マーケットへの案内は、月号の一覧の後ろの1つだけ" % rel, body.count('href="https://dealroom.scix.co.jp') == 1 and body.index('<ul class="rp-list">') < body.index("data-mk-end"))
+    ok("[%s] 蓄電所マーケットへの案内は、月号の一覧の後ろの1つだけ" % rel, body.count('href="https://dealroom.scix.co.jp') == 1 and body.index('<ul class="rp-list rs-list">') < body.index("data-mk-end"))
 
 hj, ms, er, sc = read("header.js"), read("market-strip.js"), read("earn-road.js"), read("site-cards.js")
 code = lambda s: re.sub(r"(?m)^\s*//[^\n]*|/\*.*?\*/", "", s, flags=re.S)

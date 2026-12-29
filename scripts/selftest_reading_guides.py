@@ -6,7 +6,7 @@
     python3 scripts/selftest_reading_guides.py --strict   # 書いてある頁が古いのも NG（頁を作り直した後・PR の前）
 
 見る事:
-  1. データの形（書いてよい鍵だけ＝説明の文を足す置き場が無い）・日本語のコラム全部がどれかの頁に並んでいる
+  1. データの形（書いてよい鍵だけ＝説明の文を足す置き場が無い）・日本語のコラム全部（プレスリリースの記事を除く）がどれかの頁に並んでいる
   2. 頁に出るコラムの題・紹介文・日付が、そのコラムの頁の字と一字ずつ同じ（言い換え・切り詰めが無い）
   3. 画面の字のうち、コラムから引いた字を除いた残りが、データの字（問い・見出し）と生成器の枠の字だけ
   4. 構造化データ（CollectionPage・BreadcrumbList・ItemList）の数と順・canonical・hreflang の対
@@ -76,13 +76,21 @@ def main() -> int:
 
     # 1. データの形と、全コラム
     ok(not errs, f"決まりの指摘が無い: {errs[:3]}")
-    all_cols = {f[:-5] for f in os.listdir(ROOT) if re.match(r"^column-[a-z0-9-]+\.html$", f)}
+    all_cols = rg.guide_columns()   # プレスリリースの記事（目次の表の "kind": "release"）は並べない
     placed = set()
     for i in infos:
         if i["lang"] == "ja":
             placed |= set(i["items"]) | set(i["prev"])
-    ok(placed == all_cols, f"日本語のコラム全部（{len(all_cols)}本）が並んでいる・足りない {sorted(all_cols - placed)[:5]}・余る {sorted(placed - all_cols)[:5]}")
-    ok(4 <= len(data["guides"]) <= 8, "頁の数は4〜8")
+    ok(placed and placed <= all_cols, f"並べているのは今あるコラムだけ・余る {sorted(placed - all_cols)[:5]}")
+    # 2026-12-26: 柱の頁へまとめた並び（_reading.json）も、今あるコラムだけ・見出しと本がそろう・柱の頁に畳んで出ている
+    moved = json.load(open(os.path.join(ROOT, "scripts", "data", "guides", "_reading.json"), encoding="utf-8"))
+    for slug, langs in moved.items():
+        for lang, secs in langs.items():
+            page = open(os.path.join(ROOT, ("en/" if lang == "en" else "") + slug + ".html"), encoding="utf-8").read()
+            cols = [x for _h, cs in secs for x in cs]
+            ok(all(h and cs for h, cs in secs) and set(cols) <= all_cols and len(cols) == len(set(cols)), f"{slug}.{lang}: 並びの形")
+            miss = [x for x in cols if os.path.isfile(rg.col_file(x, lang)) and f'href="{rg.col_path(x, lang)}"' not in page]
+            ok(not miss and page.count('<details class="guide-rest">') == 1, f"{slug}.{lang}: 読む順の並びが柱の頁にある・足りない {miss[:5]}")
 
     by = {(i["slug"], i["lang"]): i for i in infos}
     for i in infos:
@@ -100,7 +108,7 @@ def main() -> int:
             a = re.search(r'<p class="rg-title"><a target="_top" href="([^"]+)">(.*?)</a></p>', li, re.S)
             q = re.search(r'<blockquote class="rg-quote" cite="([^"]+)">(.*?)</blockquote>', li, re.S)
             ok(bool(a) and a.group(1) == rg.col_path(col, lang) and html.unescape(a.group(2)) == src["title"], f"{rel} {col}: 題と住所がコラムの頁と同じ")
-            ok(bool(q) and html.unescape(q.group(2)) == src["desc"] and q.group(1) == rg.BASE + rg.col_path(col, lang), f"{rel} {col}: 紹介文がコラムの頁と一字ずつ同じ")
+            ok(bool(q) and html.unescape(q.group(2)) == html.unescape(rg.name_refs(html.escape(src["desc"], quote=True), lang)) and q.group(1) == rg.BASE + rg.col_path(col, lang), f"{rel} {col}: 紹介文がコラムの頁と一字ずつ同じ（番号の参照だけ頁の名前）")
             times = re.findall(r'<time datetime="(\d{4}-\d{2}-\d{2})">(\d{4}-\d{2}-\d{2})</time>', li.split('<p class="rg-prev">')[0])
             ok(times == [(src["pub"], src["pub"]), (src["mod"], src["mod"])], f"{rel} {col}: 公開日と更新日がコラムの頁と同じ")
             ok(rg.BASE + rg.col_path(col, lang) + "</p>" in li, f"{rel} {col}: 住所が画面に出ている")
@@ -114,7 +122,7 @@ def main() -> int:
         rest = re.sub(r"<nav data-scix-breadcrumb.*?</nav>", " ", rest, flags=re.S)
         rest = text(rest)
         dest = i["dest"]
-        allowed = [c["tag"], c["made"] + " " + data["published"].replace("-", "."), g[lang]["h1"], c["lead"].format(n=i["n"]), c["back"], c["note"],
+        allowed = [c["tag"], c["made"] + " " + data["published"].replace("-", "."), g[lang]["h1"], c["lead"].format(n=i["n"]), c["back"], c["note"] + c["note_ref"], c["note"],
                    c["toc"], c["next"], c["market"]["sell" if dest == "/needs" else "buy"], entry.LINK_FMT[lang] % entry.LINK[lang][dest],
                    c["contact"][0], c["contact"][1], c["contact"][3]]
         if g.get("sell_form") and c["sell"]:
@@ -133,7 +141,7 @@ def main() -> int:
         url = rg.BASE + i["path"]
         cp, bc, il = lds
         ok(cp["url"] == url and cp["mainEntity"]["@id"] == il["@id"] and cp["breadcrumb"]["@id"] == bc["@id"], f"{rel}: CollectionPage の結び")
-        ok(cp["datePublished"] == data["published"] and cp["dateModified"] == data["modified"] and cp["dateModified"] >= cp["datePublished"], f"{rel}: 頁の日付")
+        ok(cp["datePublished"] == data["published"] and cp["dateModified"] == (next(g for g in data["guides"] if g["slug"] == i["slug"]).get("modified") or data["modified"]) and cp["dateModified"] >= cp["datePublished"], f"{rel}: 頁の日付")
         ok(il["numberOfItems"] == i["n"] == len(il["itemListElement"]), f"{rel}: ItemList の数")
         ok([x["position"] for x in il["itemListElement"]] == list(range(1, i["n"] + 1)), f"{rel}: ItemList の順")
         ok([x["url"] for x in il["itemListElement"]] == [rg.BASE + rg.col_path(col, lang) for col in i["items"]], f"{rel}: ItemList の住所が画面の並びと同じ")

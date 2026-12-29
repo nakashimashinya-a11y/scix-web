@@ -202,11 +202,11 @@ def drop_one_funnel_link(s):
 
 
 def reroute_one_funnel_link(s):
-    """収益ページへのリンクの行き先を 1 本だけ付け替える（/contact → /sell-form。本数は変わらない）。
+    """収益ページへのリンクの行き先を 1 本だけ付け替える（/contact → /sourcing。本数は変わらない）。
     /projects は 2026-11-25 から蓄電所マーケットへの 308（vercel.json）で、マーケットの住所への直のリンクと同じ1つの行き先（MARKET）に
     数える（その付け替えは下の「蓄電所マーケット」の試験で見る）。"""
     assert 'href="/contact"' in s, "/contact へのリンクが無い（selftest を直す）"
-    return s.replace('href="/contact"', 'href="/sell-form"', 1)
+    return s.replace('href="/contact"', 'href="/sourcing"', 1)
 
 
 def hero_below_next_section(s):
@@ -331,7 +331,7 @@ def add_article_section(s):
 def nav_swap(s):
     """上の帯の「ナレッジ」の引き出し（日本語）の中で /qa と /glossary の順を入れ替える（ナビ定義＝GROUP_PAGES 〜 var nav = […]; の変更）。
     下の帯の列（COLS）はナビ定義の外なので、ここで触らない（触ると「ナビ以外の変更」として止まるのが正しい）。"""
-    a = "      ['/qa',        '入門Q&amp;A（24問）'],\n"
+    a = "      ['/qa',        '系統用蓄電池とは（入門Q&amp;A）'],\n"
     b = "      ['/glossary',  '用語集'],\n"   # 2026-12-06 から後ろに蓄電池関連の会社・団体の1本が続く（両方とも行末は「,」）
     assert a + b in s, "header.js のナビ定義が想定と違う（selftest を直す）"
     return s.replace(a + b, b + a, 1)
@@ -430,7 +430,7 @@ def main() -> int:
         c.guard("収益ページへのリンクを、収益ページでない行き先に付け替えた（＝1 本減った）", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
                 False, "導線が減っている", ref="selftest-quiet")
         edit(repo, "knowledge.html", outside_toc(reroute_one_funnel_link))
-        c.guard("行き先の付け替え（/contact → /sell-form・本数は同じ）は通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, True,
+        c.guard("行き先の付け替え（/contact → /sourcing・本数は同じ）は通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, True,
                 "経路: 自動公開", ref="selftest-quiet")
         edit(repo, "knowledge.html", lambda s: s.replace('</body>', '<p><a href="/investors?ref=hub#top">投資家の方へ</a></p>\n</body>', 1))
         c.guard("導線を 1 本足す（?query・#hash つきでも数える）", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, True,
@@ -956,7 +956,7 @@ def main() -> int:
                 "マニフェスト 0: summary: 非公開の禁止語（SYN-1）", ref="selftest-quiet", forbid=SYN_SHOWN)
         #   一覧が無い・式が 0 個・壊れた行 → 止める（黙って通さない）。本番の一覧（~/.config/scix-web/private_banned.tsv）が消えた回と同じ
         edit(repo, "column-auction.html", link)
-        c.guard("週次: 非公開の禁止語一覧が無ければ止める", wk, False, "非公開の禁止語一覧が読めないので止める（O16-7・O16-12）",
+        c.guard("週次: 非公開の禁止語一覧が無ければ止める", wk, False, "非公開の禁止語一覧が読めないので止める（O16-7）",
                 profile="weekly", banned=tmp / "no-such-list.tsv")
         (tmp / "banned_empty.tsv").write_text("# 式なし\n\n", encoding="utf-8")
         edit(repo, "column-auction.html", link)
@@ -1097,7 +1097,7 @@ def main() -> int:
         def add_toc_row(s):   # 2026-12-19 から、コラムを足す人は目次の表に 1 行足して gen_knowledge_jsonld.py --write を回す
             tb = json.loads(s)
             th = next(t for t in tb["themes"] if t["id"] == "cat-market")
-            th["rows"].insert(0, {"slug": "selftest", "main": True, "num": "99", "t": {"ja": "selftest のコラム"}})
+            th["rows"].insert(0, {"slug": "selftest", "main": True, "num": "99", "kind": "knowledge", "t": {"ja": "selftest のコラム"}})
             return json.dumps(tb, ensure_ascii=False, indent=1) + "\n"
         ledger3 = tmp / "ledger3"; (ledger3 / "ledger").mkdir(parents=True)
         def cooldown(structure, expr="sorted(b.cooldown_pages(structure=%s))"):

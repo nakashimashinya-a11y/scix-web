@@ -5,6 +5,8 @@ Allow: /
 # ただし市場データの CSV（/files/market-data/・/files/press/）は Dataset の構造化データと
 # llms.txt が案内しているので取らせる（長い一致が勝つので Allow が Disallow: /files/ より優先）。
 Disallow: /files/
+# 誓約書のひな形は読ませて、見出しの noindex（vercel.json）で検索から外す（止めたままだと noindex が読めず、住所だけが載る・2026-12-26）
+Allow: /files/scix-nda-
 Allow: /files/market-data/
 Allow: /files/press/
 

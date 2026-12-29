@@ -7,7 +7,7 @@
 ④媒体で紹介された記事 ⑤経歴 ⑥取材・寄稿・講演の頼み方。
 
 手で写しを増やさない（同じ元から出す）:
-  - ④は報道資料室と同じ scripts/data/newsroom/media.json（build_newsroom.py の media_entries）。
+  - ④は報道資料室と同じ scripts/data/newsroom/media.json（build_newsroom.py の media_entries）の、編集部の記事（kind が article）だけ（build_newsroom.person_rows）。発表の掲載と、発表を機械で書き直して載せる所の行は出さない。
   - ⑤の年表と研究業績は、その言葉の会社案内（/company・/en/company・/zh-company）の「代表略歴」の段から、作るたびに読む（会社案内と食い違わない）。
   - ⑥の窓口は報道資料室（build_newsroom.py の L の ct_line・ct_form）と同じ。中国語は報道資料室が無いので、中国語のお問い合わせと英語の報道資料室へ。
   - 構造化データの Person は、会社案内の Organization.founder（@id https://www.scix.co.jp/company#shinya-nakashima）をそのまま使い、
@@ -38,7 +38,7 @@ FILES = {"ja": "nakashima.html", "en": "en/nakashima.html", "zh": "zh-nakashima.
 COMPANY = {"ja": "company.html", "en": "en/company.html", "zh": "zh-company.html"}
 PHOTO = "/img/nakashima.png"
 LINKEDIN = "https://www.linkedin.com/in/dr-shinya-nakashima"
-MODIFIED = "2026-12-19"   # 頁の文を直したらこの日を替える（sitemap の lastmod と dateModified）
+MODIFIED = "2026-12-27"   # 頁の文を直したらこの日を替える（sitemap の lastmod と dateModified）
 PUBLISHED = "2026-12-19"
 # 頁に書かない語（言い切り・実績・取引の数字）。媒体の記事の題は媒体の字のままなので見ない
 NG = re.compile(r"第一人者|No\.?\s?1|日本一|業界初|唯一|成約|取扱高|取扱件数|先行買取|手数料|利回り|宅建|免許|管理センター|"
@@ -82,8 +82,8 @@ T = {
              "前の月の公表データを取り直して、毎月1日に1冊にまとめています。",
              "/research"),
             ("管区ごとの売上の地図",
-             "2MW の蓄電所1基の売上を、公表データから当社が計算し、地域ごとに1日・1か月の額を地図で見られます。",
-             "/research/flash#c56map"),
+             "2MW の蓄電所1基の売上を、公表データから当社が計算し、地域ごとの1日の額を地図で見られます。",
+             "/column-bess-earnings-day"),
         ],
         nb_open="開く →",
         md_h="媒体で紹介された記事",
@@ -100,9 +100,9 @@ T = {
     ),
     "en": dict(
         html_lang="en", og_locale="en_US", home=("Home", "/en"),
-        title="Shinya Nakashima, Ph.D. | Balancing Market and BESS Deals | ScienceX",
+        title="Shinya Nakashima, Ph.D. | Japan Balancing Market, BESS | ScienceX",
         desc=("Shinya Nakashima, Ph.D. (Eng.), head of Science X Inc., reads Japan's balancing market prices and battery storage deals "
-              "through published data. Topics, data, media coverage and career."),
+              "through published data."),
         label="Representative Director, Ph.D. (Eng.)", name="Shinya Nakashima", yomi="中島 晋也（なかしま しんや）",
         lead="An engineer with a Ph.D. who reads Japan's balancing market prices and battery storage deals through published numbers.",
         org="Representative Director, Science X Inc.", li="LinkedIn ↗",
@@ -135,8 +135,8 @@ T = {
              "Each month's published data, collected again and put together in one issue on the 1st of the next month.",
              "/en/research"),
             ("Revenue map by area",
-             "A map of the revenue we calculate for one 2MW battery plant from published data, per day and per month, in each area.",
-             "/en/research/flash#c56map"),
+             "A map of the revenue we calculate for one 2MW battery plant from published data, day by day, in each area.",
+             "/en/column-bess-earnings-day"),
         ],
         nb_open="Open →",
         md_h="In the media",
@@ -153,7 +153,7 @@ T = {
     ),
     "zh": dict(
         html_lang="zh-CN", og_locale="zh_CN", home=("首页", "/zh"),
-        title="中岛晋也（工学博士）｜辅助服务市场与储能电站买卖｜ScienceX",
+        title="中岛晋也（工学博士）｜日本辅助服务市场与储能买卖｜ScienceX",
         desc=("Science X Inc. 代表董事、工学博士中岛晋也的介绍页。他用公开的数字解读日本辅助服务市场的价格与储能电站的买卖。"
               "可讲的主题、持续发布的数据、媒体报道、经历，以及采访与演讲的联系方式。"),
         label="代表董事・工学博士", name="中岛晋也", yomi="中島 晋也（なかしま しんや）／ Shinya Nakashima",
@@ -187,9 +187,9 @@ T = {
             ("市场笔记：月刊（每月1日，英文）",
              "重新收集上个月的公开数据，于每月1日汇编成一期。",
              "/en/research"),
-            ("各地区营收地图（英文）",
-             "本公司根据公开数据计算一座 2MW 储能电站的营收，用地图查看各地区每天、每月的金额。",
-             "/en/research/flash#c56map"),
+            ("各地区营收地图",
+             "本公司根据公开数据计算一座 2MW 储能电站的营收，用地图查看各地区每天的金额。",
+             "/zh-column-bess-earnings-day"),
         ],
         nb_open="打开 →",
         md_h="媒体报道",
@@ -216,7 +216,7 @@ READ_ART = {"ja": "記事を読む ↗", "en": "Read the article ↗", "zh": "�
 
 CSS = """
 .np-hero .np-top{display:flex;gap:20px;align-items:center;margin-bottom:10px}
-.np-hero .np-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.16);border:3px solid #fff}
+.np-hero .np-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.16);border:3px solid #fff}
 .np-hero h1{margin:4px 0 2px!important;font-size:clamp(1.7rem,3.6vw,2.5rem)!important}
 .np-hero .np-yomi{font-size:.9rem;margin:0}
 .np-hero .np-lead{font-size:1rem;line-height:1.8;max-width:880px;margin:0}
@@ -289,7 +289,7 @@ def person_ld(lg: str) -> dict:
 
 def media_html(lg: str) -> str:
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
-    rows = NR.media_entries(NR.load_media())
+    rows = NR.person_rows(NR.load_media())
     lis = []
     for x in rows:
         xl = "en" if x.get("lang") == "en" else "ja"
@@ -310,7 +310,7 @@ def render(lg: str) -> str:
     person = person_ld(lg)
     ld_page = {"@context": "https://schema.org", "@type": "ProfilePage", "@id": url + "#webpage", "url": url,
                "name": c["title"], "description": c["desc"], "inLanguage": c["html_lang"],
-               "datePublished": PUBLISHED, "dateModified": MODIFIED,
+               "datePublished": PUBLISHED + "T00:00:00+09:00", "dateModified": MODIFIED + "T00:00:00+09:00",   # ProfilePage は日だけだと「日時の値が無効」になる
                "isPartOf": {"@type": "WebSite", "@id": NR.SITE_ID, "url": BASE + "/", "name": "ScienceX"},
                "breadcrumb": {"@id": url + "#breadcrumb"},
                "mainEntity": person}
@@ -326,8 +326,13 @@ def render(lg: str) -> str:
     footer = open(os.path.join(NR.PARTS, f"footer.{lg}.part"), encoding="utf-8").read().rstrip("\n")
     alts = "\n".join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{PATHS[k]}">'
                      for h, k in (("ja", "ja"), ("en", "en"), ("zh-CN", "zh"), ("x-default", "en")))
+    # 中国語の頁は簡体字の書体を先頭に（Noto Sans JP が先だと、JP に無い簡体字だけ別の細い書体に落ちて太さがまだらになる）
+    font, css, fam = NR.FONT, NR.CSS + CSS, "'Noto Sans JP',sans-serif"
+    if lg == "zh":
+        zfam = "'Noto Sans SC'," + fam
+        css, fam = css.replace(fam, zfam), zfam
     crumb = (f'<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 24px 0;'
-             f"font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C\">"
+             f"font-family:{fam};font-size:12.5px;line-height:1.6;color:#8C8C8C\">"
              f'<a href="{c["home"][1]}" style="color:#555555;text-decoration:none">{e(c["home"][0])}</a>'
              f'<span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">{e(c["name"])}</span></nav>')
     return f"""<!DOCTYPE html>
@@ -358,10 +363,10 @@ def render(lg: str) -> str:
 <meta name="twitter:image" content="{BASE}{PHOTO}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="{NR.FONT}" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{NR.FONT}"></noscript>
+<link rel="preload" as="style" href="{font}" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{font}"></noscript>
 <style>
-{NR.CSS}{CSS}</style>
+{css}</style>
 {NR.jsonld(ld_page)}
 {NR.jsonld(ld_bc)}
 <link rel="stylesheet" href="/theme.css">

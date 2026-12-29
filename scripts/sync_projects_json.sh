@@ -91,7 +91,8 @@ fi
 # 公開してはいけない語が月報にあれば build_reports.py が何も書かずに止まる（rc 2）。止まっても案件の同期は続ける。
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
    && git diff --quiet -- sitemap.xml research en/research && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research en/research)" ]; then
-  python3 scripts/build_reports.py; RC=$?
+  # 月報の置き場（マイドライブ）は 2026-12-24 から外付けの SSD。/usr/bin/python3 には launchd から SSD を読む許可が無く、号が1本も見えなかった（rc 3）＝入口の Python で焼く。
+  "$HOME/.openclaw/bin/python3" scripts/build_reports.py; RC=$?
   if [ "$RC" = "2" ]; then
     log "NG 月報に公開してはいけない語がある。/research は更新しない（月報を直すまで毎朝ここで止まる）"
   elif [ "$RC" = "0" ] && { ! git diff --quiet -- sitemap.xml research en/research || [ -n "$(git ls-files -o --exclude-standard research en/research)" ]; }; then
@@ -100,6 +101,11 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --ab
            commit -q -m "chore(report): 月報を /research に反映（scripts/build_reports.py による自動発行）" \
       && git push -q origin main && log "OK 月報を /research に公開した" \
       || log "NG 月報の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
+  elif [ "$RC" = "3" ]; then
+    # 号が1本も見えない＝置き場（外付けの Drive）を読めていない。黙って前の版のままにしない（2026-12-25: 前の日の引っ越しの後、朝の3回とも素通りした）
+    MSG="会社サイトの同期が、市場ノートの月号（Drive の _作成物/<YYYYMM>_月報/）を1本も読めない。/research の月号とエリアの頁は前の版のまま。"
+    log "NG $MSG"
+    "$HOME/.openclaw/bin/python3" "$HOME/.openclaw/workspace/bin/action_log.py" append --job projects-json --text "$MSG" >/dev/null 2>&1 || true
   elif [ "$RC" != "0" ]; then
     # 例外で落ちた時（rc 1 など）も黙らない（2026-12-01: 号の一覧の変数の衝突で落ちたのに、記録に1行も残らなかった）
     log "NG 月報を焼けなかった（build_reports.py rc=$RC・/tmp/ai.scix.projects-json.err を見る）。/research は前の版のまま"
@@ -113,7 +119,17 @@ fi
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
    && git diff --quiet -- sitemap.xml research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed && git diff --cached --quiet \
    && [ -z "$(git ls-files -o --exclude-standard research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed)" ]; then
-  python3 scripts/build_flash.py; RC=$?
+  # 焼くのは入口の Python（~/.openclaw/bin/python3）。「1日と今月の動き」の段は外付けの SSD の市場データの棚を読み、Mac に元からある
+  # /usr/bin/python3 には launchd から SSD を読む許可が無い（2026-12-25 15:15 に authorization denied で段が丸ごと抜けた）。latest.json を作るのも同じ Python。
+  "$HOME/.openclaw/bin/python3" scripts/build_flash.py; RC=$?
+  # 段が抜けた頁は、焼けていても黙らない（共通ルール O17-48）
+  for F in research/flash/index.html en/research/flash/index.html; do
+    if [ "$RC" = "0" ] && ! grep -q 'id="fl-mid"' "$F"; then
+      MSG="市場ノートの頁（$F）に「1日と今月の動きを、図で見る」の段が無いまま焼けた（市場データの棚を読めない／古い。/tmp/ai.scix.projects-json.out の「注:」を見る）。"
+      log "NG $MSG"
+      "$HOME/.openclaw/bin/python3" "$HOME/.openclaw/workspace/bin/action_log.py" append --job projects-json --text "$MSG" >/dev/null 2>&1 || true
+    fi
+  done
   if [ "$RC" != "0" ]; then
     log "NG 速報を焼けなかった（rc=$RC）。/research/flash は前の版のまま"
   elif ! git diff --quiet -- sitemap.xml research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed || [ -n "$(git ls-files -o --exclude-standard research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed)" ]; then
@@ -132,7 +148,10 @@ fi
 BD_TOOL="$HOME/.openclaw/workspace/bin/market_day_export.py"
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$BD_TOOL" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
    && git diff --quiet -- research/bess-day && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research/bess-day)" ]; then
-  "$HOME/.openclaw/bin/python3" "$BD_TOOL" --out research/bess-day >>/tmp/ai.scix.projects-json.out 2>&1; RC=$?
+  BD_OUT="$("$HOME/.openclaw/bin/python3" "$BD_TOOL" --out research/bess-day 2>&1)"; RC=$?
+  printf '%s\n' "$BD_OUT" >>/tmp/ai.scix.projects-json.out
+  # 売上の道具の「1日」の画面の数（research/bess-day/sim/・同じ道具が書く）だけが出せなかった時は、日ごとの売上は出して、こちらは前の版のまま残る
+  case "$BD_OUT" in *"NG 1日の道具"*) log "NG 1日の道具の数（/research/bess-day/sim）を出せなかった。前の版のまま: $(printf '%s\n' "$BD_OUT" | grep -m1 'NG 1日の道具' | cut -c1-300)";; esac
   if [ "$RC" != "0" ]; then
     git checkout -q -- research/bess-day 2>/dev/null
     log "NG 日ごとの売上の JSON を書き出せなかった（market_day_export.py rc=$RC・/tmp/ai.scix.projects-json.out）。/research/bess-day は前の版のまま"
@@ -145,29 +164,30 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$BD_TOOL" ] && [ 
   fi
 fi
 
-# 管区ごとの、蓄電所の毎月の売上（/research/earnings・2026-12-13 中島「各管区で毎月の平均的な売上を確認・比較できるところを作って」）。
+# 管区ごとの、蓄電所の毎月の売上（「売上ラボ」の道具の元 research/earnings/data.json・2026-12-13 中島「各管区で毎月の平均的な売上を確認・比較できるところを作って」）。
+# 頁 /research/earnings は 2026-12-27 に /column-bess-earnings へ送った（頁は無い）。ここで出すのは data.json の1つだけ。
 # 作業域の area_benchmark.py が毎朝 08:20 に前の月の控え（state/area_benchmark/<月>.json）を作る。ここでは、控えがあって頁の data.json に
-# まだ無い月だけを area_earnings_combos.py で作って足し（道具の控えと一致しない月は足さない＝rc 1）、頁と入口の札・llms.txt を焼き直して出す。
+# まだ無い月だけを area_earnings_combos.py で作って足し（道具の控えと一致しない月は足さない＝rc 1）、検査を通して出す。
 # 旗 state/area_earnings_publish_enabled がある時だけ動く（旗を置くのは親・中島さんの決め）。止まっても案件の同期は続ける。
 ER_FLAG="$HOME/.openclaw/workspace/state/area_earnings_publish_enabled"
 ER_TOOL="$HOME/.openclaw/workspace/bin/area_earnings_combos.py"
-ER_PATHS="research/earnings en/research/earnings research/index.html en/research/index.html sitemap.xml llms.txt"
+ER_PATHS="research/earnings/data.json"
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$ER_FLAG" ] && [ -f "$ER_TOOL" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
-   && git diff --quiet -- $ER_PATHS && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research/earnings en/research/earnings)" ]; then
+   && git diff --quiet -- $ER_PATHS && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research/earnings)" ]; then
   "$HOME/.openclaw/bin/python3" "$ER_TOOL" --missing --out research/earnings/data.json >>/tmp/ai.scix.projects-json.out 2>&1; RC=$?
   if [ "$RC" != "0" ]; then
     git checkout -q -- research/earnings/data.json 2>/dev/null
-    log "NG 管区ごとの毎月の売上の新しい月を作れなかった（area_earnings_combos.py rc=$RC・/tmp/ai.scix.projects-json.out）。/research/earnings は前の版のまま"
+    log "NG 管区ごとの毎月の売上の新しい月を作れなかった（area_earnings_combos.py rc=$RC・/tmp/ai.scix.projects-json.out）。research/earnings/data.json は前の版のまま"
   elif ! git diff --quiet -- research/earnings/data.json; then
-    if python3 scripts/build_earnings.py && python3 scripts/build_reports.py && python3 scripts/build_llms_txt.py && python3 scripts/selftest_earnings.py; then
+    if python3 scripts/build_earnings.py && python3 scripts/selftest_earnings.py; then
       git add $ER_PATHS \
         && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
-             commit -q -m "chore(report): 管区ごとの、蓄電所の毎月の売上に新しい月を足す（scripts/build_earnings.py による自動発行）" \
+             commit -q -m "chore(report): 管区ごとの、蓄電所の毎月の売上に新しい月を足す（area_earnings_combos.py による自動発行）" \
         && git push -q origin main && log "OK 管区ごとの毎月の売上に新しい月を足して公開した" \
         || log "NG 管区ごとの毎月の売上の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
     else
       git checkout -q -- $ER_PATHS 2>/dev/null
-      log "NG 管区ごとの毎月の売上を焼けなかったか検査に落ちた。前の版のまま（手で python3 scripts/selftest_earnings.py を見る）"
+      log "NG 管区ごとの毎月の売上の新しい月が検査に落ちた。前の版のまま（手で python3 scripts/selftest_earnings.py を見る）"
     fi
   fi
 fi
@@ -298,6 +318,8 @@ git diff --quiet -- zh-company.html || STAMP="$STAMP zh-company.html"
 for f in $MD_FILES; do git diff --quiet -- "$f" || STAMP="$STAMP $f"; done
 # shellcheck disable=SC2086
 [ -n "$STAMP" ] && { python3 scripts/seo/stamp_sitemap.py $STAMP >/dev/null 2>&1 || log "sitemap の lastmod 更新に失敗（続行）"; }
+# 作り手が頁を焼き直すと頁の dateModified は作り手の日に戻り、手で進めた sitemap の lastmod だけが先の日で残る。頁の日に揃える（日付の在る頁だけ・2026-12-27）
+python3 scripts/sync_sitemap_lastmod.py --dated --write >/dev/null 2>&1 || log "sitemap の日付を頁に揃える段に失敗（続行）"
 # shellcheck disable=SC2086
 git add projects.json index.html en/index.html zh.html company.html en/company.html zh-company.html sitemap.xml feed.xml projects-feed.xml smartnews.xml $MD_FILES llms.txt || fail "git add に失敗"
 # 公開リポジトリのコミット文には案件ID・件数の増減・項目名を書かない（共通ルール サイトの決まり・2026-11-20 点検 W-01）。

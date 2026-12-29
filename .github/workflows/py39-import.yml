@@ -6,8 +6,9 @@ name: Python 3.9 で全スクリプトが import できるか
 # 2026-09-20 に web-metrics と web-weekly が初回走行でこれで落ちた。ここで先に止める。
 
 on:
+  # PR は全部で走らせる: Vercel の下見を止めたので（vercel.json の git.deploymentEnabled・2026-12-26 中島「止める」・1日の配信の上限を本番に使う）、
+  # 頁だけの PR に付く検査がこれ1つになる。検査が1つも無いと press_after.py merge が待ち続けて止まる
   pull_request:
-    paths: ['scripts/**']
   push:
     branches: [main]
     paths: ['scripts/**']
@@ -49,6 +50,8 @@ jobs:
           PY
       - name: 案件一覧の「連系の見込み」の読み取り規則（自己検査）
         run: python3 scripts/build_projects_json.py --selftest
+      - name: 題を替えたコミットの自動の記帳と、直せる頁の数え方（合成の git と台帳。ネットは使わない）
+        run: python3 scripts/seo/selftest_title_changes.py
       - name: 市場データに足した集計の段（小さい区分のまとめ・控えと頁の一致。ネットは使わない）
         run: python3 scripts/selftest_market_more.py
       - name: 読む順のガイド（生成器の中身の自己検査。書いてある頁が古いのは知らせるだけ・ネットは使わない）
@@ -59,5 +62,25 @@ jobs:
         run: python3 scripts/selftest_survey.py
       - name: 管区ごとの、蓄電所の毎月の売上（data.json の形・頁と sitemap の一致・表や使わない語が無いこと。ネットは使わない）
         run: python3 scripts/selftest_earnings.py
+      - name: 番号のリンクに付けた行き先の題（決まりの自己検査。題が古いのは知らせるだけ・ネットは使わない）
+        run: |
+          python3 scripts/add_link_names.py --selftest
+          python3 scripts/add_link_names.py --check || echo "::warning::番号のリンクの題が、行き先の頁の今の題と違う → python3 scripts/add_link_names.py"
       - name: コラムの頭の「公開・更新」の日が、構造化データの日と同じか（日英中の全頁。ネットは使わない）
         run: python3 scripts/add_column_dates.py --check
+      - name: 書式・手引きの棚（頁・sitemap・まとめて落とす zip が文のデータと同じか・無いファイルが無いか。ネットは使わない）
+        run: python3 scripts/build_templates.py --check
+      - name: 題と説明を替えた時に落ちた検索の語（合成の git と台帳。ネットは使わない）
+        run: python3 scripts/seo/selftest_lost_words.py
+      - name: 健診（時間切れの読み直し・切れたリンクと転送を指すリンク・検索に出たのに開けない住所。合成のサイト。ネットは使わない）
+        run: python3 scripts/seo/selftest_health.py
+      - name: 取引所の免責事項の全文が、決まった出典の字がある頁の全部にちょうど1つあるか（日本語は原文と一字一句同じ。ネットは使わない）
+        run: python3 scripts/selftest_eprx_terms.py
+      - name: 頁の技術の側の部品（x-default・報道資料室のリンクの今の行き先・書式の頁の並び。ネットは使わない）
+        run: python3 scripts/selftest_seo_tech.py
+      - name: 言葉の対のある頁に x-default があるか（sitemap も。ネットは使わない）
+        run: python3 scripts/xdefault.py --check
+      - name: 台本が名指しで開く頁が全部在るか（頁を消した時に、毎月の組み直しが落ちるのを防ぐ・ネットは使わない）
+        run: python3 scripts/selftest_gone_pages.py
+      - name: 目次の札の絵の撮る所（撮り漏らすと古い数の絵が残る・ネットもブラウザも使わない）
+        run: python3 scripts/selftest_kn_thumbs.py

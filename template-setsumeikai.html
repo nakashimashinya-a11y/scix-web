@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- scripts/build_templates.py が scripts/data/templates/template-setsumeikai.md から作る頁（手で直さない） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-date{font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+h2{font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:28px 0 10px;line-height:1.5}
+p{margin-bottom:20px}
+ul,ol{margin:0 0 20px 1.4em}
+li{margin-bottom:8px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.95em;line-height:2}
+.highlight-box .box-label{font-weight:700;color:var(--navy);margin-bottom:6px}
+.highlight-box ul{margin-bottom:0}
+.source{font-size:.78em;color:var(--text-light);margin:-8px 0 20px}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.comparison-table{width:100%;border-collapse:collapse;font-size:.88em}
+.comparison-table th{background:var(--navy);color:#fff;padding:12px 16px;text-align:left;font-weight:500;font-size:.88em}
+.comparison-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.guide-more{font-size:.9em;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:10px 16px}
+.guide-more a,.guide-go a,.article-body p a,.article-body li a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+.guide-go{font-weight:600}
+.guide-toc{margin:28px 0;padding:16px 22px;border:1px solid var(--border);border-radius:6px;font-size:.92em}
+.guide-toc .box-label{font-weight:700;margin-bottom:6px}
+.guide-toc ol{margin:0 0 0 1.4em}
+.guide-toc li{margin-bottom:2px}
+.guide-toc a{color:var(--navy);text-decoration:none}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 28px;border-radius:4px;font-weight:700;font-size:.92em;text-decoration:none}
+.guide-cols ul{list-style:none;margin:0;padding:0}
+.guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
+.guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-rest{margin:16px 0 0}.guide-rest summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}.guide-rest h3{font-size:1em;margin:18px 0 4px}
+.guide-cols .note{font-size:.85em;color:var(--text-light)}
+.faq-item{border-bottom:1px solid var(--border);padding:20px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-q{font-weight:700;color:var(--navy);margin-bottom:10px}
+.faq-q::before{content:'Q. ';color:var(--accent)}
+.faq-a{font-size:.95em;color:var(--text)}
+.faq-a p:last-child{margin-bottom:0}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:40px 28px;border-radius:8px;margin-top:48px}
+.cta-section h2{color:#fff;border-bottom:0;margin:0 0 16px;padding:0}
+.cta-section p,.cta-section li{color:rgba(255,255,255,.8)}
+@media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
+
+.tp-wrap{max-width:1072px;margin:0 auto;padding:40px 24px 72px}
+.tp-wrap h2{scroll-margin-top:84px}
+html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
+@media(min-width:1100px){html[data-page="/templates"] body .article-header:not(.x-top)::before{width:clamp(300px,29vw,400px)!important;height:94%!important}html[data-page="/templates"] body .article-header.fit-tight:not(.x-top)::before{display:block!important}html[data-page="/templates"] .article-header .header-desc{max-width:540px!important;text-wrap:pretty}}
+.tp-q{margin:0 0 14px;font-size:21px;font-weight:900;line-height:1.5;color:#0B1530}
+.tp-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px;padding:0;list-style:none}
+.tp-who.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tp-who li{margin:0;padding:0;list-style:none}
+.tp-who button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:14px 12px 16px;border:2px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tp-who button:hover{border-color:var(--acc);box-shadow:0 8px 20px rgba(31,42,72,.10);transform:translateY(-2px)}
+.tp-who button[aria-pressed=true]{border-color:var(--acc-2);background:var(--acc-soft);box-shadow:0 0 0 2px var(--acc-2) inset}
+.tp-who img{width:92px;height:92px}
+.tp-who b{display:block;margin:8px 0 2px;font-size:16.5px;font-weight:900;line-height:1.4;color:#0B1530}
+.tp-who span{display:block;font-size:13px;line-height:1.6;color:#4A5568}
+.tp-find{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 34px}
+.tp-more+.tp-find{margin-top:20px}
+.tp-find input{flex:1 1 320px;min-width:0;height:50px;padding:0 18px;border:2px solid #C9D2E3;border-radius:999px;background:#fff;color:#0B1530;font:inherit;font-size:16px}
+.tp-find input:focus{outline:0;border-color:var(--acc-2);box-shadow:0 0 0 3px var(--acc-soft)}
+.tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
+.tp-clear{padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:var(--acc-2);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.tp-wrap [hidden]{display:none!important}
+.tp-dan h2,.tp-dan p,.tp-who span,.tp-who b,.tp-top b{word-break:auto-phrase;text-wrap:balance}
+.tp-road{margin:0;padding:0;list-style:none}
+.tp-road>li{position:relative;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;margin:0;padding:0 0 32px;list-style:none}
+.tp-road>li::before{content:"";position:absolute;left:115px;top:20px;bottom:0;width:0;border-left:4px dotted #A9D8DF}
+.tp-road>li.last::before{display:none}
+.tp-dan{position:relative;align-self:start;padding:0 0 8px;background:var(--m-bg,#FFFCF5);text-align:center}
+.tp-dan img{display:block;width:232px;height:auto;margin:0 auto}
+.tp-dan i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 0 4px;border-radius:50%;background:var(--acc-2);color:#fff;font-style:normal;font-size:17px;font-weight:900;line-height:1}
+.tp-dan h2{margin:0!important;padding:0!important;border:0!important;font-size:19px!important;line-height:1.45!important;color:#0B1530}
+.tp-dan h2::before,.tp-dan h2::after{display:none!important}
+.tp-dan p{margin:4px 0 0;font-size:13.5px;line-height:1.7;color:#4A5568}
+.tp-sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.tp-set{display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 4px 14px rgba(31,42,72,.05);transition:border-color .15s,box-shadow .15s,transform .15s}
+.tp-set:hover{border-color:var(--acc);box-shadow:0 12px 26px rgba(31,42,72,.13);transform:translateY(-2px)}
+.tp-set.wide{grid-column:1/-1}
+.tp-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tp-top b{font-size:18px;font-weight:900;line-height:1.45;color:#0B1530}
+.tp-top em{flex:0 0 auto;font-style:normal;font-size:14px;font-weight:800;color:var(--acc-2)}
+.tp-top em strong{font-size:22px;font-weight:900}
+.tp-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.tp-set.wide .tp-pics{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tp-pic{display:flex;flex-direction:column;min-width:0}
+.tp-set:not(.wide) .tp-pic:nth-child(n+4){display:none}
+.tp-pg{position:relative;display:block;overflow:hidden;aspect-ratio:1/1.18;border:1px solid #D3DBE8;border-radius:8px;background:#fff}
+.tp-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.tp-pg u{position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:5px;background:#1D4ED8;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6;text-decoration:none}
+.tp-pg u.x{background:#0F7A52}
+.tp-pg u.p{background:#B7410E}
+.tp-pic small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#24304A}
+.tp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto;padding-top:12px}
+.tp-foot span{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.5;color:#667085}
+.tp-foot strong{flex:0 0 auto;white-space:nowrap;padding:6px 14px;border-radius:999px;background:var(--acc-soft);color:var(--acc-2);font-size:14px;font-weight:800;line-height:1.5}
+.tp-set:hover .tp-foot strong{background:var(--acc-2);color:#fff}
+.tp-read{grid-column:1/-1;margin:0;font-size:14px;line-height:1.8;color:#4A5568}
+.tp-read a{color:var(--acc-2);font-weight:700}
+.tp-names{margin:0 0 8px;border:1px solid #DCE3EF;border-radius:20px;background:#fff}
+.tp-names summary{padding:16px 22px;font-size:16.5px;font-weight:900;line-height:1.6;color:#0B1530;cursor:pointer}
+.tp-all{columns:2;column-gap:36px;margin:0;padding:4px 22px 18px}
+.tp-all>div{break-inside:avoid;margin:0 0 22px}
+.tp-all b{font-size:15.5px;font-weight:800;line-height:1.6}
+.tp-all b a{color:#0B1530;text-decoration:none}
+.tp-all ul{margin:4px 0 0;padding:0;list-style:none}
+.tp-all li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:6px 0;border-top:1px solid #E8EDF5;font-size:14.5px;line-height:1.6;list-style:none}
+.tp-all li a{color:#1F2A48;text-decoration:none}
+.tp-all a:hover{text-decoration:underline}
+.tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:800;color:#1D4ED8}
+.tp-all li i.x{color:#0F7A52}
+.tp-all li i.p{color:#B7410E}
+.tp-none{margin:0 0 24px;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.8}
+.tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
+.tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
+.tp-dl li:first-child{border-top:0}
+.article-body .tp-dl a{display:grid;grid-template-columns:76px 62px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 18px;border:0;color:#1F2A48;text-decoration:none}
+.article-body .tp-dl a:hover{background:var(--acc-soft)}
+.article-body .tp-dl .tp-pg{width:76px}
+.article-body .tp-dl .tp-pg img{margin:0;border-radius:0;box-shadow:none}
+.article-body .tp-dl .tp-zip{display:flex;align-items:center;justify-content:center;border:0;background:var(--acc-soft);aspect-ratio:auto;height:54px;font-size:26px}
+.tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
+.tp-kind.x{background:#E3F6EC;color:#0F7A52}
+.tp-kind.p{background:#FCEBE1;color:#A33A0B}
+.tp-kind.z{background:#1F2A48;color:#fff}
+.tp-dl b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;color:#0B1530}
+.tp-dl small{display:block;font-size:13.5px;font-weight:400;line-height:1.6;color:#4A5568}
+.tp-go{font-size:13.5px;font-weight:800;color:var(--acc-2);white-space:nowrap}
+.tp-note{margin:40px 0 0;font-size:13.5px;line-height:1.85;color:#4A5568}
+.tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
+.tp-more a{color:var(--acc-2);font-weight:700}
+@media(max-width:1000px){.tp-set.wide .tp-pics{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+5){display:none}}
+@media(max-width:1000px){.tp-who.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-who.n5 li{grid-column:span 2}.tp-who.n5 li:nth-child(n+4){grid-column:span 3}}
+@media(max-width:860px){.tp-who{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-road>li{grid-template-columns:minmax(0,1fr);gap:14px}.tp-road>li::before{display:none}
+.tp-dan{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}.tp-dan img{grid-row:1/4;width:132px}.tp-dan i{align-self:end}.tp-dan p{align-self:start}}
+@media(max-width:600px){.tp-who.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-who.n5 li,.tp-who.n5 li:nth-child(n+4){grid-column:auto}.tp-who.n5 li:last-child{grid-column:1/-1}.tp-who.n5 li:last-child button{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;text-align:left}.tp-who.n5 li:last-child img{grid-row:1/3}.tp-who.n5 li:last-child b{align-self:end;margin-top:0}.tp-who.n5 li:last-child span{align-self:start}
+html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
+.tp-sets{grid-template-columns:minmax(0,1fr)}.tp-set.wide .tp-pics{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+4){display:none}.tp-all{columns:1;padding:4px 16px 14px}
+.article-body .tp-dl a{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px}.article-body .tp-dl .tp-pg{grid-row:1/4;width:64px;align-self:start}.tp-kind{justify-self:start;padding:3px 12px}.tp-go{grid-column:2}}
+
+.tp-tag{display:inline-block;padding:1px 10px;border:1.5px solid var(--acc-2);border-radius:999px;background:#fff;color:var(--acc-2);font-size:12.5px;font-style:normal;font-weight:800;line-height:1.6;white-space:nowrap}
+.tp-tag.w1{background:var(--acc-2);color:#fff}
+.tp-tag.w3{border:1.5px dashed #8590A6;color:#4A5568}
+.tp-mazu{margin:0 0 44px;border:3px solid var(--acc-2);border-radius:22px;background:var(--acc-2);overflow:hidden;box-shadow:0 10px 26px rgba(31,42,72,.10)}
+.article-body .tp-mazu h2{margin:0!important;padding:13px 24px!important;background:var(--acc-2)!important;color:#fff!important;font-size:25px!important;line-height:1.4!important}
+.tp-mazu h2 b{margin:0 2px;color:#FFE27A;font-size:1.34em;font-weight:900}
+.tp-mazu ul{display:grid;gap:20px;margin:0;padding:20px 22px 18px;background:#fff;list-style:none}
+.tp-mazu ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tp-mazu.n2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp-mazu.n4 ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tp-mazu.n1 ul{grid-template-columns:minmax(0,1fr)}
+@media(min-width:601px){.tp-mazu.n5 ul{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-mazu.n5 li{grid-column:span 2}.tp-mazu.n5 li:nth-child(n+4){grid-column:span 3}}
+.tp-mazu li{margin:0;padding:0;list-style:none}
+.article-body .tp-mazu a{display:flex;flex-direction:column;height:100%;border:0;color:#1F2A48;font-weight:400;text-decoration:none}
+.article-body .tp-mazu .tp-pg{aspect-ratio:auto;height:172px;border-width:2px}
+.article-body .tp-mazu .tp-pg img{height:auto;margin:0;border-radius:0;box-shadow:none}
+.tp-mz{display:block;margin:12px 0 12px}
+.tp-mz b{display:block;font-size:17.5px;font-weight:900;line-height:1.45;color:#0B1530}
+.tp-mz small{display:block;margin-top:3px;font-size:14px;line-height:1.65;color:#36425E}
+.tp-btn{display:block;margin-top:auto;padding:9px 12px;border-radius:999px;background:#C2560A;color:#fff;font-size:15px;font-weight:900;line-height:1.5;text-align:center}
+.article-body .tp-mazu.n1 a{display:grid;grid-template-columns:312px minmax(0,1fr);gap:0 22px}
+.article-body .tp-mazu.n1 .tp-pg{grid-row:1/3}
+.tp-mazu.n1 .tp-btn{justify-self:start;min-width:240px}
+.tp-mazu a:hover .tp-btn{background:#9C4306}
+.tp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:0 0 14px}
+.article-body .tp-bar h2{margin:0!important;font-size:23px!important}
+.article-body .tp-bar a{padding:7px 16px;border:1.5px solid var(--acc-2);border-radius:999px;background:#fff;color:var(--acc-2);font-size:14px;font-weight:800;line-height:1.5;text-decoration:none}
+.article-body .tp-bar a:hover{background:var(--acc-2);color:#fff}
+.tp-omomi{margin:0 0 30px;padding:14px 18px;border-radius:14px;background:var(--acc-soft)}
+.tp-omomi dl{margin:0}
+.tp-omomi div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;align-items:baseline;padding:3px 0}
+.tp-omomi dt{margin:0}
+.tp-omomi dd{margin:0;font-size:14px;line-height:1.65;color:#1F2A48}
+.article-body .tp-omomi p{margin:6px 0 0;font-size:14px;line-height:1.7}
+.tp-gr{margin:0 0 34px}
+.article-body .tp-gr h3{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;font-size:20px;font-weight:900;line-height:1.45}
+.tp-gr h3 span{font-size:14px;font-weight:800;color:var(--acc-2)}
+.article-body .tp-gr>p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#4A5568}
+.tp-gr>p,.tp-tags em,.tp-mz small{word-break:auto-phrase;text-wrap:pretty}
+.tp-gr .tp-dl{margin:0}
+.article-body .tp-gr .tp-dl a{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 16px;padding:9px 18px 9px 22px;background:#FBFCFE}
+.article-body .tp-gr .tp-dl a:hover{background:var(--acc-soft)}
+.article-body .tp-gr .tp-dl .tp-pg{justify-self:center;width:46px;border-radius:5px}
+.article-body .tp-gr .tp-dl .w1 a{padding:13px 18px 13px 16px;border-left:6px solid var(--acc-2);background:#fff}
+.article-body .tp-gr .tp-dl .w1 a:hover{background:var(--acc-soft)}
+.article-body .tp-gr .tp-dl .w1 .tp-pg{width:68px;border-radius:8px}
+.tp-tags{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;margin:0 0 3px}
+.tp-tags em{font-size:13px;font-style:normal;font-weight:400;line-height:1.6;color:#36425E}
+.w3 .tp-tags em{font-weight:700;color:#1F2A48}
+.tp-gr .tp-dl b{font-size:15px;font-weight:700}
+.tp-gr .tp-dl .w1 b{font-size:17px;font-weight:900}
+.tp-gr .tp-dl small{font-size:13px}
+.tp-gr .tp-go{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tp-gr .tp-kind{min-width:58px;padding:1px 8px}
+@media(min-width:1100px){.tp-mazu{margin-left:-176px;margin-right:-176px}}
+@media(max-width:600px){.article-body .tp-mazu h2{padding:11px 16px!important;font-size:20px!important}
+.article-body .tp-mazu ul{grid-template-columns:minmax(0,1fr)!important;gap:0;padding:2px 14px}
+.tp-mazu li+li{border-top:1px solid #DCE3EF}
+.article-body .tp-mazu a,.article-body .tp-mazu.n1 a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 14px;padding:14px 0}.tp-mazu.n1 .tp-btn{justify-self:stretch;min-width:0}
+.article-body .tp-mazu .tp-pg{grid-row:1/3;align-self:start;height:98px}.article-body .tp-mazu .tp-pg u{right:3px;bottom:3px;padding:0 6px;font-size:11px}
+.tp-mz{margin:0 0 8px}.tp-mz b{font-size:16.5px}.tp-mz small{font-size:13.5px;line-height:1.6}.tp-btn{margin-top:0;padding:7px 10px;font-size:14.5px}
+.article-body .tp-bar h2{font-size:20px!important}.tp-omomi{padding:10px 12px}.tp-omomi dd{font-size:13px;line-height:1.55}
+.article-body .tp-gr .tp-dl a{grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:11px 12px 11px 16px}.article-body .tp-gr .tp-dl .tp-pg{grid-row:1/3;width:40px}
+.article-body .tp-gr .tp-dl .w1 a{padding:13px 12px 13px 10px}.article-body .tp-gr .tp-dl .w1 .tp-pg{width:52px}
+.tp-gr .tp-go{flex-direction:row;gap:10px}}
+
+.tp-motto{margin:52px 0 0}
+.tp-motto>p{margin:0 0 14px}
+.tp-fold{margin:0 0 10px;border:1px solid #DCE3EF;border-radius:14px;background:#fff}
+.tp-fold[open]{border-color:var(--acc-2)}
+.tp-fold>summary{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:14px;cursor:pointer;list-style:none}
+.tp-fold>summary::-webkit-details-marker{display:none}
+.tp-fold>summary:hover{background:var(--acc-soft)}
+.tp-fold>summary:focus-visible{outline:3px solid var(--acc-2);outline-offset:2px}
+.article-body .tp-fold>summary h3{flex:1 1 0;min-width:0;margin:0;font-size:16.5px;font-weight:800;line-height:1.6;color:#0B1530;word-break:auto-phrase;text-wrap:pretty}
+.tp-fold>summary::after{content:"＋";flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc-2);font-size:16px;font-weight:900;line-height:28px;text-align:center}
+.tp-fold[open]>summary::after{content:"－";background:var(--acc-2);color:#fff}
+.tp-in{padding:4px 20px 8px;overflow-wrap:anywhere}
+.tp-in>:first-child{margin-top:8px}
+.article-body .tp-in h4{margin:22px 0 8px;font-size:16px;font-weight:800;line-height:1.6;color:#0B1530}
+.tp-in .table-wrap{margin:12px 0 20px}
+.article-body .comparison-table td a{color:var(--acc-2);font-weight:700}
+.tp-in .comparison-table th,.tp-in .comparison-table td{padding:9px 12px}
+details.faq-item{padding:0}
+details.faq-item>summary.faq-q{margin:0;padding:15px 34px 15px 0;position:relative;cursor:pointer;list-style:none}
+details.faq-item>summary::-webkit-details-marker{display:none}
+details.faq-item>summary::after{content:"＋";position:absolute;right:4px;top:15px;font-weight:900;color:var(--acc-2)}
+details.faq-item[open]>summary::after{content:"－"}
+details.faq-item>.faq-a{padding:0 0 18px}
+@media(max-width:600px){.tp-fold>summary{padding:12px 14px}.article-body .tp-fold>summary h3{font-size:15.5px}.tp-in{padding:2px 14px 6px}.tp-in .comparison-table.w3{min-width:540px}.tp-in .comparison-table.w5{min-width:720px}}
+</style>
+<title>蓄電所の住民説明会のお知らせ・議事録・答えの紙のひな形（Word・Excel・無料）｜サイエンスエックス</title>
+<meta name="description" content="蓄電所を作る前に、近所へ説明する時の書式16点を、無料で配ります。どの会社にも要るのは、工事のお知らせと、問い合わせの記録の2点です。説明会を開く時は、お知らせと記録の2点を足します。持ち帰った質問があれば、答えの紙も使います。Word と Excel で、直して使えます。登録は不要です。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/template-setsumeikai">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/template-setsumeikai">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/template-setsumeikai">
+<meta property="og:type" content="website">
+<meta property="og:title" content="蓄電所の住民説明会のお知らせ・議事録・答えの紙のひな形（Word・Excel・無料）｜サイエンスエックス">
+<meta property="og:description" content="蓄電所を作る前に、近所へ説明する時の書式16点を、無料で配ります。どの会社にも要るのは、工事のお知らせと、問い合わせの記録の2点です。説明会を開く時は、お知らせと記録の2点を足します。持ち帰った質問があれば、答えの紙も使います。Word と Excel で、直して使えます。登録は不要です。">
+<meta property="og:url" content="https://www.scix.co.jp/template-setsumeikai">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蓄電所の住民説明会のお知らせ・議事録・答えの紙のひな形（Word・Excel・無料）｜サイエンスエックス">
+<meta name="twitter:description" content="蓄電所を作る前に、近所へ説明する時の書式16点を、無料で配ります。どの会社にも要るのは、工事のお知らせと、問い合わせの記録の2点です。説明会を開く時は、お知らせと記録の2点を足します。持ち帰った質問があれば、答えの紙も使います。Word と Excel で、直して使えます。登録は不要です。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.scix.co.jp/template-setsumeikai#webpage",
+  "url": "https://www.scix.co.jp/template-setsumeikai",
+  "name": "蓄電所の住民説明会のお知らせ・議事録・答えの紙のひな形（Word・Excel・無料）｜サイエンスエックス",
+  "description": "蓄電所を作る前に、近所へ説明する時の書式16点を、無料で配ります。どの会社にも要るのは、工事のお知らせと、問い合わせの記録の2点です。説明会を開く時は、お知らせと記録の2点を足します。持ち帰った質問があれば、答えの紙も使います。Word と Excel で、直して使えます。登録は不要です。",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.scix.co.jp/#website",
+    "url": "https://www.scix.co.jp/",
+    "name": "ScienceX"
+  },
+  "author": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "alternateName": [
+      "サイエンスエックス",
+      "サイエンスエックス株式会社"
+    ],
+    "url": "https://www.scix.co.jp/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "publisher": {
+    "@id": "https://www.scix.co.jp/#organization"
+  },
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-28",
+  "isAccessibleForFree": true,
+  "breadcrumb": {
+    "@id": "https://www.scix.co.jp/template-setsumeikai#breadcrumb"
+  },
+  "hasPart": [
+    {
+      "@type": "DigitalDocument",
+      "name": "区長・自治会長への相談のお願いと、打ち合わせの記録",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-08-jizen.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "不在票と、遠くに住む土地の名義の方への手紙・返信の紙",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-09-fuzai.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "説明する相手と、説明の記録の台帳",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-07-aite.xlsx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "説明会のお知らせ",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-01-oshirase.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "説明会の記録",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-03-kiroku.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "説明会の進め方と、受付の名簿",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-02-shinko.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "計画についての意見書の用紙",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-10-iken.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "近所と約束した事の管理表",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-12-yakusoku.xlsx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "ご質問・ご意見への答え",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-04-kaitousho.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "要望への対応の一覧",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-11-youbou.xlsx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "協定書を求められた時の、決める事の整理",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-16-kyotei.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "工事を始めるお知らせ",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-05-koji-oshirase.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "問い合わせ・苦情の受付の記録",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-06-toiawase.xlsx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "音の測定の記録",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-13-oto.xlsx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "音を測った結果のお知らせ",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-14-oto-oshirase.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "お知らせの紙4種（計画の変更・会社の交代・事故の後・片づけ）",
+      "url": "https://www.scix.co.jp/files/forms/setsumeikai-15-oshirase4.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://www.scix.co.jp/template-setsumeikai#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://www.scix.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "書式・手引き",
+      "item": "https://www.scix.co.jp/templates"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "住民説明会の1式",
+      "item": "https://www.scix.co.jp/template-setsumeikai"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/templates" style="color:#555555;text-decoration:none">書式・手引き</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">住民説明会の1式</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-tag">書式・無料・登録なし</span>
+    </div>
+    <h1>住民説明会の1式</h1>
+    <p class="header-desc">近所に計画を説明する会社が、家を回る前から、片づけが終わるまで使う紙です。最初に、市の担当課へ電話をして、蓄電所の決まりがあるかを聞きます。どの会社も先に開くのは、「工事のお知らせ」と「問い合わせの記録」の2点です。説明会を開く時は、下の「説明会を開く」の紙を足します。</p>
+  </div>
+</div>
+<div class="article-body">
+<a target="_top" href="/templates" class="back-link">← 書式・手引きの一覧</a>
+
+<div class="tp-mazu n2" role="region" aria-labelledby="mazu">
+<h2 id="mazu">急ぐ人は、この<b>2点</b>だけ</h2>
+<ul>
+<li><a href="/files/forms/setsumeikai-05-koji-oshirase.docx" download="工事を始めるお知らせ.docx" data-cta="download-first" data-cta-target="setsumeikai-05-koji-oshirase"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-05-koji-oshirase.webp" width="360" height="425" alt="" decoding="async"><u>Word</u></span><span class="tp-mz"><b>工事を始めるお知らせ</b><small>工事の日・大きな車が通る道・電話番号を知らせて、事故を防ぎます。</small></span><span class="tp-btn">Word を落とす ↓</span></a></li>
+<li><a href="/files/forms/setsumeikai-06-toiawase.xlsx" download="問い合わせ・苦情の受付の記録.xlsx" data-cta="download-first" data-cta-target="setsumeikai-06-toiawase"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-06-toiawase.webp" width="360" height="425" alt="" decoding="async"><u class=x>Excel</u></span><span class="tp-mz"><b>問い合わせ・苦情の受付の記録</b><small>電話で受けた事を書いておかないと、返事を忘れます。</small></span><span class="tp-btn">Excel を落とす ↓</span></a></li>
+</ul>
+</div>
+
+<div class="tp-bar"><h2 id="zenbu">使う場面から選ぶ</h2><a href="/files/forms/setsumeikai-all.zip" download="蓄電所_住民説明会の1式.zip" data-cta="download" data-cta-target="setsumeikai-all">🗂️ 16点をまとめて落とす ↓</a></div>
+<div class="tp-omomi">
+<dl>
+<div><dt><i class="tp-tag w1">● 必須</i></dt><dd>無いと、法律や決まりに反する・仕事が止まる・大きな損や事故になる</dd></div>
+<div><dt><i class="tp-tag w2">○ できれば</i></dt><dd>無くても進む。あると、後のもめ事ややり直しが減る</dd></div>
+<div><dt><i class="tp-tag w3">△ 場合による</i></dt><dd>当てはまる時だけ要る。どんな時かは、名前の上に書いてある</dd></div>
+</dl>
+<p>まとめて落とすと、この印ごとのフォルダに分かれています。</p>
+<p>ここの「必須」は、「この紙を使いなさい」という法律がある、という意味ではありません。工事の前に近所へ知らせる事は、国の要綱に書いてあります（罰はありません）。苦情の記録は、返事を忘れないために要ります。市の条例がある町では、条例の決まりが先です。</p>
+</div>
+
+<div class="tp-gr">
+<h3>市と区長に聞く<span>1点</span></h3>
+<p>家を回る前に使います</p>
+<ul class="tp-dl">
+<li class="w2"><a href="/files/forms/setsumeikai-08-jizen.docx" download="区長・自治会長への相談のお願いと、打ち合わせの記録.docx" data-cta="download" data-cta-target="setsumeikai-08-jizen"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-08-jizen.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w2">○ できれば</i><em>電話で相談できる時は、記録の紙だけ使います</em></span><b>区長・自治会長への相談のお願いと、打ち合わせの記録</b><small>どの家まで・どう説明するかを相談する手紙と、話した事を書く紙</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+</ul>
+</div>
+<div class="tp-gr">
+<h3>家を回る<span>2点</span></h3>
+<p>隣の家と、遠くに住む土地を持つ人に知らせる時に使います</p>
+<ul class="tp-dl">
+<li class="w2"><a href="/files/forms/setsumeikai-09-fuzai.docx" download="不在票と、遠くに住む土地の名義の方への手紙・返信の紙.docx" data-cta="download" data-cta-target="setsumeikai-09-fuzai"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-09-fuzai.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w2">○ できれば</i><em>留守の家がある時に使います。市が土地を持つ人も相手と決めている時は必須です</em></span><b>不在票と、遠くに住む土地の名義の方への手紙・返信の紙</b><small>会えなかった家に置く紙と、郵便で送る手紙</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-07-aite.xlsx" download="説明する相手と、説明の記録の台帳.xlsx" data-cta="download" data-cta-target="setsumeikai-07-aite"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-07-aite.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>家を1軒ずつ回る時は必須。「近隣への説明の1式」の台帳と同じ物です</em></span><b>説明する相手と、説明の記録の台帳</b><small>だれに説明するかと、いつ・何を話したかを、1軒1行で書く</small></span><span class="tp-go"><span class="tp-kind x">Excel</span>落とす ↓</span></a></li>
+</ul>
+</div>
+<div class="tp-gr">
+<h3>説明会を開く<span>4点</span></h3>
+<p>会を開く時だけ使います。2人でも開けます</p>
+<ul class="tp-dl">
+<li class="w3"><a href="/files/forms/setsumeikai-01-oshirase.docx" download="説明会のお知らせ.docx" data-cta="download" data-cta-target="setsumeikai-01-oshirase"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-01-oshirase.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>説明会を開く時は必須</em></span><b>説明会のお知らせ</b><small>回覧板やポストに入れる1枚（返事と質問の切り取りの紙つき）</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-03-kiroku.docx" download="説明会の記録.docx" data-cta="download" data-cta-target="setsumeikai-03-kiroku"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-03-kiroku.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>説明会を開く時は必須</em></span><b>説明会の記録</b><small>来た人の数・話した事・質問と答えを書く</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-02-shinko.docx" download="説明会の進め方と、受付の名簿.docx" data-cta="download" data-cta-target="setsumeikai-02-shinko"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-02-shinko.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>説明会を開く時。初めての時に読みます</em></span><b>説明会の進め方と、受付の名簿</b><small>開く前にする事と、当日の順番を1枚ずつにまとめた紙</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-10-iken.docx" download="計画についての意見書の用紙.docx" data-cta="download" data-cta-target="setsumeikai-10-iken"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-10-iken.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>市に意見書の決まりがある時は必須</em></span><b>計画についての意見書の用紙</b><small>近所の方に、心配や希望を書いてもらう1枚</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+</ul>
+</div>
+<div class="tp-gr">
+<h3>答える・約束する<span>4点</span></h3>
+<p>質問や頼み事を受けた後に使います</p>
+<ul class="tp-dl">
+<li class="w2"><a href="/files/forms/setsumeikai-12-yakusoku.xlsx" download="近所と約束した事の管理表.xlsx" data-cta="download" data-cta-target="setsumeikai-12-yakusoku"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-12-yakusoku.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w2">○ できれば</i><em>約束を1つでもしたら書きます</em></span><b>近所と約束した事の管理表</b><small>約束の期限・守った日・次の持ち主への引き継ぎを書く</small></span><span class="tp-go"><span class="tp-kind x">Excel</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-04-kaitousho.docx" download="ご質問・ご意見への答え.docx" data-cta="download" data-cta-target="setsumeikai-04-kaitousho"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-04-kaitousho.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>説明会で、持ち帰った質問がある時は必須</em></span><b>ご質問・ご意見への答え</b><small>質問と答えを1枚にまとめて、近所に配る</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-11-youbou.xlsx" download="要望への対応の一覧.xlsx" data-cta="download" data-cta-target="setsumeikai-11-youbou"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-11-youbou.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>要望が5件より多い時。市へ要望と対応を報告する時は必須</em></span><b>要望への対応の一覧</b><small>要望ごとに「する・一部だけする・しない」と、その訳を書く</small></span><span class="tp-go"><span class="tp-kind x">Excel</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-16-kyotei.docx" download="協定書を求められた時の、決める事の整理.docx" data-cta="download" data-cta-target="setsumeikai-16-kyotei"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-16-kyotei.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>協定書（約束を書いて両方が名前を書く紙）を求められた時だけ</em></span><b>協定書を求められた時の、決める事の整理</b><small>守れる約束と守れない約束を、会社の中で決める</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+</ul>
+</div>
+<div class="tp-gr">
+<h3>工事から片づけまで<span>5点</span></h3>
+<p>工事の1〜2週間前（目安）から使います</p>
+<ul class="tp-dl">
+<li class="w1"><a href="/files/forms/setsumeikai-05-koji-oshirase.docx" download="工事を始めるお知らせ.docx" data-cta="download" data-cta-target="setsumeikai-05-koji-oshirase"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-05-koji-oshirase.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w1">● 必須</i><em>作る時も、片づける時も配ります</em></span><b>工事を始めるお知らせ</b><small>近所に配る1枚（工事の日・作業の時間・大きな車が通る道・電話番号）</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w1"><a href="/files/forms/setsumeikai-06-toiawase.xlsx" download="問い合わせ・苦情の受付の記録.xlsx" data-cta="download" data-cta-target="setsumeikai-06-toiawase"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-06-toiawase.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w1">● 必須</i><em>工事の前から、片づけが終わるまで使います</em></span><b>問い合わせ・苦情の受付の記録</b><small>電話を受けたら、1件を1行で書く。急ぎの件と、返事がまだの件の数が出る</small></span><span class="tp-go"><span class="tp-kind x">Excel</span>落とす ↓</span></a></li>
+<li class="w2"><a href="/files/forms/setsumeikai-13-oto.xlsx" download="音の測定の記録.xlsx" data-cta="download" data-cta-target="setsumeikai-13-oto"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-13-oto.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w2">○ できれば</i><em>市が結果を求める時と、測ると約束した時は必須です</em></span><b>音の測定の記録</b><small>測った音を、守る値や約束の値と比べる</small></span><span class="tp-go"><span class="tp-kind x">Excel</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-14-oto-oshirase.docx" download="音を測った結果のお知らせ.docx" data-cta="download" data-cta-target="setsumeikai-14-oto-oshirase"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-14-oto-oshirase.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>結果を配ると約束した時</em></span><b>音を測った結果のお知らせ</b><small>測った数と、大きすぎた時にする事を近所へ知らせる</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/setsumeikai-15-oshirase4.docx" download="お知らせの紙4種（計画の変更・会社の交代・事故の後・片づけ）.docx" data-cta="download" data-cta-target="setsumeikai-15-oshirase4"><span class="tp-pg"><img src="/img/forms/p/setsumeikai-15-oshirase4.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>変更・交代・事故・片づけがあった時</em></span><b>お知らせの紙4種（計画の変更・会社の交代・事故の後・片づけ）</b><small>4種類のうち、要る紙だけを配る</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+</ul>
+</div>
+
+<div class="highlight-box">
+<div class="box-label">3行で言うと</div>
+<ul><li>最初に、市の担当課へ電話で聞きます。「蓄電所の決まりはありますか」「だれに・いつまでに説明しますか」「先に出す書類はありますか」の3つです。</li><li>説明会は、必ず開く物ではありません。開くのは、市の決まり・盛土の許可・国の補助金・長期脱炭素電源オークションの条件がある時、自治会に頼まれた時、家が多い所の時です。</li><li>その場で分からない質問は、持ち帰ります。答える日を言い、1〜2週間（目安）で答えます。</li></ul>
+</div>
+
+<h2>うちには要らない物の決め方</h2>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">うちの様子</th><th scope="col">要らない物</th></tr></thead><tbody><tr><td>市に決まりが無く、1軒ずつ回って説明する</td><td>説明会のお知らせ・進め方・記録、意見書の用紙</td></tr><tr><td>市に、意見書の決まりが無い</td><td>意見書の用紙。お知らせの切り取りの紙で足ります</td></tr><tr><td>要望が5件まで</td><td>要望への対応の一覧。答えの紙で足ります</td></tr><tr><td>協定書を求められていない</td><td>協定書の、決める事の整理</td></tr><tr><td>音を測る約束も、市の決まりも無い</td><td>音を測った結果のお知らせ。測定の記録は、夜に1回測る時だけ使います</td></tr><tr><td>計画も会社も変わらず、事故も無い</td><td>お知らせの紙4種。片づける時に、④の紙を使います</td></tr></tbody></table></div>
+<p>1軒ずつ回る時の紙は、<a href="/template-kinrin" target="_top">近隣への説明の1式</a>に在ります。</p>
+<h2>使う順番</h2>
+<ol><li><strong>市の担当課に、電話で聞きます（必須）。</strong> 聞いた日・課の名前・答えを、「説明会の進め方」の紙か、「説明の記録の台帳」の「範囲」に書きます。家を回る前に、市へ書類を出す決まりの市もあります。</li><li><strong>区長さんか自治会長さんに相談します（できれば）。</strong> どの家まで・どう説明するかを決めます。市の決まりなどで説明会が要る時のほかは、開くかも決めます。</li><li><strong>隣の家を回るか、説明会を開きます（どちらかは必須）。</strong> 説明会を開く時は、「説明会のお知らせ」を2週間前（目安）までに配ります。当日は、1人が話し、1人が「説明会の記録」に書きます。</li><li><strong>持ち帰った質問に、答えます（質問がある時は必須）。</strong> みんなに関係する答えは、「ご質問・ご意見への答え」の1枚にまとめて、回覧かポストで配ります。1人だけの用事は、電話か訪問でかまいません。</li><li><strong>工事の1〜2週間前（目安）に、「工事を始めるお知らせ」を配ります（必須）。</strong> 隣の家と、大きな車が通る道の家に配ります。</li><li><strong>電話を受けたら、「問い合わせ・苦情の受付の記録」に書きます（必須）。</strong> 運転が始まった後も続けます。</li></ol>
+<h2>気をつける事</h2>
+<ul><li><strong>市の決まりが先です。</strong> 近所を回る前に、市へ書類を出す決まりの市もあります。先に家を回ると、やり直しになることがあります。</li><li><strong>「要望に応じます」と、その場で言いません。</strong> 電池の箱の場所・壁・出力が変わる時は、市への届や、もう一度の説明が要ることがあります。壁や植木を足す時や、箱を動かす時は、消防署と設計の会社にも聞きます。</li><li><strong>「分かりました」は、同意ではありません。</strong> 区長さんの返事も、返事が無いのも、地域の同意ではありません。記録には「説明した」と書きます。</li><li><strong>火や煙を見たら、先に119番へ電話します。</strong> 会社への電話は、その後です。</li><li>当社が読んだ市町村の決まりの例（30）は、下の「<a href="#shi" target="_top">市の決まりの例</a>」に在ります。自分の市が無くても、決まりがあることがあります。</li></ul>
+<h2>次に見る頁</h2>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">こんな時</th><th scope="col">次に見る頁</th></tr></thead><tbody><tr><td>会を開かず、1軒ずつ回る</td><td><a href="/template-kinrin" target="_top">近隣への説明の1式</a></td></tr><tr><td>説明が済んで、工事の会社を選ぶ</td><td><a href="/template-mitsumori" target="_top">工事の見積もりの1式</a></td></tr><tr><td>工事の会社が決まっている</td><td><a href="/template-kouji" target="_top">工事の進め方の1式</a></td></tr><tr><td>協定書を求められた</td><td><a href="/template-kyotei" target="_top">蓄電所の協定書のひな形</a></td></tr></tbody></table></div>
+
+<div class="tp-motto">
+<h2>説明する時・答える時</h2>
+<p>よく困る所です。要る所だけ開いてください。</p>
+<details class="tp-fold"><summary><h3>届いていない家を、残さないために</h3></summary>
+<div class="tp-in">
+<ul><li>回覧板だけでは、自治会に入っていない家・店・遠くに住む持ち主に届きません。隣の家と店には、1枚ずつ配ります。</li><li>留守の家には、紙と連絡先を郵便受けに入れます。隣の家だけは、日を変えてもう1回行きます（この書式の目安）。</li><li>自治会の境に近い時は、隣の自治会にも知らせるかを、区長さんに聞きます。福島市・湖西市・神戸市では、隣の自治会や町会まで相手が広がることがあります。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>市へ、何を出しますか</h3></summary>
+<div class="tp-in">
+<ul><li>市の様式がある時は、市の様式に書きます。</li><li>福島市・浜松市・湖西市などは、説明会の報告に、質問と答えも付けるよう求めます。福島市と浜松市は、説明できなかった人に資料を配るよう求めます。</li><li>福島市では、説明会のすぐ後に工事を始められません。様式第6号の報告の後、着手の1か月前までに様式第7号を出します。</li><li>意見を受ける期間は、市の決まりより短くしません。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>会の後と、約束した後にする事</h3></summary>
+<div class="tp-in">
+<ul><li>約束は、「近所と約束した事の管理表」に、数・日・場所を入れて書きます。持ち主が替わる時は、契約の前に次の会社へ見せます。</li><li>約束は、原則として、売り買いの契約に書いた分を引き継ぎます。市の決まりで引き継ぐ所もあります（例: 浜田市）。会社ごと買う時は、約束は会社に残ります。引き継ぎの文は、弁護士に確かめてください。</li><li>次の会社へ記録を渡す時は、近所の方の名前を消して渡すのが、いちばん安全です。名前のまま渡したい時は、弁護士に聞きます。</li><li>協定書の様式がある市では、市の様式を使います。湖西市は、様式を決めていません。</li><li>湖西市では、協定書に災害の防止と、自然や暮らしの環境を守る約束を書きます。守らないと、市が直すよう勧告することがあります。正当な理由なく従わないと、会社の名前などを公表することがあります。</li><li>阿蘇市では、協定書に、設置・運用・管理・撤去の約束と、持ち主が替わる時の引き継ぎを書きます。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>名前と住所の扱い</h3></summary>
+<div class="tp-in">
+<ul><li>名前を書いてもらう前に、使い道の文を見せて伝えます。使い道を先に示す事と、同意なしに外へ渡さない事が、個人情報保護法の決まりです。文は、この頁の紙に、初めから入っています。</li><li>切り取りの紙と名簿には、市や、設備を引き継ぐ会社へ出す時の文が入っています。出さないと決めている時は、「説明の記録とご回答のためだけに使います」に直します。</li><li>書いた紙は、見る人を決めて、しまいます。録音と録画をした時も同じです。</li><li>名前を書いた手紙は、郵便か信書便（国の許可を受けた会社が手紙を運ぶ便）で送ります。宅配便では送れません（郵便法 第4条）。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>国の補助金か、長期脱炭素電源オークションを使う時</h3></summary>
+<div class="tp-in">
+<p>国の系統用蓄電池の補助金（令和7年度補正。SII という団体が配る）の申込みは、2026年11月4日に締め切りました。条件は年度で変わるので、使う年の公募要領を読んでください。下は、この回の条件です。</p>
+<ul><li>補助金では、近所への説明が原則要ります。説明会が要るかを市町村と確かめます。要る時は、境から少なくとも100mまでの住む人と会社に開きます。範囲は、市町村と決めます。</li><li>郵便受けに紙を配るだけは、数えません。</li><li>説明会が要る時は、補助金の申込みの時に計画書を出し、工事を始める前に、原則2026年度の終わりまでに開きます。開いた事を示せないと、補助金の決定が取り消されます。</li><li>自治体と土地を持つ人の両方との話し合いが済み、立地に問題が無いと書いた資料と議事録を申請で出した計画は、計画書も説明会も条件になりません。</li><li>長期脱炭素電源オークションに蓄電池で出す時は、地主・市町村・境から100m以内の人と会社への説明と、議事録が条件です（2026年度の回）。紙を配るだけは数えません。2026年度の回は、書類を出す期間が2026年10月19日〜23日で、もう終わりました。次の回の期間と条件は、新しい募集要綱で見ます。</li></ul>
+</div></details>
+</div>
+<div class="tp-motto">
+<h2 id="ato">後で困った時</h2>
+
+<details class="tp-fold"><summary><h3>音の話が出たら</h3></summary>
+<div class="tp-in">
+<ul><li>「規制基準」は、敷地の境で守る上限の値です。「環境基準」は、地域で保ちたい音の目標の値です。どちらの値を守るかを、市の環境の担当に聞きます。</li><li>測った数と、時間・場所を書きます。環境基準は、昼や夜の全体の音で見ます。1回だけの短い測定では「環境基準を満たした」と書きません。証明書が要る時は、計量証明の事業の登録を受けた会社に頼みます。</li><li>「低い音がする」と言われたら、まず日と時刻を聞きます。次に、電気主任技術者に頼んで機械を止めてもらい、音がなくなるかを聞きます。測った数が小さくても、そこで終わりにしません。続く時は、低い音を測れる会社か市に相談します。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>計画や会社が変わる時・やめる時</h3></summary>
+<div class="tp-in">
+<ul><li>変える前に、市に「届や、もう一度の説明が要りますか」と聞きます。</li><li>出力・容量・機器が変わる時は、近所に約束する前に、電力会社にもメールで聞きます。つなぐ契約の申込みの後に変えると、電力会社が「軽い変更」と認めた時を除いて、前の申込みは原則として取り消されます（10社とも）。</li><li>出力や容量を変える前に、工事計画の届が要るかを国に聞きます（電気主任技術者に頼めます）。要る時は、受理から30日待ちます。要らない工事で出力が変わったら、遅れずに産業保安監督部へ報告します（電気関係報告規則 第5条）。</li><li>蓄電所をやめたら、国の産業保安監督部へ、遅れずに報告します（電気関係報告規則 第5条）。</li><li>東京都の火災予防条例（第57条）では、電池の箱の数や置き方を変える時も、工事を始める日の7日前までに、消防署へ届け出ます（容量20kWh以下を除く。2026年12月27日に確認）。ほかの所は、消防署に聞きます。</li><li>市ごとの届の例は、下の「変わる時・協定書・やめる時の決まり」に在ります。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>火事や事故の時</h3></summary>
+<div class="tp-in">
+<p>上から順にします。</p>
+<ol><li>119番へ電話します。電池の温度が上がり続けて、下がらない時も同じです（この書式の目安）。消防が着く前に、電池の箱へ近づきません。扉も開けません。</li><li>電気を切れる人（電気主任技術者）と、見張りの会社へ電話します。</li><li>近い家へ、電話で知らせます。煙の中を歩かないためです。訪ねるのは、消防がよいと言った時だけです（この書式の目安）。消防の人が来たら、消防の指示に従います。</li><li>市の決まりがある時は、市へ電話します。夜は、市の夜の電話です。例は、下の「事故の時の、市への連絡」に在ります。</li><li>決まった事故の時は、国の産業保安監督部へ報告します。知った時から24時間以内に、電話などで知らせます。知った日を1日目として30日以内に、報告書（様式第13）を出します。</li><li>近所に配る紙は、その日のうちに出します（この書式の目安）。</li></ol>
+<p>通信が切れた時は、切れる前に何の警報が出ていたかを見ます。火災・煙・ガス・温度の警報が出ていた時と、分からない時は、119番です。遠くに居る時は、前もって控えた、蓄電所の町の消防本部の番号へかけます。119番は、かけた所の近くの消防につながるためです。番号が分からない時は、119番でよいです。050の電話は、原則119番ができません。警報が出ていなければ、その日のうちに回線の会社へ電話します（この書式の目安）。</p>
+<p>国へ報告する事故は、次のとおりです。</p>
+<ul><li>報告するのは、感電などで人が亡くなった・入院した、電気が原因の火事（建物などは2割以上が焼けた時。山や草地は、広さにかかわらず）、ほかの人の物を壊した・使えなくした、電力会社の側を停電させた、社会に影響が出た、などの事故です。工事中や試運転中も入ります。電池など電気の設備だけが焼けた時は、2割より小さくても、次の「主な機器が壊れた時」で報告します。</li><li>容量20kWhを超える蓄電所では、使い始めた後に、主な機器が壊れた・電池が焼けた時も報告します。部品を替えてすぐ戻る時は除きます。迷ったら、電気主任技術者か国に聞きます。</li></ul>
+</div></details>
+</div>
+<div class="tp-motto">
+<h2 id="shi">市の決まりの例</h2>
+<p>当社が読んだ市町村の例（条例14・ガイドラインや要綱など16）と、案の段階の静岡市・恵那市です。ここに無い市町村にも、決まりが在ることがあります。どれも、2026年12月26日か27日に、市の原本を見て書きました（市ごとの日は、下の一覧）。決まりは変わります。使う前に、市の担当課に聞いてください。</p>
+<details class="tp-fold"><summary><h3>市町村の例の一覧（決まりの種類・対象の大きさ・守らない時・見た日）</h3></summary>
+<div class="tp-in">
+<p>条例の市町村は、必ず守ります。ガイドラインや要綱は、市からのお願いです。「見た日」は、2026年に市の原本を見た日です。</p>
+<div class="table-wrap"><table class="comparison-table w5"><thead><tr><th scope="col">市町村</th><th scope="col">見た日</th><th scope="col">決まりの種類と、始まった日</th><th scope="col">対象の蓄電所</th><th scope="col">守らない時など</th></tr></thead><tbody><tr><td>登別市（北海道）</td><td>12/27</td><td>条例。2025年6月1日から</td><td>系統用蓄電池の全部</td><td>命令と公表。命令に従わないと、5万円以下の過料（罰のお金）</td></tr><tr><td>石巻市（宮城県）</td><td>12/27</td><td>条例。2026年4月1日に改正。蓄電池は、2026年9月27日以後に着手する事業から</td><td>系統用蓄電池の全部</td><td>直すよう勧告。従わないと、名前などの公表</td></tr><tr><td>川俣町（福島県）</td><td>12/27</td><td>条例</td><td>系統用蓄電池を含む。大きさは町に聞く</td><td>直すよう勧告。従わないと、名前などの公表</td></tr><tr><td>牛久市（茨城県）</td><td>12/28</td><td>条例。2026年6月1日に改正</td><td>10kW以上。条例は系統用蓄電池を含む。ただし市の説明では、太陽光発電設備に付属する蓄電池。蓄電所だけを建てる時も入るかと、大きさの数え方は、市に聞く</td><td>直すよう勧告。正当な訳なく従わないと、名前などを公表することがある</td></tr><tr><td>桐生市（群馬県）</td><td>12/27</td><td>条例。系統用蓄電池は2025年9月30日から</td><td>市街化調整区域などの「特別保全地区」は、市の許可が要る</td><td>直すよう命令。名前などの公表</td></tr><tr><td>木祖村（長野県）</td><td>12/26</td><td>条例</td><td>系統用蓄電池の全部</td><td>直すよう勧告。従わないと、名前などの公表</td></tr><tr><td>湖西市（静岡県）</td><td>12/26</td><td>条例。蓄電池は2026年4月1日から</td><td>容量50kWh以上か、土地50㎡以上。片方だけ小さい時は、市に聞く</td><td>直すよう勧告。従わないと公表。市が決めた「抑制区域」では、原則として同意しない</td></tr><tr><td>御殿場市（静岡県）</td><td>12/26</td><td>条例。2026年10月1日から</td><td>10kW以上。抑制区域の外の50kW未満などは、届だけでよい</td><td>勧告と公表。「抑制区域」では、原則として同意しない</td></tr><tr><td>南知多町（愛知県）</td><td>12/27</td><td>条例</td><td>大きさに関係なく対象（屋根や屋上に置く物は除く）</td><td>直すよう勧告。従わないと、国や県へ報告し、名前などを公表することがある</td></tr><tr><td>京丹波町（京都府）</td><td>12/26</td><td>条例</td><td>容量20kWhを超える物</td><td>勧告と命令。命令に従わないと、公表</td></tr><tr><td>高取町（奈良県）</td><td>12/27</td><td>条例。2026年9月16日から</td><td>系統用蓄電池の全部</td><td>停止の命令と公表</td></tr><tr><td>神戸市（兵庫県）</td><td>12/26</td><td>条例。蓄電所は2025年7月1日から</td><td>1万kW以上か8万kWh以上</td><td>命令に反した時と、届け出ない時に過料（罰のお金）</td></tr><tr><td>真庭市（岡山県）</td><td>12/26</td><td>条例</td><td>送配電の網につないだ蓄電池を含む。小さい物は、場所により対象外</td><td>直すよう勧告。従わないと、名前などの公表</td></tr><tr><td>みやこ町（福岡県）</td><td>12/26</td><td>条例</td><td>蓄電所だけなら1万kW以上か8万kWh以上。太陽光などの発電設備にもつなぐ蓄電池は、10kW以上か、土地1,000㎡以上</td><td>届け出ない時などに、公表することがある</td></tr><tr><td>大崎市（宮城県）</td><td>12/27</td><td>要綱。蓄電池の確認書は、2026年10月から</td><td>系統用蓄電池。大きな開発で、市の「開発指導要綱」に当たる物は、別の手続き</td><td>罰は無い。届の中身と大きく違う時は、市が直すよう勧告できる</td></tr><tr><td>三種町（秋田県）</td><td>12/26</td><td>ガイドライン。2026年8月1日から使う版</td><td>系統用蓄電池を含む</td><td>罰は無いが、守らない会社の名前などを公表することがある</td></tr><tr><td>福島市</td><td>12/26</td><td>ガイドライン。2026年5月13日</td><td>系統用蓄電池（発電所に付ける物を除く）</td><td>対応が足りないと、市が中止を求めることがある</td></tr><tr><td>さくら市（栃木県）</td><td>12/26</td><td>市の頁のお願い。2026年8月13日更新</td><td>系統用蓄電池</td><td>罰は無い</td></tr><tr><td>いわき市（福島県）</td><td>12/26</td><td>ガイドライン（留意事項）の頁。2026年10月8日更新</td><td>系統用蓄電池</td><td>罰は無い</td></tr><tr><td>太田市（群馬県）</td><td>12/27</td><td>農業委員会の取り扱い。2026年1月9日から</td><td>農地を転用する蓄電池施設</td><td>市に聞く</td></tr><tr><td>飯能市（埼玉県）</td><td>12/26</td><td>市の頁のお願い</td><td>系統用蓄電池</td><td>罰は無い</td></tr><tr><td>伊万里市（佐賀県）</td><td>12/26</td><td>市の頁のお願い。2026年12月24日更新</td><td>蓄電所を置く事業者</td><td>罰は無い</td></tr><tr><td>小川町（埼玉県）</td><td>12/27</td><td>要綱。2026年8月1日から</td><td>蓄電池設備</td><td>罰は無い。勧告に従わないと、名前などを公表できる</td></tr><tr><td>中津川市（岐阜県）</td><td>12/26</td><td>ガイドライン。2026年12月25日から</td><td>系統用蓄電池</td><td>罰は無い</td></tr><tr><td>浜松市（静岡県）</td><td>12/26</td><td>要綱（2025年12月1日から）と、ガイドライン（2026年4月に改訂）</td><td>系統用は、大きさを問わない。発電所に付ける物は、20kW以上の太陽光（屋根などの物は除く）か、100kW以上の風力に付く物だけ</td><td>指導と勧告。避けるべき区域が決めてある</td></tr><tr><td>沼津市（静岡県）</td><td>12/26</td><td>要綱。2026年10月9日から。12月2日に改正</td><td>系統用蓄電池</td><td>罰は無い</td></tr><tr><td>彦根市（滋賀県）</td><td>12/27</td><td>要綱。2026年7月に改正、8月1日から</td><td>土地500㎡以上</td><td>罰は無い</td></tr><tr><td>浜田市（島根県）</td><td>12/27</td><td>ガイドライン。2026年7月1日から</td><td>10kW以上</td><td>市が基準に合うかを審査して、結果を公表できる</td></tr><tr><td>呉市（広島県）</td><td>12/27</td><td>要綱。2026年12月4日から</td><td>系統用蓄電池の事業。大きさは問わない</td><td>勧告も公表も無い。使い終わったら片づける。災害の危険がある区域は、避けるよう配慮する</td></tr><tr><td>阿蘇市（熊本県）</td><td>12/26</td><td>要綱。2023年12月1日から</td><td>事業の土地1,000㎡以上</td><td>罰は無い</td></tr></tbody></table></div>
+<h4>静岡市は、まだ案です（2026年12月27日に確認）</h4>
+<ul><li>まだ条例ではなく、守る義務はありません。2026年11月24日に、市の審議会に出た案です。市の予定では、12月に意見を集め、2027年4月1日に始めます。</li><li>案の対象は、コンテナ型で、容量50kWh以上か、土地50㎡以上の物です。</li><li>案では、土砂災害警戒区域などは、原則として市長が同意しません。住宅の地域・商業の地域・市街化調整区域などは、120日前までに市と話し合い、説明会を開き、市長の同意をもらいます。工業の地域は、90日前までに市と話し合い、60日前までに届け出ます。説明会は、開くよう努めます。どの日から数えるかは、案に書いていません。</li><li>案では、住宅の境から原則10m以上（音を防ぐ壁がある時）か、100m以上（壁が無い時）はなします。火を自動で消す設備なども求めます。</li></ul>
+<h4>恵那市（岐阜県）も、まだ案です（2026年12月27日に確認）</h4>
+<ul><li>太陽光発電の条例に、蓄電池を足す案です。2027年1月15日まで、市が意見を集めています。案では、電力会社の電線につないで電気を送る蓄電池は、大きさを問わず対象です。おもに敷地の中で使う電気をためる物は、除きます。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>条例がある市町村の例（14。だれに・いつまでに説明するか）</h3></summary>
+<div class="tp-in">
+<p>「○m以内」は、敷地の境から測ります（高取町の置けない範囲だけは、家から）。「着手」に、木を切る作業や土地をならす作業が入る市町村が多くあります。書いていない所は、市に聞きます。</p>
+<div class="table-wrap"><table class="comparison-table w3"><thead><tr><th scope="col">市町村</th><th scope="col">だれに説明するか</th><th scope="col">順番と期限</th></tr></thead><tbody><tr><td>登別市（北海道）</td><td>まわりに住む人、まわりの土地や建物の持ち主・使う人、町内会</td><td>先に市と話し合う。近所に説明し、すぐに結果を市へ報告する。着手の60日前までに届け出る</td></tr><tr><td>石巻市（宮城県）</td><td>自治会の区域と、影響を受ける所に住む人・団体、土地や建物の持ち主・使う人</td><td>相談する事が無くても、先に「事前相談様式」を市へ持って行く。次に説明会を開く。意見書は説明会の日から14日以内。着手の90日前までに市と話し合う。「話し合いが終わった」という市の通知が来るまで、原則として着手できない。出力の合計が50kW未満なら、市に相談して、1軒ずつの訪問などに代えられることがある（説明会の報告書は要る）</td></tr><tr><td>川俣町（福島県）</td><td>自治会と、影響を受ける所に住む人・団体、土地や建物の持ち主・使う人</td><td>先に町と話し合う。次に説明会を開く。意見書と見解書は、それぞれ14日以内。着手の60日前までに届け出る。町長の同意</td></tr><tr><td>牛久市（茨城県）</td><td>おおむね300m以内に住む人と事業をする人、行政区の会長、隣（道の向かいも）の土地や建物の持ち主</td><td>説明会を知らせる60日前までに、事前協議書を市へ出す。説明会は、2週間前までに1軒ずつ知らせ、録音する。会の後は、2週間以上質問を受け、書面で答える。設置する日の30日前までに、計画書を出す。「話し合いが終わった」という市の通知の後に着手する。森を切り開く許可や盛土の許可などが要る時は、その許可を申請する前と、許可が出た後に、それぞれ説明会を開く</td></tr><tr><td>桐生市（群馬県）。市が決めた区域だけ</td><td>100m以内に住む人、土地や建物を持つ人、自治会</td><td>市と話し合った後に、看板を立てる。その日を1日目として14日以内に説明会を開く。市の許可が要る</td></tr><tr><td>木祖村（長野県）</td><td>地区の住民と、隣の土地などの関係者</td><td>先に説明会を開く。取りかかる60日前までに届け出る。村長の同意</td></tr><tr><td>湖西市（静岡県）</td><td>隣の土地や建物の持ち主・使う人・管理する人と、関係する自治会の全部。10m以内に住む人からは、了承の紙ももらう</td><td>意見書は説明会の日から14日以内、会社の見解書は意見書の日から14日以内（どちらも、その日を1日目）。着手の60日前までに届け出る。工事の前に市長の同意。説明会の報告書は様式第5号</td></tr><tr><td>御殿場市（静岡県）</td><td>隣の土地を持つ人・借りて使う人、建物の持ち主と使う人、自治会、国の手引きの範囲（高圧は300m以内）に住む人</td><td>着手の6か月前までに市と話し合う。意見書と見解書の14日は、湖西市と同じ。工事の前に市長の同意。実施の記録は様式第6号（配った資料と会議録の写しを付ける）</td></tr><tr><td>南知多町（愛知県）</td><td>近くの住民</td><td>大きさに関係なく、計画や土地の準備を始める前に町へ届け出ます（屋根や屋上に置く物は除きます）。近くの住民から求められたら、説明会を開きます</td></tr><tr><td>京丹波町（京都府）。20kWhを超える物</td><td>まわりに住む人など</td><td>先に町と話し合う。次に近所へ説明する。着手の30日前までに届け出る</td></tr><tr><td>高取町（奈良県）</td><td>100m以内の土地を持つ人・使う人と、地元の団体の代表</td><td>先に町と話し合う。「話し合いが終わった」という町の通知の後に、説明会を開き、同意をもらう。同意書を付けて、着手の60日前までに届け出る</td></tr><tr><td>神戸市（兵庫県）。1万kW以上か8万kWh以上</td><td>許可の区域は300m以内に住む人、隣の土地と建物の持ち主、自治会</td><td>下の「湖西市と神戸市の、細かい決まり」を見る</td></tr><tr><td>真庭市（岡山県）。小さい物は、場所により対象外</td><td>自治会の住民と、隣の土地などの持ち主</td><td>先に説明会を開く。着手の60日前までに届け出る。工事の前に市長の同意</td></tr><tr><td>みやこ町（福岡県）。大きさの線は、上の一覧</td><td>地元の区と、影響を受ける人や団体</td><td>説明会を開いてから、着手の60日前までに届け出て、町と話し合う。「話し合いが終わった」という町の通知の後に着手する</td></tr></tbody></table></div>
+</div></details>
+<details class="tp-fold"><summary><h3>ガイドラインや要綱がある市町村の例（16。だれに・いつまでに説明するか）</h3></summary>
+<div class="tp-in">
+<p>罰はありません。ただし、直すよう勧告する市や、守らない会社の名前などを公表することがある町もあります（例 埼玉県小川町・秋田県三種町）。</p>
+<div class="table-wrap"><table class="comparison-table w3"><thead><tr><th scope="col">市町村</th><th scope="col">だれに説明するか</th><th scope="col">順番と期限</th></tr></thead><tbody><tr><td>大崎市（宮城県）</td><td>決まりに書かれていない。市に聞く</td><td>着手の2週間前までに、「土地の利用に関する行為の届出書」と「確認書（系統用蓄電池施設用）」を市へ出す</td></tr><tr><td>三種町（秋田県）</td><td>近くの住民、土地を持つ人、関係する団体、まわりの自治会</td><td>計画のあらましが決まった時に、町へ届出書（様式1）を出し、近所にも説明する。着手の7日前までに着手の届、終わったら完了の届</td></tr><tr><td>福島市</td><td>境からおおむね300m以内に住む人、土地や建物の持ち主・借りて使う人、町会（その隣の町会も）。出力50kW未満は、おおむね30m以内</td><td>先に様式第1号を市へ出す。説明会の翌日から、おおむね30日、意見書を受ける。様式第6号で報告し、着手の1か月前までに様式第7号を出す</td></tr><tr><td>さくら市（栃木県）・いわき市（福島県）</td><td>さくら市は、範囲を地元の行政区長に相談して決める</td><td>説明会を開く。いわき市は、区長などに相談してから開く。期限は市に聞く</td></tr><tr><td>太田市（群馬県）。農地を転用する時</td><td>設備からおおむね50m以内に住む人</td><td>前もって、説明会などを開く。期限は市に聞く</td></tr><tr><td>飯能市（埼玉県）・伊万里市（佐賀県）</td><td>まわりに住む人</td><td>前もって説明する。期限は市に聞く</td></tr><tr><td>小川町（埼玉県）</td><td>隣の土地や建物の持ち主・使う人、行政区に住む人、影響を受ける人</td><td>先に町と話し合う。説明会などの30日前までに、町へ予定の報告書を出す。説明会か、ほかの方法で説明し、結果の報告書を出す。着手の60日前までに、計画書を出す</td></tr><tr><td>中津川市（岐阜県）。2026年12月25日から</td><td>300m以内に住む人と事業をする人、隣の土地や建物の持ち主、関係する自治会</td><td>前もって説明し、意見に答える。話し合いの報告（様式第6号）の後、着手の1か月前までに、着手の届（様式第7号）を出す</td></tr><tr><td>浜松市（静岡県）</td><td>境に接する土地と建物の持ち主・借りて使う人、自治会、100m以内に住む人と事業をする人</td><td>先に様式第1号を市へ出す。説明会でも、1軒ずつでもよい。着手の届（様式第3号）に、説明した人数を分けて書く。持ち帰った質問には、着手の届の前までに答える。意見が出たら、その人と話し合う</td></tr><tr><td>沼津市（静岡県）</td><td>浜松市と同じ分け方（100m以内）</td><td>先に様式第1号を市へ出す。着手の60日前までに説明を終える</td></tr><tr><td>彦根市（滋賀県）。土地500㎡以上</td><td>10m以内の敷地の建物の持ち主・住む人・土地を持つ人、自治会、国の手引きの範囲に住む人</td><td>着手の60日前までに市と話し合う（要綱の本文。手引きの図は90日前なので、市に聞く）。先に看板を立て、その後に説明する。求められたら説明会。名簿・地図・報告書（様式第7号）を出す</td></tr><tr><td>浜田市（島根県）。10kW以上</td><td>出力で決まる範囲の、土地や建物の持ち主・使う人など。50kW未満は100m、2,000kW未満は300m、2,000kW以上は600m以内</td><td>市の審査を受ける前に、説明会を開く。出力50kW未満で、抑制区域の外の時だけ、自治会長が要らないと認めれば文書でもよい。適合の申請は、着工のおおむね6か月前まで。学校や病院などにも説明する</td></tr><tr><td>呉市（広島県）</td><td>まわりに住む人と事業をする人、自治会</td><td>説明の前に、配る紙などを市へ出す。先に説明するよう努める。着手の30日前までに届け出る</td></tr><tr><td>阿蘇市（熊本県）。土地1,000㎡以上</td><td>暮らしに影響を受ける人と、行政区（町内会のようなまとまり）</td><td>土地の権利を取る前に、市と話し合う。説明会の後に報告書（様式第2号）。着手の60日前までに届け出る</td></tr></tbody></table></div>
+</div></details>
+<details class="tp-fold"><summary><h3>湖西市と神戸市の、細かい決まり</h3></summary>
+<div class="tp-in">
+<h4>湖西市：10m以内に住む人の、了承の紙</h4>
+<ul><li>説明会とは別に、署名と押印のある了承の紙が要ります。家の建物が10mより遠くても、お宅の敷地が少しでも10m以内に入れば、了承をもらう相手です。</li><li>設置の届（着手の60日前まで）を出す前に、ほかの法律の手続きを全部済ませます（農地の転用は除く）。農地の転用がある時は、その許可が出てから、市の審査が始まります。</li><li>特定施設（大きな音を出す機械。送風機は、法律で7.5kW以上、静岡県の条例で3.75kW以上）がある事業場には、10mの決まりは使われません。使われるかは、湖西市の環境課に聞きます。</li><li>容量50kWh未満で、土地も50㎡未満の蓄電所は、条例の対象の外です。片方だけ小さい時は、市の案内では対象ですが、条例の字と書き方が違うので、環境課に聞きます。</li><li>説明会の報告書（様式第5号）は、説明会ごとに1通です。地域の代表に議事録まで見てもらい、署名と押印をもらいます。印をもらった後は、原則として、訂正印での直しを認めません。直す時は、事業者と、住民の代表の両方の印が要ります。捨て印（先に押しておく直し用の印）での直しもできません。間違いが見つかったら、どう直すかを先に市の環境課に聞きます。</li><li>工事が終わった日を1日目として14日以内に、完了の届（様式第14号）を出し、音の測定の結果と、看板の写真を付けます。測り方は、国の評価マニュアル（平成27年10月）のとおりです。だれが測るかは市の案内に書いていないので、環境課に聞きます。敷地の境で、環境基準（地域で保ちたい音の目標の値）以下にする決まりです。</li></ul>
+<h4>神戸市：1万kW以上か、8万kWh以上の蓄電所だけ</h4>
+<ul><li>出力2,000kW・容量8,000kWh（2MW・8MWh）の蓄電所は、対象になりません。</li><li>市の許可が要る場所は、市街化調整区域（建物を建てるのを抑える区域）、住宅の地域、鉄道の敷地の境から50m以内、高速道路・国道・県道などの敷地の境から20m以内などです。土砂災害警戒区域などには、建てられません。地すべり防止区域と急傾斜地崩壊危険区域だけは、その法律で許された時に例外があります。</li><li>許可が要る場所では、説明会を開きます。相手は、境から300m以内に住む人、隣の土地と建物の持ち主、自治会（隣の土地が入る自治会も）です。環境影響評価（自然や暮らしへの影響を前もって調べる手続き）の対象の事業は、1km以内に住む人です。</li><li>説明会は、2週間前までに知らせます。録音と録画を同時に行い、設備をやめるまで残します（会社が替わる時は渡すのがすすめ）。その後、2週間以上質問を受け、書面で答えます。主な出資者がだれかも説明します。</li><li>説明は、許可を申請する3か月前までに済ませます。森林や盛り土など、ほかの法律の許可も要る時は、その許可を申請する前に済ませます。</li><li>市の許可を申請する前に、事前協議書を市へ出します。森林や盛り土など、ほかの法律の手続きが要る時は、それを済ませた後でないと、市の許可を申請できません。</li><li>それ以外の場所は、着手の60日前までに届け出ます。説明会の代わりに、100m以内に住む人へ書面を配る形でもかまいません。配った後は、2週間以上質問を受け、書面で答えます。説明の時期は、市に聞いてください。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>変わる時・協定書・やめる時の決まり（15の市と町）</h3></summary>
+<div class="tp-in">
+<p>ここに無い市にも、日数の決まりが在ることがあります。売り買いの日を決める前に、市に聞きます。</p>
+<div class="table-wrap"><table class="comparison-table w3"><thead><tr><th scope="col">市町村</th><th scope="col">計画や会社が変わる時</th><th scope="col">協定書を求められた時</th><th scope="col">やめる時の届</th></tr></thead><tbody><tr><td>福島市</td><td>すぐに変更を届け出て（様式第2号）、もう一度説明会を開く。会社が替わる時も、同じ変更の届。計画をやめる時も、すぐに届け出て、近所へ説明会を開く</td><td>結んだ約束がある時は、守るよう求める（求められたら結ぶ、という決まりは見つからない）</td><td>運転を終えた日の翌日から14日以内と、撤去と処分が終わった日の翌日から14日以内</td></tr><tr><td>浜松市</td><td>出力や容量を増やす時は、もう一度説明する。変更の届（様式第2号）は、変わった日の翌日から10日以内。工事を始める前に会社が替わる時は、計画書（様式第1号）を出し直し、もう一度説明する。工事を始めた後に替わる時は、変更の届のほかに、新しい会社が管理を始める前に出す報告書（様式第4号）もある。どちらの紙かは、替わる前に市に聞く</td><td>結んだ約束がある時は、守るよう求める（求められたら結ぶ、という決まりは見つからない）</td><td>運転を終えた日の翌日から10日以内と、撤去が終わった日の翌日から10日以内</td></tr><tr><td>沼津市</td><td>出力か容量を増やす時は、もう一度説明する</td><td>応じるよう努める。結んだら、速やかに写しを市長へ</td><td>浜松市と同じ2回</td></tr><tr><td>湖西市</td><td>変える前に市長の同意（軽い変更は届だけ）。会社が替わったら14日以内に届け出る（様式第15号）</td><td>意見書で求められたら、結ぶ決まり。写しを届に付ける</td><td>やめた日を1日目として14日以内</td></tr><tr><td>御殿場市</td><td>会社が替わったら14日以内に届け出る</td><td>市に聞く</td><td>やめる前と、撤去が終わった日を1日目として10日以内</td></tr><tr><td>神戸市（大きな蓄電所）</td><td>許可や届の中身を変える時（軽い変更は除く）と、会社が替わる時は、届の前に、近所へ説明か周知。会社が替わる時は、土地を持つ人と、使っている人にも知らせる</td><td>市に聞く</td><td>電気を送るのをやめる日の30日前まで</td></tr><tr><td>阿蘇市</td><td>変更の届の前に、もう一度説明する（市長が要らないと認めた軽い変更は除く）。会社が替わったら30日以内に届け出る</td><td>行政区に求められたら、結ぶ決まり。速やかに写しを市長へ</td><td>撤去が終わった日を1日目として30日以内（様式第8号）</td></tr><tr><td>京丹波町</td><td>変える前に、町との話し合いと近所への説明をしてから、届け出る（軽い変更は除く）</td><td>町に聞く</td><td>やめる日の30日前までと、終わった日を1日目として30日以内</td></tr><tr><td>みやこ町</td><td>変える前に届け出て、町と話し合う。その前に、もう一度説明会を開く（軽い変更は、説明会だけ要らない）。会社が替わったら30日以内に届け出る</td><td>町に聞く</td><td>やめる日の30日前まで</td></tr><tr><td>浜田市</td><td>会社が替わる6か月以上前に届け出る。替わる前に、近所へ説明会を開く</td><td>結ぶよう努める。結んだら、写しを市長へ。会社が替わったら、新しい会社の名前で結び直す</td><td>やめる6か月以上前</td></tr><tr><td>石巻市</td><td>会社が替わったら30日以内に届け出る</td><td>市に聞く</td><td>やめた日と、撤去が終わった日を1日目として、それぞれ30日以内</td></tr><tr><td>川俣町</td><td>会社が替わったら30日以内に届け出る</td><td>町に聞く</td><td>事業を終える前（休む時と、また始める時も、その前）に届け出る。撤去が終わった後も、30日以内</td></tr><tr><td>小川町</td><td>変わった日の翌日から10日以内に届け出て、近所にも知らせる。出力や容量を増やす時は、もう一度説明する。会社が替わったら、新しい会社が届け出る</td><td>求められたら結ぶ決まり。写しを町長へ</td><td>浜松市と同じ2回</td></tr><tr><td>呉市</td><td>変える前と、計画をやめる前に届け出る（様式第2号）。会社が替わった時も、同じ紙</td><td>市に聞く</td><td>事業を終えたら、速やかに届け出る（様式第6号）。片づけが終わるのを待たない。片づけが終わる予定の日も書く</td></tr><tr><td>中津川市</td><td>中身が変わった時・会社が替わった時・計画をやめる時は、速やかに届け出る（様式第2号）</td><td>結んだ約束がある時は、守るよう求める（求められたら結ぶ、という決まりは見つからない）</td><td>福島市と同じ2回</td></tr></tbody></table></div>
+<p>会社が替わった日の14日・30日は、引き継いだ日を1日目として数えます。</p>
+</div></details>
+<details class="tp-fold"><summary><h3>工事の看板・事故の連絡・片づけのお金・置けない場所の決まり</h3></summary>
+<div class="tp-in">
+<h4>工事や計画を知らせる看板</h4>
+<p>看板を出すのは、近所の人が、だれの工事かと電話番号を分かるようにするためです。持ち主や電話が変わったら、看板も直します。総務省の調査（2024年3月）には、看板の電話にかけたら「今はうちの管理物ではない。」と言われた、太陽光の例があります。</p>
+<div class="table-wrap"><table class="comparison-table w3"><thead><tr><th scope="col">市町</th><th scope="col">いつ出すか</th><th scope="col">書く事・大きさ</th></tr></thead><tbody><tr><td>福島市（ガイドライン）</td><td>土地をならす工事などを始めたら、速やかに</td><td>事業者と工事の会社の名前と連絡先、工期、出力と容量。大きさの数は書かれていない</td></tr><tr><td>浜松市（ガイドライン）</td><td>土地をならす工事などを始めたら、速やかに</td><td>書く事は、「事業の概要」とだけ決まっている。くわしくは市に聞く</td></tr><tr><td>小川町（要綱）</td><td>先の話し合いの中身が公開された後から、設置の完了の届を出すまで</td><td>様式第2号。場所・面積・出力・予定日・現場の責任者・昼と夜の電話など。高さ120cm以上、幅90cm以上。地は白、字は黒か青。付けた時と、中身を変えた時は、町長へ届け出る（様式第3号）</td></tr><tr><td>桐生市（条例。特別保全地区）</td><td>計画のお知らせは、市との話し合いが終わった後。許可の標識は、許可を受けた事業をしている間</td><td>計画のお知らせは、縦横90cm以上。置いた日を1日目として、3日以内に図と写真で市へ報告し、14日以内に説明会を開く。許可の標識は、縦50cm以上、横60cm以上。着手の届に、図と写真を付ける</td></tr><tr><td>湖西市（条例）</td><td>事業をしている間（工事の間も入る）</td><td>設備の種類・名前・設備ID・場所・大きさ・事業者・点検をする会社・緊急の電話・運転を始めた日の9つ。大きさの数は、見つからない</td></tr><tr><td>牛久市（条例）</td><td>説明会を開いた後、2回目の話し合いの前から、設置の事業が終わる日まで</td><td>書く事は、市の様式第1号の3のとおり</td></tr></tbody></table></div>
+<h4>事故の時の、市への連絡</h4>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">市町</th><th scope="col">する事</th></tr></thead><tbody><tr><td>湖西市</td><td>環境課へ電話する。後で、報告書（様式第17号）を出す</td></tr><tr><td>福島市</td><td>企業振興課へ報告する</td></tr><tr><td>浜松市</td><td>被害が出た時と出そうな時に、市と近所の両方へ、すぐに知らせる</td></tr><tr><td>呉市</td><td>被害が出た時と出そうな時に、速やかに状況報告書（様式第5号）を出す</td></tr><tr><td>三種町</td><td>24時間以内に町へ速報、30日以内にくわしい報告（国へ出した事故の報告の写しでもよい）</td></tr></tbody></table></div>
+<h4>片づけのお金・保険・置けない場所</h4>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">市町村</th><th scope="col">決まり</th></tr></thead><tbody><tr><td>福島市・浜松市</td><td>積み立てる額の見込みと毎月の額を計画に書いて、積み立てる（お願い）</td></tr><tr><td>石巻市</td><td>点検と片づけのお金を積み立てる計画書を出す。音や電磁波の影響の図も出す</td></tr><tr><td>川俣町・牛久市・高取町・小川町</td><td>片づけのお金を用意する</td></tr><tr><td>登別市</td><td>保険か共済に入る。片づけのお金を積み立てる</td></tr><tr><td>神戸市（大きな蓄電所）</td><td>片づけのお金を、保証金として預ける。損害賠償の保険に入る</td></tr><tr><td>呉市</td><td>片づけのお金を積み立てる（お願い）</td></tr><tr><td>浜田市</td><td>片づけのお金を用意する。損害保険に入る。やめる届に、積み立ての様子を付ける（お願い）</td></tr><tr><td>中津川市</td><td>撤去の計画書（様式第5号）に、おおよその額と、用意のしかたを書く（お願い）</td></tr><tr><td>高取町</td><td>人が住む家から半径100m以内などには、置けない（別の法律の許可がある時の例外が、家からの距離にも当たるかは、町に聞く）</td></tr></tbody></table></div>
+</div></details>
+</div>
+
+<section id="faq">
+<h2>よくある質問</h2>
+<details class="faq-item" open><summary class="faq-q">全部しないといけませんか</summary>
+  <div class="faq-a"><p>いいえ。どの会社にも要るのは、「工事のお知らせ」と「問い合わせの記録」の2点です。説明会を開く時は、お知らせと記録の2点を足します。持ち帰った質問があれば、答えの紙も使います。ほかの紙は、その事があった時だけ使います。どの紙も、●は必ず書きます。△は、行の頭の条件に当てはまる時だけ書きます。市の条例がある時は、条例で決まっている事も必ずします。</p></div>
+</details>
+<details class="faq-item"><summary class="faq-q">説明会は必ず開かなければいけませんか</summary>
+  <div class="faq-a"><p>市の決まりが無く、盛土の許可も要らなければ、開かなくてもかまいません。1軒ずつ回る形でもよいです。蓄電所なら必ず説明会を開くと決めた国の法律は、見つかりません。ただし、盛土の許可が要る時は、申請の前に近所へ知らせるのが法律の義務です。知らせ方は、県か市に聞きます。国の補助金、長期脱炭素電源オークション、市の決まりで要ることもあります。浜松市のように、1軒ずつ訪ねる形でもよい市もあります。御殿場市では、回覧板で資料を配るだけでは、説明会を開いた事になりません。国は、蓄電所と地域がうまくやっていくための指針を作っています。骨組みは2026年10月13日に示され、2027年3月までにできる予定です。説明会の前に、もう出ているかを見ます（2026年12月27日に確認）。</p></div>
+</details>
+<details class="faq-item"><summary class="faq-q">説明する範囲はどこまでですか</summary>
+  <div class="faq-a"><p>市の決まりが無い所は、隣の家と、敷地の境から100mくらいを案にして、区長さんに相談します（この書式の目安）。決まりがある市では、その範囲です。福島市は、おおむね300m以内に住む人、土地や建物の持ち主・借りて使う人、町会です（出力50kW未満は、おおむね30m以内）。浜松市と沼津市は、100m以内に住む人と事業をする人、境に接する土地や建物の持ち主・借りて使う人、自治会です。浜田市は、2,000kW以上の特別高圧で600m以内です。盛土の許可が要る時は、知らせる範囲を県か市に聞きます。国の補助金（令和7年度補正）は、近所への説明が原則要ります。説明会が要るかを市町村と確かめ、要る時は、境から少なくとも100mまでの住む人と会社に開きます。紙を配るだけは数えません。範囲は市町村と決めます。くわしくは <a href="/column-noise-local" target="_top">蓄電所と自治体・近所への説明</a> にあります。</p></div>
+</details>
+<details class="faq-item"><summary class="faq-q">欠席した方にはどうすればよいですか</summary>
+  <div class="faq-a"><p>説明会の資料を届け、後からの質問も受けます。隣の家は、訪ねて話します。何件に届けたかは、「説明会の記録」の「来なかった方に届けた紙」に書きます。</p></div>
+</details>
+<details class="faq-item"><summary class="faq-q">音は、いつ、どこで測ればよいですか</summary>
+  <div class="faq-a"><p>運転を始めた後の夜に1回測るのが目安です。運転の前にも測ると、後で比べられます。測る回数の全国の決まりはありません。湖西市のように、測った結果を求める市もあります。場所は、敷地の境と、いちばん近い家の近くです。電池を冷やすファンが強く回る時に測ります。雨や雪の日は測りません。風速5m/s以上の風が長く続く時は、測るのをやめます（環境省のマニュアル）。守る値と、昼と夜の区切りの時刻は、市の環境の担当に聞きます。</p></div>
+</details>
+<details class="faq-item"><summary class="faq-q">隣の土地を持つ人が遠くに住んでいて、住所が分かりません</summary>
+  <div class="faq-a"><p>法務局で登記事項証明書（土地や建物の持ち主が書いてある、国の記録の写し）を取ります。だれでも取れて、持ち主の名前と住所が分かります。登記の住所が古いこともあります。手紙が戻ってきたら、その土地を借りている人や区長に相談し、調べた日と方法を書き残します。それでも手紙が届かない時は、どうすればよいかを市の窓口に聞きます。</p></div>
+</details>
+<details class="faq-item"><summary class="faq-q">協定書を求められたら、必ず結ばなければいけませんか</summary>
+  <div class="faq-a"><p>市町村で違います。求められたら結ぶと決めている市があります（例: 湖西市・阿蘇市）。求められたら応じるよう努める、と決めている市もあります（例: 沼津市）。その場で答えず、いつ答えるかだけを伝えます。持ち帰って、市の担当の課に聞きます。お金・弁償・引き継ぎの約束が入る時は、協定書の文を弁護士に頼んでください。蓄電所を売る予定がある時は、結ぶ前に相談します。</p></div>
+</details>
+</section>
+
+<details class="tp-fold"><summary><h3>前後の仕事で使う書式</h3></summary>
+<div class="tp-in">
+<ul>
+<li><a href="/template-tochi" target="_top">土地と接続を調べる時の1式</a>（土地と接続を調べる）</li>
+<li><a href="/template-tochi-shoudaku" target="_top">土地の承諾書・同意書のひな形</a>（地主・共有者・隣の土地の承諾をもらう）</li>
+<li><a href="/template-kinrin" target="_top">近隣への説明の1式</a>（近所の家を回る）</li>
+<li><a href="/template-shichoson" target="_top">「うちの町に蓄電所を建てたい」と言われたら</a>（相談が来たら最初に読む手引き）</li>
+<li><a href="/template-jichitai" target="_top">事業者に出してもらう書類の1式</a>（事業者に出してもらう紙）</li>
+<li><a href="/template-jichitai-uchi" target="_top">役場の中で使う1式</a>（役場の中で使う紙）</li>
+<li><a href="/template-kyotei" target="_top">蓄電所の協定書のひな形</a>（市町村・自治会と約束を文にする（協定書））</li>
+</ul>
+</div></details>
+
+<details class="tp-fold" id="shutten"><summary><h3>出典（元の資料 100本）</h3></summary>
+<div class="tp-in">
+<div class="tp-src"><h4>市と国の決まり</h4>
+<ul><li><a href="https://kokkai.ndl.go.jp/txt/122204080X00820261125/29" target="_blank" rel="noopener">衆議院 経済産業委員会の議事録（2026年11月25日。蓄電所の国の指針の、骨組みを示した日と、できる予定の時期。経済産業大臣の答え）</a></li><li><a href="https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf" target="_blank" rel="noopener">福島市系統用蓄電池設備に関するガイドライン（2026年5月。相手の範囲・説明する事・意見書の期間）</a></li><li><a href="https://www.city.fukushima.fukushima.jp/soshiki/5/1018/2/15311.html" target="_blank" rel="noopener">福島市の様式の頁（第1号〜第11号の Word・2026年12月4日更新。説明の範囲の説明書、協議の報告書）</a></li><li><a href="https://www.city.fukushima.fukushima.jp/material/files/group/20/teiatsu.pdf" target="_blank" rel="noopener">福島市 低圧系統用蓄電池設備の案内（出力50kW未満は、おおむね30m以内）</a></li><li><a href="https://www.city.fukushima.fukushima.jp/material/files/group/20/youshiki3.docx" target="_blank" rel="noopener">福島市の様式第3号（説明の範囲の説明書・Word。先に環境政策課の確認を受ける）</a></li><li><a href="https://www.city.fukushima.fukushima.jp/material/files/group/20/youshiki6.docx" target="_blank" rel="noopener">福島市の様式第6号（地域との協議の経過の報告書・Word。要望への対応の一覧から写す先）</a></li><li><a href="https://www.city.hamamatsu.shizuoka.jp/documents/13411/tikuden-guideline.pdf" target="_blank" rel="noopener">浜松市蓄電池設備に関するガイドライン（2025年12月に作り、2026年4月に直した版。説明する相手と、記録の決まり）</a></li><li><a href="https://www.city.hamamatsu.shizuoka.jp/documents/13411/youkou.pdf" target="_blank" rel="noopener">浜松市の要綱（2025年12月。説明の相手の決まり）</a></li><li><a href="https://www.city.hamamatsu.shizuoka.jp/shin-ene/new_ene/index.html" target="_blank" rel="noopener">浜松市の様式の頁（様式1〜6の Word・2026年12月11日更新。説明した人数を書く欄）</a></li><li><a href="https://www.city.hamamatsu.shizuoka.jp/documents/13411/bess.pdf" target="_blank" rel="noopener">浜松市「地域住民・自治会関係者の皆様へ」（2026年6月。自治会に頼む事の例）</a></li><li><a href="https://www.city.numazu.shizuoka.jp/shisei/jourei/yoko/pdf/kankyo/kankyo_004.pdf" target="_blank" rel="noopener">沼津市の系統用蓄電池設備の要綱（第2条 説明の相手、第3条・第4条 説明の前に出す書類と再度の説明、第5条 協定に応じる努力と、写しの提出。2026年10月9日から・2026年12月2日に改めた版・2026-12-26確認）</a></li><li><a href="https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf" target="_blank" rel="noopener">湖西市再生可能エネルギー発電設備等の適正な設置に関する条例に基づく手続きについて（湖西市環境課・2026年2月。説明会から報告までの順番）</a></li><li><a href="https://www.city.kosai.shizuoka.jp/material/files/group/12/R804_kosai_saiene_todokede.zip" target="_blank" rel="noopener">湖西市の届け出の書類の1式（2026年4月1日から・圧縮ファイル。説明会の報告書＝様式第5号の Word）</a></li><li><a href="https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001172.html" target="_blank" rel="noopener">湖西市の条例施行規則 第6条・第7条・第10条（意見書と見解書の14日、境の音の値、境から10m以内の書面の了承）</a></li><li><a href="https://www.city.kosai.shizuoka.jp/soshikiichiran/kankyoka/gyomuannai/1_1/11184.html" target="_blank" rel="noopener">湖西市の条例の案内の頁（湖西市環境課・2026年12月1日更新。協定書と、境から10m以内の書面の了承）</a></li><li><a href="https://www.city.kosai.shizuoka.jp/soshikiichiran/kankyoka/gyomuannai/1_1/17246.html" target="_blank" rel="noopener">湖西市「設置を予定している事業者の皆さまへ」（湖西市環境課・2026年12月1日更新。設置の届の前に済ませる手続きと、完了の届の写真。2026-12-27確認）</a></li><li><a href="https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001158.html" target="_blank" rel="noopener">湖西市再生可能エネルギー発電設備等の適正な設置に関する条例（第9条 協定・第17条 引き継ぎ・第21条 勧告・第22条 公表・2026-12-26確認）</a></li><li><a href="https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/93b60f86e0807fa563906e7bb565f60e.pdf" target="_blank" rel="noopener">御殿場市の再生可能エネルギー発電事業の条例の手引き（2026年4月・7月改訂。回覧板だけでは説明会と見なさない例）</a></li><li><a href="https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/jourei.pdf" target="_blank" rel="noopener">御殿場市自然環境等と再生可能エネルギー発電事業との調和に関する条例（第3条の説明の相手、第10条の6か月前、第11条の説明会、第16条〜第18条のやめる時・撤去・引き継ぎの届け出）</a></li><li><a href="https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/joureisekoukisoku.pdf" target="_blank" rel="noopener">御殿場市の同じ条例の施行規則（第7条・第8条 意見書と見解書の14日、第9条・様式第6号 説明会の実施の記録）</a></li><li><a href="https://www.city.shizuoka.lg.jp/documents/8404/1124-07shiryou5.pdf" target="_blank" rel="noopener">静岡県内の条例の一覧（静岡市・2026年9月30日時点。湖西・御殿場・富士宮・浜松の違い）</a></li><li><a href="https://www.city.kobe.lg.jp/documents/80763/regulation_summary.pdf" target="_blank" rel="noopener">神戸市「条例のご案内」（2025年7月。許可の300mと届け出の100mを4頁の表で見比べる）</a></li><li><a href="https://www.city.kobe.lg.jp/documents/80763/yoshiki_isshiki.docx" target="_blank" rel="noopener">神戸市の参考様式の1式（Word。様式6-1「説明実施記録（説明会）」）</a></li><li><a href="https://www.city.kobe.lg.jp/documents/80763/20260803164408.pdf" target="_blank" rel="noopener">神戸市太陽光発電施設等の適正な設置及び維持管理に関する条例（対象の大きさ・許可と届け出の区域）</a></li><li><a href="https://www.city.kobe.lg.jp/documents/80763/20260803164458.pdf" target="_blank" rel="noopener">神戸市の同じ条例の施行規則（説明の範囲・期限・記録）</a></li><li><a href="https://www.city.aso.kumamoto.jp/files/uploads/2023/11/asosisaieneyoukou.pdf" target="_blank" rel="noopener">阿蘇市再生可能エネルギー発電等設備の設置及び管理に関する指導要綱（第3条 対象の広さ、第7条 協定、第15条 引き継ぎの届け出・2026-12-26確認）</a></li><li><a href="https://www.city.hikone.lg.jp/material/files/group/106/sitei.pdf" target="_blank" rel="noopener">彦根市指定工作物指導要綱（2026年7月に改め、8月1日から使う版。第2条 土地500㎡以上、第6条 60日前までの協議、第17条 説明の相手と報告。2026-12-27確認）</a></li><li><a href="https://www.city.ota.gunma.jp/uploaded/attachment/37480.pdf" target="_blank" rel="noopener">太田市農業委員会「農地転用を伴う蓄電池施設の設置に関する取り扱い」（2026年1月9日から。おおむね50m以内の住民への説明。2026-12-27確認）</a></li><li><a href="https://www1.g-reiki.net/town.kyotamba/reiki_honbun/r244RG00001147.html" target="_blank" rel="noopener">京丹波町の条例（第2条・第9条〜第11条・第22条・第23条。20kWhの線、先の話し合い、30日前までの届け出、公表）</a></li><li><a href="https://www.city.maniwa.lg.jp/reiki/reiki_honbun/r142RG00001509.html" target="_blank" rel="noopener">真庭市の条例（第3条・第9条・第11条・第16条・第17条。説明会、60日前までの届け出、勧告と公表）</a></li><li><a href="https://www.vill.kiso.nagano.jp/gyoseijoho/shisaku_keikaku/sizienkankyoutou_saiseikanouenerugi-_jourei.html" target="_blank" rel="noopener">木祖村の再生可能エネルギーの条例の頁（系統用蓄電池は、すべて対象。60日前までの届け出）</a></li><li><a href="https://www1.g-reiki.net/town.miyako/reiki_honbun/r319RG00001191.html" target="_blank" rel="noopener">みやこ町の条例（第4条・第8条〜第12条・第16条・第21条。対象の大きさ、説明会、話し合い、引き継ぎ、公表）</a></li><li><a href="https://www.city.nakatsugawa.lg.jp/soshikikarasagasu/kankyoka/3/4/41757.html" target="_blank" rel="noopener">中津川市のガイドラインの頁（2026年12月25日から。説明の相手と、1か月前までの着手の届）</a></li><li><a href="https://www.city.nakatsugawa.lg.jp/material/files/group/55/R8gaidorain.pdf" target="_blank" rel="noopener">中津川市のガイドラインの全文（変わる時・やめる時の届と、撤去の計画書。2026-12-27確認）</a></li><li><a href="https://www.city.osaki.miyagi.jp/shisei/shiseijoho/kenchiku_jutaku_kaihatsu/1/5420.html" target="_blank" rel="noopener">大崎市 土地の利用に関する行為の届出要綱の頁（2026年10月28日更新。2週間前までの届と、蓄電池の確認書。2026-12-27確認）</a></li><li><a href="https://www.town.mitane.akita.jp/material/files/group/3/gaidorain.pdf" target="_blank" rel="noopener">三種町のガイドライン（2026年8月1日から使う版。7日前までの届け出）</a></li><li><a href="https://www.town.minamichita.lg.jp/kurashi/gomi/1001135/1003454/1004219.html" target="_blank" rel="noopener">南知多町太陽光発電設備及び系統用蓄電池の設置等に関する条例の頁（2026年8月14日更新）</a></li><li><a href="https://www.city.tochigi-sakura.lg.jp/life/000014/000121/000599/p004879.html" target="_blank" rel="noopener">さくら市「系統用蓄電池（蓄電所）を設置する際の近隣住民等への配慮について」（2026年8月13日更新。説明会の範囲は、地元の行政区長に相談して決める）</a></li><li><a href="https://www.city.iwaki.lg.jp/www/contents/1787885054803/index.html" target="_blank" rel="noopener">いわき市「系統用蓄電池設備（蓄電所）導入にあたっての留意事項について（ガイドライン）」の頁（2026年10月8日更新。説明会は区長などに相談し、連絡先は市の担当の部署に確かめる）</a></li><li><a href="https://www.city.hanno.lg.jp/soshikikarasagasu/kankyokeizaibu/kankyomidorimizuka/13936.html" target="_blank" rel="noopener">飯能市の頁（系統用蓄電池の設置をお考えの方へ）</a></li><li><a href="https://www.city.imari.lg.jp/27501.htm" target="_blank" rel="noopener">伊万里市の頁（近所への説明のお願い。2026年12月24日更新）</a></li><li><a href="https://www1.g-reiki.net/noboribetsu2/reiki_honbun/a031RG00000948.html" target="_blank" rel="noopener">登別市再生可能エネルギー発電事業と地域との調和に関する条例（第6条 保険と積立、第12条〜第14条 先の話し合い・説明・届。2026-12-27確認）</a></li><li><a href="https://www.city.ishinomaki.lg.jp/cont/10301000/chouwajorei/20220304134902.html" target="_blank" rel="noopener">石巻市「自然環境等と再生可能エネルギー発電事業等との調和に関する条例」の頁（条例・施行規則。2026-12-27確認）</a></li><li><a href="https://www1.g-reiki.net/kawamata/reiki_honbun/c519RG00001256.html" target="_blank" rel="noopener">川俣町の再生可能エネルギー発電設備の条例（第5条 積立、第9条〜第12条 先の話し合い・説明会・届・同意、第16条・第18条〜第20条 撤去の届・勧告・公表・引き継ぎ。2026-12-27確認）</a></li><li><a href="https://www.city.ushiku.lg.jp/d1w_reiki/reiki_honbun/z500RG00001193.html" target="_blank" rel="noopener">牛久市太陽光発電設備の適正な設置及び管理に関する条例（系統用蓄電池を含む。第2条・第6条・第9条〜第13条。2026-12-27確認）</a></li><li><a href="https://www.city.ushiku.lg.jp/jigyosha-business/taiyokohatsuden/page014509.html" target="_blank" rel="noopener">牛久市の頁（条例の改正の説明。「太陽光発電設備に付属する系統用蓄電池も対象とする」とある。2026-12-28確認）</a></li><li><a href="https://www.city.ushiku.lg.jp/data/doc/1769730900_doc_349_0.pdf" target="_blank" rel="noopener">牛久市の同じ条例の施行規則（第5条 説明会と看板、第5条の2 説明会を知らせる60日前までの事前協議書、第8条 30日前までの計画書。2026-12-27確認）</a></li><li><a href="https://www.city.kiryu.lg.jp/_res/projects/default_project/_page_/001/015/867/tebiki.7.10.pdf" target="_blank" rel="noopener">桐生市「再生可能エネルギー発電設備の設置には許可が必要です」と手引き（手引きに載る条例の第3条 100m以内の近隣住民、第12条 標識から14日以内の説明会。2026-12-27確認）</a></li><li><a href="https://www1.g-reiki.net/city.kiryu/reiki_honbun/e204RG00000682.html" target="_blank" rel="noopener">桐生市自然環境、景観等と再生可能エネルギー発電設備設置事業との調和に関する条例（第12条 標識から14日以内の説明会、第16条 許可の標識。2026-12-26確認）</a></li><li><a href="https://www1.g-reiki.net/city.kiryu/reiki_honbun/e204RG00000684.html" target="_blank" rel="noopener">桐生市の同じ条例の施行規則（第5条・第16条・第18条 看板の大きさと報告。2026-12-26確認）</a></li><li><a href="https://www.city.kiryu.lg.jp/sangyou/kenchiku/1018128/1018129/1015867.html" target="_blank" rel="noopener">桐生市の条例の案内の頁（系統用蓄電池は2025年9月30日から。2026-12-26確認）</a></li><li><a href="https://www.town.takatori.nara.jp/reiki/reiki_int/reiki_honbun/k428RG00000597.html" target="_blank" rel="noopener">高取町系統用蓄電池施設の設置及び管理に関する条例（第5条 置けない区域、第7条〜第10条 先の話し合い・説明会・届。2026-12-27確認）</a></li><li><a href="https://www.town.takatori.nara.jp/reiki/reiki_int/reiki_honbun/k428RG00000598.html" target="_blank" rel="noopener">高取町の同じ条例の施行規則（第7条・第8条 住民の同意と同意書。2026-12-27確認）</a></li><li><a href="https://www.town.ogawa.saitama.jp/gyosei/sosiki/10/2/1/7302.html" target="_blank" rel="noopener">小川町蓄電池設備の適正な設置等に関する要綱の頁（様式の一覧。2026-12-27確認）</a></li><li><a href="https://www.town.ogawa.saitama.jp/material/files/group/10/ogawamatitikudentinotekiseinasetubinadonikansuruyoukou____.pdf" target="_blank" rel="noopener">小川町の要綱の全文（第4条 片づけのお金、第8条 看板、第9条 30日前までの予定の報告と協定、第10条・第14条・第15条 届。2026-12-27確認）</a></li><li><a href="https://www.town.ogawa.saitama.jp/material/files/group/10/02_hyousiki_yousikidai2gou.doc" target="_blank" rel="noopener">小川町の様式第2号（看板の大きさと書く事・Word。2026-12-26確認）</a></li><li><a href="https://www.city.hamada.shimane.jp/www/contents/1781837697180/simple/taiyou_gaidorain.pdf" target="_blank" rel="noopener">浜田市 太陽光発電事業及び蓄電所運用事業に関するガイドライン（第2条 大きさごとの範囲、第9条 説明会、第16条 片づけのお金と保険、第18条・第19条 6か月以上前の届、第22条 適合の申請。2026-12-27確認）</a></li><li><a href="https://www.city.kure.lg.jp/uploaded/attachment/115989.pdf" target="_blank" rel="noopener">呉市系統用蓄電池設備の設置及び運用等に関する要綱（第6条・第7条・第11条〜第14条。2026-12-27確認）</a></li><li><a href="https://www.city.shizuoka.lg.jp/documents/8404/1124-04shiryou2.pdf" target="_blank" rel="noopener">静岡市 コンテナ型系統用蓄電池などの条例の骨子案（2026年11月24日の市の審議会の資料。2026-12-27確認）</a></li><li><a href="https://www.city.shizuoka.lg.jp/documents/8404/1124-03shiryou1.pdf" target="_blank" rel="noopener">静岡市 同じ条例の案の資料1（手続きの流れ。120日前・90日前・60日前。2026-12-27確認）</a></li><li><a href="https://www.city.ena.lg.jp/soshikiichiran/kensetsubu/toshijutakuka/publiccommnet/21716.html" target="_blank" rel="noopener">恵那市 太陽光発電設備設置に関する条例の一部改正（案）への意見募集（蓄電池を足す案。2026年12月25日〜2027年1月15日。2026-12-27確認）</a></li><li><a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf" target="_blank" rel="noopener">SII 系統用蓄電システム等導入支援事業 公募要領（令和7年度補正・2026年9月。近所への説明と、説明会が要る時の範囲と期限）</a></li><li><a href="https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf" target="_blank" rel="noopener">長期脱炭素電源オークション 募集要綱（応札年度2026年度・2026年9月2日。様式4の7 地元調整の状況）</a></li></ul>
+<h4>工事</h4>
+<ul><li><a href="https://www.pref.saitama.lg.jp/documents/249603/03-06.pdf" target="_blank" rel="noopener">建設工事公衆災害防止対策要綱（国土交通省の告示・土木工事編 第10。工事の前に、近くの人へ知らせる。2026-12-27確認）</a></li><li><a href="https://www.soumu.go.jp/main_content/000937213.pdf" target="_blank" rel="noopener">太陽光・風力などの設置についての調査（総務省・2024年3月。看板が古いままだった例。2026-12-26確認）</a></li><li><a href="https://www.env.go.jp/hourei/07/000050.html" target="_blank" rel="noopener">特定建設作業に伴つて発生する騒音の規制に関する基準（環境省・昭和43年厚生省・建設省告示第1号。作業ができない時間と日。2026-12-27確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/351AC0000000064" target="_blank" rel="noopener">振動規制法（第14条の特定建設作業の届。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/412AC0000000104" target="_blank" rel="noopener">建設リサイクル法（第10条の届。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://www.mlit.go.jp/sogoseisaku/region/recycle/d11pdf/recyclehou/todokede/todokedeyoushiki_reiwa_210401.pdf" target="_blank" rel="noopener">建設リサイクル法の届の様式（国土交通省。壊す工事にも作る工事にも使う。届ける県や市の、今の様式で出す）</a></li></ul>
+<h4>音</h4>
+<ul><li><a href="https://www.env.go.jp/content/900400599.pdf" target="_blank" rel="noopener">騒音に係る環境基準の評価マニュアル 一般地域編（環境省。測る天気・風・長さ・高さ）</a></li><li><a href="https://www.env.go.jp/air/noise/manual/pdf/noise_01.pdf" target="_blank" rel="noopener">騒音に係る環境基準の評価マニュアル 基本評価編（環境省・1999年6月。壁の跳ね返りの避け方）</a></li><li><a href="https://www.env.go.jp/kijun/oto1-1.html" target="_blank" rel="noopener">騒音に係る環境基準（環境省・平成10年環境庁告示第64号。昼と夜の目標の値）</a></li><li><a href="https://www.env.go.jp/hourei/07/000052.html" target="_blank" rel="noopener">特定工場等の騒音の規制基準（環境省の告示の頁。敷地の境の値と、値の読み方）</a></li><li><a href="https://laws.e-gov.go.jp/law/343CO0000000324" target="_blank" rel="noopener">騒音規制法施行令（別表第一。出力7.5kW以上の送風機など、特定施設になる機械。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/343AC0000000098" target="_blank" rel="noopener">騒音規制法（第2条・第5条・第14条・第21条。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/404AC0000000051" target="_blank" rel="noopener">計量法（第107条の計量証明の事業の登録。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/405CO0000000329" target="_blank" rel="noopener">計量法施行令（騒音計の検定の有効期間は5年。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://www.city.matsue.lg.jp/material/files/group/86/tebiki20230323.pdf" target="_blank" rel="noopener">松江市の騒音の手引き（2023年3月。ほかの音を引く表・紙の番号は14頁、PDFでは15枚目）</a></li><li><a href="https://www.env.go.jp/air/teishuha/tebiki/index.html" target="_blank" rel="noopener">低周波音問題対応の手引書（環境省・2004年6月。低い音の苦情の聞き方と測り方）</a></li><li><a href="https://www.env.go.jp/air/teishuha/qa/" target="_blank" rel="noopener">低周波音問題に関するQ&amp;A（環境省。目安の値は、守る値ではない事）</a></li><li><a href="https://www.soumu.go.jp/main_content/001042320.pdf" target="_blank" rel="noopener">環境騒音の測定・評価について（総務省の頁・「ちょうせい」第123号・2025年11月。JIS Z 8731 の今の版の言葉と、測る場所）</a></li></ul>
+<h4>名前と住所の調べ方・手紙</h4>
+<ul><li><a href="https://laws.e-gov.go.jp/law/416AC0000000123" target="_blank" rel="noopener">不動産登記法（第14条・第119条・第120条。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://www1.touki.or.jp/service/" target="_blank" rel="noopener">登記情報提供サービス（画面で登記の中身を見る有料のサービス）</a></li><li><a href="https://laws.e-gov.go.jp/law/327M50010000079" target="_blank" rel="noopener">農地法施行規則（第104条の公表しない項目。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/326M50010000054" target="_blank" rel="noopener">森林法施行規則（第104条の4の公表しない項目。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/342AC0000000081" target="_blank" rel="noopener">住民基本台帳法（第12条の3・第20条。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/322AC0000000165" target="_blank" rel="noopener">郵便法（第4条。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://www.post.japanpost.jp/service/send/domestic/option/tokutei-kiroku/" target="_blank" rel="noopener">特定記録（日本郵便）</a></li><li><a href="https://www.post.japanpost.jp/service/send/domestic/option/kakitome/" target="_blank" rel="noopener">書留（日本郵便。簡易書留の記録）</a></li><li><a href="https://www.post.japanpost.jp/service/send/domestic/mail/letterpack/" target="_blank" rel="noopener">レターパック（日本郵便）</a></li></ul>
+<h4>計画や会社が変わる時・やめる時</h4>
+<ul><li><a href="https://laws.e-gov.go.jp/law/340M50000400054" target="_blank" rel="noopener">電気関係報告規則（第3条の事故の報告、第5条の出力の変更と廃止の報告。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/339AC0000000170" target="_blank" rel="noopener">電気事業法（第48条の工事計画の変更の届。e-Gov法令検索・2026-12-26確認）</a></li><li><a href="https://www.tepco.co.jp/pg/consignment/notification/pdf/takusou_yakkan20260911.pdf" target="_blank" rel="noopener">託送供給等約款（東京電力パワーグリッド・2026年11月1日から。申し込みの中身を変えた時の取り消し）</a></li><li><a href="https://www.kansai-td.co.jp/consignment/disclosure/pdf/20260930_1.pdf" target="_blank" rel="noopener">託送供給等約款改定に伴う主な変更点について（関西電力送配電・2026年10月1日から。4頁の、変更による取り消し）</a></li></ul>
+<h4>火事と事故</h4>
+<ul><li><a href="https://www.fdma.go.jp/publication/ugoki/items/rei_0811_27.pdf" target="_blank" rel="noopener">正しい119番緊急通報要領（消防庁「消防の動き」2026年11月号 27頁。通報で聞かれる事）</a></li><li><a href="https://www.fdma.go.jp/laws/tutatsu/items/3d9170d6f53881e638afae8b22f52dd70746c9fe.pdf" target="_blank" rel="noopener">消防予第332号（消防庁・2023年5月31日。蓄電池のまわりの点検のすき間、20kWhを超える設備の届け出）</a></li><li><a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00002311.html" target="_blank" rel="noopener">東京都の火災予防条例（第57条 蓄電池設備の届。変える時も、工事の7日前まで。2026-12-27確認）</a></li></ul>
+<h4>名前の扱い</h4>
+<ul><li><a href="https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf" target="_blank" rel="noopener">個人情報保護法ガイドライン 通則編（個人情報保護委員会・2026年6月改正。名簿の使い道の書き方）</a></li><li><a href="https://laws.e-gov.go.jp/law/415AC0000000057" target="_blank" rel="noopener">個人情報の保護に関する法律（第18条・第21条・第27条。e-Gov法令検索・2026-12-26確認）</a></li></ul>
+<h4>説明会の手伝い</h4>
+<ul><li><a href="https://laws.e-gov.go.jp/law/425AC0000000065" target="_blank" rel="noopener">障害者差別解消法（第8条。説明会のお知らせの「当日に必要なお手伝い」の欄。e-Gov法令検索・2026-12-26確認）</a></li></ul></div>
+</div></details>
+<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。一般的な見本で、法律の助言ではありません。使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。</p>
+</div>
+<script>
+(function(){
+  var q=function(s){return [].slice.call(document.querySelectorAll(s))}, was=[];
+  addEventListener('beforeprint',function(){ was=q('.article-body details:not([open])'); was.forEach(function(d){d.open=true}) });
+  addEventListener('afterprint',function(){ was.forEach(function(d){d.open=false}); was=[] });
+  function go(){ var x=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1))), d=x&&x.closest('details'); if(d&&!d.open){d.open=true; x.scrollIntoView()} }
+  addEventListener('hashchange',go); go();
+})();
+</script>
+
+<!-- ScienceX Footer — self-contained -->
+<style>
+  .scix-footer * { margin: 0; padding: 0; box-sizing: border-box; }
+  .scix-footer { background-color: #1F2A48; color: rgba(255,255,255, 0.85); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; font-size: 12.5px; line-height: 1.9; padding: 44px 28px 32px; width: 100%; }
+  .scix-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .scix-footer-logo img { height: 48px; width: auto; display: block; opacity: 0.95; }
+  .scix-footer-info { text-align: center; }
+  .scix-footer-copyright { font-size: 11px; letter-spacing: 0.04em; color: rgba(255,255,255, 0.55); margin-top: 20px; }
+  .scix-footer-company { font-size: 12.5px; line-height: 2; color: rgba(255,255,255, 0.8); }
+  .scix-footer-company .company-name { font-weight: 500; font-size: 13.5px; color: rgba(255,255,255, 0.92); margin-bottom: 2px; }
+  .scix-footer-company .representative { margin-top: 4px; color: rgba(255,255,255, 0.6); font-size: 12px; }
+  .scix-footer-company a { color: rgba(255,255,255, 0.8); text-decoration: none; transition: color 0.2s ease; }
+  .scix-footer-company a:hover { color: #C49A3C; }
+  .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
+</style>
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX サイエンスエックス株式会社" loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">サイエンスエックス株式会社</div>
+        〒103-0016 東京都中央区日本橋小網町8-2<br>
+        BIZMARKS日本橋茅場町<br>
+        TEL: <a href="tel:0366913484">03-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
+        <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
+        <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
+        <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
+        <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
+        <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
+        <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
+        <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""コラム（column-*.html）の末尾に「この話題に近い入口」と非公開案件ページ登録のボタンを足す。
+"""コラム（column-*.html）の末尾に「目的から探す」（前は「この話題に近い入口」）と非公開案件ページ登録のボタンを足す。
 
 コラム本文は触らない。フッターの直前に、印のコメントで囲った1区画を入れる。
 もう入っていれば作り直す（何度走らせても同じ）。
@@ -23,8 +23,8 @@ REG = "https://dealroom.scix.co.jp/register"
 MARKET = "https://dealroom.scix.co.jp/"
 # 買う話のコラムの末尾に、蓄電所マーケットの今ある案件（登録なし）を電圧・エリアで絞った入口を1行（2026-11-21 中島「SEO対策…やって公開、実行」）。
 # 行き先は絞り込みの検索（?voltage=・?area=）でなく、マーケットの静的な入口の頁 /catalog/voltage/<…>・/catalog/area/<…>（正規の住所が自分・
-# 件数0の入口は404になるので、projects.json に1件も無い電圧・エリアはマーケットのトップ / へ落とす＝2026-11-22 中島「Seo 対策も徹底してやって」）。
-# 売る話のコラムには出さない（主ボタンは /sell-form＝O16-43）。
+# projects.json に1件も無いエリアは「いま売りに出ている物がありません」のエリアの頁へ、電圧はマーケットのトップ / へ＝2026-11-22 中島「Seo 対策も徹底してやって」）。
+# 売る話のコラムには出さない（主ボタンは /sourcing＝O16-43）。
 FILTERS = [("voltage", "特別高圧", "extra-high-voltage"), ("voltage", "高圧", "high-voltage"),
            ("area", "北海道", "hokkaido"), ("area", "東北", "tohoku"), ("area", "東京", "tokyo"), ("area", "中部", "chubu"),
            ("area", "北陸", "hokuriku"), ("area", "関西", "kansai"), ("area", "中国", "chugoku"), ("area", "四国", "shikoku"),
@@ -37,6 +37,11 @@ AREA_RE = re.compile(r"regional-revenue|area-data")
 # 決算が3月以外の読み手にはマーケットの一覧の「こだわり」の「運転開始の見込み」を案内する。案件の数・税の効果は書かない）。
 TAX_RE = re.compile(r"^(investment-)?tax(-.+)?$")
 COD_PATH = "catalog/cod/by-2028-03"
+# 買う人のコラムには、条件を送って当社に探してもらう頁（/request・scripts/build_request_page.py）への1行（2026-12-26 その頁への入口がトップの1本だけだった）。
+REQ_RE = re.compile(r"^(bess-buyer-questions|buyer-|trading$|project-price(-area|-forms)?$|fit-solar-buyer$|financing|foreign-investor|construction-cost$)")
+REQ = {"ja": ("当社に探してもらう：", "/request", "探している条件を送る", "（合う案件を3件まで選び、メールでお返しします。登録は要りません）"),
+       "en": ("Let us look for you: ", "/en/request", "Send us your criteria", " (we pick up to three matching projects and reply by email; no registration needed)"),
+       "zh": ("由我们为您寻找：", "/zh-request", "发送您想找的条件", "（我们会挑选最多3个符合的项目，用邮件回复；无需注册）")}
 REPORT = ("/research/flash", "蓄電所の市場ノート")   # 2026-11-29 中島「全部速報に変えて」＝入口の案内は速報へ（月号の一覧を名指しする所は /research のまま）
 REPORT_DATA = ("/research/data", "蓄電所の市場データ")
 REPORT_AREAS = [("/research/area/tokyo", "東京エリアの市場データ"), ("/research/area/kyushu", "九州エリアの市場データ")]
@@ -44,18 +49,17 @@ BEGIN = "<!-- scix-entrances:begin -->"
 END = "<!-- scix-entrances:end -->"
 DOORS = {
     "overseas": ("/en", "海外の投資家の方へ", "English page"),
-    "major": ("https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage", "大手事業者・電力・商社の方へ", "特別高圧の案件を見る"),   # 前は /for/major（12/17 からマーケットへ転送）＝転送を挟まず、案件の一覧へ直に
+    "major": ("https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage", "大手事業者・電力・商社の方へ", "特別高圧の案件を見る"),
     "sme": ("https://dealroom.scix.co.jp/catalog/voltage/high-voltage", "事業会社の方へ（高圧1件から）", "高圧の案件を見る"),
     "dealers": ("/partners", "案件・投資家をご紹介いただける方へ", "紹介の窓口"),   # 前は /for/dealers（2026-11-23 /partners#dealers へ寄せて転送）
     # 売る話のコラム（2026-11-15 売り手の目で歩いた点検＝売る話の末尾が買う入口だけで、どれが自分向けか迷う）
-    "sell": ("/sell-form", "無料で売却査定を依頼する", "5行で届きます"),
-    "sourcing": ("/sourcing", "売るまでの流れと、用意するもの", "案件・権利を売る"),
+    "sell": ("/sourcing", "無料で売却査定を依頼する", "原則1営業日以内に返信します"),
     "msell": ("https://dealroom.scix.co.jp/needs", "蓄電所マーケットで自分で売る", "売りたい方へ"),
 }
 # 話題 → 入口3つ（上から順に近い）。どれにも当たらなければ既定。
 RULES = [
     (r"transfer|^pricing$|study-reply|development",
-     ["sell", "sourcing", "msell"]),
+     ["sell", "msell"]),
     (r"foreign|jcstar|eprx|merchant|trading|day-ahead|capacity|balancing|price-cap|regional-revenue|auction|nonfirm|long-term",
      ["overseas", "major", "sme"]),
     (r"financing|buyer|options|investment-tax|tax|cashflow|insurance|om\b|equipment|construction|low-voltage|pricing|project-price|contract|transfer|revenue",
@@ -79,9 +83,12 @@ CANONICAL_PATH = {("area", "hokkaido"): "catalog/pref/hokkaido"}
 
 
 def filter_href(kind, label, slug, ps):
-    """静的な入口の頁。その電圧・エリアの案件が1件も無ければ（入口は404）マーケットのトップへ。"""
+    """静的な入口の頁。案件が1件も無いエリアは、「いま売りに出ている物がありません」と出るエリアの頁へ
+    （前はマーケットのトップへ落としていて、「北海道エリア」を押した人が全国の一覧に着いた）。電圧で0件の時だけトップへ。"""
     n = sum(1 for x in ps if x.get(kind) == label)
-    return MARKET + (CANONICAL_PATH.get((kind, slug), "catalog/%s/%s" % (kind, slug)) if n else "")
+    if n:
+        return MARKET + CANONICAL_PATH.get((kind, slug), "catalog/%s/%s" % (kind, slug))
+    return MARKET + ("catalog/area/" + slug if kind == "area" else "")
 
 
 def data_line(name):
@@ -103,6 +110,15 @@ def cod_line(name):
             '（もう運転している案件も含みます。ほかの月は、一覧の「こだわり」の「運転開始の見込み」で絞れます）</p>\n')
 
 
+def req_line(name, lang):
+    """買う人のコラムの、探している条件を送る頁への1行（無ければ空）。"""
+    if not REQ_RE.search(name):
+        return ""
+    lead, href, label, tail = REQ[lang]
+    return ('  <p style="margin:10px 0 0;font-size:13px;line-height:2.1;color:#555555">' + lead
+            + '<a target="_top" href="' + href + '" data-cta="end" data-cta-target="request" style="color:#1F2A48;font-weight:700">' + label + '</a>' + tail + '</p>\n')
+
+
 def doors_for(name):
     for pat, keys in RULES:
         if re.search(pat, name):
@@ -112,7 +128,7 @@ def doors_for(name):
 
 def block(name, ps):
     seller = doors_for(name)[0] == "sell"
-    btn_href, btn_text, btn_ev = ("/sell-form", "無料で売却査定を依頼する →", "column_end_sell") if seller else (REG, "蓄電所マーケットに無料登録 →", "column_end")
+    btn_href, btn_text, btn_ev = ("/sourcing", "無料で売却査定を依頼する →", "column_end_sell") if seller else (REG, "蓄電所マーケットに無料登録 →", "column_end")
     cards = "".join(
         '<a target="_top" href="%s" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;'
         'text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">%s'
@@ -122,7 +138,7 @@ def block(name, ps):
     return (
         BEGIN + "\n"
         '<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:\'Noto Sans JP\',sans-serif">\n'
-        '  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">この話題に近い入口</h3>\n'
+        '  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">目的から探す</h3>\n'
         '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">' + cards + "</div>\n"
         + ("" if seller else
            '  <p style="margin:14px 0 0;font-size:13px;line-height:2.1;color:#555555">今ある案件を見る（登録なし）：'
@@ -130,6 +146,7 @@ def block(name, ps):
                        % (filter_href(k, v, slug, ps), v + ("" if k == "voltage" else "エリア"))
                        for k, v, slug in FILTERS)
            + "</p>\n")
+        + req_line(name, "ja")
         + cod_line(name)
         + data_line(name)
         + '  <p style="margin:18px 0 0;text-align:center"><a target="_top" href="' + btn_href + '" '
@@ -143,14 +160,14 @@ def block(name, ps):
 INTL = {
     "en": dict(pre="en/column-", font="'Noto Sans JP',sans-serif", h="Where to go next", colon=": ",
                doors={"market": ("https://dealroom.scix.co.jp/en", "Projects for sale on Chikudensho Market", "No registration to browse", "market"),
-                      "sell": ("/en/contact", "Selling a project? Contact us", "We buy it or introduce a buyer", "contact"),
+                      "sell": ("/en/contact?intent=seller", "Selling a project? Contact us", "We buy it or introduce a buyer", "contact"),
                       "know": ("/en/knowledge", "Knowledge — regulation, technology and business", "All columns", "site-en/knowledge"),
                       "data": ("/en/research/data", "Battery Storage Market Data", "JEPX and capacity prices", "site-en/report/data")},
                cod=("Projects that start operation by a fiscal year-end (no registration)", "Start by March 2028", "https://dealroom.scix.co.jp/en/" + "catalog/cod/by-2028-03",
                     " (includes projects already operating; other months can be set with “Expected start of operation” in the list filters)")),
     "zh": dict(pre="zh-column-", font="'Noto Sans SC','Noto Sans JP',sans-serif", h="下一步", colon="：",
                doors={"market": ("https://dealroom.scix.co.jp/en", "蓄电所市场的在售项目（英文页面）", "无需注册即可查看", "market"),
-                      "sell": ("/zh-contact", "想出售项目，请联系我们", "由本公司收购，或为您引荐买家", "contact"),
+                      "sell": ("/zh-contact?intent=seller", "想出售项目，请联系我们", "由本公司收购，或为您引荐买家", "contact"),
                       "know": ("/zh-knowledge", "洞见：日本电网级储能的制度、收益、市场结构", "全部文章", "site-zh-knowledge"),
                       "data": ("/en/research/data", "市场数据（英文页面）", "JEPX 与容量市场价格", "site-en/report/data")},
                cod=("在决算月之前投运的项目（英文页面，无需注册）", "2028年3月前投运或预计投运", "https://dealroom.scix.co.jp/en/" + "catalog/cod/by-2028-03",
@@ -200,6 +217,7 @@ def block_intl(lang, name, end_cta):
         '<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:%s">\n' % L["font"]
         + '  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">%s</h3>\n' % L["h"]
         + '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">' + cards + "</div>\n"
+        + req_line(name, lang)
         + cod_line_intl(L, name)
         + "</div>\n" + END + "\n"
     )
@@ -224,6 +242,8 @@ def main():
             n = p[len(L["pre"]):-len(".html")]
             jobs.append((p, lambda s2, n=n, lang=lang: block_intl(lang, n, has_end_cta(s2))))
     for p, blk in jobs:
+        if "column-bess-earnings" in p:      # 売上ラボの8頁: 案件への案内は1つだけ（2026-12-27 中島「もっとシンプルにして」）
+            continue
         s = open(p, encoding="utf-8").read()
         out = insert(p, s, blk)
         if out is None:

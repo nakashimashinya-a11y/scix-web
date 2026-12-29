@@ -4,6 +4,7 @@
 #   「これは毎日SEOや最適化するように自動化して」）。MODE を渡さなければ曜日で決める（SCIX_WEB_DOW は試験用）。手で MODE=weekly／daily を渡せばその回。
 #   毎日の回は週次と同じ手順で、違うのは: 検査の量（guard_diff.py --profile daily）・頼み文の先頭の 1 行・タグ auto/daily-<日付>・
 #   Telegram に何も出さない（公開しても行動ログの applog に 1 行だけ）・同じ日に 2 回目は走らない（origin に今日のタグがあれば何もしない＝1 日の上限を守る）。
+#   直せる頁（検査が通す形で 14 日の凍結中でない頁）が 0 の日は Claude を起こさずに終える（fixable_pages.py・下の 2b）。
 #   置き場（weekly/<日付>）・鍵（LOCK）は週次と共用（日曜と平日で日付が重ならない。手で同じ日に両方を回すと置き場は後の回が上書きする）。
 #
 # 2026-09-19 新設（検査を通れば承認なしで自動公開する）。
@@ -222,13 +223,25 @@ PY
   log "Claude 終了: $(tail -1 "$RUN_DIR/claude_result.md")"
 }
 
+# origin を取る。github.com につながらない時は、1分・2分・4分と空けて4回まで試す（呼ぶ側が || fail を付ける）。
+# きっかけ: 2026-12-28 朝、06:06〜06:11 だけ GitHub につながらず、1回の失敗でその日の回が止まった（直せる頁は 0 だったので実害は無い）。
+fetch_origin() {
+  local n
+  for n in 1 2 3 4; do
+    git fetch -q origin && return 0
+    [ "$n" -lt 4 ] || return 1
+    log "git fetch に失敗（${n}回目）。$((60 * (1 << (n - 1))))秒あけて試し直す"
+    sleep $((60 * (1 << (n - 1))))
+  done
+}
+
 # 公開（週次と、構成レビューの自動公開の経路で共用）。呼ぶ前に: 作業ツリー（cwd）で commit 済み・BASE_SHA＝作業ツリーを切った時点の origin/main。
 # Claude が作業している間（最長90分）に main が進んでいることがある（毎朝06:50 の案件一覧の同期など）。
 # そのまま push すると non-fast-forward で弾かれるので、先に最新の origin/main へ載せ直す。載せ直しで衝突したら公開しない（安全側）。
 # 終わると SHA に **中身のコミット**（auto(seo): ／ auto(structure):）が入っている＝差し戻しで revert する対象。
 # その上に記帳用のコミット（commit_log）が載っていても、タグ・通知・変更台帳の commit は中身のコミットを指す。
 publish_main() {  # $1=タグ名
-  git fetch -q origin || fail "push 前の git fetch"
+  fetch_origin || fail "push 前の git fetch"
   if [ "$(git rev-parse origin/main)" != "$BASE_SHA" ]; then
     log "作業中に main が進んだ（$BASE_SHA → $(git rev-parse --short origin/main)）。載せ直す。"
     git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" rebase -q origin/main \
@@ -303,7 +316,7 @@ run_structure() {
   [ -s "$RUN_DIR/brief.md" ] || fail "ブリーフが空"
 
   # 2. 今月ぶんがもう出ているなら走らせない（1か月に1回だけ。公開済み＝タグ／PR で提案中＝枝）→ 作業ツリー
-  git fetch -q origin || fail "git fetch"
+  fetch_origin || fail "git fetch"
   if [ "$DRY_RUN" != "1" ]; then
     if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
       log "今月の構成レビューは公開済み（タグ ${TAG}）。1か月に1回だけ＝何もしない。"
@@ -332,9 +345,9 @@ run_structure() {
   git reset -q 2>/dev/null
   N_CHANGES="$(mj 'c=j.get("changes"); print(len(c) if isinstance(c, list) else 0)' 2>/dev/null)"
   case "$N_CHANGES" in ''|*[!0-9]*) fail "マニフェスト changes.json を読めない（JSON が壊れている）" ;; esac
-  if [ "$N_CHANGES" = "0" ] || ! git status --porcelain --untracked-files=all | grep -q . ; then
+  if [ "$N_CHANGES" = "0" ] || [ -z "$(git status --porcelain --untracked-files=all)" ]; then
     REASON="$(mj 'print(j.get("no_change_reason") or "理由の記載なし")' 2>/dev/null)"
-    if [ "$N_CHANGES" = "0" ] && git status --porcelain --untracked-files=all | grep -q . ; then
+    if [ "$N_CHANGES" = "0" ] && [ -n "$(git status --porcelain --untracked-files=all)" ]; then
       log "マニフェストは 0 件。作業ツリーに残っている差分は焼き直しだけ＝公開も PR もしない: $(git status --porcelain --untracked-files=all | head -5 | tr '\n' ' ')"
     fi
     log "今月は構成の変更なし: $REASON"
@@ -349,7 +362,7 @@ run_structure() {
     || fail "検査で止めた: $(grep -- '^ -' "$RUN_DIR/guard.log" | head -5 | tr '\n' ' ')"
   ROUTE="publish"
   grep -q '^経路: 自動公開' "$RUN_DIR/guard.log" || ROUTE="pr"
-  git status --porcelain --untracked-files=all -- header.js | grep -q . && ROUTE="pr"
+  [ -z "$(git status --porcelain --untracked-files=all -- header.js)" ] || ROUTE="pr"
   [ "$(mj 'print(int(any(c.get("class") == "nav" or "header.js" in (c.get("files") or []) for c in j.get("changes") or [])))' 2>/dev/null)" = "0" ] || ROUTE="pr"
   log "検査 OK。経路: ${ROUTE}（$(grep '^経路:' "$RUN_DIR/guard.log" | tail -1)）"
   TITLE="$(mj 'print(str(j.get("proposal_title") or (j.get("summary_lines") or ["構成の見直し"])[0])[:64])')"
@@ -496,11 +509,30 @@ python3 scripts/seo/build_brief.py >>"$RUN_DIR/collect.log" 2>&1 || fail "ブリ
 [ -s "$RUN_DIR/brief.md" ] || fail "ブリーフが空"
 
 # 2. 作業ツリー（origin/main の最新。人の未コミット作業と混ぜない）
-git fetch -q origin || fail "git fetch"
+fetch_origin || fail "git fetch"
 git worktree remove --force "$WT" >/dev/null 2>&1; rm -rf "$WT"; git worktree prune >/dev/null 2>&1
 git worktree add -q --detach "$WT" "$BASE_REF" || fail "worktree を作れない（${BASE_REF}）"
 BASE_SHA="$(git -C "$WT" rev-parse HEAD)"
 [ -f "$WT/scripts/seo/guard_diff.py" ] || fail "$BASE_REF に scripts/seo が無い"
+
+# 2b. 毎日の回だけ: 直せる頁（検査が通す形で、14 日の凍結中でない頁）が 0 なら Claude を起こさずに終える（2026-12-26〜。
+#    12/21〜12/26 は 6 日つづけて 0 頁なのに毎朝起こしていた）。数えられなかった時は今までどおり起こす（黙って飛ばさない）。
+#    日曜の週次と構成レビューは今のまま（主題の提案・ハブの登録漏れ・差し戻しがある）
+if [ "$MODE" = "daily" ]; then
+  FIXABLE="$(cd "$WT" && SCIX_WEB_REPO="$WT" python3 scripts/seo/fixable_pages.py 2>>"$RUN_DIR/collect.log")" || FIXABLE=""
+  case "$FIXABLE" in
+    "fixable=0 "*)
+      REASON="直せる頁が0＝Claude を起こさず終わり・いちばん早く明けるのは ${FIXABLE##*next=}"
+      # 朝の点検はマニフェストの有無で「回が最後まで行ったか」を見る＝0 件のマニフェストを残す
+      python3 -c 'import json,sys; json.dump({"week": sys.argv[2], "summary_lines": [], "no_change_reason": sys.argv[3], "column_ideas": [], "changes": []}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False)' \
+        "$RUN_DIR/changes.json" "$TODAY" "$REASON" || log "0 件のマニフェストを書けない（続行）"
+      log "今回（${LABEL}）は変更なし: ${REASON}（${FIXABLE}）"
+      applog "scix.co.jp ${LABEL} ${TODAY}: 変更なし（${REASON}）"
+      cleanup; exit 0 ;;
+    "fixable="*) log "直せる頁を数えた: $FIXABLE" ;;
+    *) log "直せる頁を数えられなかった（collect.log）。今までどおり Claude を起こす" ;;
+  esac
+fi
 
 # 3. Claude が判断して編集する（起動の条件は上の run_claude）
 PROMPT="今週（${TODAY}）の自動更新を実行してください。ブリーフ: $RUN_DIR/brief.md 。マニフェストの出力先: $RUN_DIR/changes.json 。作業ディレクトリ（リポジトリ）: $WT 。"
@@ -513,7 +545,8 @@ run_claude "$PROMPT" "$WT/scripts/seo/weekly_prompt.md"
 [ -s "$RUN_DIR/changes.json" ] || fail "マニフェスト changes.json が無い"
 cd "$WT" || fail "作業ツリーへ移動できない"
 git reset -q 2>/dev/null   # Claude が git add していても、こちらで add し直す
-if ! git status --porcelain --untracked-files=all | grep -q . ; then
+# 差分の有無は変数に受けて見る（`| grep -q .` は、変わったファイルが多いと pipefail の下で「差分なし」と読む）
+if [ -z "$(git status --porcelain --untracked-files=all)" ]; then
   REASON="$(mj 'print(j.get("no_change_reason") or "理由の記載なし")' 2>/dev/null)"
   log "今回（${LABEL}）は変更なし: $REASON / $(idea_line)"
   applog "scix.co.jp ${LABEL} ${TODAY}: 変更なし（${REASON}）"

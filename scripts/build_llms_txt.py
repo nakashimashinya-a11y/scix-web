@@ -35,7 +35,7 @@ MARKET = {
     "ja": ("https://dealroom.scix.co.jp/",
            "系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所マーケット",
            "いま売りに出ている系統用蓄電池（蓄電所）の売り案件を、写真つきの一覧で。高圧・特別高圧、完成渡し・権利渡し、エリア・電圧・電力の手続きの段から探せます。"
-           "蓄電所マーケットは、買いたい会社と売りたい会社をつなぐ売買の場です。登録は無料、社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。"),
+           "蓄電所マーケットは、買いたい会社と売りたい会社をつなぐ売買の場です。登録は無料、買いたい方の社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。"),
     "en": ("https://dealroom.scix.co.jp/en",
            "BESS projects for sale in Japan | Chikudensho Market",
            "Grid-scale battery storage (BESS) projects for sale in Japan: completed plants and land-and-grid-rights deals. "
@@ -45,9 +45,10 @@ MARKET = {
 # 区画: (鍵, 見出し)。頁の振り分けは section_of()。
 SECTIONS = [
     ("data", "売り案件の市場データ（Market data: BESS projects for sale in Japan）"),
-    ("notes", "市場リサーチ: 市場ノートと市場データ・2MW の蓄電所の売上（Market research: market notes, market data and 2MW plant revenue）"),
+    ("notes", "市場リサーチと売上ラボ: 市場ノート・市場データ・2MW の蓄電所の売上（Market research and the 2MW Revenue Lab）"),
     ("market", "蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）"),
     ("pillar", "柱の頁（Guides and main pages）"),
+    ("form", "書式・手引き: 蓄電所の売買と開発で使う書式（Templates for BESS projects in Japan, Japanese only, free download）"),
     ("press", "プレスリリース（Press releases）"),
     ("column", "コラム（Columns）"),
     ("other", "その他（Optional）"),
@@ -105,11 +106,13 @@ def section_of(url):
         return "notes"
     if bare == "/projects" or bare.startswith("/projects-"):
         return "market"
+    if re.match(r"^/templates?(-|$)", bare):           # 書式・手引き（scripts/build_templates.py・2026-12-25）
+        return "form"
     if bare.startswith("/newsroom/"):                 # プレスリリース1本ごとの頁（scripts/build_newsroom.py。一覧の頁 /newsroom は柱の頁のまま）
         return "press"
     if bare.startswith("/column-"):
         return "column"
-    if bare in ("/contact", "/privacy", "/thanks"):
+    if bare in ("/contact", "/request", "/privacy", "/thanks"):
         return "other"
     return "pillar"
 
@@ -124,8 +127,6 @@ def issue_key(url):
         return (0, 1)
     if p == "/column-bess-earnings":                 # 2MW の蓄電所の柱（2026-12-20）: 入口 → 選んで比べる → 7つの頁（上の帯の3つ目）
         return (0, 2)
-    if p == "/research/earnings":
-        return (0, 3)
     if p.startswith("/column-bess-earnings-"):
         return (0, 4)
     m = re.search(r"^/research/(\d{4})-(\d{2})$", p)

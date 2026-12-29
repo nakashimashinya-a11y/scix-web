@@ -54,7 +54,7 @@ UA = "scix-web-metrics/1.0 (+https://www.scix.co.jp/company)"
 
 # 収益ページ（問い合わせに直結する着地・遷移先）。優先は 案件の買い手・売り手 ＞ 投資家。
 # 土地だけの買取・賃借はしない（2026-10-18）ので /land は無い（/sourcing へ 301）。
-COMMERCIAL = ["/projects", "/transfer", "/sourcing", "/sell-form", "/investors", "/fund",
+COMMERCIAL = ["/projects", "/transfer", "/sourcing", "/investors", "/fund",
               "/contact", "/en/contact", "/zh-contact"]
 
 # GA4 の機械らしい群（2026-11-22・指示4／指示5）。本体の数から引かず、別枠に数える（collect_daily.py の mix・build_brief.py の 13 節）。
@@ -328,7 +328,8 @@ def path_of(url: str) -> str:
 # あわせて読む scix-related-block・連載の札 scix-series-foot など）は、生成器が書いても読み手が読むその頁の文なので数える。
 # 迷う区画は足さない（凍結する側に倒す）。
 SHARED_REGIONS = ("scix-ft-dest", "scix-entrances", "scix-cluster", "scix-mid-cta", "scix-g:cta-mid", "scix-g:cta-end",
-                  "scix-g:crumb", "scix-entry-top", "scix-entry-end")
+                  "scix-g:crumb", "scix-entry-top", "scix-entry-end",
+                  "scix-eprx-terms")   # scix-eprx-terms＝取引所の免責事項の全文（scripts/eprx_credit.py・出典の字がある頁の全部に同じ字）
 # 2026-12-17 に読み物の全部（日英中）から一度に外した宣伝の箱（中島「ナレッジの価値をなくしてまで広告しない」）。外した回を「頁を変えた」と数えない:
 # 題のすぐ下の1行（scix-entry-top）と終わりの1行（scix-entry-end・よくある質問の後ろへ移した。どちらも上の SHARED_REGIONS）・1つ目の節の後の立場別の箱（用語集への行だけ残した）・柱の頁の冒頭の箱・英語のコラムの途中のマーケットへの行
 _AD_BOX_RE = re.compile(r"<aside\b[^>]*\b(?:data-scix-guide|data-scix-guide-cta=\"top\")(?=[\s>])[^>]*>.*?</aside\s*>"
@@ -336,6 +337,8 @@ _AD_BOX_RE = re.compile(r"<aside\b[^>]*\b(?:data-scix-guide|data-scix-guide-cta=
 _SHARED_REGION_RE = re.compile(r"<!--\s*(%s):begin\s*-->.*?<!--\s*\1:end\s*-->" % "|".join(re.escape(x) for x in SHARED_REGIONS), re.S)
 # 同期・焼き直しが書く区画: <!--S:…-->（scripts/inject_stats.py・ナレッジの件数と新着）と <!--R:…-->（scripts/build_reports.py の最新号）
 _GENERATED_RE = re.compile(r"<!--([A-Z]):([a-z]+)-->.*?<!--/\1:\2-->", re.S)
+# 番号のリンクに機械が付けた、行き先の頁の題（scripts/add_link_names.py・2026-12-27）。行き先の題が変わると全部の頁で一度に変わる＝その頁の中身の変更に数えない
+_LINK_NAME_RE = re.compile(r"<span class=\"c57t\">[^<]*</span>")
 _SITE_FOOTER_RE = re.compile(r"<footer\b[^>]*\bclass=\"scix-footer\"[^>]*>.*?</footer\s*>", re.S | re.I)   # 下の帯（全頁共通）
 _CRUMB_RE = re.compile(r"<nav\b[^>]*\bdata-scix-breadcrumb\b[^>]*>.*?</nav\s*>", re.S | re.I)          # パンくず（題とまとまりから作る）
 _UNSEEN_RE = re.compile(r"<(script|style|noscript|template)\b.*?</\1\s*>", re.S | re.I)
@@ -356,6 +359,19 @@ def _attrs(s: str) -> dict:
 
 def _squash(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
+
+
+def head_texts(text: str) -> tuple:
+    """(題, 説明, robots)。<head> だけを見る（本文の SVG にも <title> がある）。空白をそろえ、実体参照は戻す。無ければ空。"""
+    b = text.find("<body")
+    head = text[:b] if b >= 0 else text
+    m = _TITLE_RE.search(head)
+    metas = {}
+    for tag, rest in _HEAD_TAG_RE.findall(head):
+        if tag.lower() == "meta":
+            a = _attrs(rest)
+            metas.setdefault((a.get("name") or "").lower(), _squash(a.get("content", "")))
+    return (_squash(html.unescape(m.group(1))) if m else "", metas.get("description", ""), metas.get("robots", "").lower())
 
 
 def page_own_content(text: str) -> str:
@@ -383,6 +399,7 @@ def page_own_content(text: str) -> str:
     body = _UNSEEN_RE.sub(" ", body)
     body = _GENERATED_RE.sub(" ", body)
     body = _SHARED_REGION_RE.sub(" ", body)
+    body = _LINK_NAME_RE.sub("", body)
     body = _AD_BOX_RE.sub(" ", body)
     body = _SITE_FOOTER_RE.sub(" ", body)
     body = _CRUMB_RE.sub(" ", body)

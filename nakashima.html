@@ -87,8 +87,8 @@
 <meta name="twitter:image" content="https://www.scix.co.jp/img/nakashima.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--gold:#C49A3C;--green:#1A7A4C;--white:#fff;--off-white:#F5F5F3;--text:#1F2A48;--text-2:#555555;--text-3:#8C8C8C;--border:#E6E6E6;--sans:'Noto Sans JP',sans-serif;--serif:'Noto Sans JP',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}
@@ -132,7 +132,7 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
 @media(max-width:640px){.hero{padding:48px 0 32px}.nr-t th{width:auto;white-space:normal}.nr-t th,.nr-t td{display:block;border-bottom:0;padding:6px 10px}.nr-t tr{display:block;border-bottom:1px solid var(--border)}.rs-mk{padding:18px}.rs-mk a.rs-btn{width:100%;white-space:normal;text-align:center;line-height:1.5;padding:13px 16px}}
 
 .np-hero .np-top{display:flex;gap:20px;align-items:center;margin-bottom:10px}
-.np-hero .np-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.16);border:3px solid #fff}
+.np-hero .np-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.16);border:3px solid #fff}
 .np-hero h1{margin:4px 0 2px!important;font-size:clamp(1.7rem,3.6vw,2.5rem)!important}
 .np-hero .np-yomi{font-size:.9rem;margin:0}
 .np-hero .np-lead{font-size:1rem;line-height:1.8;max-width:880px;margin:0}
@@ -159,8 +159,8 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
  "name": "中島 晋也（工学博士）｜需給調整市場と蓄電所の売買｜サイエンスエックス",
  "description": "サイエンスエックス株式会社 代表取締役・工学博士、中島 晋也のページ。需給調整市場の値段と蓄電所の売り買いを、公開されている数字で読み解いています。話せること、作っている数字、媒体の記事、経歴、取材・講演の頼み方。",
  "inLanguage": "ja",
- "datePublished": "2026-12-19",
- "dateModified": "2026-12-19",
+ "datePublished": "2026-12-19T00:00:00+09:00",
+ "dateModified": "2026-12-27T00:00:00+09:00",
  "isPartOf": {
   "@type": "WebSite",
   "@id": "https://www.scix.co.jp/#website",
@@ -276,7 +276,7 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
 <ul class="np-cards np-num">
 <li><h3>市場ノート 見通し（毎日更新）</h3><p>需給調整市場と卸電力市場（電気そのものを売り買いする市場）の公表データから、あすと1週間の見通しを毎日出しています。</p><a href="/research/flash">開く →</a></li>
 <li><h3>市場ノート 月号（毎月1日）</h3><p>前の月の公表データを取り直して、毎月1日に1冊にまとめています。</p><a href="/research">開く →</a></li>
-<li><h3>管区ごとの売上の地図</h3><p>2MW の蓄電所1基の売上を、公表データから当社が計算し、地域ごとに1日・1か月の額を地図で見られます。</p><a href="/research/flash#c56map">開く →</a></li>
+<li><h3>管区ごとの売上の地図</h3><p>2MW の蓄電所1基の売上を、公表データから当社が計算し、地域ごとの1日の額を地図で見られます。</p><a href="/column-bess-earnings-day">開く →</a></li>
 </ul>
 </div></section>
 <section class="md" id="media"><div class="container md-body">
@@ -284,7 +284,7 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
 <p class="md-lead">当社が公開した数字をもとに、媒体が書いた記事です。題を押すと、媒体のページが開きます。</p>
 <ul class="nr-list">
   <li><div class="nr-meta"><time datetime="2026-12-11">2026年12月11日</time><span class="nr-kind">環境ビジネスオンライン</span></div>
-    <a class="nr-t" href="https://www.kankyo-business.jp/news/3186ac11-7fd6-48c9-860b-b77d9aef5941" rel="noopener" lang="ja">系統用蓄電所の連系待ち時間、地域間で格差最大5倍　東北は平均42カ月</a>
+    <a class="nr-t" href="https://www.kankyo-business.jp/news/3186ac11-7fd6-48c9-860b-b77d9aef5941" rel="noopener" lang="ja">系統用蓄電所の連系待ち時間、地域間で格差最大5倍　東北は中央値42カ月</a>
     <p class="nr-links"><a href="https://www.kankyo-business.jp/news/3186ac11-7fd6-48c9-860b-b77d9aef5941" rel="noopener">記事を読む ↗</a></p></li>
   <li><div class="nr-meta"><time datetime="2026-12-10">2026年12月10日</time><span class="nr-kind">環境ビジネスオンライン</span></div>
     <a class="nr-t" href="https://www.kankyo-business.jp/news/84ba6f3f-fbc4-4e92-8978-34145913ca51" rel="noopener" lang="ja">蓄電所向け調整力枠、充足率0～96%　中部と関西など地域で大きな偏り</a>
@@ -329,7 +329,7 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
 <p class="md-more"><a href="/newsroom#contact">報道資料室の窓口を見る →</a></p>
 <p class="md-more"><a href="/img/nakashima.png" download>写真（PNG）は、このページの写真をお使いいただけます。</a></p>
 </div>
-<p class="nr-upd">最終更新: <time datetime="2026-12-19">2026年12月19日</time></p>
+<p class="nr-upd">最終更新: <time datetime="2026-12-27">2026年12月27日</time></p>
 </div></section>
 <!-- ScienceX Footer — self-contained -->
 <style>
@@ -359,14 +359,12 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
@@ -376,7 +374,7 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>

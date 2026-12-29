@@ -47,6 +47,8 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  頭・下の帯・引用の箱・CSV の型は市場データの頁と同じ物を使う
+import eprx_credit  # noqa: E402  取引所（EPRX）の出典の字と免責事項
+import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 from inject_stats import _esc  # noqa: E402
 
 BASE = bmd.BASE
@@ -506,7 +508,7 @@ def page_head(lang, title, desc, path, alt_path, jsonld):
     if lang == "en":
         h = (h.replace('<html lang="ja">', '<html lang="en">', 1).replace('content="ja_JP"', 'content="en_US"', 1)
              .replace(f"{BASE}/img/ogp-m.png", f"{BASE}/img/ogp-m-en.png"))
-    return h.replace("</style>", SV_CSS + "</style>", 1)
+    return xdefault.head(h).replace("</style>", SV_CSS + "</style>", 1)
 
 
 def src_mark(issue, lang):
@@ -541,7 +543,7 @@ def texts(d, lang):
         ]
     else:
         ym = en_ym(d["issue"])
-        title = f"Chikudensho Market Survey, {MON[int(d['issue'][5:7]) - 1]} {d['issue'][:4]}: Japan BESS Listings | ScienceX"   # 題70字・説明155字の内
+        title = f"Japan BESS Listings, {MON[int(d['issue'][5:7]) - 1]} {d['issue'][:4]} | Chikudensho Market Survey"   # 題65字・説明155字の内
         sub = f"{nl} battery storage projects are for sale. Apply all of one buyer's conditions and a median of {all_med} remain."
         desc = (f"As of {en_day(d['asOf'])}: of {nl} battery storage projects for sale in Japan, a median of {all_med} meet "
                 f"all conditions of one buyer request. Charts and CSV.")
@@ -866,7 +868,7 @@ def sync_sitemap(text, issues, annuals=()):
             text = pat.sub(lambda _m, ln=ln: ln, text, count=1)
         else:
             text = text.replace("</urlset>", ln + "</urlset>", 1)
-    return text
+    return xdefault.sitemap(text)
 
 
 # ---------------------------------------------------------------- 焼く
@@ -892,7 +894,7 @@ def outputs(issues, annuals=None):
         pages["en/research/survey/index.html"] = render_index(issues, "en", annuals)
         with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as fh:
             pages["sitemap.xml"] = sync_sitemap(fh.read(), issues, annuals)
-    return pages
+    return {n: eprx_credit.with_terms_file(n, t) for n, t in pages.items()}   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
 
 
 def _arg(name):

@@ -71,6 +71,7 @@
 <link rel="canonical" href="https://www.scix.co.jp/research/2026-07">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/research/2026-07">
 <link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/research/2026-07">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/research/2026-07">
 <meta property="og:type" content="website">
 <meta property="og:title" content="蓄電所の市場ノート 2026年7月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス">
 <meta property="og:description" content="蓄電所の市場ノート 2026年7月号。需給調整市場（EPRX）では、一次調整力（オンライン）の応札倍率が2026年6月の106.8%で100%を超え、今月は119.7%、平均落札価格は4.35円/kW・30分でした。">
@@ -86,8 +87,8 @@
 <meta name="twitter:image" content="https://www.scix.co.jp/research/2026-07/f4.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--gold:#C49A3C;--green:#1A7A4C;--white:#fff;--off-white:#F5F5F3;--text:#1F2A48;--text-2:#555555;--text-3:#8C8C8C;--border:#E6E6E6;--sans:'Noto Sans JP',sans-serif;--serif:'Noto Sans JP',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}
@@ -105,8 +106,8 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);line-heig
 section.md{padding:40px 0;border-top:1px solid var(--border)}
 h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:10px}
 .md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
-.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:9.5em 1fr 8.5em;align-items:center;gap:10px;font-size:.88rem;padding:4px 0}
-.md-bar-l{color:var(--text)}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
+.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:1fr 8.5em;align-items:center;gap:2px 10px;font-size:.88rem;padding:4px 0}
+.md-bar-l{color:var(--text);grid-column:1/-1}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
 .md-bar-v{color:var(--text-2);text-align:right}.md-bar-v small{color:var(--text-3);font-size:.8em;margin-left:2px}
 .md-note{font-size:.84rem;color:var(--text-3);margin-top:8px}
 .md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
@@ -133,7 +134,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .md-t tbody th{background:none;color:var(--text);font-weight:500}.md-t caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--text-3);padding:0 0 6px}
 .cite p{margin:4px 0}.cite .cite-line{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.cite .cite-meta{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere}
 .md-dl{list-style:none;padding:0;margin:0 0 6px;max-width:760px}.md-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.md-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}.md-dl small{display:block;color:var(--text-3);font-size:.8rem}
-@media(max-width:640px){.md-bar{grid-template-columns:7em 1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
+@media(max-width:640px){.md-bar{grid-template-columns:1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
 
 .rp-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--border);max-width:900px}
 .rp-list li{padding:18px 0;border-bottom:1px solid var(--border)}
@@ -154,7 +155,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .rp-table td{border-bottom:1px solid var(--border);padding:6px 9px;color:var(--text-2);white-space:nowrap}
 .rp-table td.rp-n{text-align:right;font-variant-numeric:tabular-nums}
 .rp-table tbody tr:nth-child(even){background:var(--off-white)}
-.rp-nav{margin-top:14px;font-size:.86rem}.rp-nav a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}.rp-nav-sep{margin:0 10px;color:var(--text-3)}
+.rp-msw{padding-top:14px}
 
 .rp-body p,.rp-body li,.rp-body .md-note{overflow-wrap:anywhere}
 .rp-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
@@ -173,7 +174,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
  "description": "蓄電所の市場ノート 2026年7月号。需給調整市場（EPRX）では、一次調整力（オンライン）の応札倍率が2026年6月の106.8%で100%を超え、今月は119.7%、平均落札価格は4.35円/kW・30分でした。",
  "inLanguage": "ja",
  "datePublished": "2026-11-05",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-26",
  "author": {
   "@type": "Organization",
   "@id": "https://www.scix.co.jp/#organization",
@@ -228,7 +229,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
  },
  "isAccessibleForFree": true,
  "datePublished": "2026-11-05",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-26",
  "spatialCoverage": {
   "@type": "Place",
   "name": "日本"
@@ -260,7 +261,8 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
    "name": "長期脱炭素電源オークションの約定容量（CSV）"
   }
  ],
- "mainEntityOfPage": "https://www.scix.co.jp/research/2026-07"
+ "mainEntityOfPage": "https://www.scix.co.jp/research/2026-07",
+ "license": "https://www.scix.co.jp/press#scope"
 }
 </script>
 <script type="application/ld+json">
@@ -301,8 +303,8 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   <p class="md-note">サイエンスエックス株式会社　発行 2026年11月5日　A4・全17ページ</p>
   <div class="rp-btns"><a class="btn-primary" href="/research/2026-07/scix-bess-monthly-2026-07.pdf" download="蓄電所の市場ノート_2026-07.pdf">PDF をダウンロード</a>
   <a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/research">これまでの号</a></div>
-  <p class="rp-nav"><a href="/research/2026-06" rel="prev">← 前の号: 2026年6月号</a><span class="rp-nav-sep">｜</span><a href="/research/2026-08" rel="next">次の号: 2026年8月号 →</a></p>
 </div></section>
+<div class="container rp-msw"><nav class="rp-ms" aria-label="月号を選ぶ"><div class="rp-ms-in"><p class="rp-ms-h">月号を選ぶ</p><ul><li><a href="/research/2026-04" aria-label="2026年4月号"><b>4月号</b><small>2026年</small></a></li><li><a href="/research/2026-05" aria-label="2026年5月号"><b>5月号</b><small>2026年</small></a></li><li><a href="/research/2026-06" rel="prev" aria-label="2026年6月号"><b>6月号</b><small>2026年</small></a></li><li><a href="/research/2026-07" aria-current="page" aria-label="2026年7月号"><b>7月号</b><small>2026年</small></a></li><li><a href="/research/2026-08" rel="next" aria-label="2026年8月号"><b>8月号</b><small>2026年</small></a></li><li><a href="/research/2026-09" aria-label="2026年9月号"><b>9月号</b><small>2026年</small></a></li><li><a href="/research/2026-10" aria-label="2026年10月号"><b>10月号</b><small>2026年</small></a></li><li><a href="/research/2026-11" aria-label="2026年11月号"><b>11月号</b><small>2026年</small></a></li><li><a href="/research/2026-12" aria-label="2026年12月号"><b>12月号</b><small>2026年</small></a></li></ul></div></nav><script>(function(){var u=document.querySelector(".rp-ms ul"),c=u&&(u.querySelector("[aria-current]")||u.lastElementChild);if(c)u.scrollLeft=c.offsetLeft-(u.clientWidth-c.offsetWidth)/2;})();</script></div>
 <section class="md" id="s1"><div class="container rp-body">
 <div class="section-label">01</div>
 <h2 class="md-h">蓄電所の3つの稼ぎ口（このノートの読み方）</h2>
@@ -337,7 +339,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 <h2 class="md-h">①需給調整市場（EPRX）｜一次調整力（オンライン）は、席の取り合いになった</h2>
 <p>一次調整力は、周波数の変化を受けて、オンラインは10秒以内、オフラインは30秒以内に出力を変える、いちばん速い商品で、蓄電池がよく使われます。左がオンライン、右がオフラインの枠です。棒は応札倍率（応札した量÷送配電会社が募集した量）で、100%を超えると、募集より多くの札が集まったことを表します。100%未満でも、落札されない札はあります（約定率は「市場の数字」の表）。棒は、応札が増えても、募集が減っても高くなります。線は平均落札価格です。手元にある2025年4月からの月ごとの数字です。</p>
 <p>需給調整市場の一次調整力（オンライン）は応札倍率が2026年6月106.8%、今月119.7%と100%を超え、平均落札価格は2025年4月2.89円/kW・30分、今月4.35円/kW・30分です。一次調整力（オフライン）は今月の応札倍率65.1%・平均落札価格10.25円/kW・30分で、募集量は2025年4月から今月にオンラインが3,066.1MWから1,408.5MW、オフラインが1,122.5MWから495.7MWです。</p>
-<figure class="rp-fig"><img src="/research/2026-07/f4.png" width="1504" height="801" alt="図4　一次調整力の応札倍率（棒）と平均落札価格（線）（月ごと。左がオンライン、右がオフライン。金の棒は応札が募集を上回った月）" loading="lazy"><figcaption>図4　一次調整力の応札倍率（棒）と平均落札価格（線）（月ごと。左がオンライン、右がオフライン。金の棒は応札が募集を上回った月）</figcaption></figure>
+<figure class="rp-fig"><img src="/research/2026-07/f4.png" width="1504" height="801" alt="図4　一次調整力の応札倍率（棒）と平均落札価格（線）（月ごと。左がオンライン、右がオフライン。濃い青の棒は応札が募集を上回った月）" loading="lazy"><figcaption>図4　一次調整力の応札倍率（棒）と平均落札価格（線）（月ごと。左がオンライン、右がオフライン。濃い青の棒は応札が募集を上回った月）</figcaption></figure>
 <p class="md-note">出典: 一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工。使った数: 取引結果（速報値）。</p>
 </div></section>
 <section class="md" id="s6"><div class="container rp-body">
@@ -383,7 +385,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 <h2 class="md-h">②卸電気（JEPX）｜平均の値段</h2>
 <p>卸電気とは、電力会社や小売会社が売り買いする電気のことです。その値段は、日本卸電力取引所（JEPX）の「スポット市場」（前日に翌日の電気を売り買いする市場）で決まります。「システム（全国）」は、日本全体を1つの市場とみなしたときの値段（システムプライス）です。地域の間の送電線が混み合うと、北海道から九州までのエリアごとの値段（エリアプライス）が分かれます。</p>
 <p>卸電気（JEPX）のシステム（全国）の2026年7月の月間の平均は17.91円/kWhで、前年同月は12.75円/kWhでした。</p>
-<figure class="rp-fig"><img src="/research/2026-07/f9.png" width="1387" height="649" alt="図9　卸電気の平均価格（円/kWh）。紺が 2026年7月、灰が前年同月" loading="lazy"><figcaption>図9　卸電気の平均価格（円/kWh）。紺が 2026年7月、灰が前年同月</figcaption></figure>
+<figure class="rp-fig"><img src="/research/2026-07/f9.png" width="1387" height="744" alt="図9　卸電気の平均価格（円/kWh）。濃い灰が 2026年7月、薄い灰が前年同月" loading="lazy"><figcaption>図9　卸電気の平均価格（円/kWh）。濃い灰が 2026年7月、薄い灰が前年同月</figcaption></figure>
 <p class="md-note">出典: 日本卸電力取引所（JEPX）公表のスポット市場の取引結果。30分ごとの価格の単純平均。当社集計。</p>
 </div></section>
 <section class="md" id="s11"><div class="container rp-body">
@@ -462,14 +464,14 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 
 <section class="md" id="reading"><div class="container rp-body">
   <h2 class="md-h">この号の数字の読み方</h2>
-  <div class="rp-read"><div class="rp-read-g"><div class="rp-read-h">①需給調整市場（EPRX）</div><ul><li><a href="/column-balancing-market">需給調整市場とは ― 5つの待機と、複合商品のしくみ</a></li><li><a href="/column-eprx">EPRX（電力需給調整力取引所）とは ― 何を売り買いし、どう参加するか</a></li><li><a href="/column-area-data">需給調整市場の取引実績 ― 9つの管区の値段（2026年11月と12月）</a></li><li><a href="/column-price-cap">需給調整市場の上限価格は、いくらか ― 19.51円→15円→10円と、その先</a></li><li><a href="/column-balancing-saturation">蓄電池は、需給調整市場で飽和したのか ― 埋まり始めた枠と、まだ広い市場</a></li></ul></div><div class="rp-read-g"><div class="rp-read-h">②卸電気（JEPX）と、3つの稼ぎ方の組み合わせ</div><ul><li><a href="/column-revenue">蓄電所の収益はいくらか ― 3つの市場の稼ぎを重ねる（レベニュースタッキング）</a></li><li><a href="/column-regional-revenue">管区で、蓄電所の売上はどれだけ違うか ― 上限10円の後の3か月</a></li><li><a href="/column-merchant">マーチャント（merchant）とは ― 収入が市場の値段で決まる蓄電所</a></li></ul></div><div class="rp-read-g"><div class="rp-read-h">③容量市場（OCCTO）</div><ul><li><a href="/column-capacity-market">容量市場の約定価格の推移 ― 何年も先の「出せる力」に払う市場</a></li><li><a href="/column-auction">容量市場のメインオークションとLDAの違い ― 蓄電所はどちらに出せるか</a></li></ul></div><div class="rp-read-g"><div class="rp-read-h">当社の記録（系統につなぐ期間と費用）</div><ul><li><a href="/column-study-reply-4">数字で見る系統の申し込み ― 2.2億kWのうち、つながったのは169万kW</a></li><li><a href="/column-grid">系統につなぐ費用と年数 ― 負担金は立地で桁が変わる</a></li></ul></div></div>
+  <div class="rp-read"><div class="rp-read-g"><div class="rp-read-h">①需給調整市場（EPRX）</div><ul><li><a href="/column-balancing-market">需給調整市場とは｜5つの商品の要件と一次調整力・複合商品の仕組み</a></li><li><a href="/column-eprx">EPRX（電力需給調整力取引所）とは｜需給調整市場の売買と参加の手順</a></li><li><a href="/column-area-data">需給調整市場の取引実績・約定結果｜9つの管区の価格と単価の推移</a></li><li><a href="/column-price-cap">需給調整市場の上限価格はいくらか｜19.51円→15円→10円の引き下げ</a></li><li><a href="/column-balancing-saturation">蓄電池は、需給調整市場で飽和したのか ― 埋まり始めた枠と、まだ広い市場</a></li></ul></div><div class="rp-read-g"><div class="rp-read-h">②卸電気（JEPX）と、3つの稼ぎ方の組み合わせ</div><ul><li><a href="/column-revenue">蓄電池の収益はいくらか｜アービトラージとレベニュースタッキング</a></li><li><a href="/column-regional-revenue">管区で、蓄電所の売上はどれだけ違うか ― 上限10円の後の3か月</a></li><li><a href="/column-merchant">マーチャント（merchant）とは｜フルマーチャントと蓄電池の収入の形</a></li></ul></div><div class="rp-read-g"><div class="rp-read-h">③容量市場（OCCTO）</div><ul><li><a href="/column-capacity-market">容量市場の約定価格の推移｜メインオークション6回の単価と蓄電池</a></li><li><a href="/column-auction">メインオークションとLDAの違い｜蓄電池は容量市場のどちらに出るか</a></li></ul></div><div class="rp-read-g"><div class="rp-read-h">当社の記録（系統につなぐ期間と費用）</div><ul><li><a href="/column-study-reply-4">系統用蓄電池の申し込みの数｜2.2億kWのうち、つながったのは169万kW</a></li><li><a href="/column-grid">系統連系費用と工事費負担金｜2MWの蓄電池で中央値は約3,400万円</a></li></ul></div></div>
 </div></section>
 <section class="md" id="data"><div class="container rp-body">
   <h2 class="md-h">号をまたいだ数字</h2>
   <ul class="rp-list"><li><a class="t" href="/research/data">市場データ（号をまたいだ推移）</a><p>卸電気（JEPX）の月ごとの平均と4時間の値差、容量市場のエリアプライスを、エリア別に号をまたいで並べました。CSV もあります。</p></li><li><a class="t" href="/research/area/tokyo">東京エリアの市場データ</a><p>東京エリアの卸電気の月ごとの推移と容量市場の約定価格、エリアの公開案件の件数。</p></li><li><a class="t" href="/research/area/kyushu">九州エリアの市場データ</a><p>九州エリアの卸電気の月ごとの推移と容量市場の約定価格、エリアの公開案件の件数。</p></li></ul>
 </div></section>
 <section class="md"><div class="container rp-body">
-  <div class="cite" id="cite"><div class="cite-h">引用のしかた</div><p>この頁の数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p><p class="cite-line">出典: サイエンスエックス株式会社『蓄電所の市場ノート 2026年7月号』（2026-11-22 更新） https://www.scix.co.jp/research/2026-07</p><p class="cite-meta">頁の住所: <a href="https://www.scix.co.jp/research/2026-07">https://www.scix.co.jp/research/2026-07</a>　更新日: <time datetime="2026-11-22">2026-11-22</time></p><p>数字は公表データと当社の記録の集計です。値差は1kWh あたりの価格の差で、実際の収益を示すものではありません。集計のしかたは上の「前提と用語」に書きました。号をまたいだ推移は <a href="/research/data">市場データ</a>（CSV あり）に、転載の決まりは <a href="/press">引用・転載ガイド</a> に。</p></div>
+  <div class="cite" id="cite"><div class="cite-h">引用のしかた</div><p>この頁の数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p><p class="cite-line">出典: サイエンスエックス株式会社『蓄電所の市場ノート 2026年7月号』（2026-12-26 更新） https://www.scix.co.jp/research/2026-07</p><p class="cite-meta">頁の住所: <a href="https://www.scix.co.jp/research/2026-07">https://www.scix.co.jp/research/2026-07</a>　更新日: <time datetime="2026-12-26">2026-12-26</time></p><p>数字は公表データと当社の記録の集計です。値差は1kWh あたりの価格の差で、実際の収益を示すものではありません。集計のしかたは上の「前提と用語」に書きました。号をまたいだ推移は <a href="/research/data">市場データ</a>（CSV あり）に、転載の決まりは <a href="/press">引用・転載ガイド</a> に。</p></div>
   <p>毎月の更新は、LinkedIn のニュースレター「系統用蓄電池の一次データ」でもお届けしています。<a href="https://www.linkedin.com/newsletters/7521830530569445376/" rel="noopener" target="_blank">ニュースレターを購読する →</a></p>
 </div></section>
 <section class="cta"><div class="container">
@@ -478,6 +480,9 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   <a class="btn-primary" href="https://dealroom.scix.co.jp/register" target="_top" rel="nofollow">無料登録して価格と資料を見る →</a>
   <a class="btn-secondary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る</a>
 </div></section>
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>電力需給調整力取引所の免責事項（全文）。ご利用の方は、これに同意いただいたものとします</summary><div class="eprx-terms-b"><p>この頁には、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。</p><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
     <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
@@ -491,15 +496,13 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">売り案件の市場データ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
@@ -508,7 +511,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>

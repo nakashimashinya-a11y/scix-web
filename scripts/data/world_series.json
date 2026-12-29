@@ -1,0 +1,39 @@
+{
+ "_about": "連載「海外の蓄電池動向」（/column-world-bess の頭の並び）の、英語と中国語の1行。scripts/build_world_series.py が読む。並ぶ本は scripts/data/newsroom/releases.json（配信済み）から題の頭の【海外の蓄電池動向】で拾うので、ここには本を足さなくても日本語の並びは出る。rows は key の字がどれも題に在る本に当てる（最初に当たった行）。行の無い本は、英語・中国語の頁では日本語の題のまま（日本語と断って）出す。s は頁の章。countries は題に最初に出てくる国の名前。",
+ "countries": [
+  ["米国", "United States", "美国"], ["カリフォルニア", "United States", "美国"], ["テキサス", "United States", "美国"],
+  ["英国", "United Kingdom", "英国"], ["ドイツ", "Germany", "德国"], ["EU", "EU", "欧盟"], ["スペイン", "Spain", "西班牙"],
+  ["イタリア", "Italy", "意大利"], ["フランス", "France", "法国"], ["オランダ", "Netherlands", "荷兰"], ["ポーランド", "Poland", "波兰"],
+  ["アイルランド", "Ireland", "爱尔兰"], ["ギリシャ", "Greece", "希腊"], ["スウェーデン", "Sweden", "瑞典"], ["フィンランド", "Finland", "芬兰"], ["ベルギー", "Belgium", "比利时"],
+  ["オーストラリア", "Australia", "澳大利亚"], ["ニュージーランド", "New Zealand", "新西兰"], ["カナダ", "Canada", "加拿大"],
+  ["韓国", "South Korea", "韩国"], ["中国", "China", "中国"], ["台湾", "Taiwan", "台湾"], ["インドネシア", "Indonesia", "印度尼西亚"], ["インド", "India", "印度"],
+  ["フィリピン", "Philippines", "菲律宾"], ["ベトナム", "Vietnam", "越南"], ["タイ", "Thailand", "泰国"], ["マレーシア", "Malaysia", "马来西亚"], ["シンガポール", "Singapore", "新加坡"],
+  ["ドバイ", "Dubai (UAE)", "迪拜（阿联酋）"], ["サウジアラビア", "Saudi Arabia", "沙特阿拉伯"], ["南アフリカ", "South Africa", "南非"], ["エジプト", "Egypt", "埃及"], ["モロッコ", "Morocco", "摩洛哥"], ["ケニア", "Kenya", "肯尼亚"],
+  ["チリ", "Chile", "智利"], ["ブラジル", "Brazil", "巴西"], ["メキシコ", "Mexico", "墨西哥"]
+ ],
+ "rows": [
+  {"key": ["カリフォルニア", "夕方の電気の15%"], "s": "s1", "en": "Batteries supplied 15% of California's evening power in 2025, and about 0.05% of Japan's on public records", "zh": "2025年加利福尼亚傍晚用电的15%来自蓄电池，日本按公布的记录约为0.05%"},
+  {"key": ["ドイツ", "約270倍"], "s": "s2", "en": "Grid battery applications are about 270 times the connected capacity in both Germany and Japan, and about 17 times in the US", "zh": "储能电站的接入申请量，德国和日本都约为已接入量的270倍，美国约为17倍"},
+  {"key": ["オーストラリア", "3.4倍"], "s": "s3", "en": "Evening output from Australia's batteries grew 3.4 times in a year, and 2.3 times in Japan", "zh": "澳大利亚蓄电池傍晚送出的电量一年增至3.4倍，日本为2.3倍"},
+  {"key": ["英国", "108W"], "s": "s4", "en": "At the end of 2025, the UK had 108 W of grid batteries per person, and Japan had 5 W", "zh": "2025年底，英国人均蓄电池108瓦，日本为5瓦"},
+  {"key": ["米国東部", "電気の備え"], "s": "s5", "en": "The eastern US fell about 10% short of the supply capacity it needs for fiscal 2029", "zh": "美国东部2029年度的备用电力，比需要的量约少一成"},
+  {"key": ["スペイン", "マイナス"], "s": "s6", "en": "Spain had about 705 hours of negative power prices in a year", "zh": "西班牙一年约有705小时的电价为负"},
+  {"key": ["サイバー", "EU"], "s": "s7", "en": "Cybersecurity rules for batteries: Japan plans to start in April 2027, the EU in December 2027", "zh": "蓄电池的网络安全规定：日本计划2027年4月开始，欧盟为2027年12月"},
+  {"key": ["ニュージーランド", "寒い朝"], "s": "s8", "en": "New Zealand's grid batteries supplied about 190 MW on a cold morning of record demand", "zh": "用电创新高的寒冷早晨，新西兰的储能电站送出约19万千瓦"},
+  {"key": ["オンタリオ", "夜の電気"], "s": "s9", "en": "In Ontario, night-time power costs about one-tenth of the evening price", "zh": "加拿大安大略省的夜间电价约为傍晚的十分之一"},
+  {"key": ["韓国", "約119万kW"], "s": "s10", "en": "One South Korean tender selected about 1,190 MW of grid batteries", "zh": "韩国的一次招标选出约119万千瓦的储能电站"},
+  {"key": ["イタリア", "約2.7倍"], "s": "s11", "en": "Bids in Italy's 15-year storage tender were about 2.7 times the amount selected", "zh": "意大利付款期为15年的储能招标，投标量约为中标量的2.7倍"},
+  {"key": ["ドバイ", "160万kW"], "s": "s12", "en": "Dubai plans 1,600 MW of batteries at a single solar park", "zh": "迪拜计划在一处太阳能电站安装160万千瓦的蓄电池"},
+  {"key": ["ドイツ", "17世帯"], "s": "s13", "en": "Germany has about one home battery for every 17 households, and Japan one for every 54", "zh": "德国约每17户有1台家用蓄电池，日本约每54户1台"},
+  {"key": ["オーストラリア", "約41万件"], "s": "s14", "en": "Australia installed about 410,000 home batteries in 11 months", "zh": "澳大利亚11个月安装了约41万台家用蓄电池"},
+  {"key": ["オーストラリア", "建てるお金"], "s": "s15-1", "en": "It costs about ¥54,000 per kWh of storage to build a grid battery in the US, and ¥48,000 in Japan", "zh": "每1kWh的建设费，美国约5.4万日元，日本4.8万日元"},
+  {"key": ["いちばん高い時刻", "7時台"], "s": "s16-1", "en": "Power is most expensive at 7 to 8 pm in five markets abroad, and at 6 to 7 pm in Japan", "zh": "电价最高的时段，海外5地为晚7点多，日本早1小时"},
+  {"key": ["英国", "火の備え"], "s": "s18-1", "en": "New UK guidance allows gaps of about 0.9 m between battery units if tests show fire does not spread between them", "zh": "英国的新指南：经试验证明火不会蔓延时，电池箱间距可缩至约0.9米"},
+  {"key": ["何時間分"], "s": "s17-1", "en": "Grid batteries hold about 1.6 hours of power on average in the UK, and about 2.8 hours in the US", "zh": "储能电站的平均时长，英国约1.6小时，美国约2.8小时"},
+  {"key": ["1日の電気の値段の差", "ポーランド"], "s": "s16-2", "en": "The daily power price gap in Poland is about twice Japan's", "zh": "波兰一天内的电价差约为日本的2倍"},
+  {"key": ["揚水発電", "米国と英国"], "s": "s17-2", "en": "By output, batteries are more than twice as large as pumped hydro in the US and the UK", "zh": "按输出功率比，美国和英国的储能是抽水蓄能的2倍多"},
+  {"key": ["収入を長く支える"], "s": "s15-2", "en": "Long-term revenue support for storage is 25 years as standard in the UK and 20 years in Ontario, Canada", "zh": "长期支撑储能收入的制度，英国标准为25年，加拿大安大略省为20年"},
+  {"key": ["春夏", "ドイツ"], "s": "s16-3", "en": "Germany's daily power price gap in spring and summer was about 2.9 times its winter gap in the year from December 2025", "zh": "2025年12月起的一年，德国春夏一天内的电价差约为冬季的2.9倍"},
+  {"key": ["夜の音"], "s": "s18-2", "en": "Night noise limits near homes start at 35 dB in Germany; Japan's standard is 45 dB or less", "zh": "住宅的夜间噪声标准，德国从35分贝起，日本为45分贝以下"}
+ ]
+}

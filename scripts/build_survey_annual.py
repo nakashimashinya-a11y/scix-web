@@ -631,8 +631,8 @@ def texts(d, lang):
     else:
         title = f"Chikudensho Market Survey: {d['year']} in Review | Japan BESS Listings"
         sub = f"{nl} battery storage projects for sale in Japan, counted by grid area, voltage class and deal type. Months to grid connection differ widely by area."
-        desc = (f"As of {bs.en_day(d['asOf'])}: {nl} battery storage projects for sale in Japan by grid area, voltage and deal type; "
-                f"median months to grid connection; the gap with buyer requests. Charts and CSV.")
+        desc = (f"As of {bs.en_day(d['asOf'])}: {nl} battery storage projects for sale in Japan by grid area, voltage and deal type, "
+                "months to grid connection and buyer demand.")
         three = [f"The median <b>months to grid connection</b> written in grid operators’ replies, by area: <b>{lead_en}</b> ({L['n']} listings with a figure)."]
         if sr:
             three.append(f"Of the {g['saleSet']} buyer requests stating a deal type, <b>{sr['req']} name transfer of rights</b>. Of {g['listings']} listings, <b>{sr['list']} ({bs.pct(sr['list'], g['listings'])}%)</b> can be bought that way.")

@@ -68,8 +68,8 @@
 <!-- scripts/build_guides.py が scripts/data/guides/guide-siting-risk.ja.md から作る頁（手で直さない） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -110,6 +110,7 @@ li{margin-bottom:8px}
 .guide-cols ul{list-style:none;margin:0;padding:0}
 .guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
 .guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-rest{margin:16px 0 0}.guide-rest summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}.guide-rest h3{font-size:1em;margin:18px 0 4px}
 .guide-cols .note{font-size:.85em;color:var(--text-light)}
 .faq-item{border-bottom:1px solid var(--border);padding:20px 0}
 .faq-item:last-child{border-bottom:none}
@@ -177,7 +178,7 @@ li{margin-bottom:8px}
     "@id": "https://www.scix.co.jp/#organization"
   },
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-27",
   "image": {
     "@type": "ImageObject",
     "url": "https://www.scix.co.jp/img/ogp-m.png",
@@ -231,13 +232,13 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 1,
       "url": "https://www.scix.co.jp/column-four-labels",
-      "name": "系統用蓄電所の規制・税・立地 ― 4つの法律が、別々の札を貼る"
+      "name": "系統用蓄電池の規制と法律｜電気事業法・税・耐用年数・都市計画法"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "url": "https://www.scix.co.jp/column-noise",
-      "name": "蓄電所の騒音トラブル ― 音はどこから出て、夜は何デシベルまでか"
+      "name": "系統用蓄電池・蓄電所の騒音トラブル｜音の元、夜の基準と騒音規制法"
     },
     {
       "@type": "ListItem",
@@ -249,25 +250,25 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 4,
       "url": "https://www.scix.co.jp/column-land-zoning",
-      "name": "市街化調整区域に系統用蓄電池は置けるか ― 国の通知と、自治体の今"
+      "name": "市街化調整区域に系統用蓄電池は置けるか｜蓄電池用地と国の通知"
     },
     {
       "@type": "ListItem",
       "position": 5,
       "url": "https://www.scix.co.jp/column-om",
-      "name": "蓄電所の保守と機器の置き換え ― 止まった時、だれが直すのか"
+      "name": "蓄電所の保守（O&M）と機器の置き換え・交換｜止まれば誰が直すか"
     },
     {
       "@type": "ListItem",
       "position": 6,
       "url": "https://www.scix.co.jp/column-bess-insurance",
-      "name": "蓄電所の保険 ― 見積もりは6つの保険で取り、7つの物を出す"
+      "name": "蓄電池（蓄電所）の保険の見積もり｜火災保険など6つと、出す物7つ"
     },
     {
       "@type": "ListItem",
       "position": 7,
       "url": "https://www.scix.co.jp/column-buyer-check",
-      "name": "その「承諾済み」は本物か ― 買う前に、系統の権利を紙で確かめる"
+      "name": "系統用蓄電所を買う前の確認｜「承諾済み」の権利を紙で確かめる"
     }
   ]
 }
@@ -312,30 +313,30 @@ li{margin-bottom:8px}
 
 <h2 id="g1">1. まず全体の地図 — 規制・税・立地は、別々には選べない</h2>
 <p>一基の同じ蓄電所に、電気事業法・地方税法・耐用年数の税務・都市計画法と農地法が、それぞれ別の目的でラベルを貼ります。</p>
-<p>AC約2MW／DC約8MWhの1基だけを持つ会社なら、電気事業法の「発電事業者」には当たらず（発電事業かは、同じ会社が持つ設備の出力の合計で見ます）、発電事業の届出・工事計画の届出・使用前自主検査・安全管理審査はいずれも要りません。出力1,000kW以上なら、電線につないだ後の国への届出は要ります。ところが地方税法では「電気供給業」として扱われ、放電して収入を得ていれば、利益が出ていなくても売上に対して法人事業税（収入割）がかかります。</p>
-<p>土地では逆の向きに効きます。開発許可の適用除外に乗れるのは原則として電気事業法の発電事業者・送配電事業者の設備だけなので、約2MW級の蓄電所は、市街化調整区域では第一種特定工作物として正面から開発許可を求めることになります。会社の設備の合計が1万kWを超えて「発電事業者」になれば、適用除外に乗りやすく調整区域への道が開けますが、今度は電気事業法の手続きが重くなります。サイズ・立地・税は、一つの三角形として同時に見て決めるしかありません。</p>
+<p>AC約2MW／DC約8MWhの1基だけを持つ会社なら、電気事業法の「発電事業者」には当たらず（発電事業に当たるかは、条件に合う設備を同じ会社の分だけ足し、小売などに使う電力の合計で見ます）、発電事業の届出・使用前自主検査・安全管理審査は要りません。工事計画の届出も、ふつうは要りません（騒音の指定地域に7.5kW以上の送風機や空気圧縮機を、振動の指定地域に7.5kW以上の圧縮機を置く時は要ります）。出力1,000kW以上なら、電線につないだ後の国への届出は要ります。ところが地方税法では「電気供給業」として扱われ、放電して収入を得ていれば、利益が出ていなくても売上に対して法人事業税（収入割）がかかります。</p>
+<p>土地の決まりでは、向きが逆です。2MWの蓄電所を1か所だけ持つ会社が、危険物を含む蓄電池を市街化調整区域に置く時は、開発許可が必要なことがあります。許可の基準を定めていない市や県が多く、置けないと書いている所もあります。同じ会社の設備を合わせて発電事業に当たり、その蓄電所も発電事業に使うなら、開発許可は必要ありません。ただし、電気事業法の手続きは増えます。</p>
 <p class="guide-more">くわしくは → <a href="/column-four-labels" target="_top">系統用蓄電所の規制・税・立地 ― 4つの法律が、別々の札を貼る</a></p>
 <h2 id="g2">2. 騒音 — 見落としやすいのは「夜間基準」</h2>
 <p>蓄電池のセルそのものは音を出しません。音の元は、温度を保つための冷却装置と、PCS（パワーコンディショナ）のファンです。公開の仕様書では、電池の箱が1mの所で75dB以下、PCSが10mの所で65dBという例があります。機械を並べるほど、合わせた音は上がります。PCS 1台の例でも、夜の45dBまで下がるのに約100m要る計算です。</p>
-<p>系統用蓄電池は24時間運転が基本で、「夜間は止める」という選択肢はビジネスモデル上ほぼありません。冷やす機械の送風機は、モーターが7.5kW以上なら騒音規制法の特定施設です（静岡県の条例は3.75kW以上）。規制基準は昼間の45〜70dBに対し、夜間は40〜65dBまで厳しくなります。蓄電所の届出の先は市でなく国の産業保安監督部で、受理から30日は着工できません。</p>
+<p>系統用蓄電池は24時間運転が基本で、「夜間は止める」という選択肢はビジネスモデル上ほぼありません。冷やす機械の送風機は、モーターが7.5kW以上なら騒音規制法の特定施設です（静岡県の条例は3.75kW以上）。規制基準は昼間の45〜70dBに対し、夜間は40〜65dBまで厳しくなります。騒音規制法の届出の先は、市でなく国の産業保安監督部です。受理から30日は着工できません。県や市の条例の届出は、別に市に聞きます。</p>
 <p>対策は、設計段階で検討する4つ — 低騒音型機器の選定、配置計画、防音壁・防音フェンス、運用時間帯の制御（収益への影響が大きいので最終手段）。敷地境界での予測値は、ISO 9613-2に準拠したシミュレーションで出せます。そして騒音トラブルが深刻になる最大の原因は「説明不足」です。事前説明会、連絡窓口、稼働後のモニタリングを用意します。説明する範囲は、浜松市は100m、福島市は約300mと、市によって違います。</p>
 <p class="guide-more">くわしくは → <a href="/column-noise" target="_top">蓄電所の騒音トラブル ― 音はどこから出て、夜は何デシベルまでか</a> / <a href="/column-noise-schedule" target="_top">蓄電所の着工までの手続きと日数</a> / <a href="/column-noise-measure" target="_top">蓄電所の音の測り方</a></p>
 <h2 id="g3">3. 災害 — ハザードマップの色ではなく、期待損失（EAL）で測る</h2>
 <p>洪水ハザードマップは、水防法に基づく人命保護（避難）のための地図で、描かれているのは年超過確率1/1000以下の最悪像です。その色を「着色なら候補外」と使うと、連系点に近く平坦で地価の安い沖積低地の候補が消え、山際の土砂災害や造成費という別のリスクに振り替わるだけです。</p>
-<p>国交省は、同じ土地の浸水の深さを、10年・30年・50年・100年に1回の雨と川の計画の規模で描いた水害リスクマップを出しています（国が管理する川を中心に108の水系）。これと国の治水の手引き（治水経済調査マニュアル・令和7年7月版）の被害の割合を組み合わせると、立地の災害リスクを1年あたりの期待損失（EAL）という金額にできます。当社の例の計算（2MW/8MWh・建て直す額5.76億円・確率の帯は例のために置いた川沿いの土地）では、EALは年約2,660万円。機械の置き台を1m上げると、年約1,040万円へ約6割減りました。</p>
+<p>国交省は、同じ土地の浸水の深さを、10年・30年・50年・100年に1回の雨と川の計画の規模で描いた水害リスクマップを出しています（国が管理する川を中心に108の水系）。これと国の治水の手引き（治水経済調査マニュアル・令和7年7月版）の被害の割合を組み合わせると、立地の災害リスクを1年あたりの期待損失（EAL）という金額にできます。当社の例の計算（2MW/8MWh・建て直す額5.76億円・確率の帯は例のために置いた川沿いの土地）では、EALは年約2,660万円。機械の置き台を1m上げると、年約1,030万円へ約6割減りました。</p>
 <p>ただし、家屋倒壊等氾濫想定区域と土砂災害特別警戒区域は、定量化しても救えない「veto（撤退）」の層です。候補地の住所が届いたら、まず重ねるハザードマップでこの2つの該当を見て、該当すればそこで終了。残った土地は、12の項目を地図で埋めて1日で見ます。</p>
 <p class="guide-more">くわしくは → <a href="/column-hazard-eal" target="_top">蓄電所用地の災害リスクは期待損失（EAL）で測る ― ハザードマップの色で決めない</a> / <a href="/column-hazard-eal-calc" target="_top">川沿いの2MWの蓄電所を円にすると</a> / <a href="/column-hazard-eal-check" target="_top">蓄電所の候補地1件を、1日で見る</a></p>
 <h2 id="g4">4. 市街化調整区域と農地 — 自治体の書面回答があるか</h2>
-<p>「調整区域だから置けない」も「問題なく置ける」も、正確ではありません。結論は、その蓄電所が都市計画法上どう扱われるかと、所管自治体が審査基準を持っているかの掛け算で決まります。</p>
-<p>国土交通省は2025年4月8日の技術的助言（国都計第7号）で、電気事業の用に供する電気工作物に当たらず危険物を含む系統用蓄電池は第一種特定工作物に該当し得ると整理しました。あわせて自治体には、必要に応じて審査基準の策定などにより、地域の実情に応じた運用を行うことが望ましいとしています。ただ、当社が確認した範囲では、該当する蓄電所を許可するための審査基準を定めたと公表している自治体はまだ見当たらず、今は許可が見込めません（2026年12月時点）。</p>
-<p>地目が田や畑なら、農地法の転用許可がもう一枚重なります。農用地区域の農地（青地）と甲種・第1種農地は原則転用不可で、第2種はほかに置けない時に許可、第3種は原則許可です。消防も別のゲートで、容量20kWhを超える蓄電池設備は消防への設置届出が要り、屋外では建築物から原則3m以上の離隔が求められます。延焼を防ぐ手立てをした物や、消防が認めた構造の物は、この3mが外れることがあります。決めるのは所轄の消防です。</p>
-<p>買う側から見ると、確かめる物は自治体照会の書面回答です。調整区域で審査基準が未策定なら、買う前の技術チェックでは立ち止まる線（Red）にあたります。</p>
+<p>「調整区域だから置けない」も「問題なく置ける」も、正しくありません。その蓄電所に許可が必要か、許可を出す自治体に審査の基準があるか、の2つで決まります。</p>
+<p>国土交通省は2025年4月8日の技術的助言（国都計第7号）で、危険物を含み、発電事業か送配電の事業に使わない系統用蓄電池は、第一種特定工作物に当たることがあると整理しました。あわせて自治体には、必要に応じて審査基準の策定などにより、地域の実情に応じた運用を行うことが望ましいとしています。ただ、該当する蓄電所を許可するための審査基準を定めていないと公表している自治体が多く、基準が無いので置けないと書いている所もあります（2026年12月時点）。桐生市と神戸市（大きな蓄電所）では、市の条例の許可も要ります。</p>
+<p>今の様子が田や畑なら、登記の地目が違っても、農地法の転用の許可がもう1つ必要です（市街化区域の中なら届出）。農用地区域の農地（青地）と甲種・第1種農地は原則転用不可で、第2種はほかに置けない時に許可、第3種は原則許可です。消防も別のゲートで、容量20kWhを超える蓄電池設備は消防への設置届出が要り、屋外では建築物から原則3m以上の離隔が求められます。延焼を防ぐ手立てをした物や、消防が認めた構造の物は、この3mが外れることがあります。決めるのは所轄の消防です。</p>
+<p>買う会社は、自治体に聞いた書面の答えを確かめます。調整区域で審査の基準がまだ無いなら、買う前の技術の確かめでは、先へ進まずに止まる条件（Red）に当たります。</p>
 <p class="guide-more">くわしくは → <a href="/column-land-zoning" target="_top">市街化調整区域に系統用蓄電池は置けるか ― 国の通知と、自治体の今</a></p>
 <h2 id="g5">5. 止まったとき、誰が直すのか — O&amp;M の空白</h2>
 <p>蓄電所にかかわるのは、運用会社（アグリゲーター）・電気主任技術者・機械のメーカー・保守会社の4者です。運用会社は設備が動いている前提で市場に向き合う立場、主任技術者は保安を監督する立場、メーカーは自社の機械の中まで。法は電池の側も監督に入れていますが、監督は「直す」とは違い、電池やPCSを自分で直すことは決まりに入っていません。電池・PCS・EMSのどこが悪いかを最初に切り分ける人は、保守の契約に書かないと空きます。</p>
-<p>いちばん抜けやすいのは通信です。EMSに「通信不良」と出ても、ルーターが落ちたのか光回線側なのかで現地への指示は変わり、どのルーターにどんな設定を入れたかという完成図書が引き渡されていなければ、故障の瞬間に誰も直せません。</p>
-<p>止まったときのコストは、機会損失だけでは済みません。当社の計算では、2MWが1日止まると、2026年11月の売上で約20万〜55万円が入りません。容量市場で容量確保契約を結んだ蓄電所では、あらかじめ計画停止として届け出た保守は等倍、突発の計画外停止は5倍でカウントされます（平常時の夜間・休日を除く）。O&amp;Mは運開後に考えることではなく運開前の設計事項で、系統連系のおよそ半年前には組み始めておきたいところです。</p>
-<div class="source">出典: 一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工。</div>
+<p>いちばん抜けやすいのは通信です。EMSに「通信不良」と出ても、ルーターが落ちたのか光回線側なのかで現地への指示は変わり、どのルーターにどんな設定を入れたかという完成図書が引き渡されていなければ、故障の瞬間に誰も直せません。切れる前に火災・煙・ガス・温度の警報が出ていた時と、分からない時は、直すより先に119番です。遠くに居る時は、前もって控えた、蓄電所の町の消防本部の番号へかけます（119番は、かけた所の近くの消防につながるためです）。番号が分からない時は、119番でよいです。</p>
+<p>止まったときのコストは、機会損失だけでは済みません。当社の計算では、2MWが1日止まると、2026年11月の売上で約19万〜48万円が入りません。容量市場で容量確保契約を結んだ蓄電所では、あらかじめ計画停止として届け出た保守は等倍、突発の計画外停止は5倍でカウントされます（平常時の夜間・休日を除く）。O&amp;Mは運開後に考えることではなく運開前の設計事項で、系統連系のおよそ半年前には組み始めておきたいところです。</p>
+<div class="source">出典: 一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工。2026年12月26日と27日に計算の売上の数を直しました（<a href="/column-bess-earnings" target="_top">2MW の蓄電所は、どこで、いくら稼げるか</a>）。</div>
 <p class="guide-more">くわしくは → <a href="/column-om" target="_top">蓄電所の保守と機器の置き換え ― 止まった時、だれが直すのか</a> / <a href="/column-om-downtime" target="_top">蓄電所が止まると、いくら失うか</a> / <a href="/column-om-network" target="_top">蓄電所の通信が切れた時、だれが直すか</a></p>
 <h2 id="g6">6. 保険 — 6つの層で組み、証跡を残す</h2>
 <p>太陽光で使ってきた「動産総合＋休損」の形のままでは、足りないことがあります。蓄電所の本体が動産総合保険の対象に入るかは、約款の「対象にならない物」の条で決まるので、見積もりを頼む前にこの条を見せてもらいます。運用期間中は、財物・機械・休業（BI）・賠償・サイバー・盗難の6つで見積もりを取ります。</p>
@@ -344,7 +345,7 @@ li{margin-bottom:8px}
 <p class="guide-more">くわしくは → <a href="/column-bess-insurance" target="_top">蓄電所の保険 ― 見積もりは6つの保険で取り、7つの物を出す</a> / <a href="/column-bess-insurance-amount" target="_top">蓄電所の保険金額</a> / <a href="/column-bess-insurance-claim" target="_top">蓄電所の事故の後、保険金を受け取るまで</a></p>
 <h2 id="g7">7. 買う前に、現地で確かめる — 住民・騒音・搬入・地盤</h2>
 <p>机上の書類確認で最も抜け、購入後に最も紛糾するのが、現地の領域です。</p>
-<p>住民合意は、「説明済みです」の中身を開きます。いつ、誰を対象に、何を説明したのか — 開催案内、出席記録、議事録、同意書。同意書は「誰の」同意かが肝心です。騒音は、「民家から◯m離れていれば買える」という距離の足切りでは判定しません。①機器の音源データに基づく夜間基準への予測計算書、②防音対策が設計と費用に織り込まれているか、③住民説明と近接地権者の同意の証跡、の三点で見ます。撤退線は、夜間基準の超過が対策でも解消できないときだけです。</p>
+<p>住民合意は、「説明済みです」の中身を開きます。いつ、誰を対象に、何を説明したのか — 開催案内、出席記録、議事録、同意書。同意書は「誰の」同意かが肝心です。騒音は、「民家から◯m離れていれば買える」という距離の足切りでは判定しません。①機器の音源データに基づく夜間基準への予測計算書、②防音対策が設計と費用に織り込まれているか、③住民説明と近接地権者の同意の証跡（同意を求める国の法律は見つかりません。市の条例などで求める所があります）、の三点で見ます。撤退線は2つです。1つは、市や町の条例が、その場所での蓄電所を禁じているときです。奈良県高取町は、2026年9月16日から、人が住んでいる家から半径100m以内を禁じています。もう1つは、対策をしても夜間基準の超過が解消できないときです。家からの距離の決まりがあるかを、先に市や町に聞きます。</p>
 <p>あわせて、搬入経路（大きな電池コンテナは数十トンあり、全長16m級のトレーラーで運ばれる。2,000kVAの変圧器は1個で約5〜6トン）、地盤とハザード、撮影日の入った現地写真も確かめます。座標・地番・写真・現況の四点が一致して、はじめて「その土地」の話ができます。</p>
 <p class="guide-more">くわしくは → <a href="/column-buyer-check" target="_top">その「承諾済み」は本物か ― 買う前に、系統の権利を紙で確かめる</a></p>
 
@@ -352,43 +353,120 @@ li{margin-bottom:8px}
 <h2>このテーマのコラム（7本）</h2>
 <p class="note">各コラムに、数字の集計の窓と出典があります。</p>
 <ul>
-<li><a href="/column-four-labels" target="_top">系統用蓄電所の規制・税・立地 ― 4つの法律が、別々の札を貼る</a></li>
-<li><a href="/column-noise" target="_top">蓄電所の騒音トラブル ― 音はどこから出て、夜は何デシベルまでか</a></li>
+<li><a href="/column-four-labels" target="_top">系統用蓄電池の規制と法律｜電気事業法・税・耐用年数・都市計画法</a></li>
+<li><a href="/column-noise" target="_top">系統用蓄電池・蓄電所の騒音トラブル｜音の元、夜の基準と騒音規制法</a></li>
 <li><a href="/column-hazard-eal" target="_top">蓄電所用地の災害リスクは期待損失（EAL）で測る ― ハザードマップの色で決めない</a></li>
-<li><a href="/column-land-zoning" target="_top">市街化調整区域に系統用蓄電池は置けるか ― 国の通知と、自治体の今</a></li>
-<li><a href="/column-om" target="_top">蓄電所の保守と機器の置き換え ― 止まった時、だれが直すのか</a></li>
-<li><a href="/column-bess-insurance" target="_top">蓄電所の保険 ― 見積もりは6つの保険で取り、7つの物を出す</a></li>
-<li><a href="/column-buyer-check" target="_top">その「承諾済み」は本物か ― 買う前に、系統の権利を紙で確かめる</a></li>
+<li><a href="/column-land-zoning" target="_top">市街化調整区域に系統用蓄電池は置けるか｜蓄電池用地と国の通知</a></li>
+<li><a href="/column-om" target="_top">蓄電所の保守（O&amp;M）と機器の置き換え・交換｜止まれば誰が直すか</a></li>
+<li><a href="/column-bess-insurance" target="_top">蓄電池（蓄電所）の保険の見積もり｜火災保険など6つと、出す物7つ</a></li>
+<li><a href="/column-buyer-check" target="_top">系統用蓄電所を買う前の確認｜「承諾済み」の権利を紙で確かめる</a></li>
 </ul>
+<details class="guide-rest"><summary>もっと読む（読む順・52本）</summary>
+<h3>場所：騒音・災害・市街化調整区域</h3>
+<ul>
+<li><a href="/column-noise-measure" target="_top">蓄電所の音の測り方 ― だれが、どこで、どう測るか</a></li>
+<li><a href="/column-noise-schedule" target="_top">蓄電所の着工までの手続きと日数 ― 市ごとに、何日前に何を出すか</a></li>
+<li><a href="/column-noise-distance" target="_top">蓄電所の騒音は何mで下がるか ― 夜45dBまでの距離と、壁の効き目</a></li>
+<li><a href="/column-noise-local" target="_top">蓄電所と自治体・近所への説明 ― 説明する範囲は、市や町で違う</a></li>
+</ul>
+<h3>系統：工事費負担金と出力制御</h3>
+<ul>
+<li><a href="/column-grid" target="_top">系統連系費用と工事費負担金｜2MWの蓄電池で中央値は約3,400万円</a></li>
+<li><a href="/column-grid-space" target="_top">系統の空き容量マップの見方 ― 変電所の変圧器と、上の電線の2つを見る</a></li>
+<li><a href="/column-grid-charging" target="_top">蓄電池の充電の制限とは｜充電の線が足りない所に、早くつなぐ約束</a></li>
+<li><a href="/column-nonfirm" target="_top">ノンファーム型接続とは｜出力制御を受け入れて早くつなぐ方式</a></li>
+</ul>
+<h3>機器と運用：JC-STAR・保守・保険・アグリゲーター</h3>
+<ul>
+<li><a href="/column-jcstar-2027" target="_top">JC-STARに中国製品はあるか｜Huawei・Sungrow・CATLは0件</a></li>
+<li><a href="/column-aggregators-roster" target="_top">アグリゲーターの資格 ― 国への届け出と、取引所の会員は別</a></li>
+<li><a href="/column-aggregators-volume" target="_top">アグリゲーターの「何MW」を読む ― 1GWは1,000MW、動いている分は別</a></li>
+<li><a href="/column-aggregators-switching" target="_top">アグリゲーターの乗り換え｜蓄電所の運用会社を替える手順と止まる間</a></li>
+</ul>
+<h3>設備：キュービクルと変圧器</h3>
+<ul>
+<li><a href="/column-cubicle-transformer" target="_top">蓄電所の受変電設備とPCS ― 電気は系統から電池まで、どこを通るか</a></li>
+<li><a href="/column-cubicle-transformer-protection" target="_top">単独運転とは ― 止まった線に電気を送らない、蓄電所の見張り</a></li>
+<li><a href="/column-cubicle-transformer-standards" target="_top">キュービクルのJISとIEC、推奨品と認定品 ― 蓄電所はどれを選ぶか</a></li>
+<li><a href="/column-cubicle-transformer-ehv" target="_top">特別高圧の蓄電所の受変電設備 ― 高圧と変わる5つの所</a></li>
+<li><a href="/column-cubicle-transformer-efficiency" target="_top">トップランナー変圧器の2026年4月の基準 ― 蓄電所の変圧器は対象か</a></li>
+<li><a href="/column-cubicle-transformer-life" target="_top">油入変圧器の寿命は何年か ― 傷むのは巻線の紙、早めるのは熱</a></li>
+<li><a href="/column-cubicle-transformer-inrush" target="_top">励磁突入電流とは ― 変圧器を入れた瞬間に流れる、定格の10倍の電流</a></li>
+<li><a href="/column-cubicle-transformer-grounding" target="_top">変圧器のB種接地と混触防止板 ― 6,600Vを低い側へ出さない仕組み</a></li>
+<li><a href="/column-cubicle-transformer-clearance" target="_top">キュービクルの離隔距離と点検の広さ ― 建物から3m、箱のまわりは1m</a></li>
+<li><a href="/column-cubicle-transformer-disaster" target="_top">キュービクルと変圧器の災害対策 ― 地震・浸水・雪・塩で守る所</a></li>
+<li><a href="/column-cubicle-transformer-oil" target="_top">トランスの絶縁油は危険物か ― 使っている時・置いている時・古い油のPCB</a></li>
+<li><a href="/column-cubicle-transformer-renewal" target="_top">キュービクルと変圧器の点検と替え時 ― 20年の予定に入れる物</a></li>
+<li><a href="/column-cubicle-transformer-world" target="_top">世界の変圧器不足 ― 米国は約2年半〜3年待ち、出荷の値段は約1.9倍</a></li>
+<li><a href="/column-cubicle-transformer-import" target="_top">海外製の変圧器とキュービクル ― 契約の前に確かめる5つ</a></li>
+<li><a href="/column-cubicle-transformer-monitoring" target="_top">変圧器とキュービクルを止めずに見る ― 監視で停電の点検は減るか</a></li>
+<li><a href="/column-cubicle-transformer-sst" target="_top">変圧器の次の形 ― アモルファスの鉄心・植物の油・半導体の変圧器（SST）</a></li>
+<li><a href="/column-cubicle-transformer-cubicle" target="_top">蓄電所のキュービクルとは｜役目とブレーカー、数え方、英語の意味</a></li>
+<li><a href="/column-cubicle-transformer-transformer" target="_top">2,000kVAの変圧器の損失 ― 待機中は型で4倍違い、20年で約417万円</a></li>
+<li><a href="/column-cubicle-transformer-siting" target="_top">変圧器とキュービクルの搬入 ― 5トンの機器は、その道を通れるか</a></li>
+<li><a href="/column-cubicle-transformer-law" target="_top">蓄電所の設備にかかる法律 ― いつ、何を、どこへ出すか</a></li>
+<li><a href="/column-cubicle-transformer-supply" target="_top">変圧器とキュービクルの納期 ― 2026年は2,000kVAが標準で約6か月、特注は1年近く</a></li>
+<li><a href="/column-cubicle-transformer-future" target="_top">キュービクル・トランス・PCSの一体型とは｜蓄電所の箱の重さと量産</a></li>
+</ul>
+<h3>収入：上限価格と飽和</h3>
+<ul>
+<li><a href="/column-price-cap" target="_top">需給調整市場の上限価格はいくらか｜19.51円→15円→10円の引き下げ</a></li>
+<li><a href="/column-price-cap-why" target="_top">需給調整市場の上限をなぜ10円に下げたか｜量3%で費用の17%</a></li>
+<li><a href="/column-price-cap-after" target="_top">需給調整市場の上限10円の後｜値段とお金はどう動いたか</a></li>
+<li><a href="/column-price-cap-next" target="_top">需給調整市場の上限は7.21円まで下がるのか ― 国の3つの物差しと、早く分かる所</a></li>
+<li><a href="/column-bidding-ceiling-costs" target="_top">需給調整市場の一定額に入れる固定費｜入れない物と容量市場の見なし</a></li>
+<li><a href="/column-bidding-ceiling-recovery" target="_top">需給調整市場の固定費回収と0.33円｜年の途中で天井が下がる</a></li>
+<li><a href="/column-bidding-ceiling-review" target="_top">2027年度の需給調整市場の監視と、ガイドラインの見直し案</a></li>
+<li><a href="/column-balancing-saturation-pumped" target="_top">需給調整市場の募集量が増えなかった訳 ― 揚水の随意契約266万kW</a></li>
+<li><a href="/column-balancing-saturation-grid" target="_top">連系線の増強と需給調整市場｜2027年11月に東北と東京の線が広がる</a></li>
+<li><a href="/column-balancing-saturation" target="_top">蓄電池は、需給調整市場で飽和したのか ― 埋まり始めた枠と、まだ広い市場</a></li>
+<li><a href="/column-somosomo-16" target="_top">蓄電所の稼ぎは細るのか ― 下がるのは待機の値段、移るのは稼ぎの中身</a></li>
+</ul>
+<h3>低圧の案件</h3>
+<ul>
+<li><a href="/column-low-voltage" target="_top">低圧系統用蓄電池（低圧蓄電所）とは｜50kW未満の決まりと太陽光の差</a></li>
+<li><a href="/column-low-voltage-cost" target="_top">低圧の蓄電所を電線につなぐ工事は、いくらで何か月か ― 関西の目安は24万〜142万円</a></li>
+<li><a href="/column-low-voltage-safety" target="_top">低圧の蓄電所に電気主任技術者は要るか ― 49.5kWでも保安の届出、20kWh超は消防の届出</a></li>
+<li><a href="/column-low-voltage-apply" target="_top">低圧の蓄電所は、だれがどう申し込むか ― ふつうは引き取る会社が申し込み、工事費は後で決まる</a></li>
+<li><a href="/column-low-voltage-utilities" target="_top">低圧の蓄電所の申込みは、電力会社でどうちがうか ― オーナーの承諾書・郵送の申込み・電池に増える紙</a></li>
+<li><a href="/column-low-voltage-split" target="_top">低圧の蓄電所を並べて建てられるか ― 分割の決まりと、2027年1月7日からの見直し</a></li>
+<li><a href="/column-low-voltage-market" target="_top">低圧の蓄電所は、どこで稼ぐか ― 1基では市場に出られず、束ねて1MWにする</a></li>
+</ul>
+</details>
 </section>
 
 <section id="faq">
 <h2>よくある質問</h2>
 <div class="faq-item">
   <div class="faq-q">系統用蓄電池の騒音はどのくらいですか？</div>
-  <div class="faq-a"><p>公開の仕様書では、電池の箱が1mの所で75dB以下、PCSが10mの所で65dBという例があります。PCS 1台の例で、夜の45dBまで下がるのに約100m要る計算で、並べるほど延びます。規制基準は、夜は40〜65dBまで厳しくなります。（→ /column-noise）</p></div>
+  <div class="faq-a"><p>公開の仕様書では、電池の箱が1mの所で75dB以下、PCSが10mの所で65dBという例があります。PCS 1台の例で、夜の45dBまで下がるのに約100m要る計算で、並べるほど延びます。規制基準は、夜は40〜65dBまで厳しくなります。</p>
+<p class="guide-more">くわしくは → <a href="/column-noise" target="_top">系統用蓄電池・蓄電所の騒音トラブル｜音の元、夜の基準と騒音規制法</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">蓄電所の騒音トラブルは、どう防ぎますか？</div>
-  <div class="faq-a"><p>設計段階で、低騒音型機器の選定・配置計画・防音壁・運用時間帯の制御の4つを検討し、敷地境界での予測値をシミュレーションで確かめます。壁と置き方は、建てた後では変えにくい物です。トラブルが深刻になる最大の原因は説明不足なので、事前説明会・連絡窓口・稼働後のモニタリングを用意します。（→ /column-noise）</p></div>
+  <div class="faq-a"><p>設計段階で、低騒音型機器の選定・配置計画・防音壁・運用時間帯の制御の4つを検討し、敷地境界での予測値をシミュレーションで確かめます。壁と置き方は、建てた後では変えにくい物です。トラブルが深刻になる最大の原因は説明不足なので、事前説明会・連絡窓口・稼働後のモニタリングを用意します。</p>
+<p class="guide-more">くわしくは → <a href="/column-noise" target="_top">系統用蓄電池・蓄電所の騒音トラブル｜音の元、夜の基準と騒音規制法</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">市街化調整区域に系統用蓄電池は設置できますか？</div>
-  <div class="faq-a"><p>一律に不可ではありません。第一種特定工作物に該当する場合は、自治体の審査基準の有無で結論が分かれ、審査基準を定めていない自治体では、今は許可が見込めません。所管自治体への書面照会で確かめるのが確実です。地目が農地なら、農地法の転用許可も要ります。（→ /column-land-zoning）</p></div>
+  <div class="faq-a"><p>どこでも置けないわけではありません。危険物を含む蓄電所などが「第一種特定工作物」に当たる時は、許可が必要です。審査の基準が無いので置けない、としている自治体が多くあります。許可を出す自治体に書面で聞いて確かめます。書面で出ない時は、聞いた日・課と係・答えをメモに残します。農地なら、農地転用の許可も必要です。</p>
+<p class="guide-more">くわしくは → <a href="/column-land-zoning" target="_top">市街化調整区域に系統用蓄電池は置けるか｜蓄電池用地と国の通知</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">浸水想定区域の土地は、蓄電所に使えませんか？</div>
-  <div class="faq-a"><p>色がついているだけでは決まりません。多段階の浸水想定図で確率別の浸水深を読み、期待損失（EAL）とかさ上げなどの対策費、保険の条件を比べて決めます。ただし家屋倒壊等氾濫想定区域と土砂災害特別警戒区域は、定量化しても救えない撤退の層です。（→ /column-hazard-eal）</p></div>
+  <div class="faq-a"><p>色がついているだけでは決まりません。多段階の浸水想定図で確率別の浸水深を読み、期待損失（EAL）とかさ上げなどの対策費、保険の条件を比べて決めます。ただし家屋倒壊等氾濫想定区域と土砂災害特別警戒区域は、定量化しても救えない撤退の層です。</p>
+<p class="guide-more">くわしくは → <a href="/column-hazard-eal" target="_top">蓄電所用地の災害リスクは期待損失（EAL）で測る ― ハザードマップの色で決めない</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">系統用蓄電池の保険は、何に入ればよいですか？</div>
-  <div class="faq-a"><p>太陽光の「動産総合＋休損」の形のままでは、足りないことがあります（蓄電所の本体が対象に入るかは、約款の「対象にならない物」の条で決まります）。財物・機械・休業（BI）・賠償・サイバー・盗難の6つで、蓄電池を引き受けた事のある代理店か仲立ちの会社（ブローカー）2社以上から見積もりを取ります。保険金額は建て直す額（再調達価額）で決めます。（→ /column-bess-insurance）</p></div>
+  <div class="faq-a"><p>太陽光の「動産総合＋休損」の形のままでは、足りないことがあります（蓄電所の本体が対象に入るかは、約款の「対象にならない物」の条で決まります）。財物・機械・休業（BI）・賠償・サイバー・盗難の6つで、蓄電池を引き受けた事のある代理店か仲立ちの会社（ブローカー）2社以上から見積もりを取ります。保険金額は建て直す額（再調達価額）で決めます。</p>
+<p class="guide-more">くわしくは → <a href="/column-bess-insurance" target="_top">蓄電池（蓄電所）の保険の見積もり｜火災保険など6つと、出す物7つ</a></p></div>
 </div>
 </section>
 
 <div class="cta-section" data-scix-guide-cta="end">
 <h2>次にすること</h2>
-<ul><li><strong>案件を買いたい方</strong> — 接続検討の回答が出た案件を、蓄電所マーケットで販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真まで、登録なしで見られます。人が住んでいる建物との距離と、敷地境界での騒音の見込みは、案件ごとに書いてお渡しします。価格と資料は無料登録のあとです。<br>→ <a href="https://dealroom.scix.co.jp/" target="_top" data-cta="end" data-cta-target="market">蓄電所マーケットで案件を見る</a></li><li><strong>案件を売りたい方</strong> — 接続検討の回答が出た案件、連系承諾済みの権利、稼働中の蓄電所をお持ちなら、当社が買い取るか、買い手におつなぎします。土地だけの買取・お借り受けは承っていません。<br>→ <a href="/sell-form" target="_top" data-cta="end" data-cta-target="sell_form">無料で売却査定を申し込む</a></li><li>個別の案件で、どこが論点かを相談したい方 → <a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a></li></ul>
+<ul><li><strong>案件を買いたい方</strong> — 接続検討の回答が出た案件を、蓄電所マーケットで販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真まで、登録なしで見られます。人が住んでいる建物との距離は、案件ごとにお示しします。価格と資料は無料登録のあとです。<br>→ <a href="https://dealroom.scix.co.jp/" target="_top" data-cta="end" data-cta-target="market">蓄電所マーケットで案件を見る</a></li><li><strong>案件を売りたい方</strong> — 接続検討の回答が出た案件、連系承諾済みの権利、稼働中の蓄電所をお持ちなら、当社が買い取るか、買い手におつなぎします。土地だけの買取・お借り受けは承っていません。<br>→ <a href="/sourcing" target="_top" data-cta="end" data-cta-target="sell_form">無料で売却査定を依頼する</a></li><li>個別の案件で、どこが論点かを相談したい方 → <a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a></li></ul>
 </div>
 
 </div>
@@ -408,6 +486,9 @@ li{margin-bottom:8px}
   .scix-footer-company a:hover { color: #C49A3C; }
   .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
 </style>
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>電力需給調整力取引所の免責事項（全文）。ご利用の方は、これに同意いただいたものとします</summary><div class="eprx-terms-b"><p>この頁には、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。</p><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
     <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
@@ -421,14 +502,12 @@ li{margin-bottom:8px}
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
@@ -438,7 +517,7 @@ li{margin-bottom:8px}
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>

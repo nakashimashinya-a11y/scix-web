@@ -73,14 +73,11 @@
 e.p=fetch(e.url,{mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
 var c=j&&j.cards&&j.cards[0];if(c&&!c.locked&&(c.img==='cover'||c.img==='sat')&&/^[A-Za-z]{1,6}-\d{1,6}$/.test(String(c.id||''))){var i=e.img=new Image();i.fetchPriority='high';
 i.src=m+'/api/open/photo?id='+encodeURIComponent(c.id)+(c.img==='cover'&&typeof c.pv==='string'&&/^[0-9a-z]{1,8}$/.test(c.pv)?'&v='+c.pv:'');}
-return j;});e.p.catch(function(){});
-/* 字の形（数十本）は、その1枚が届いてから読む（長くても2.5秒。字の表がすぐ届いた時＝速い回線・2回目の来訪は待たない） */
-var t=Date.now();window.SCIX_FONT=function(l){var d=0,go=function(){if(!d){d=1;l.rel='stylesheet';}};if(Date.now()-t<200)return go();setTimeout(go,2500);
-e.p.then(function(){var i=e.img;if(!i||i.complete)go();else i.onload=i.onerror=go;},go);};}catch(x){}})();</script>
+return j;});e.p.catch(function(){});}catch(x){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;window.SCIX_FONT?SCIX_FONT(this):this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root {
   --navy: #1F2A48;
@@ -821,7 +818,7 @@ body {
 }
 .k-more:hover { color: var(--gold-light); }
 </style>
-<meta name="description" content="Japan’s grid-scale battery (BESS) market is hard for foreign capital to enter. We buy and sell battery storage projects in Japan, led by a PhD engineer, and run Chikudensho Market, where the listings are open without sign-up.">
+<meta name="description" content="Buy or sell grid-scale battery storage (BESS) projects in Japan. ScienceX, led by a PhD engineer, runs Chikudensho Market: listings open without sign-up.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/en">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/">
@@ -830,14 +827,14 @@ body {
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Japan Battery Energy Storage: Grid-Scale BESS | ScienceX">
-<meta property="og:description" content="Japan’s grid-scale battery (BESS) market is hard for foreign capital to enter. We buy and sell battery storage projects in Japan, led by a PhD engineer, and run Chikudensho Market, where the listings are open without sign-up.">
+<meta property="og:description" content="Buy or sell grid-scale battery storage (BESS) projects in Japan. ScienceX, led by a PhD engineer, runs Chikudensho Market: listings open without sign-up.">
 <meta property="og:url" content="https://www.scix.co.jp/en">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Japan Battery Energy Storage: Grid-Scale BESS | ScienceX">
-<meta name="twitter:description" content="Japan’s grid-scale battery (BESS) market is hard for foreign capital to enter. We buy and sell battery storage projects in Japan, led by a PhD engineer, and run Chikudensho Market, where the listings are open without sign-up.">
+<meta name="twitter:description" content="Buy or sell grid-scale battery storage (BESS) projects in Japan. ScienceX, led by a PhD engineer, runs Chikudensho Market: listings open without sign-up.">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
 <script type="application/ld+json">
 {
@@ -889,6 +886,7 @@ body {
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/market-promo.css">
 <script src="/site-cards.js" defer></script>
+<script src="/top-tools.js" defer></script>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -899,7 +897,7 @@ body {
   <div class="container">
     <div class="hm-head">
       <h1>Grid-scale battery storage projects for sale in Japan</h1>
-      <p class="hm-line"><b><a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="top-name" data-cta-target="market">Chikudensho Market</a></b>　<span class="nw"><!--S:count-->300<!--/S:count--> projects · updated <!--S:date-->2026-12-24<!--/S:date--></span>　<span class="hm-pr">Prices and documents open after free registration</span></p>
+      <p class="hm-line"><b><a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="top-name" data-cta-target="market">Chikudensho Market</a></b>　<span class="nw"><!--S:count-->285<!--/S:count--> projects · updated <!--S:date-->2026-12-29<!--/S:date--></span>　<span class="hm-pr">Prices and documents open after free registration</span></p>
       <p class="hm-op">Operated by ScienceX | <a class="hm-lk" target="_top" href="/en/company">Company</a> | <a class="hm-lk" target="_top" href="/en/contact">Contact</a></p>
     </div>
     <div class="hm-volts" role="group" aria-label="Filter by voltage">
@@ -908,23 +906,102 @@ body {
       <a class="hm-volt lv" target="_top" href="https://dealroom.scix.co.jp/en?voltage=low-voltage">Low voltage<span>See projects →</span></a>
     </div>
     <div class="sc-grid" id="top-cards" data-lang="en"><!--S:cards-->
-<article class="sc" data-id="HV-794"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-794" data-placement="card">High voltage project in Gifu</a></h3><div class="sc-loc">Gifu (Chubu area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-794</span></div><div class="sc-spec" style="--n:1"><div><small>Grid connection</small><b>Under review</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
-<article class="sc" data-id="HV-790"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-790" data-placement="card">High voltage project in Mie</a></h3><div class="sc-loc">Mie (Chubu area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-790</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.9<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>About 20 months</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
-<article class="sc" data-id="HV-788"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-788" data-placement="card">High voltage project in Yamaguchi</a></h3><div class="sc-loc">Yamaguchi (Chugoku area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-788</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>About 18 months</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
-<article class="sc" data-id="HV-787"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-787" data-placement="card">High voltage project in Gifu</a></h3><div class="sc-loc">Gifu (Chubu area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-787</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Under review</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
-<article class="sc" data-id="HV-786"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-786" data-placement="card">High voltage project in Ibaraki</a></h3><div class="sc-loc">Ibaraki (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-786</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Jul 2028</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
-<article class="sc" data-id="HV-383"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-383" data-placement="card">High voltage project in Kanagawa</a></h3><div class="sc-loc">Kanagawa (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-383</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>1.97<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.4<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Jul 2027</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
-<article class="sc" data-id="HV-363"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-363" data-placement="card">High voltage project in Tokyo</a></h3><div class="sc-loc">Tokyo (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-363</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Dec 2027</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
-<article class="sc" data-id="HV-361"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-361" data-placement="card">High voltage project in Tokyo</a></h3><div class="sc-loc">Tokyo (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-361</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Aug 2027</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
-<article class="sc" data-id="HV-785"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-785" data-placement="card">High voltage project in Fukuoka</a></h3><div class="sc-loc">Fukuoka (Kyushu area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-785</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>1.99<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Under review</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
-<article class="sc" data-id="HV-784"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-784" data-placement="card">High voltage project in Saga</a></h3><div class="sc-loc">Saga (Kyushu area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-784</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Grid-connected</b></div></div><div class="sc-gs"><div class="bar"><i style="width:88%"></i></div><span class="now">Grid procedure: <b>Grid-connected</b></span></div></div></article>
-<article class="sc" data-id="HV-783"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-783" data-placement="card">High voltage project in Saitama</a></h3><div class="sc-loc">Saitama (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-783</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Oct 2027</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
-<article class="sc" data-id="HV-782"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-782" data-placement="card">High voltage project in Niigata</a></h3><div class="sc-loc">Niigata (Tohoku area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-782</span></div><div class="sc-spec" style="--n:2"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Grid connection</small><b>Jul 2028</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
+<article class="sc" data-id="HV-825"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-825" data-placement="card">High voltage project in Saitama</a></h3><div class="sc-loc">Saitama (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-825</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.2<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>About 6 months</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
+<article class="sc" data-id="SHV-789"><div class="sc-img" data-v="ehv"><img class="art" src="/img/market/how.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/SHV-789" data-placement="card">Extra-high voltage project in Yamaguchi</a></h3><div class="sc-loc">Yamaguchi (Chugoku area)</div><div class="sc-tags"><span class="vtag ehv">Extra-high voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">SHV-789</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>50.39<i class="u"> MW</i></b></div><div><small>Capacity</small><b>201.6<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>About 36 months</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
+<article class="sc" data-id="HV-779"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-779" data-placement="card">High voltage project in Shimane</a></h3><div class="sc-loc">Shimane (Chugoku area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-779</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>1.96<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Under review</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
+<article class="sc" data-id="HV-824"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-824" data-placement="card">High voltage project in Miyazaki</a></h3><div class="sc-loc">Miyazaki (Kyushu area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Sold on completion</span><span class="atag sc-idtag">HV-824</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Under review</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
+<article class="sc" data-id="HV-763"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-763" data-placement="card">High voltage project in Gifu</a></h3><div class="sc-loc">Gifu (Chubu area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-763</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>About 16 months</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">Grid procedure: <b>Connection study answered</b></span></div></div></article>
+<article class="sc" data-id="HV-822"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-822" data-placement="card">High voltage project in Saitama</a></h3><div class="sc-loc">Saitama (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-822</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Dec 2032</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
+<article class="sc" data-id="HV-821"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-821" data-placement="card">High voltage project in Niigata</a></h3><div class="sc-loc">Niigata (Tohoku area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-821</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Sep 2031</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
+<article class="sc" data-id="HV-820"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-820" data-placement="card">High voltage project in Nara</a></h3><div class="sc-loc">Nara (Kansai area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-820</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Jul 2031</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
+<article class="sc" data-id="HV-819"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-819" data-placement="card">High voltage project in Gunma</a></h3><div class="sc-loc">Gunma (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-819</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Dec 2030</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
+<article class="sc" data-id="HV-818"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-818" data-placement="card">High voltage project in Kanagawa</a></h3><div class="sc-loc">Kanagawa (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-818</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Jun 2030</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
+<article class="sc" data-id="HV-817"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-817" data-placement="card">High voltage project in Saitama</a></h3><div class="sc-loc">Saitama (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-817</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Mar 2030</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
+<article class="sc" data-id="HV-816"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-816" data-placement="card">High voltage project in Saitama</a></h3><div class="sc-loc">Saitama (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-816</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Feb 2030</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
 <!--/S:cards--></div>
     <div class="hm-more">
-      <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/en">See all projects (<!--S:count-->300<!--/S:count-->) →</a>
+      <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/en">See all projects (<!--S:count-->285<!--/S:count-->) →</a>
     </div>
-    <p class="hm-sell">Selling a project? <a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en/needs">See buyer requests<span class="n" data-mk="needs"></span> →</a> | <a class="hm-lk" target="_top" href="/en/contact">Contact us →</a></p>
+    <!--RQ:top（scripts/build_request_page.py が焼く・手で直さない）-->
+    <div class="rq" id="request" data-rq="top">
+      <h2 class="rq-h">Send us your criteria</h2>
+      <p class="rq-p">We pick up to three matching projects and reply by email. No registration needed.</p>
+        <div class="rq-area" role="group" aria-label="Grid areas (any number)"><span class="rq-l">Grid areas (any number)</span><div class="rq-chips"><button type="button" class="rq-chip" data-v="hokkaido" data-ja="北海道" aria-pressed="false">Hokkaido</button><button type="button" class="rq-chip" data-v="tohoku" data-ja="東北" aria-pressed="false">Tohoku</button><button type="button" class="rq-chip" data-v="tokyo" data-ja="東京" aria-pressed="false">Tokyo</button><button type="button" class="rq-chip" data-v="chubu" data-ja="中部" aria-pressed="false">Chubu</button><button type="button" class="rq-chip" data-v="hokuriku" data-ja="北陸" aria-pressed="false">Hokuriku</button><button type="button" class="rq-chip" data-v="kansai" data-ja="関西" aria-pressed="false">Kansai</button><button type="button" class="rq-chip" data-v="chugoku" data-ja="中国" aria-pressed="false">Chugoku</button><button type="button" class="rq-chip" data-v="shikoku" data-ja="四国" aria-pressed="false">Shikoku</button><button type="button" class="rq-chip" data-v="kyushu" data-ja="九州" aria-pressed="false">Kyushu</button><button type="button" class="rq-chip" data-v="okinawa" data-ja="沖縄" aria-pressed="false">Okinawa</button></div></div>
+        <div class="rq-sels">
+        <label class="rq-sel"><span class="rq-l">Voltage</span><select data-k="volt" data-ja="電圧"><option value="">Any</option><option value="hv" data-ja="高圧">High voltage</option><option value="ehv" data-ja="特別高圧">Extra-high voltage</option><option value="lv" data-ja="低圧">Low voltage</option></select></label>
+        <label class="rq-sel"><span class="rq-l">Sale type</span><select data-k="sale" data-ja="渡し方"><option value="">Any</option><option value="rights" data-ja="権利渡し（自分で建てる）">Rights (you build)</option><option value="built" data-ja="完成渡し（できた蓄電所を買う）">Completed build</option></select></label>
+        <label class="rq-sel"><span class="rq-l">Size</span><select data-k="size" data-ja="規模"><option value="">Any</option><option value="s" data-ja="2MW まで">Up to 2 MW</option><option value="m" data-ja="2〜10MW">2–10 MW</option><option value="l" data-ja="10〜50MW">10–50 MW</option><option value="xl" data-ja="50MW 以上">50 MW or more</option></select></label>
+        <label class="rq-sel"><span class="rq-l">Start of operation</span><select data-k="when" data-ja="運転開始の時期"><option value="">Any</option><option value="now" data-ja="すぐ（運転中・完工済み）">Now (operating or built)</option><option value="2027" data-ja="2027年末まで">By end of 2027</option><option value="2028" data-ja="2028年末まで">By end of 2028</option><option value="later" data-ja="2029年以降でもよい">2029 or later is fine</option></select></label>
+        <label class="rq-sel"><span class="rq-l">Budget (excl. tax)</span><select data-k="budget" data-ja="予算の目安（税抜）"><option value="">Any</option><option value="100" data-ja="1億円まで">≤ JPY 100M</option><option value="300" data-ja="3億円まで">≤ JPY 300M</option><option value="600" data-ja="6億円まで">≤ JPY 600M</option><option value="1000" data-ja="10億円まで">≤ JPY 1B</option><option value="over" data-ja="10億円を超えてもよい">&gt; JPY 1B</option></select></label>
+        <a class="rq-go" target="_top" href="/en/request" data-cta="top-request" data-cta-target="request">Next →</a>
+      </div>
+    </div>
+    <script defer src="/request.js"></script>
+    <!--/RQ:top-->
+<style>
+/* 売りたい方の道（2026-12-27）: 自分で載せる・当社に査定・買主のリクエストの違いを1行ずつ。押せる所と分かるよう、札の全面を押せる */
+.hm-sell2{margin:14px 0 0;padding:14px 16px 16px;border:1px solid #F3D3B4;border-radius:16px;background:#FFF9F2}
+.hm-sell2>b{display:block;margin:0 0 10px;font-size:1rem;color:#1F2A48}
+.hm-sell2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-market .hm-sell2.hm-sell2 ul li a{text-decoration:none!important}
+.hero-market .hm-sell2 a strong{text-decoration:underline;text-underline-offset:3px}
+.hero-market .hm-sell2 a{display:block;height:100%;min-height:44px;padding:11px 14px;border:2px solid #C2560A;border-radius:12px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 3px 8px rgba(194,86,10,.12);box-sizing:border-box}
+.hero-market .hm-sell2 a:hover{background:#FFF3E6}
+.hero-market .hm-sell2 a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.hm-sell2 strong{display:block;font-size:.98rem;line-height:1.5;color:#A8480A}
+.hm-sell2 a>span{display:block;margin-top:3px;font-size:.84rem;line-height:1.6;color:#4A5468}
+@media(max-width:860px){.hm-sell2 ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="hm-sell2">
+      <b>Selling a project?</b>
+      <ul>
+        <li><a target="_top" href="/en/contact?intent=seller" onclick="window.gtag&&gtag('event','cta_click',{target:'en_top_sell_form'})"><strong>Request a free sale valuation →</strong><span>Send the details and your documents. We tell you whether we buy the project ourselves or introduce a buyer.</span></a></li>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/en/needs" data-cta="top-sell-needs" data-cta-target="market"><strong>See buyer requests<span class="n" data-mk="needs" style="display:inline;margin:0;font-size:inherit;color:inherit"></span> →</strong><span>What buyers say they are looking for.</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 道具の入口（2026-12-27）: 案件のカードと「探している条件を送る」の下・ナレッジの上。棒は /top-tools.js が /research/earnings/data.json の最新の月から出す（読めない時は棒も注も出さない） ===== -->
+<style>
+/* 道具の入口（売上ラボ・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
+.tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
+.tt-card.is-mkt{border-top-color:#138A62}
+.tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}
+.tt-card.is-mkt .tt-h{font-size:1.05rem}
+.tt-l{margin:0 0 12px;font-size:.95rem;line-height:1.75;color:#3A4663;word-break:auto-phrase}
+.tt-cap{margin:0 0 6px;font-size:.86rem;font-weight:700;color:#1F2A48}
+.tt-bars{list-style:none;margin:0 0 6px;padding:0;max-width:600px}
+.tt-bars li{display:grid;grid-template-columns:4.9em minmax(0,1fr) 4.6em;gap:10px;align-items:center;margin:0;padding:1px 0;font-size:.86rem;line-height:1.5;color:#1F2A48}
+.tt-t{display:block;height:11px;background:#EEF2FA;border-radius:4px;overflow:hidden}
+.tt-t i{display:block;height:100%;background:#8FA9DC;border-radius:4px}
+.tt-bars li.is-max .tt-t i{background:#1E3A8A}
+.tt-bars b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt-note{margin:0 0 14px;font-size:.75rem;line-height:1.65;color:#5B667A}
+.tt-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 24px;border:2px solid #1E3A8A;border-radius:12px;background:#1E3A8A;color:#fff;font-size:1rem;font-weight:800;line-height:1.4;text-decoration:none}
+.tt-go:hover{background:#16306F}
+.is-mkt .tt-go{background:#fff;border-color:#138A62;color:#0F6B4A;font-size:.95rem;padding:8px 18px}
+.is-mkt .tt-go:hover{background:#E9F7F0}
+.tt-go:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+@media (max-width:860px){.tt{padding:24px 0 28px}.tt-in{grid-template-columns:minmax(0,1fr);gap:14px}.tt-card{padding:18px 16px 20px}.tt-go{width:100%}}
+</style>
+<section class="tt" id="top-tools">
+  <div class="container tt-in">
+    <div class="tt-card">
+      <h2 class="tt-h">Revenue Lab</h2>
+      <p class="tt-l">What one plant earns: try where, and in which markets, a 2MW battery storage plant makes how much.</p>
+      <div data-earn-bars hidden>
+        <p class="tt-note">One 2MW / 8MWh battery storage plant selling into every market, before charges and excluding tax. Our calculation from published data, not a record of an actual plant. Balancing market figures: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. Other figures from data published by JEPX and OCCTO.</p>
+      </div>
+      <a class="tt-go" target="_top" data-cta="top-earn" href="/en/column-bess-earnings">Try it →</a>
+    </div>
+    <div class="tt-card is-mkt">
+      <h2 class="tt-h">Market Research</h2>
+      <p class="tt-l">Market prices and the outlook: how prices in Japan's power markets may move over the coming week, updated every day.</p>
+      <a class="tt-go" target="_top" data-cta="top-research" href="/en/research/flash">See the outlook →</a>
+    </div>
   </div>
 </section>
 
@@ -940,9 +1017,9 @@ body {
       <a target="_top" href="/en/column-balancing-market" class="k-card"><div class="k-num">MARKET DESIGN</div><h4>What is Japan's balancing market?</h4><p class="k-desc">Five kinds of standby, from Primary to Tertiary Reserve, and how composite products work.</p></a>
       <a target="_top" href="/en/column-grid-rules" class="k-card"><div class="k-num">REGULATION &middot; 2026</div><h4>The application rules that changed in 2026</h4><p class="k-desc">Six measures against placeholder applications: a 10% deposit, and land-rights papers within 2 months of approval.</p></a>
     </div>
-    <a target="_top" href="/en/primer" class="k-more" style="margin-right:20px;">New here? Start with the primer →</a>
-    <a target="_top" href="/en/glossary" class="k-more" style="margin-right:20px;">Glossary of key terms →</a>
-    <a target="_top" href="/en/knowledge" class="k-more">All insights →</a>
+    <div class="bt-row" style="margin-top:28px"><a target="_top" href="/en/market-entry-guide" class="k-more">New here? Start with the primer →</a>
+    <a target="_top" href="/en/glossary" class="k-more">Glossary of key terms →</a>
+    <a target="_top" href="/en/knowledge" class="k-more">All insights →</a></div>
   </div>
 </section>
 
@@ -969,11 +1046,11 @@ body {
     <p class="rp-home-lead" style="font-size:.8rem;margin:0 0 14px">Balancing market figures: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.</p>
     <p class="rp-home-btns"><a class="btn-primary" href="/en/research/2026-12">Read this issue</a><a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/en/research/2026-12/scix-bess-monthly-2026-12-en.pdf" download>Download PDF</a><a href="/en/research" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none">All issues</a><a href="/en/research/flash" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none">Daily Outlook</a></p>
   </div>
-  <a class="rp-home-fig" href="/en/research/2026-12#s8"><img src="/en/research/2026-12/f4.png" alt="Figure 4  Primary reserve: offers ÷ volume bought (bars) and average price (line) (monthly. Left: the whole of Primary reserve; right: the category open to batteries within it. Orange bars are months when offers were larger than the volume bought)" width="1504" height="804" loading="lazy">Figure 4  Primary reserve: offers ÷ volume bought (bars) and average price (line) (monthly. Left: the whole of Primary reserve; right: the category open to batteries within it. Orange bars are months when offers were larger than the volume bought)</a>
+  <a class="rp-home-fig" href="/en/research/2026-12#s8"><img src="/en/research/2026-12/f4.png" alt="Figure 4  Primary reserve: offers ÷ volume bought (bars) and average price (line) (monthly. Left: the whole of Primary reserve; right: the category open to batteries within it. Dark blue bars are months when offers were larger than the volume bought)" width="1504" height="804" loading="lazy">Figure 4  Primary reserve: offers ÷ volume bought (bars) and average price (line) (monthly. Left: the whole of Primary reserve; right: the category open to batteries within it. Dark blue bars are months when offers were larger than the volume bought)</a>
 </div></div></section>
 <!--/R:latest-->
 
-<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">Market data: </span><a target="_top" href="/en/column-bess-earnings">Where, and how much, can a 2MW battery storage plant earn? (map by area)</a> | <a target="_top" href="/en/research/data">Battery Storage Market Data</a></p>
+<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">Market data: </span><a target="_top" href="/en/research/data">Battery Storage Market Data</a></p>
 
 <section class="strengths" id="why" style="background:var(--off-white);">
   <div class="container">
@@ -983,9 +1060,9 @@ body {
       <p class="section-subtitle">Japan is building grid-scale storage at speed, with revenue from the balancing and capacity markets — independent of feed-in tariffs.<span style="display:block;font-size:0.8rem;color:var(--text-light);margin-top:10px;">Source: METI / ANRE.</span></p>
     </div>
     <div class="strengths-grid">
-      <div class="strength-card"><div class="strength-num" style="font-size:1.9rem;">~24 GW</div><h4>Connection applications</h4><p>Grid-scale storage applications as of September 2025 (nationwide, ex-Okinawa).</p></div>
-      <div class="strength-card"><div class="strength-num" style="font-size:1.9rem;">~3.9&times;</div><h4>Year-on-year growth</h4><p>Applications grew roughly 3.9&times; year-on-year — capacity is hard to secure.</p></div>
-      <div class="strength-card"><div class="strength-num" style="font-size:1.9rem;">Apr 2026</div><h4>Anti&ndash;slot-hoarding rules</h4><p>Higher deposits and front-loaded installments make confirmed projects scarcer.</p></div>
+      <div class="strength-card"><div class="strength-num num-wide">~24 GW</div><h4>Connection applications</h4><p>Grid-scale storage applications as of September 2025 (nationwide, ex-Okinawa).</p></div>
+      <div class="strength-card"><div class="strength-num num-wide">~3.9&times;</div><h4>Year-on-year growth</h4><p>Applications grew roughly 3.9&times; year-on-year — capacity is hard to secure.</p></div>
+      <div class="strength-card"><div class="strength-num num-wide">Apr 2026</div><h4>Anti&ndash;slot-hoarding rules</h4><p>Higher deposits and front-loaded installments make confirmed projects scarcer.</p></div>
     </div>
   </div>
 </section>
@@ -1029,7 +1106,7 @@ body {
       <h2 class="section-title">How a deal proceeds</h2>
     </div>
     <div class="strengths-grid">
-      <div class="strength-card"><div class="strength-num">01</div><h4>Browse projects on Chikudensho Market</h4><p>No sign-up needed: project name, prefecture and city, voltage, sale type, scale, expected start of operation, grid procedure stage and photos are open to everyone. You can also post a request for the project you want.</p><p style="margin-top:8px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="flow" data-cta-target="market" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">Browse projects (no sign-up) →</a></p></div>
+      <div class="strength-card"><div class="strength-num">01</div><h4>Browse projects on Chikudensho Market</h4><p>No sign-up needed: project name, prefecture and city, voltage, sale type, scale, expected start of operation, grid procedure stage and photos are open to everyone. You can also post a request for the project you want.</p><p style="margin-top:8px"><a class="bt-go" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="flow" data-cta-target="market">Browse projects (no sign-up) →</a></p></div>
       <div class="strength-card"><div class="strength-num">02</div><h4>Prices and documents after free registration</h4><p>Prices, documents and the Q&amp;A for each project open after free registration, where you agree to a confidentiality undertaking on the registration screen. No signed paper is needed.</p></div>
       <div class="strength-card"><div class="strength-num">03</div><h4>Contract directly with the seller</h4><p>The seller and the buyer sign the contract directly; we do not stand in between as a party. Our fee is paid only when a deal closes.</p></div>
     </div>
@@ -1045,7 +1122,7 @@ body {
     </div>
     <div class="hello-grid"><div class="hello-card"><img src="/img/site/talk.svg" alt="" width="260" height="170" loading="lazy"><b>Reply within 1 business day</b><span>Tokyo (JST, UTC+9) business hours.</span></div><div class="hello-card"><img src="/img/site/hello.svg" alt="" width="260" height="170" loading="lazy"><b>Online or in person</b><span>Individual consultations are available.</span></div><div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>Free registration</b><span>Prices and documents on Chikudensho Market after free registration.</span></div><div class="hello-card"><img src="/img/site/hand.svg" alt="" width="260" height="170" loading="lazy"><b>No capital ties</b><span>None to any manufacturer or EPC.</span></div></div>
     <div class="hello-go"><a class="btn-primary" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="hello" data-cta-target="market">Browse projects on Chikudensho Market (no sign-up) →</a>
-    <a class="btn-secondary" target="_top" href="/en/contact">Request a briefing →</a>
+    <a class="btn-secondary" target="_top" href="/en/request" data-cta="hello" data-cta-target="request">Send us your criteria →</a>
     <a class="btn-secondary" target="_top" href="/en/company">Company →</a></div>
   </div>
 </section>
@@ -1114,10 +1191,10 @@ body {
       </div>
       <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 2px;">
         <dt style="font-weight:600;color:var(--navy);font-size:1rem;margin-bottom:8px;">Typical process &amp; timing?</dt>
-        <dd style="margin:0;font-size:0.92rem;color:var(--text-secondary);line-height:1.85;">Browse projects on <a target="_top" href="https://dealroom.scix.co.jp/en">Chikudensho Market</a> (no sign-up) → register free to see prices, documents and Q&amp;A → meet the seller online (company names are exchanged once the meeting date is set) → contract directly with the seller, then the transfer of the grid connection and settlement. Timing depends on the project.</dd>
+        <dd style="margin:0;font-size:0.92rem;color:var(--text-secondary);line-height:1.85;">Browse projects on <a target="_top" href="https://dealroom.scix.co.jp/en">Chikudensho Market</a> (no sign-up) → register free to see prices, documents and Q&amp;A → meet the seller online (your company name goes to the seller only once the meeting date is set) → contract directly with the seller, then the transfer of the grid connection and settlement. Timing depends on the project.</dd>
       </div>
     </dl>
-    <p style="margin-top:18px;font-size:.9rem;"><a target="_top" href="/en/faq">More frequently asked questions →</a></p>
+    <p style="margin-top:18px;font-size:.9rem;"><a class="bt-go" target="_top" href="/en/qa">More frequently asked questions →</a></p>
   </div>
 </section>
 
@@ -1127,9 +1204,9 @@ body {
   <div class="container">
     <h2>Contact</h2>
     <p>Start with the projects on Chikudensho Market &mdash; no sign-up needed; prices, documents and Q&amp;A open after free registration.<br>Or tell us your mandate &mdash; geography, ticket size, hold preference.</p>
-<p style="font-size:0.92rem;color:#555555;line-height:1.85;margin:10px 0 0">Before any acquisition, foreign capital has to clear six gates — including funds from the home country, the FEFTA prior notification, grid capacity, and land and tax. We laid them out here: <a target="_top" href="/en/column-foreign-investor" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">Six gates for foreign buyers →</a></p>
+<p style="font-size:0.92rem;color:#555555;line-height:1.85;margin:10px 0 20px">Before any acquisition, foreign capital has to clear six gates — including funds from the home country, the FEFTA prior notification, grid capacity, and land and tax. We laid them out here: <a target="_top" href="/en/column-foreign-investor" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">Six gates for foreign buyers →</a></p>
     <a target="_top" href="https://dealroom.scix.co.jp/en" class="btn-primary" data-cta="end" data-cta-target="market">Browse projects on Chikudensho Market →</a>
-    <a target="_top" href="/en/contact" class="btn-secondary" style="color:#fff;border-color:rgba(255,255,255,0.5);margin-left:8px">Request a briefing →</a>
+    <a target="_top" href="/en/contact" class="btn-secondary" style="color:#fff;border-color:rgba(255,255,255,0.5);margin:6px 4px 0">Contact us →</a>
     <p style="margin-top:20px;font-size:0.75rem;color:rgba(255,255,255,0.35);">s@scix.co.jp | +81 3 6691 3484 | Tokyo, Japan</p>
   </div>
 </section>
@@ -1229,6 +1306,9 @@ body {
   }
 </style>
 
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>Disclaimer of the Electric Power Reserve eXchange (EPRX), full text. Anyone who uses this page is deemed to have agreed to it</summary><div class="eprx-terms-b"><p>This page contains figures that ScienceX processed from data EPRX publishes on its website. Below is the full text of the EPRX disclaimer in Japanese, followed by a translation for reference. The Japanese text governs. “This website” in the disclaimer means the EPRX website.</p><div lang="ja"><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div><p>Translation for reference (the Japanese text governs)</p><p>The Electric Power Reserve eXchange, a general incorporated association (hereinafter “EPRX”), endeavors to ensure that the content published on this website is accurate. However, EPRX makes no representation or warranty whatsoever that the information on this website is complete or accurate. EPRX is also not liable for any damage arising from your use of, or inability to use, this information, or from your use of this website.</p><p>EPRX may change or discontinue the structure, terms of use, URLs, content and other elements of this website without notice. It may also suspend or discontinue the operation of this website without notice.</p><p>Note: To use the public data on this website for commercial purposes (excluding personal use and use within an organization), you must enter into an agreement with EPRX in advance. In addition, automated bulk collection of the data (scraping, etc.) always requires EPRX's prior consent. If you wish to use the data in these ways, please contact EPRX through its inquiry form.</p><p>Anyone who uses this page is deemed to have agreed to it.</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
 
@@ -1249,7 +1329,7 @@ body {
         BIZMARKS Nihonbashi-Kayabacho 801<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+        <div class="representative"><a href="/en/nakashima">Shinya Nakashima, Ph.D. (Eng.), Representative Director</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>

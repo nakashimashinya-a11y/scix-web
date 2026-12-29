@@ -1,4 +1,10 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  },
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
@@ -12,6 +18,15 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/((?!embed/|en/embed/)[^.]*)",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin"
         }
       ]
     },
@@ -51,7 +66,7 @@
       ]
     },
     {
-      "source": "/(en/)?research/(.*)\\.png",
+      "source": "/research/(.*)\\.(png|svg|webp)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -60,11 +75,29 @@
       ]
     },
     {
-      "source": "/(en/)?research/(.*)\\.svg",
+      "source": "/en/research/(.*)\\.(png|svg|webp)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/files/scix-nda-(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/newsroom/files/(.*)\\.xlsx",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     },
@@ -78,11 +111,20 @@
       ]
     },
     {
-      "source": "/header.js",
+      "source": "/(header|site-cards|earn-road|market-strip|sim|sim-earn|sim-day).js",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "public, max-age=600, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(theme|market-promo|sim).css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, stale-while-revalidate=3600"
         }
       ]
     }
@@ -99,11 +141,20 @@
       "destination": "/fund"
     },
     {
+      "source": "/sell-form",
+      "destination": "/sourcing"
+    },
+    {
       "source": "/api/contact",
       "destination": "https://dealroom.scix.co.jp/api/web-contact"
     }
   ],
   "redirects": [
+    {
+      "source": "/files/scix-nda-template.docx",
+      "destination": "/files/forms/himitsu-hoji-keiyakusho.docx",
+      "permanent": true
+    },
     {
       "source": "/column-bess-tax-basics-markets",
       "destination": "/column-bess-tax-basics-holding",
@@ -230,6 +281,16 @@
       "permanent": true
     },
     {
+      "source": "/research/earnings",
+      "destination": "/column-bess-earnings",
+      "permanent": true
+    },
+    {
+      "source": "/en/research/earnings",
+      "destination": "/en/column-bess-earnings",
+      "permanent": true
+    },
+    {
       "source": "/report",
       "destination": "/research/flash",
       "permanent": true
@@ -257,16 +318,6 @@
     {
       "source": "/en/projects",
       "destination": "https://dealroom.scix.co.jp/en?src=site-projects-en",
-      "permanent": true
-    },
-    {
-      "source": "/for/major",
-      "destination": "https://dealroom.scix.co.jp/?src=site-for-major",
-      "permanent": true
-    },
-    {
-      "source": "/for/sme",
-      "destination": "https://dealroom.scix.co.jp/catalog/voltage/high-voltage?src=site-for-sme",
       "permanent": true
     },
     {
@@ -441,12 +492,12 @@
     },
     {
       "source": "/蓄電池用地査定依頼",
-      "destination": "/sell-form",
+      "destination": "/sourcing",
       "permanent": true
     },
     {
       "source": "/%E8%93%84%E9%9B%BB%E6%B1%A0%E7%94%A8%E5%9C%B0%E6%9F%BB%E5%AE%9A%E4%BE%9D%E9%A0%BC",
-      "destination": "/sell-form",
+      "destination": "/sourcing",
       "permanent": true
     },
     {
@@ -546,7 +597,7 @@
     },
     {
       "source": "/primer",
-      "destination": "/en/primer",
+      "destination": "/en/market-entry-guide",
       "permanent": true
     },
     {
@@ -576,7 +627,7 @@
     },
     {
       "source": "/en/sell-form",
-      "destination": "/sell-form",
+      "destination": "/en/contact?type=sell",
       "permanent": true
     },
     {
@@ -652,6 +703,111 @@
     {
       "source": "/en/%E3%82%BD%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E5%B0%8E%E5%85%A5%E4%BA%8B%E4%BE%8B",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/grid-storage",
+      "destination": "/qa",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/qa",
+      "permanent": true
+    },
+    {
+      "source": "/en/faq",
+      "destination": "/en/qa",
+      "permanent": true
+    },
+    {
+      "source": "/zh-faq",
+      "destination": "/zh-qa",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-balancing",
+      "destination": "/guide-balancing-market",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide-reading-balancing",
+      "destination": "/en/guide-balancing-market",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-buyers",
+      "destination": "/guide-buy-sell",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide-reading-buyers",
+      "destination": "/en/guide-buy-sell",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-sellers",
+      "destination": "/guide-sell-documents",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-risk-check",
+      "destination": "/guide-siting-risk",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide-reading-risk-check",
+      "destination": "/en/guide-siting-risk",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-basics",
+      "destination": "/qa",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide-reading-basics",
+      "destination": "/en/qa",
+      "permanent": true
+    },
+    {
+      "source": "/lp/sell",
+      "destination": "/sourcing",
+      "permanent": true
+    },
+    {
+      "source": "/lp/buy",
+      "destination": "https://dealroom.scix.co.jp/",
+      "permanent": true
+    },
+    {
+      "source": "/en/lp/sell",
+      "destination": "/en/contact?type=sell",
+      "permanent": true
+    },
+    {
+      "source": "/en/lp/buy",
+      "destination": "https://dealroom.scix.co.jp/en",
+      "permanent": true
+    },
+    {
+      "source": "/for/major",
+      "destination": "https://dealroom.scix.co.jp/",
+      "permanent": true
+    },
+    {
+      "source": "/for/sme",
+      "destination": "https://dealroom.scix.co.jp/catalog/voltage/high-voltage",
+      "permanent": true
+    },
+    {
+      "source": "/en/primer",
+      "destination": "/en/market-entry-guide",
+      "permanent": true
+    },
+    {
+      "source": "/zh-primer",
+      "destination": "/zh-guide-japan-bess-market",
       "permanent": true
     }
   ]

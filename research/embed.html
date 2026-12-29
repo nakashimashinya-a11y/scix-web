@@ -71,6 +71,7 @@
 <link rel="canonical" href="https://www.scix.co.jp/research/embed">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/research/embed">
 <link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/research/embed">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/research/embed">
 <meta property="og:type" content="website">
 <meta property="og:title" content="市場ノートの図を自分のサイトに貼る｜無料・毎日自動更新｜サイエンスエックス">
 <meta property="og:description" content="サイエンスエックスの市場ノート「見通し」の図（需給調整市場の管区ごとの図・卸電力市場 JEPX の図）を、無料で自分のサイト・ブログ・社内の頁に貼れます。毎日、公表データから自動で新しくなります（値段は15時すぎ）。貼るコードと見本つき。">
@@ -84,8 +85,8 @@
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--gold:#C49A3C;--green:#1A7A4C;--white:#fff;--off-white:#F5F5F3;--text:#1F2A48;--text-2:#555555;--text-3:#8C8C8C;--border:#E6E6E6;--sans:'Noto Sans JP',sans-serif;--serif:'Noto Sans JP',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}
@@ -103,8 +104,8 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);line-heig
 section.md{padding:40px 0;border-top:1px solid var(--border)}
 h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:10px}
 .md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
-.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:9.5em 1fr 8.5em;align-items:center;gap:10px;font-size:.88rem;padding:4px 0}
-.md-bar-l{color:var(--text)}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
+.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:1fr 8.5em;align-items:center;gap:2px 10px;font-size:.88rem;padding:4px 0}
+.md-bar-l{color:var(--text);grid-column:1/-1}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
 .md-bar-v{color:var(--text-2);text-align:right}.md-bar-v small{color:var(--text-3);font-size:.8em;margin-left:2px}
 .md-note{font-size:.84rem;color:var(--text-3);margin-top:8px}
 .md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
@@ -131,7 +132,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .md-t tbody th{background:none;color:var(--text);font-weight:500}.md-t caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--text-3);padding:0 0 6px}
 .cite p{margin:4px 0}.cite .cite-line{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.cite .cite-meta{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere}
 .md-dl{list-style:none;padding:0;margin:0 0 6px;max-width:760px}.md-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.md-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}.md-dl small{display:block;color:var(--text-3);font-size:.8rem}
-@media(max-width:640px){.md-bar{grid-template-columns:7em 1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
+@media(max-width:640px){.md-bar{grid-template-columns:1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
 
 .rp-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--border);max-width:900px}
 .rp-list li{padding:18px 0;border-bottom:1px solid var(--border)}
@@ -152,8 +153,10 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .rp-table td{border-bottom:1px solid var(--border);padding:6px 9px;color:var(--text-2);white-space:nowrap}
 .rp-table td.rp-n{text-align:right;font-variant-numeric:tabular-nums}
 .rp-table tbody tr:nth-child(even){background:var(--off-white)}
-.rp-nav{margin-top:14px;font-size:.86rem}.rp-nav a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}.rp-nav-sep{margin:0 10px;color:var(--text-3)}
+.rp-msw{padding-top:14px}
 
+/* 画面の外の段は、近づくまで配置を計算しない（スマホで開いた時に3秒止まる仕事を減らす・2026-12-26 実測）。字は HTML に在るまま＝検索と頁内の検索には出る */
+@supports(content-visibility:auto){@media screen{html:not(.fl-all) section.md{content-visibility:auto;contain-intrinsic-size:auto 1400px}}}
 .rp-body p,.rp-body li{overflow-wrap:anywhere}
 .fl-pair{font-size:1.02rem;line-height:1.8;color:var(--navy);margin:6px 0 4px}.fl-pair b{color:#0F7A52}
 .fl-mk{max-width:1100px;margin:28px 0 0;padding:20px 24px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
@@ -161,13 +164,9 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 
 #outlook,#schedule,#accuracy,#drivers{scroll-margin-top:96px}   /* 印（#outlook など）に着いた時に、上の帯が見出しを隠さない（蓄電所マーケットのエリアのページから ?area=<slug>#outlook で来る） */
 #outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
-.fl-pick{display:none;flex-wrap:wrap;gap:6px}
-.fl-js .fl-pick{display:flex}
-.fl-pick button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
-.fl-pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .fl-lead{font-size:clamp(1.02rem,2.4vw,1.15rem);line-height:1.8;color:var(--navy);font-weight:600;margin:6px 0 12px}
 .fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
-.fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #C49A3C;border-radius:12px;padding:10px 12px}
+.fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #1F2A48;border-radius:12px;padding:10px 12px}
 .fl-card .n{font-size:.86rem;font-weight:800;color:var(--navy);margin-bottom:4px}
 .fl-card .r{font-size:.84rem;color:var(--text-2);line-height:1.6}
 .fl-card .r b{font-size:1.12rem;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -184,7 +183,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .fl-tip{position:fixed;z-index:50;max-width:min(330px,calc(100vw - 16px));padding:6px 9px;border-radius:8px;background:#1B2A4A;color:#fff;font-size:.8rem;line-height:1.5;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:pre-line}
 .fl-tl{list-style:none;margin:6px 0;padding:0;border-left:3px solid #D2DCF2}
 .fl-tl li{position:relative;margin:0 0 8px;padding:2px 0 2px 16px;line-height:1.6}
-.fl-tl li:before{content:"";position:absolute;left:-7px;top:9px;width:11px;height:11px;border-radius:6px;background:#C49A3C}
+.fl-tl li:before{content:"";position:absolute;left:-7px;top:9px;width:11px;height:11px;border-radius:6px;background:#5C6B8A}
 .fl-tl li.m{font-weight:800;color:var(--navy);padding-left:12px}
 .fl-tl li.m:before{background:var(--navy);top:8px}
 .fl-tl .d{display:inline-block;min-width:5.2em;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -195,14 +194,13 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .fl-alg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--text-2);margin:4px 0}
 .fl-alg i{display:inline-block;width:16px;height:9px;margin-right:4px;vertical-align:middle;border-radius:2px}
 .fl-ad{margin:10px 0;border:1px solid var(--border);border-radius:10px;padding:6px 12px;background:#fff}
-.fl-ad>summary{cursor:pointer;font-weight:800;color:var(--navy);padding:6px 0}
 .fl-js .fl-ad{border:0;padding:0;background:none}
 .fl-js .fl-ad>summary{display:none}
 
 #today,#outlook,#national,#jepx,#schedule,#accuracy,#drivers,#columns,#asof{scroll-margin-top:96px}
 #outlook .rp-body,#national .rp-body,#jepx .rp-body,#schedule .rp-body,#columns .rp-body{max-width:1120px}
 #outlook .rp-fig,#national .rp-fig,#jepx .rp-fig{max-width:860px}
-.rp-body h3{font-size:1.08rem;color:var(--navy);margin:28px 0 8px;padding-left:10px;border-left:4px solid #C49A3C;line-height:1.5}
+.rp-body h3{font-size:1.08rem;color:var(--navy);margin:28px 0 8px;padding-left:10px;border-left:4px solid #1F2A48;line-height:1.5}
 .rp-body h3 small{font-weight:600;color:var(--text-2);font-size:.86rem}
 .rp-body h3 .fl-cnh{color:#1B2A4A;background:#EEF1F7;border-radius:6px;padding:1px 8px;margin-left:2px}
 .hero .fl-one{font-size:1rem;line-height:1.8;margin:8px 0 10px;max-width:860px}
@@ -223,23 +221,21 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .fl-today .go{display:inline-block;margin-left:6px;font-size:.84rem;font-weight:700;white-space:nowrap}
 .fl-today .w{display:block;font-size:.86rem;color:var(--text-2);line-height:1.7;margin-top:2px}
 .fl-key{font-size:.86rem;color:var(--text-2);line-height:1.7;margin:2px 0 8px;max-width:980px}
-#today h2.fl-h2s{font-size:1.05rem!important;color:var(--navy);margin:24px 0 6px!important;padding:0 0 0 10px!important;border:0!important;border-left:4px solid #C49A3C!important;background:none!important;line-height:1.5!important}
+#today h2.fl-h2s{font-size:1.05rem!important;color:var(--navy);margin:24px 0 6px!important;padding:0 0 0 10px!important;border:0!important;border-left:4px solid #1F2A48!important;background:none!important;line-height:1.5!important}
 #today h2.fl-h2s:before,#today h2.fl-h2s:after{display:none!important}
 /* 並べる図・札は、冒頭の札と同じ幅（1024px）まで使う。文と1枚の図は、サイトの決まりどおり 860px（theme.css） */
 html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.fl-nat,.fl-ad,.fl-meth,.fl-pc,.fl-cmp,.fl-pick,.fl-alg,.fl-why){max-width:none!important}
 #today .rp-three{max-width:980px;font-size:.94rem}
 .fl-pc,.fl-wpc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
-.fl-pc button,.fl-wpc button{font:inherit;font-size:.84rem;font-weight:700;padding:6px 11px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
-.fl-pc button[aria-pressed="true"],.fl-wpc button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 /* 9管区を並べる図（1枚＝1商品）: 幅の広い画面は2列・狭い画面は1列。押さなくても全部の商品が見える */
 .fl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
 @media(max-width:760px){.fl-cmp{grid-template-columns:minmax(0,1fr)}}
 .fl-cp{background:#fff;border:1.5px solid var(--border);border-radius:10px;min-width:0;overflow:hidden}
-.fl-cp.on{border-color:#8FA0C2}
+.fl-cp.on{border-color:#1F2A48}
 .fl-cp svg{display:block;width:100%;height:auto}
 .fl-ca{cursor:pointer}.fl-ca:focus{outline:none}
 .fl-ca:hover .fl-cah{fill-opacity:.04}.fl-ca.on .fl-cah{fill-opacity:.09}
-.fl-ca:focus-visible .fl-cah{stroke:#C49A3C;stroke-width:2}
+.fl-ca:focus-visible .fl-cah{stroke:#1F2A48;stroke-width:2}
 .fl-alg.fl-cl{font-size:.82rem;gap:5px 16px;margin:6px 0 8px}
 .fl-alg svg{display:inline-block;width:16px;height:14px;margin-right:4px;vertical-align:middle}
 .fl-cl .nb{white-space:nowrap}
@@ -247,9 +243,10 @@ html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.f
 .fl-sm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0}
 @media(max-width:980px){.fl-sm{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.fl-sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fl-smp{display:block;padding:0;margin:0;border:1.5px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;min-width:0;overflow:hidden}
+.fl-smp{display:flex;flex-direction:column;justify-content:flex-start;padding:0;margin:0;border:2px solid #7EA2EE;border-radius:12px;box-shadow:0 3px 0 rgba(29,78,216,.16);background:#fff;cursor:pointer;min-width:0;overflow:hidden}
 .fl-smp svg{display:block;width:100%;height:auto}
-.fl-smp[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.fl-smp:hover{background:#F5F8FF}
+.fl-smp[aria-pressed="true"]{border-color:#1D4ED8;box-shadow:0 0 0 2px #1D4ED8}
 .fl-natp{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .fl-sub{font-size:.92rem;color:var(--text-2);margin:2px 0 8px;line-height:1.75}
 .fl-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:18px 0 6px;max-width:1120px}
@@ -291,8 +288,7 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 .em-prev iframe{display:block;width:100%;border:0}
 .em-code{max-width:720px}
 .em-code pre{background:#0F1A33;color:#E8EEFB;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.8rem;line-height:1.7;margin:8px 0 0;white-space:pre-wrap;word-break:break-all}
-.em-code button{font:inherit;font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin-top:6px}
-.em-code button:hover{background:var(--navy);color:#fff}
+.em-code button{margin-top:8px}   /* ボタンの形は theme.css の「押すボタン」 */
 </style>
 <script type="application/ld+json">
 {
@@ -380,13 +376,13 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 <section class="md" id="s3"><div class="container rp-body">
 <div class="section-label">03</div>
 <h2 class="md-h">貼れる図の一覧（見本とコード）</h2>
-<div class="em-fig" id="areas-primary"><h3>需給調整市場｜一次調整力｜9つの管区を並べた図</h3><p>電気の乱れに10秒以内で応える力。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-primary" title="需給調整市場｜一次調整力｜9つの管区を並べた図" width="100%" height="780" loading="lazy" style="height:780px"></iframe></div><div class="em-code"><pre id="code-areas-primary"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-primary&quot; title=&quot;需給調整市場｜一次調整力｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-primary" data-ok="コピーしました">コードをコピー</button></div></div>
-<div class="em-fig" id="areas-battery"><h3>需給調整市場｜蓄電池向けの枠｜9つの管区を並べた図</h3><p>一次調整力のうち、専用の通信線なしで出せる分（蓄電池向けの枠）。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-battery" title="需給調整市場｜蓄電池向けの枠｜9つの管区を並べた図" width="100%" height="780" loading="lazy" style="height:780px"></iframe></div><div class="em-code"><pre id="code-areas-battery"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-battery&quot; title=&quot;需給調整市場｜蓄電池向けの枠｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-battery" data-ok="コピーしました">コードをコピー</button></div></div>
-<div class="em-fig" id="areas-composite"><h3>需給調整市場｜複合商品｜9つの管区を並べた図</h3><p>一次調整力から三次調整力①までを、まとめて1つの申し込みで出す種類。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-composite" title="需給調整市場｜複合商品｜9つの管区を並べた図" width="100%" height="780" loading="lazy" style="height:780px"></iframe></div><div class="em-code"><pre id="code-areas-composite"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-composite&quot; title=&quot;需給調整市場｜複合商品｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-composite" data-ok="コピーしました">コードをコピー</button></div></div>
-<div class="em-fig" id="areas-secondary-1"><h3>需給調整市場｜二次調整力①｜9つの管区を並べた図</h3><p>5分以内に応える力（周波数に合わせて）。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-secondary-1" title="需給調整市場｜二次調整力①｜9つの管区を並べた図" width="100%" height="780" loading="lazy" style="height:780px"></iframe></div><div class="em-code"><pre id="code-areas-secondary-1"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-secondary-1&quot; title=&quot;需給調整市場｜二次調整力①｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-secondary-1" data-ok="コピーしました">コードをコピー</button></div></div>
-<div class="em-fig" id="areas-secondary-2"><h3>需給調整市場｜二次調整力②｜9つの管区を並べた図</h3><p>5分以内に応える力（指令に合わせて）。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-secondary-2" title="需給調整市場｜二次調整力②｜9つの管区を並べた図" width="100%" height="780" loading="lazy" style="height:780px"></iframe></div><div class="em-code"><pre id="code-areas-secondary-2"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-secondary-2&quot; title=&quot;需給調整市場｜二次調整力②｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-secondary-2" data-ok="コピーしました">コードをコピー</button></div></div>
-<div class="em-fig" id="areas-tertiary-1"><h3>需給調整市場｜三次調整力①｜9つの管区を並べた図</h3><p>15分以内に応える力。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-tertiary-1" title="需給調整市場｜三次調整力①｜9つの管区を並べた図" width="100%" height="780" loading="lazy" style="height:780px"></iframe></div><div class="em-code"><pre id="code-areas-tertiary-1"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-tertiary-1&quot; title=&quot;需給調整市場｜三次調整力①｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-tertiary-1" data-ok="コピーしました">コードをコピー</button></div></div>
-<div class="em-fig" id="areas-tertiary-2"><h3>需給調整市場｜三次調整力②｜9つの管区を並べた図</h3><p>60分以内に応える力（太陽光などの読み違いを埋める）。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-tertiary-2" title="需給調整市場｜三次調整力②｜9つの管区を並べた図" width="100%" height="780" loading="lazy" style="height:780px"></iframe></div><div class="em-code"><pre id="code-areas-tertiary-2"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-tertiary-2&quot; title=&quot;需給調整市場｜三次調整力②｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-tertiary-2" data-ok="コピーしました">コードをコピー</button></div></div>
+<div class="em-fig" id="areas-primary"><h3>需給調整市場｜一次調整力｜9つの管区を並べた図</h3><p>電気の乱れに10秒以内で応える力。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-primary" title="需給調整市場｜一次調整力｜9つの管区を並べた図" width="100%" height="810" loading="lazy" style="height:810px"></iframe></div><div class="em-code"><pre id="code-areas-primary"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-primary&quot; title=&quot;需給調整市場｜一次調整力｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;810&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-primary" data-ok="コピーしました">コードをコピー</button></div></div>
+<div class="em-fig" id="areas-battery"><h3>需給調整市場｜蓄電池向けの枠｜9つの管区を並べた図</h3><p>一次調整力のうち、専用の通信線なしで出せる分（蓄電池向けの枠）。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-battery" title="需給調整市場｜蓄電池向けの枠｜9つの管区を並べた図" width="100%" height="810" loading="lazy" style="height:810px"></iframe></div><div class="em-code"><pre id="code-areas-battery"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-battery&quot; title=&quot;需給調整市場｜蓄電池向けの枠｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;810&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-battery" data-ok="コピーしました">コードをコピー</button></div></div>
+<div class="em-fig" id="areas-composite"><h3>需給調整市場｜複合商品｜9つの管区を並べた図</h3><p>一次調整力から三次調整力①までを、まとめて1つの申し込みで出す種類。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-composite" title="需給調整市場｜複合商品｜9つの管区を並べた図" width="100%" height="810" loading="lazy" style="height:810px"></iframe></div><div class="em-code"><pre id="code-areas-composite"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-composite&quot; title=&quot;需給調整市場｜複合商品｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;810&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-composite" data-ok="コピーしました">コードをコピー</button></div></div>
+<div class="em-fig" id="areas-secondary-1"><h3>需給調整市場｜二次調整力①｜9つの管区を並べた図</h3><p>5分以内に応える力（周波数に合わせて）。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-secondary-1" title="需給調整市場｜二次調整力①｜9つの管区を並べた図" width="100%" height="810" loading="lazy" style="height:810px"></iframe></div><div class="em-code"><pre id="code-areas-secondary-1"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-secondary-1&quot; title=&quot;需給調整市場｜二次調整力①｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;810&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-secondary-1" data-ok="コピーしました">コードをコピー</button></div></div>
+<div class="em-fig" id="areas-secondary-2"><h3>需給調整市場｜二次調整力②｜9つの管区を並べた図</h3><p>5分以内に応える力（指令に合わせて）。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-secondary-2" title="需給調整市場｜二次調整力②｜9つの管区を並べた図" width="100%" height="810" loading="lazy" style="height:810px"></iframe></div><div class="em-code"><pre id="code-areas-secondary-2"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-secondary-2&quot; title=&quot;需給調整市場｜二次調整力②｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;810&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-secondary-2" data-ok="コピーしました">コードをコピー</button></div></div>
+<div class="em-fig" id="areas-tertiary-1"><h3>需給調整市場｜三次調整力①｜9つの管区を並べた図</h3><p>15分以内に応える力。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-tertiary-1" title="需給調整市場｜三次調整力①｜9つの管区を並べた図" width="100%" height="810" loading="lazy" style="height:810px"></iframe></div><div class="em-code"><pre id="code-areas-tertiary-1"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-tertiary-1&quot; title=&quot;需給調整市場｜三次調整力①｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;810&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-tertiary-1" data-ok="コピーしました">コードをコピー</button></div></div>
+<div class="em-fig" id="areas-tertiary-2"><h3>需給調整市場｜三次調整力②｜9つの管区を並べた図</h3><p>60分以内に応える力（太陽光などの読み違いを埋める）。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。</p><div class="em-prev"><iframe src="/embed/flash/areas-tertiary-2" title="需給調整市場｜三次調整力②｜9つの管区を並べた図" width="100%" height="810" loading="lazy" style="height:810px"></iframe></div><div class="em-code"><pre id="code-areas-tertiary-2"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/areas-tertiary-2&quot; title=&quot;需給調整市場｜三次調整力②｜9つの管区を並べた図（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;810&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-tertiary-2" data-ok="コピーしました">コードをコピー</button></div></div>
 <div class="em-fig" id="balancing-hours"><h3>需給調整市場｜1日のどの時間が高いか（今月ここまで）</h3><p>需給調整市場の値段を、1日の時刻ごとに平均した図です（今月ここまで）。</p><div class="em-prev"><iframe src="/embed/flash/balancing-hours" title="需給調整市場｜1日のどの時間が高いか（今月ここまで）" width="100%" height="590" loading="lazy" style="height:590px"></iframe></div><div class="em-code"><pre id="code-balancing-hours"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/balancing-hours&quot; title=&quot;需給調整市場｜1日のどの時間が高いか（今月ここまで）（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;590&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-balancing-hours" data-ok="コピーしました">コードをコピー</button></div></div>
 <div class="em-fig" id="balancing-area-range"><h3>需給調整市場｜管区ごとの値段の幅（今月ここまで）</h3><p>待機の種類ごとに、管区ごとの値段の幅と平均を並べた図です（今月ここまで）。</p><div class="em-prev"><iframe src="/embed/flash/balancing-area-range" title="需給調整市場｜管区ごとの値段の幅（今月ここまで）" width="100%" height="1090" loading="lazy" style="height:1090px"></iframe></div><div class="em-code"><pre id="code-balancing-area-range"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/balancing-area-range&quot; title=&quot;需給調整市場｜管区ごとの値段の幅（今月ここまで）（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;1090&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-balancing-area-range" data-ok="コピーしました">コードをコピー</button></div></div>
 <div class="em-fig" id="balancing-area-bought"><h3>需給調整市場｜申し込みが買われやすい管区と時間（今月ここまで）</h3><p>出した申し込みのうち、買われた割合を、管区と時刻で見る図です（今月ここまで）。</p><div class="em-prev"><iframe src="/embed/flash/balancing-area-bought" title="需給調整市場｜申し込みが買われやすい管区と時間（今月ここまで）" width="100%" height="800" loading="lazy" style="height:800px"></iframe></div><div class="em-code"><pre id="code-balancing-area-bought"><code>&lt;iframe src=&quot;https://www.scix.co.jp/embed/flash/balancing-area-bought&quot; title=&quot;需給調整市場｜申し込みが買われやすい管区と時間（今月ここまで）（サイエンスエックス 市場ノート 見通し）&quot; width=&quot;100%&quot; height=&quot;800&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-balancing-area-bought" data-ok="コピーしました">コードをコピー</button></div></div>
@@ -424,6 +420,9 @@ window.addEventListener(&#x27;message&#x27;, function (e) {
   function done(){b.textContent=ok;setTimeout(function(){b.textContent=was;},2000);}
   function sel(){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');done();}catch(x){}}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,sel);}else{sel();}});});})();</script>
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>電力需給調整力取引所の免責事項（全文）。ご利用の方は、これに同意いただいたものとします</summary><div class="eprx-terms-b"><p>この頁には、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。</p><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
     <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
@@ -437,15 +436,13 @@ window.addEventListener(&#x27;message&#x27;, function (e) {
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">売り案件の市場データ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
@@ -454,7 +451,7 @@ window.addEventListener(&#x27;message&#x27;, function (e) {
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>

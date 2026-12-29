@@ -68,8 +68,8 @@
 <!-- scripts/build_guides.py が scripts/data/guides/guide-capacity-lda.zh.md から作る頁（手で直さない） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -110,6 +110,7 @@ li{margin-bottom:8px}
 .guide-cols ul{list-style:none;margin:0;padding:0}
 .guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
 .guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-rest{margin:16px 0 0}.guide-rest summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}.guide-rest h3{font-size:1em;margin:18px 0 4px}
 .guide-cols .note{font-size:.85em;color:var(--text-light)}
 .faq-item{border-bottom:1px solid var(--border);padding:20px 0}
 .faq-item:last-child{border-bottom:none}
@@ -123,7 +124,7 @@ li{margin-bottom:8px}
 .cta-section p,.cta-section li{color:rgba(255,255,255,.8)}
 @media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
 </style>
-<title>容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能收入指南｜ScienceX</title>
+<title>日本容量市场、LDA与容量租赁指南｜储能的长期收入｜ScienceX</title>
 <meta name="description" content="日本容量市场主拍卖的价格变迁、长期脱碳电源拍卖（LDA）的20年固定收入与中标率、容量租赁（Tolling）合约与全市场型的含义，以本公司8篇洞见汇成一页指南。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/zh-guide-capacity-lda">
@@ -132,14 +133,14 @@ li{margin-bottom:8px}
 <link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-guide-capacity-lda">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/guide-capacity-lda">
 <meta property="og:type" content="website">
-<meta property="og:title" content="容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能收入指南｜ScienceX">
+<meta property="og:title" content="日本容量市场、LDA与容量租赁指南｜储能的长期收入｜ScienceX">
 <meta property="og:description" content="日本容量市场主拍卖的价格变迁、长期脱碳电源拍卖（LDA）的20年固定收入与中标率、容量租赁（Tolling）合约与全市场型的含义，以本公司8篇洞见汇成一页指南。">
 <meta property="og:url" content="https://www.scix.co.jp/zh-guide-capacity-lda">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能收入指南｜ScienceX">
+<meta name="twitter:title" content="日本容量市场、LDA与容量租赁指南｜储能的长期收入｜ScienceX">
 <meta name="twitter:description" content="日本容量市场主拍卖的价格变迁、长期脱碳电源拍卖（LDA）的20年固定收入与中标率、容量租赁（Tolling）合约与全市场型的含义，以本公司8篇洞见汇成一页指南。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
 <script type="application/ld+json">
@@ -148,7 +149,7 @@ li{margin-bottom:8px}
   "@type": "CollectionPage",
   "@id": "https://www.scix.co.jp/zh-guide-capacity-lda#webpage",
   "url": "https://www.scix.co.jp/zh-guide-capacity-lda",
-  "name": "容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能收入指南｜ScienceX",
+  "name": "日本容量市场、LDA与容量租赁指南｜储能的长期收入｜ScienceX",
   "description": "日本容量市场主拍卖的价格变迁、长期脱碳电源拍卖（LDA）的20年固定收入与中标率、容量租赁（Tolling）合约与全市场型的含义，以本公司8篇洞见汇成一页指南。",
   "inLanguage": "zh-CN",
   "isPartOf": {
@@ -177,7 +178,7 @@ li{margin-bottom:8px}
     "@id": "https://www.scix.co.jp/#organization"
   },
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-27",
   "image": {
     "@type": "ImageObject",
     "url": "https://www.scix.co.jp/img/ogp-m-zh.png",
@@ -231,49 +232,49 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 1,
       "url": "https://www.scix.co.jp/zh-column-capacity-market",
-      "name": "容量市场成交价格的变化 ― 为几年后的“供电能力”付钱的市场"
+      "name": "日本容量市场拍卖结果：历次成交价格"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "url": "https://www.scix.co.jp/zh-column-capacity-market-battery",
-      "name": "储能电站在容量市场能收到多少 ― 4小时的储能，按输出的6〜9成计算"
+      "name": "日本容量市场：2MW储能电站能收到多少"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "url": "https://www.scix.co.jp/zh-column-capacity-market-rules",
-      "name": "在容量市场中标后的约定 ― 能停机的天数，与减少的金额"
+      "name": "日本容量市场中标后的规则与扣减"
     },
     {
       "@type": "ListItem",
       "position": 4,
       "url": "https://www.scix.co.jp/zh-column-lda",
-      "name": "LDA（长期脱碳电源拍卖）是什么 ― 20年收到固定金额的机制"
+      "name": "日本长期脱碳电源拍卖（LDA）是什么"
     },
     {
       "@type": "ListItem",
       "position": 5,
       "url": "https://www.scix.co.jp/zh-column-lda-rounds",
-      "name": "长期脱碳电源拍卖中的储能 ― 第1〜3次的中标，与第4次的额度"
+      "name": "日本长期脱碳电源拍卖（LDA）储能中标结果"
     },
     {
       "@type": "ListItem",
       "position": 6,
       "url": "https://www.scix.co.jp/zh-column-auction",
-      "name": "容量市场的主拍卖与 LDA 有什么不同 ― 储能电站能参加哪一个"
+      "name": "日本容量市场主拍卖与LDA的区别：储能选哪个"
     },
     {
       "@type": "ListItem",
       "position": 7,
       "url": "https://www.scix.co.jp/zh-column-merchant",
-      "name": "merchant（商户型）是什么 ― 收入由市场价格决定的储能电站"
+      "name": "储能merchant（全市场型）是什么：日本的例子"
     },
     {
       "@type": "ListItem",
       "position": 8,
       "url": "https://www.scix.co.jp/zh-column-long-term-contract",
-      "name": "什么是 Tolling 合同 ― 交出运营储能电站的权利，每年收取固定金额"
+      "name": "储能Tolling合同（容量租赁）是什么"
     }
   ]
 }
@@ -298,7 +299,7 @@ li{margin-bottom:8px}
 
 <div class="highlight-box" data-scix-guide-tldr>
 <div class="box-label">三句话说清</div>
-<ul><li>容量市场的主拍卖为1年合同，价格逐年变动。LDA（长期脱碳电源拍卖）仅限新建、更换、改造，原则上为20年的固定收入。</li><li>容量租赁（Tolling）合约，是把储能电站的容量与运营权以固定费用交给对方的合约。已确认的日本国内包销全部是20年。</li><li>不依赖固定收入、仅靠市场收入运营的方式称为全市场型（Full Merchant）。2MW/8MWh级的高压项目，因不满足LDA最低投标容量（30MW），属100%全市场型。</li></ul>
+<ul><li>容量市场的主拍卖为1年合同，价格逐年变动。LDA（长期脱碳电源拍卖）仅限新建、更换、改造，原则上为20年的固定收入。</li><li>容量租赁（Tolling）合约，是把储能电站的容量与运营权以固定费用交给对方的合约。公布的日本国内11件中，公布了期限的7件都是约20年，对方全部是东京燃气。</li><li>不依赖固定收入、仅靠市场收入运营的方式称为全市场型（Full Merchant）。2MW/8MWh级的高压项目，因不满足LDA最低投标容量（30MW），属100%全市场型。</li></ul>
 </div>
 
 <nav class="guide-toc" aria-label="本页目录">
@@ -319,15 +320,15 @@ li{margin-bottom:8px}
 </nav>
 
 <h2 id="g1">1. 什么是容量市场主拍卖</h2>
-<p>主拍卖与LDA同属"容量市场"制度，但设计思想根本不同。主拍卖是全部电源参与的市场：1年合同（单年度）。价格由竞拍决定，同一分区内多数中标者收到相同的价格（2030年度起，中标价格中最高的一个超过参考价格时，以高于参考价格投标并中标的，收到自己的中标价格）。既有与新建电源皆可参与；储能的预期容量在1,000kW以上、能连续放电3小时以上即可参加；在其他市场的收益不受限制、可全额享有。4小时的储能按分区和月份只被计入输出的61〜91%（COLUMN 28-2）。</p>
+<p>主拍卖与LDA同属"容量市场"制度，但设计思想根本不同。主拍卖是全部电源参与的市场：1年合同（单年度）。价格由竞拍决定，同一分区内多数中标者收到相同的价格（2030年度起，中标价格中最高的一个超过参考价格时，以高于参考价格投标并中标的，收到自己的中标价格）。既有与新建电源皆可参与；储能的预期容量在1,000kW以上、能连续放电3小时以上即可参加；在其他市场的收益不受限制、可全额享有。4小时的储能按分区和月份只被计入输出的61〜91%（<a href="/zh-column-capacity-market-battery" target="_top">储能电站在容量市场能收到多少</a>）。</p>
 <p class="guide-more">详见：<a href="/zh-column-auction" target="_top">容量市场的主拍卖与 LDA 有什么不同 ― 储能电站能参加哪一个</a></p>
 <h2 id="g2">2. 什么是长期脱碳电源拍卖（LDA）</h2>
-<p>LDA是国家在2023年度作为容量市场的一部分创设、由电力广域运营推进机构（OCCTO）管理的制度。中标后收入分为"防守"与"进攻"两层：用于支应建设费、人工费、维修费等固定费的"防守型收入"，20年间由OCCTO定额支付（并按核心CPI进行年度修正）；在JEPX、辅助服务市场、非化石价值市场等取得的利润，则是叠加其上的"进攻型收入"。拍卖采用多重价方式，各中标者的投标价直接成为成交价。</p>
+<p><a href="/zh-column-lda" target="_top">LDA</a>是国家在2023年度作为容量市场的一部分创设、由电力广域运营推进机构（OCCTO）管理的制度。中标后收入分为"防守"与"进攻"两层：用于支应建设费、人工费、维修费等固定费的"防守型收入"，20年间由OCCTO定额支付（并按核心CPI进行年度修正）；在JEPX、辅助服务市场、非化石价值市场等取得的利润，则是叠加其上的"进攻型收入"。拍卖采用多重价方式，各中标者的投标价直接成为成交价。</p>
 <p>市场利润需要返还。所谓"九成返还规则"，实际是返还率95%、90%、85%的三阶段结构。返还的对象仅为市场售电收益，LDA的固定收入100%留在手中。</p>
-<p>可参与的仅限新建、更换、改造。储能的最低投标容量自第2次起为3万kW（第1次为1万kW），第3次起须运行6小时以上，自中标起4年以内开始提供供电能力，且取得接入系统研究（接続検討）答复书是投标的前提。</p>
+<p>可参与的仅限新建、更换、改造。储能的最低投标容量自第2次起为3万kW（第1次为1万kW），第3次起须运行6小时以上，须在合同之日4年后那天所在年度的最后一天前开始运行（第4次为2032年3月31日），且取得接入系统研究（接続検討）答复书是投标的前提。</p>
 <p class="guide-more">详见：<a href="/zh-column-lda" target="_top">LDA（长期脱碳电源拍卖）是什么 ― 20年收到固定金额的机制</a></p>
 <h2 id="g3">3. 什么是容量租赁（Tolling）合约</h2>
-<p>容量租赁合约，是持有者把储能电站的容量与运营权以固定费用交给对方（包销方，offtaker）、由对方承担市场价格波动风险的合约。在日本国内，它与"包销合约"（offtake）几乎同义使用，与火电的tolling（委托加工）同型。</p>
+<p><a href="/zh-column-long-term-contract" target="_top">容量租赁合约</a>，是持有者把储能电站的容量与运营权以固定费用交给对方（包销方，offtaker）、由对方承担市场价格波动风险的合约。在日本国内，它与"包销合约"（offtake）几乎同义使用，与火电的tolling（委托加工）同型。</p>
 <p>储能电池净值上并不发电，因此按电力量（kWh）固定价格卖断的PPA并不能直接套用。储能电站的长期合约锁定的不是电力量，而是容量与运营权。由谁承担市场价格风险——这是看懂合约的唯一坐标。</p>
 <p>按这一坐标可分为四类：由包销方全额承担的纯容量租赁；下行由包销方承担、上行分配的保底＋收益分成；由设备持有者保留风险的全方位优化委托运营；部分租赁＋部分市场化的混合型。合约要谈定的，是可用率保证（未达则扣减费用）、容量保证（含老化衰减）、费用是否与CPI挂钩、充电电源的供给责任、调度权与循环上限，以及信用增级（母公司担保、L/C、评级触发条款）。</p>
 <p class="guide-more">详见：<a href="/zh-column-long-term-contract" target="_top">什么是 Tolling 合同</a></p>
@@ -345,22 +346,22 @@ li{margin-bottom:8px}
 <div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">项目</th><th scope="col">第1次（2024年4月公布）</th><th scope="col">第2次（2025年4月公布）</th><th scope="col">第3次（2026年5月公布）</th></tr></thead><tbody><tr><td>储能 投标量</td><td>4,559MW</td><td>6,956MW</td><td>2,731MW</td></tr><tr><td>储能 中标量</td><td>1,092MW·30件</td><td>1,370MW·27件</td><td>1,251MW·19件</td></tr><tr><td>储能 中标率（中标量÷投标量）</td><td>约24%</td><td>约20%</td><td>约46%</td></tr></tbody></table></div>
 <p>第3次储能投标量降至2,731MW，约为第2次的四成，中标率升至约46%（锂电池36%、锂电池以外58%）。中标19件为三次中最少，每件平均中标量约66MW。加权平均成交单价（脱碳整体）第1次为5.8万日元/kW/年，第2次为6.8万日元/kW/年。</p>
 <p>第3次起，储能、抽水蓄能、LDES的募集上限为0.8GW，其中锂电池＋抽水蓄能更换为0.4GW（整体量不足时，各额度最多可中标到上限的2倍，第3次两个额度实际中标81.9万kW与88.6万kW）；持续运行时间由3小时以上提高到连续6小时以上；来自特定国家的电芯采购限制在低于30%。</p>
-<p>第4次的募集要纲由OCCTO于2026年9月2日公布。投标受理时间为2027年1月19日〜26日（结果预计在截止约3个月后公布）；在此之前有企业信息登记（2026年10月13日〜16日）和电源等信息登记（10月19日〜23日），赶不上这两项则无法投标（这两项登记的期间已过）。募集上限为锂离子电池（LiB）40万kW、锂电池以外的储能40万kW，抽水蓄能与LDES合计另设40万kW的单独额度。储能的两个额度都按价格从低到高累计，中标到首次超过40万kW的那1件为止，不像第3次那样扩大到2倍。使用经《经济安全保障推进法》供应确保计划认定的制造商在自有工厂生产的电芯（不含OEM）的"带认定"锂电池优先中标，无认定的锂电池仅在额度有剩余时才有中标可能。</p>
+<p>第4次的募集要纲由OCCTO于2026年9月2日公布。投标受理时间为2027年1月19日〜26日（结果预计约3个月后公布）。赶不上此前的企业信息登记（2026年10月13日〜16日）和电源等信息登记（10月19日〜23日）的项目不能投标。募集上限为锂离子电池（LiB）与锂电池以外的储能各40万kW，抽水蓄能与LDES合计另设40万kW。储能额度按价格从低到高累计，中标到首次超过40万kW的那1件为止，不像第3次那样扩大到2倍。使用经《经济安全保障推进法》供应确保计划认定的制造商在自有工厂生产的电芯（不含OEM）的锂电池优先中标，其他锂电池仅在额度有剩余时才可能中标。</p>
 <div class="source">出处：OCCTO 长期脱碳电源拍卖成交结果（2024年4月26日、2025年4月28日、2026年5月13日公布）／OCCTO 长期脱碳电源拍卖募集要纲（2026年度投标，2026年9月2日公布）。</div>
 <p class="guide-more">详见：<a href="/zh-column-lda-rounds" target="_top">长期脱碳电源拍卖中的储能 ― 第1〜3次的中标，与第4次的额度</a></p>
 <h2 id="g7">7. 长期合约锁定几年、由谁在做</h2>
-<p>关于年限，已确认的日本国内包销全部是20年：广原、石狩、芦屋，以及2026年4月新加入的HDRE（泓德能源）案例，都是约20年，与容量市场和LDA的20年相齐。唯有保底合约较短，为10年，但这是与包销不同的形态；海外的tolling在5〜15年之间不等。由于年限规定了融资期限（tenor），保底的10年会成为项目融资设计上的约束。</p>
-<p>在电网侧储能电站领域，以包销方（取得运营权一侧）身份、就20年·运营权移交·固定对价型的包销跨多个案例并以大规模公开的，目前以东京燃气一家突出：广原30MW、石狩30MW、芦屋50MW三件之外，2026年4月又加上了与HDRE的约190MW。其他形态方面，MIRARTH与PowerX是容量租赁，Bison与Engelhart CTP是日本首例的10年保底（框架协议）。日本国内租赁／包销／保底的单价在当事方之间未披露。</p>
+<p>日本国内公布的包销有11件（截至2026年12月）。公布了期限的7件都是约20年，对方全部是东京燃气，其余4件没有公布期限。20年与容量市场和LDA的20年相齐。10年的保底合约是与包销不同的形态，海外的tolling在5〜15年之间。由于年限决定融资期限（tenor），保底的10年会成为项目融资设计上的约束。</p>
+<p>以固定费用、20年取得运营权的一方中，公开案例明显最多的是东京燃气（广原30MW、石狩30MW、芦屋50MW，以及2026年加入的HDRE〔泓德能源〕约190MW、小千谷49MW、福岛49.7MW、宫崎县49.1MW）。高压方面，PowerX承接了爱川和三重县津市的2件。Bison与Engelhart CTP公布了日本首例的10年保底（框架协议）。日本国内的单价未公开。</p>
 <p>融资的先例也已齐备，皆由三菱UFJ银行组建：广原是以包销作为授信基础的收益固定型（日本储能电站项目融资第1号），石狩为包销型，多奈川为仅以市场收益作为还款来源的全市场化·无追索（日本首例）。</p>
-<div class="source">出处：东京燃气（2024-04-24·2025-06-30）、HDRE（2026-04-16）、MIRARTH（2025-09-08）、共同社PR Wire（Bison·2025-07-07）。</div>
+<div class="source">出处：东京燃气（2024-04-24·2025-06-30）、HDRE（2026-04-16）、瑞穗证券等（小千谷·2026-04-17）、Hexa Energy Service（2026-07-28·2026-12-24）、MIRARTH（2025-09-08）、PowerX（2026-03-19）、共同社PR Wire（Bison·2025-07-07）。</div>
 <p class="guide-more">详见：<a href="/zh-column-long-term-contract" target="_top">什么是 Tolling 合同</a></p>
 <h2 id="g8">8. 需要注意的地方</h2>
-<ul><li>在容量市场中标后，也有要遵守的约定。提前申报停机计划的话，每年180天（8,640个时段）以内不扣钱。超过的部分，以及在截止时间之后才申报的部分（按5倍计算）会扣减收到的金额，扣减的上限是1年金额的110%（<a href="/zh-column-capacity-market-rules" target="_top">在容量市场中标后的约定 ― 能停机的天数，与减少的金额</a>）。</li><li>主拍卖可全额享有其他市场收益，代价是承受每年的价格波动风险；平均从第1次9,534日元/kW到第2次3,109日元/kW（约降至1/3）的骤降已经发生过。（zh-column-auction）</li><li>LDA并非"投标即过"。第2次是五投其一的竞争，最大的胜负分水岭是事前取得接入系统研究答复与并网工程费分摊（工事費負担金）之低。第3次起须连续6小时以上，3〜4小时型的锂电池储能难以参与LDA。（zh-column-lda）</li><li>全市场型的收入，也会随市场规则变化。一次调频、二次调频①与复合商品的上限价，从19.51日元降到15日元（2026年3月14日），再降到10日元（2026年9月1日的实际供需起）。今后是否再改，要看市场情况决定，目前还没有定下的事。计划要把上限变化的情形也算进去。（zh-column-merchant）</li><li>容量租赁的前提，是固定对价的支付方（大型电力、燃气等）相当于投资级，或有母公司担保；信用偏弱，长期贷款就难落地。（zh-column-long-term-contract）</li></ul>
+<ul><li>在容量市场中标后，也有要遵守的约定。提前申报停机计划的话，每年180天（8,640个时段）以内不扣钱。超过的部分，以及在截止时间之后才申报的部分（按5倍计算）会扣减收到的金额，扣减的上限是1年金额的110%（<a href="/zh-column-capacity-market-rules" target="_top">日本容量市场中标后的规则与扣减</a>）。</li><li>主拍卖可全额享有其他市场收益，代价是承受每年的价格波动风险；平均从第1次9,534日元/kW到第2次3,109日元/kW（约降至1/3）的骤降已经发生过（<a href="/zh-column-auction" target="_top">容量市场的主拍卖与 LDA 有什么不同</a>）。</li><li>LDA并非"投标即过"。第2次投标的储能量中只有约2成中标，最大的胜负分水岭是事前取得接入系统研究答复与并网工程费分摊（工事費負担金）之低。第3次起须连续6小时以上，3〜4小时型的锂电池储能难以参与LDA（<a href="/zh-column-lda" target="_top">LDA是什么</a>）。</li><li>全市场型的收入，也会随市场规则变化。一次调频、二次调频①与复合商品的上限价，从19.51日元降到15日元（2026年3月14日），再降到10日元（2026年9月1日的实际供需起）。今后是否再改，要看市场情况决定，目前还没有定下的事。计划要把上限变化的情形也算进去（<a href="/zh-column-merchant" target="_top">merchant（商户型）是什么</a>）。</li><li>容量租赁的前提，是固定对价的支付方（大型电力、燃气等）相当于投资级，或有母公司担保；信用偏弱，长期贷款就难落地（<a href="/zh-column-long-term-contract" target="_top">什么是 Tolling 合同</a>）。</li></ul>
 <h2 id="g9">9. 如何选择 — 主拍卖、LDA、容量租赁、全市场型</h2>
 <p>同属"容量市场"制度，主拍卖与LDA的设计思想却根本不同。</p>
 <div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">项目</th><th scope="col">主拍卖</th><th scope="col">LDA</th></tr></thead><tbody><tr><td>合同期限</td><td>1年（单年度）</td><td>原则20年</td></tr><tr><td>收到的价格</td><td>竞拍决定的价格（同一分区多数相同）</td><td>自己投标的价格</td></tr><tr><td>对象电源</td><td>既有、新建 全部电源</td><td>仅新建、更换、改造</td></tr><tr><td>储能的参加条件</td><td>预期容量1,000kW以上・3小时以上</td><td>3万kW以上・6小时以上（第3次起）</td></tr><tr><td>其他市场的收益</td><td>无限制（全额享有）</td><td>有返还约九成的义务</td></tr></tbody></table></div>
 <p>洞见给出的判断顺序是四个问题：既有→主拍卖唯一选项（LDA无法参与）；不足3万kW→主拍卖唯一选项；需要项目融资→优先LDA；能承受市场价格波动风险（且具备市场运营实力）→主拍卖＋三市场全市场型，想限定风险→LDA。</p>
-<p>在LDA中标的电源，在那20年间不能参加主拍卖和追加拍卖（开始运行的那个年度除外）；在主拍卖中标的电源，原则上不能参加LDA；在LDA中没有中标的，可以参加主拍卖和追加拍卖。对30MW以上的项目，也可先投标LDA、未中标再切换为全市场型的"两段式"。</p>
+<p>原则上，在LDA中标的电源在那20年间不能参加主拍卖和追加拍卖，在主拍卖或追加拍卖中标的储能电站也不能参加LDA。在LDA中没有中标的，可以参加主拍卖和追加拍卖。对30MW以上的项目，也可先投标LDA、未中标再切换为全市场型的"两段式"。</p>
 <p>把长期合约也算进来，该问的是：用市场化、容量租赁、保底、LDA中的哪一种，锁定几年、锁定多少钱，以及对手方是谁。而无论参加主拍卖还是LDA，能否确保并网成本低的合适地块，都是收益性的最大变数。</p>
 <p class="guide-more">详见：<a href="/zh-column-auction" target="_top">容量市场的主拍卖与 LDA 有什么不同</a>／<a href="/zh-column-merchant" target="_top">merchant（商户型）是什么</a>／<a href="/zh-column-long-term-contract" target="_top">什么是 Tolling 合同</a></p>
 
@@ -368,14 +369,14 @@ li{margin-bottom:8px}
 <h2>本主题的专栏（8篇）</h2>
 <p class="note">各专栏写明了数字的统计区间与出处。</p>
 <ul>
-<li><a href="/zh-column-capacity-market" target="_top">容量市场成交价格的变化 ― 为几年后的“供电能力”付钱的市场</a></li>
-<li><a href="/zh-column-capacity-market-battery" target="_top">储能电站在容量市场能收到多少 ― 4小时的储能，按输出的6〜9成计算</a></li>
-<li><a href="/zh-column-capacity-market-rules" target="_top">在容量市场中标后的约定 ― 能停机的天数，与减少的金额</a></li>
-<li><a href="/zh-column-lda" target="_top">LDA（长期脱碳电源拍卖）是什么 ― 20年收到固定金额的机制</a></li>
-<li><a href="/zh-column-lda-rounds" target="_top">长期脱碳电源拍卖中的储能 ― 第1〜3次的中标，与第4次的额度</a></li>
-<li><a href="/zh-column-auction" target="_top">容量市场的主拍卖与 LDA 有什么不同 ― 储能电站能参加哪一个</a></li>
-<li><a href="/zh-column-merchant" target="_top">merchant（商户型）是什么 ― 收入由市场价格决定的储能电站</a></li>
-<li><a href="/zh-column-long-term-contract" target="_top">什么是 Tolling 合同 ― 交出运营储能电站的权利，每年收取固定金额</a></li>
+<li><a href="/zh-column-capacity-market" target="_top">日本容量市场拍卖结果：历次成交价格</a></li>
+<li><a href="/zh-column-capacity-market-battery" target="_top">日本容量市场：2MW储能电站能收到多少</a></li>
+<li><a href="/zh-column-capacity-market-rules" target="_top">日本容量市场中标后的规则与扣减</a></li>
+<li><a href="/zh-column-lda" target="_top">日本长期脱碳电源拍卖（LDA）是什么</a></li>
+<li><a href="/zh-column-lda-rounds" target="_top">日本长期脱碳电源拍卖（LDA）储能中标结果</a></li>
+<li><a href="/zh-column-auction" target="_top">日本容量市场主拍卖与LDA的区别：储能选哪个</a></li>
+<li><a href="/zh-column-merchant" target="_top">储能merchant（全市场型）是什么：日本的例子</a></li>
+<li><a href="/zh-column-long-term-contract" target="_top">储能Tolling合同（容量租赁）是什么</a></li>
 </ul>
 </section>
 
@@ -383,7 +384,7 @@ li{margin-bottom:8px}
 <h2>常见问题</h2>
 <div class="faq-item">
   <div class="faq-q">什么是容量租赁（Tolling）合约？</div>
-  <div class="faq-a"><p>持有者把储能电站的容量与运营权以固定费用交给对方（包销方），由对方承担市场价格波动风险的合约。在日本国内与"包销合约"（offtake）几乎同义使用。已确认的日本国内包销全部是20年。</p></div>
+  <div class="faq-a"><p>持有者把储能电站的容量与运营权以固定费用交给对方（包销方），由对方承担市场价格波动风险的合约。在日本国内与"包销合约"（offtake）几乎同义使用。公布了期限的日本国内7件，都是约20年。另有4件没有公布期限（截至2026年12月）。</p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">日本容量市场主拍卖的价格如何变迁？</div>
@@ -395,7 +396,7 @@ li{margin-bottom:8px}
 </div>
 <div class="faq-item">
   <div class="faq-q">2MW的储能在容量市场能收到多少？</div>
-  <div class="faq-a"><p>2MW・4小时（8MWh）的储能电站，如果以2027年度追加拍卖的价格（全国每1kW每年10,361日元）中标，按分区每月收到113万〜147万日元。4小时的储能不是按全部输出、而是按分区和月份以61〜91%计算（COLUMN 28-2）。</p></div>
+  <div class="faq-a"><p>2MW・4小时（8MWh）的储能电站，如果以2027年度追加拍卖的价格（全国每1kW每年10,361日元）中标，按分区每月收到113万〜147万日元。4小时的储能不是按全部输出、而是按分区和月份以61〜91%计算（<a href="/zh-column-capacity-market-battery" target="_top">储能电站在容量市场能收到多少</a>）。</p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">什么是长期脱碳电源拍卖（LDA）？</div>
@@ -407,7 +408,7 @@ li{margin-bottom:8px}
 </div>
 <div class="faq-item">
   <div class="faq-q">主拍卖与LDA可以同时参加吗？</div>
-  <div class="faq-a"><p>在LDA中标的电源，在那20年间不能参加主拍卖和追加拍卖（开始运行的那个年度除外）；在主拍卖中标的电源，原则上不能参加LDA；在LDA中没有中标的，可以参加主拍卖和追加拍卖。</p></div>
+  <div class="faq-a"><p>原则上，在LDA中标的电源在那20年间不能参加主拍卖和追加拍卖，在主拍卖或追加拍卖中标的储能电站也不能参加LDA。在LDA中没有中标的，可以参加主拍卖和追加拍卖。</p></div>
 </div>
 </section>
 
@@ -415,10 +416,10 @@ li{margin-bottom:8px}
 <h2>下一步</h2>
 <h3>想购买项目的读者</h3>
 <p>我们在售日本的电网侧储能项目。蓄电所市场（Chikudensho Market）无需注册即可查看项目名称、所在县市、规模、电压、购买方式、手续阶段、预计运行开始时间与照片；仅刊登已取得接入系统研究答复的项目，价格与资料在免费注册后查看。</p>
-<p class="guide-go">→ <a href="https://dealroom.scix.co.jp/en" target="_top" data-cta="end" data-cta-target="market">在蓄电所市场查看项目（英文页面）</a></p>
+<p class="guide-go"><a class="bt-go" href="https://dealroom.scix.co.jp/en" target="_top" data-cta="end" data-cta-target="market">在蓄电所市场查看项目（英文页面） →</a></p>
 <h3>想出售项目的读者</h3>
 <p>持有已取得接入系统研究答复的项目，可由本公司收购，或为您介绍买方。通过LDA中标的项目不在受理范围内。</p>
-<p class="guide-go">→ <a href="/sell-form" target="_top" data-cta="end" data-cta-target="sell_form">出售咨询表单（日文）</a>　·　<a href="/zh-contact" target="_top" data-cta="end" data-cta-target="contact">中文咨询</a></p>
+<p class="guide-go"><a class="bt-go" href="/zh-contact?intent=seller" target="_top" data-cta="end" data-cta-target="contact">免费申请出售估价 →</a> <a class="bt-go" href="/zh-contact" target="_top" data-cta="end" data-cta-target="contact">其他咨询 →</a></p>
 </div>
 
 </div>
@@ -451,7 +452,7 @@ li{margin-bottom:8px}
         BIZMARKS 日本桥茅场町 801<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+        <div class="representative"><a href="/zh-nakashima">代表董事 中岛晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>

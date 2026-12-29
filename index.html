@@ -74,14 +74,11 @@
 e.p=fetch(e.url,{mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
 var c=j&&j.cards&&j.cards[0];if(c&&!c.locked&&(c.img==='cover'||c.img==='sat')&&/^[A-Za-z]{1,6}-\d{1,6}$/.test(String(c.id||''))){var i=e.img=new Image();i.fetchPriority='high';
 i.src=m+'/api/open/photo?id='+encodeURIComponent(c.id)+(c.img==='cover'&&typeof c.pv==='string'&&/^[0-9a-z]{1,8}$/.test(c.pv)?'&v='+c.pv:'');}
-return j;});e.p.catch(function(){});
-/* 字の形（数十本）は、その1枚が届いてから読む（長くても2.5秒。字の表がすぐ届いた時＝速い回線・2回目の来訪は待たない） */
-var t=Date.now();window.SCIX_FONT=function(l){var d=0,go=function(){if(!d){d=1;l.rel='stylesheet';}};if(Date.now()-t<200)return go();setTimeout(go,2500);
-e.p.then(function(){var i=e.img;if(!i||i.complete)go();else i.onload=i.onerror=go;},go);};}catch(x){}})();</script>
+return j;});e.p.catch(function(){});}catch(x){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;window.SCIX_FONT?SCIX_FONT(this):this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root {
   --navy: #1F2A48;
@@ -1033,7 +1030,7 @@ body {
       "name": "サイエンスエックスは、何をしている会社ですか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "系統用蓄電池（蓄電所）の案件の売買を行う会社です。案件を売りたい方からは、当社が買い取るか、買い手におつなぎします。案件を買いたい方には、接続検討の回答が出た案件を販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真までは、蓄電所マーケットで登録なしで見られます。建設は請け負わず、特定のメーカー・EPCと資本関係はありません。"
+        "text": "系統用蓄電池（蓄電所）の案件の売買を行う会社です。売りたい方からは、当社が買い取るか、買い手におつなぎします。買いたい方には、蓄電所マーケットで案件を販売しています。建設は請け負わず、特定のメーカー・EPCと資本関係はありません。"
       }
     },
     {
@@ -1041,7 +1038,7 @@ body {
       "name": "系統用蓄電池の案件を売りたいときは、何から始めればいいですか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "売却査定のフォームから、所在の県と電力管内、出力、お売りになる形（権利譲渡・完成渡し・稼働中）、電力会社の回答の段階、工事費負担金の状況をお送りください。5行で足ります。接続検討回答書があれば添付できます。査定は無料で、返信は代表の中島がします。"
+        "text": "売却査定のフォームに、お名前・会社名・メールアドレスと、希望の価格・渡し方・時期を入れて送ってください。接続検討の回答書などの資料は、ある物をその場で上げられます。査定は無料で、代表の中島がお返事します。"
       }
     },
     {
@@ -1049,7 +1046,7 @@ body {
       "name": "当社が案件を買い取ることはありますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "あります。出口は、当社が買い取るか、買い手におつなぎするかの2つです。当社が買い取る形では手数料はなく、買取の値段が条件です。どちらになるかの見立ては最初の返事で、決めるのは書類を見てからです。"
+        "text": "あります。当社が買い取るか、買い手におつなぎするかのどちらかです。どちらになるかの見立ては、最初の返事でお伝えします。"
       }
     },
     {
@@ -1057,15 +1054,7 @@ body {
       "name": "どの段階の案件なら扱ってもらえますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "接続検討の回答が出た案件からです。連系承諾済みの権利、完成渡しの案件、稼働している蓄電所も扱います。事前相談の段階では買い手が付きません。長期脱炭素電源オークション（LDA）で落札した案件は、途中で売る商流がないため扱いません。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "土地だけでも、買い取ってもらえますか。",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "土地だけの買取・お借り受けは、承っていません。電力会社の接続検討の回答が出て、案件になっていればお預かりします。"
+        "text": "接続検討の回答が出た案件からです。連系承諾済みの権利、完成渡しの案件、稼働している蓄電所も扱います。土地だけの買取・お借り受けと、長期脱炭素電源オークション（LDA）で落札した案件は、承っていません。"
       }
     },
     {
@@ -1073,7 +1062,7 @@ body {
       "name": "案件を買うのに、先に秘密保持契約が要りますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "要りません。案件名・県と市区町村・電圧・渡し方・規模・運転開始の見込み・電力の手続きの段・写真・見た人の数までは、蓄電所マーケットで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。"
+        "text": "要りません。案件名・県と市区町村・規模・写真などは、蓄電所マーケットで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。"
       }
     },
     {
@@ -1081,7 +1070,7 @@ body {
       "name": "手数料はかかりますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "報酬は、成約したときだけの成功報酬です。料率は案件の建て付けごとに決まり、初回のご案内で明示します。検討の途中で費用をいただくことはありません。当社が買い取る形では、手数料はありません。"
+        "text": "報酬は、成約したときだけです。料率は、最初のご案内でお伝えします。当社が買い取る形では、手数料はありません。"
       }
     },
     {
@@ -1089,7 +1078,7 @@ body {
       "name": "売主名や案件の場所は、買い手に知られますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "売主名は、面談の日時が決まるまで買い手に出しません。蓄電所マーケットでは、案件名・県と市区町村・規模・写真までを登録なしでお見せし、くわしい所在地と地図・価格・資料（名前・口座などを消した版）は無料登録（秘密保持の誓約）のあとに、社名は面談の日時が決まってからお互いにお知らせします。"
+        "text": "売主様の社名は、蓄電所の名前に付けて出すのが基本です（付けずに載せることもできます）。見えるのは、ログインした方だけです。登録なしで見える場所は、町の名前までです。番地と地番が見えるのは、登録してログインした方だけです。資料（名前・口座などを消した版）は、無料で登録してログインしたあとに見られます。"
       }
     }
   ]
@@ -1098,6 +1087,7 @@ body {
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/market-promo.css">
 <script src="/site-cards.js" defer></script>
+<script src="/top-tools.js" defer></script>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -1109,7 +1099,7 @@ body {
   <div class="container">
     <div class="hm-head">
       <h1>販売中の系統用蓄電池案件</h1>
-      <p class="hm-line"><b><a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/" data-cta="top-name" data-cta-target="market">蓄電所マーケット（ベスマ）</a></b>　<span class="nw"><!--S:count-->300<!--/S:count--> 件・<!--S:date-->2026-12-24<!--/S:date--> 更新</span>　<span class="hm-pr">価格と資料は無料の登録のあとに見られます</span></p>
+      <p class="hm-line"><b><a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/" data-cta="top-name" data-cta-target="market">蓄電所マーケット（ベスマ）</a></b>　<span class="nw"><!--S:count-->285<!--/S:count--> 件・<!--S:date-->2026-12-29<!--/S:date--> 更新</span>　<span class="hm-pr">価格と資料は無料の登録のあとに見られます</span></p>
       <p class="hm-op">運営 サイエンスエックス株式会社｜<a class="hm-lk" target="_top" href="/company">会社案内</a>｜<a class="hm-lk" target="_top" href="/contact">お問い合わせ</a></p>
     </div>
     <div class="hm-volts" role="group" aria-label="電圧で絞る">
@@ -1118,24 +1108,104 @@ body {
       <a class="hm-volt lv" target="_top" href="https://dealroom.scix.co.jp/?voltage=low-voltage">低圧<span>案件を見る →</span></a>
     </div>
     <div class="sc-grid" id="top-cards" data-lang="ja"><!--S:cards-->
-<article class="sc" data-id="HV-794"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-794" data-placement="card">岐阜県の高圧案件</a></h3><div class="sc-loc">岐阜県（中部管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-794</span></div><div class="sc-spec" style="--n:1"><div><small>連系の見込み</small><b>時期を確認中</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
-<article class="sc" data-id="HV-790"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-790" data-placement="card">三重県の高圧案件</a></h3><div class="sc-loc">三重県（中部管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-790</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.9<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>連系まで約20か月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
-<article class="sc" data-id="HV-788"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-788" data-placement="card">山口県の高圧案件</a></h3><div class="sc-loc">山口県（中国管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-788</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>連系まで約18か月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
-<article class="sc" data-id="HV-787"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-787" data-placement="card">岐阜県の高圧案件</a></h3><div class="sc-loc">岐阜県（中部管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-787</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>時期を確認中</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
-<article class="sc" data-id="HV-786"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-786" data-placement="card">茨城県の高圧案件</a></h3><div class="sc-loc">茨城県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-786</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2028年7月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
-<article class="sc" data-id="HV-383"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-383" data-placement="card">神奈川県の高圧案件</a></h3><div class="sc-loc">神奈川県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-383</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>1.97<i class="u"> MW</i></b></div><div><small>容量</small><b>8.4<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2027年7月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
-<article class="sc" data-id="HV-363"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-363" data-placement="card">東京都の高圧案件</a></h3><div class="sc-loc">東京都（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-363</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2027年12月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
-<article class="sc" data-id="HV-361"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-361" data-placement="card">東京都の高圧案件</a></h3><div class="sc-loc">東京都（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-361</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2027年8月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
-<article class="sc" data-id="HV-785"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-785" data-placement="card">福岡県の高圧案件</a></h3><div class="sc-loc">福岡県（九州管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-785</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>1.99<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>時期を確認中</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
-<article class="sc" data-id="HV-784"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-784" data-placement="card">佐賀県の高圧案件</a></h3><div class="sc-loc">佐賀県（九州管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-784</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>連系済み・稼働中</b></div></div><div class="sc-gs"><div class="bar"><i style="width:88%"></i></div><span class="now">電力の手続き: <b>連系済み</b></span></div></div></article>
-<article class="sc" data-id="HV-783"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-783" data-placement="card">埼玉県の高圧案件</a></h3><div class="sc-loc">埼玉県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-783</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2027年10月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
-<article class="sc" data-id="HV-782"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-782" data-placement="card">新潟県の高圧案件</a></h3><div class="sc-loc">新潟県（東北管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-782</span></div><div class="sc-spec" style="--n:2"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>連系の見込み</small><b>2028年7月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
+<article class="sc" data-id="HV-825"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-825" data-placement="card">埼玉県の高圧案件</a></h3><div class="sc-loc">埼玉県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-825</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.2<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>連系まで約6か月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
+<article class="sc" data-id="SHV-789"><div class="sc-img" data-v="ehv"><img class="art" src="/img/market/how.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/SHV-789" data-placement="card">山口県の特別高圧案件</a></h3><div class="sc-loc">山口県（中国管内）</div><div class="sc-tags"><span class="vtag ehv">特別高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">SHV-789</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>50.39<i class="u"> MW</i></b></div><div><small>容量</small><b>201.6<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>連系まで約36か月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
+<article class="sc" data-id="HV-779"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-779" data-placement="card">島根県の高圧案件</a></h3><div class="sc-loc">島根県（中国管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-779</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>1.96<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>時期を確認中</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
+<article class="sc" data-id="HV-824"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-824" data-placement="card">宮崎県の高圧案件</a></h3><div class="sc-loc">宮崎県（九州管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">完成渡し</span><span class="atag sc-idtag">HV-824</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>時期を確認中</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
+<article class="sc" data-id="HV-763"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-763" data-placement="card">岐阜県の高圧案件</a></h3><div class="sc-loc">岐阜県（中部管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-763</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>連系まで約16か月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">電力の手続き: <b>接続検討 回答あり</b></span></div></div></article>
+<article class="sc" data-id="HV-822"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-822" data-placement="card">埼玉県の高圧案件</a></h3><div class="sc-loc">埼玉県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-822</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2032年12月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
+<article class="sc" data-id="HV-821"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-821" data-placement="card">新潟県の高圧案件</a></h3><div class="sc-loc">新潟県（東北管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-821</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2031年9月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
+<article class="sc" data-id="HV-820"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-820" data-placement="card">奈良県の高圧案件</a></h3><div class="sc-loc">奈良県（関西管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-820</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2031年7月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
+<article class="sc" data-id="HV-819"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-819" data-placement="card">群馬県の高圧案件</a></h3><div class="sc-loc">群馬県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-819</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2030年12月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
+<article class="sc" data-id="HV-818"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-818" data-placement="card">神奈川県の高圧案件</a></h3><div class="sc-loc">神奈川県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-818</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2030年6月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
+<article class="sc" data-id="HV-817"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-817" data-placement="card">埼玉県の高圧案件</a></h3><div class="sc-loc">埼玉県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-817</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2030年3月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
+<article class="sc" data-id="HV-816"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新着</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/catalog/HV-816" data-placement="card">埼玉県の高圧案件</a></h3><div class="sc-loc">埼玉県（東京管内）</div><div class="sc-tags"><span class="vtag hv">高圧</span><span class="atag">権利渡し</span><span class="atag sc-idtag">HV-816</span></div><div class="sc-spec" style="--n:3"><div><small>出力</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>連系の見込み</small><b>2030年2月ごろ</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">電力の手続き: <b>負担金 確定</b></span></div></div></article>
 <!--/S:cards--></div>
     <div class="hm-more">
-      <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/">すべての案件を見る（<!--S:count-->300<!--/S:count-->件）→</a>
-      <p class="hm-new"><!--S:pjnew--><a target="_top" href="https://dealroom.scix.co.jp/" style="color:inherit">この14日の新着 85件（HV-794・HV-790・HV-788・HV-787 ほか）</a><!--/S:pjnew--></p>
+      <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/">すべての案件を見る（<!--S:count-->285<!--/S:count-->件）→</a>
+      <p class="hm-new"><!--S:pjnew--><a target="_top" href="https://dealroom.scix.co.jp/?sort=new" style="color:inherit">この14日の新着 83件（HV-825・SHV-789・HV-779・HV-824 ほか）</a><!--/S:pjnew--></p>
     </div>
-    <p class="hm-sell">売りたい方｜<a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/needs">買主のリクエスト<span class="n" data-mk="needs"></span>を見る →</a>｜<a class="hm-lk" target="_top" href="/sell-form" onclick="window.gtag&&gtag('event','cta_click',{target:'top_sell_form'})">当社に無料で売却査定 →</a></p>
+    <!--RQ:top（scripts/build_request_page.py が焼く・手で直さない）-->
+    <div class="rq" id="request" data-rq="top">
+      <h2 class="rq-h">探している条件を送る</h2>
+      <p class="rq-p">条件に合う案件を3件まで選び、メールでお返しします。登録は要りません。</p>
+        <div class="rq-area" role="group" aria-label="エリア（いくつでも）"><span class="rq-l">エリア（いくつでも）</span><div class="rq-chips"><button type="button" class="rq-chip" data-v="hokkaido" data-ja="北海道" aria-pressed="false">北海道</button><button type="button" class="rq-chip" data-v="tohoku" data-ja="東北" aria-pressed="false">東北</button><button type="button" class="rq-chip" data-v="tokyo" data-ja="東京" aria-pressed="false">東京</button><button type="button" class="rq-chip" data-v="chubu" data-ja="中部" aria-pressed="false">中部</button><button type="button" class="rq-chip" data-v="hokuriku" data-ja="北陸" aria-pressed="false">北陸</button><button type="button" class="rq-chip" data-v="kansai" data-ja="関西" aria-pressed="false">関西</button><button type="button" class="rq-chip" data-v="chugoku" data-ja="中国" aria-pressed="false">中国</button><button type="button" class="rq-chip" data-v="shikoku" data-ja="四国" aria-pressed="false">四国</button><button type="button" class="rq-chip" data-v="kyushu" data-ja="九州" aria-pressed="false">九州</button><button type="button" class="rq-chip" data-v="okinawa" data-ja="沖縄" aria-pressed="false">沖縄</button></div></div>
+        <div class="rq-sels">
+        <label class="rq-sel"><span class="rq-l">電圧</span><select data-k="volt" data-ja="電圧"><option value="">指定なし</option><option value="hv" data-ja="高圧">高圧</option><option value="ehv" data-ja="特別高圧">特別高圧</option><option value="lv" data-ja="低圧">低圧</option></select></label>
+        <label class="rq-sel"><span class="rq-l">渡し方</span><select data-k="sale" data-ja="渡し方"><option value="">指定なし</option><option value="rights" data-ja="権利渡し（自分で建てる）">権利渡し（自分で建てる）</option><option value="built" data-ja="完成渡し（できた蓄電所を買う）">完成渡し（できた蓄電所を買う）</option></select></label>
+        <label class="rq-sel"><span class="rq-l">規模</span><select data-k="size" data-ja="規模"><option value="">指定なし</option><option value="s" data-ja="2MW まで">2MW まで</option><option value="m" data-ja="2〜10MW">2〜10MW</option><option value="l" data-ja="10〜50MW">10〜50MW</option><option value="xl" data-ja="50MW 以上">50MW 以上</option></select></label>
+        <label class="rq-sel"><span class="rq-l">運転開始の時期</span><select data-k="when" data-ja="運転開始の時期"><option value="">指定なし</option><option value="now" data-ja="すぐ（運転中・完工済み）">すぐ（運転中・完工済み）</option><option value="2027" data-ja="2027年末まで">2027年末まで</option><option value="2028" data-ja="2028年末まで">2028年末まで</option><option value="later" data-ja="2029年以降でもよい">2029年以降でもよい</option></select></label>
+        <label class="rq-sel"><span class="rq-l">予算の目安（税抜）</span><select data-k="budget" data-ja="予算の目安（税抜）"><option value="">指定なし</option><option value="100" data-ja="1億円まで">1億円まで</option><option value="300" data-ja="3億円まで">3億円まで</option><option value="600" data-ja="6億円まで">6億円まで</option><option value="1000" data-ja="10億円まで">10億円まで</option><option value="over" data-ja="10億円を超えてもよい">10億円を超えてもよい</option></select></label>
+        <a class="rq-go" target="_top" href="/request" data-cta="top-request" data-cta-target="request">次へ →</a>
+      </div>
+    </div>
+    <script defer src="/request.js"></script>
+    <!--/RQ:top-->
+<style>
+/* 売りたい方の道（2026-12-27）: 自分で載せる・当社に査定・買主のリクエストの違いを1行ずつ。押せる所と分かるよう、札の全面を押せる */
+.hm-sell2{margin:14px 0 0;padding:14px 16px 16px;border:1px solid #F3D3B4;border-radius:16px;background:#FFF9F2}
+.hm-sell2>b{display:block;margin:0 0 10px;font-size:1rem;color:#1F2A48}
+.hm-sell2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hero-market .hm-sell2.hm-sell2 ul li a{text-decoration:none!important}
+.hero-market .hm-sell2 a strong{text-decoration:underline;text-underline-offset:3px}
+.hero-market .hm-sell2 a{display:block;height:100%;min-height:44px;padding:11px 14px;border:2px solid #C2560A;border-radius:12px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 3px 8px rgba(194,86,10,.12);box-sizing:border-box}
+.hero-market .hm-sell2 a:hover{background:#FFF3E6}
+.hero-market .hm-sell2 a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.hm-sell2 strong{display:block;font-size:.98rem;line-height:1.5;color:#A8480A}
+.hm-sell2 a>span{display:block;margin-top:3px;font-size:.84rem;line-height:1.6;color:#4A5468}
+@media(max-width:860px){.hm-sell2 ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="hm-sell2">
+      <b>売りたい方</b>
+      <ul>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="top-sell-self" data-cta-target="market"><strong>自分で蓄電所を出す（無料・約5分） →</strong><span>ご自身で蓄電所の頁を作り、蓄電所マーケットに載せます。</span></a></li>
+        <li><a target="_top" href="/sourcing" onclick="window.gtag&&gtag('event','cta_click',{target:'top_sell_form'})"><strong>当社に無料で売却査定 →</strong><span>内容と資料を送るだけ。当社が買い取るか、買い手におつなぎするかをお返事します。</span></a></li>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/needs" data-cta="top-sell-needs" data-cta-target="market"><strong>買主のリクエスト<span class="n" data-mk="needs" style="display:inline;margin:0;font-size:inherit;color:inherit"></span>を見る →</strong><span>買いたい方が、探している蓄電所の条件を出しています。</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 道具の入口（2026-12-27）: 案件のカードと「探している条件を送る」の下・ナレッジの上。棒は /top-tools.js が /research/earnings/data.json の最新の月から出す（読めない時は棒も注も出さない） ===== -->
+<style>
+/* 道具の入口（売上ラボ・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
+.tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
+.tt-card.is-mkt{border-top-color:#138A62}
+.tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}
+.tt-card.is-mkt .tt-h{font-size:1.05rem}
+.tt-l{margin:0 0 12px;font-size:.95rem;line-height:1.75;color:#3A4663;word-break:auto-phrase}
+.tt-cap{margin:0 0 6px;font-size:.86rem;font-weight:700;color:#1F2A48}
+.tt-bars{list-style:none;margin:0 0 6px;padding:0;max-width:600px}
+.tt-bars li{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;gap:10px;align-items:center;margin:0;padding:1px 0;font-size:.86rem;line-height:1.5;color:#1F2A48}
+.tt-t{display:block;height:11px;background:#EEF2FA;border-radius:4px;overflow:hidden}
+.tt-t i{display:block;height:100%;background:#8FA9DC;border-radius:4px}
+.tt-bars li.is-max .tt-t i{background:#1E3A8A}
+.tt-bars b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt-note{margin:0 0 14px;font-size:.75rem;line-height:1.65;color:#5B667A}
+.tt-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 24px;border:2px solid #1E3A8A;border-radius:12px;background:#1E3A8A;color:#fff;font-size:1rem;font-weight:800;line-height:1.4;text-decoration:none}
+.tt-go:hover{background:#16306F}
+.is-mkt .tt-go{background:#fff;border-color:#138A62;color:#0F6B4A;font-size:.95rem;padding:8px 18px}
+.is-mkt .tt-go:hover{background:#E9F7F0}
+.tt-go:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+@media (max-width:860px){.tt{padding:24px 0 28px}.tt-in{grid-template-columns:minmax(0,1fr);gap:14px}.tt-card{padding:18px 16px 20px}.tt-go{width:100%}}
+</style>
+<section class="tt" id="top-tools">
+  <div class="container tt-in">
+    <div class="tt-card">
+      <h2 class="tt-h">売上ラボ</h2>
+      <p class="tt-l">1基がいくら稼ぐか。2MW の蓄電所を、どこで、どの市場に出すと、いくらになるかを試せます。</p>
+      <div data-earn-bars hidden>
+        <p class="tt-note">2MW・8MWh の蓄電所1基を、全部の市場に出した時の額です（料金を引く前・税抜）。公表データからの当社の計算で、実際の運用の記録ではありません。需給調整市場の数字: 一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工。ほかは日本卸電力取引所・電力広域的運営推進機関の公表データから。</p>
+      </div>
+      <a class="tt-go" target="_top" data-cta="top-earn" href="/column-bess-earnings">試算する →</a>
+    </div>
+    <div class="tt-card is-mkt">
+      <h2 class="tt-h">市場リサーチ</h2>
+      <p class="tt-l">市場の値段と見通し。電気の市場の値段が、あすから1週間でどう動くかを、毎日出しています。</p>
+      <a class="tt-go" target="_top" data-cta="top-research" href="/research/flash">見通しを見る →</a>
+    </div>
   </div>
 </section>
 
@@ -1148,17 +1218,12 @@ body {
     <div class="knowledge-header" style="margin-bottom:0;">
       <div class="section-label">ナレッジ</div>
       <h2 class="section-title">系統用蓄電池のナレッジ</h2>
-      <p class="section-subtitle">制度・市場・税制・用地・売買の実務を、出典付きで全<!--S:kcount-->224<!--/S:kcount-->記事。営業資料ではなく、買う前・売る前・投資する前に、ご自身で判断するための材料です。</p>
+      <p class="section-subtitle">制度・市場・税制・用地・売買の実務を、出典付きで全<!--S:kcount-->223<!--/S:kcount-->記事。営業資料ではなく、買う前・売る前・投資する前に、ご自身で判断するための材料です。</p>
     </div>
     <div class="kt-grid">
       <div class="kt-col">
         <h3>新着</h3>
         <div class="kt-new"><!--S:knew-->
-          <a target="_top" href="/column-fit-solar-buyer" class="k-card">
-            <div class="k-num">COLUMN 59 <span class="k-tag">買い方と値段</span></div>
-            <h4>太陽光のFITが終わる会社が、蓄電所を買う時 ― 今の土地と連系は、そのまま使えるか</h4>
-            <p class="k-desc">太陽光の固定の値段（FIT）は、早い発電所では2032年に終わります。その先に蓄電所を買いたい、という相談が当社にも届いています。</p>
-          </a>
           <a target="_top" href="/column-bess-buyer-questions" class="k-card">
             <div class="k-num">COLUMN 58 <span class="k-tag">買い方と値段</span></div>
             <h4>蓄電所を買う人は、売り手に何を訊いているか ― 203の質問を数えたら、1位は土地、消防は1件</h4>
@@ -1168,6 +1233,11 @@ body {
             <div class="k-num">COLUMN 57 <span class="k-tag">税金とお金</span></div>
             <h4>即時償却と、蓄電所にかかる税金を全部解説 ― 買う年、持つ20年、売る年</h4>
             <p class="k-desc">即時償却は、設備の値段の全部を、使い始めた年に経費にすることです。本業の利益が大きい会社なら、その年の税が大きく少なくなります。ただし、蓄電所の税金は、買う年だけでは終わりません。持つ間も、売る年も税がかかります。名前も多く、全体が見えにくくなります。この記事では1基の例を使い、かかる税を全部並べます。買う年、持つ間、売る年の順です。</p>
+          </a>
+          <a target="_top" href="/column-cubicle-transformer" class="k-card">
+            <div class="k-num">COLUMN 55 <span class="k-tag">建て方</span></div>
+            <h4>蓄電所の受変電設備とPCS ― 電気は系統から電池まで、どこを通るか</h4>
+            <p class="k-desc">電池とPCSは、メーカーを比べて選びます。けれど、その外側の設備は、施工会社に任せきりになりがちです。電気は全部そこを通るので、1つ止まれば売上は0円です。</p>
           </a>
         <!--/S:knew-->
         </div>
@@ -1192,7 +1262,7 @@ body {
     </div>
     <div data-scix-newsletter="top" style="max-width:none;margin:36px 0 0"></div>
     <div class="kt-foot">
-      <a target="_top" href="/knowledge" class="k-more">ナレッジをすべて見る（全<!--S:kcount-->224<!--/S:kcount-->記事・テーマ別）→</a>
+      <a target="_top" href="/knowledge" class="k-more">ナレッジをすべて見る（全<!--S:kcount-->223<!--/S:kcount-->記事・テーマ別）→</a>
       <span>書いているのは、案件の書類を毎日読んでいる工学博士です。<a target="_top" href="/company" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">会社案内 →</a></span>
     </div>
   </div>
@@ -1207,12 +1277,11 @@ body {
     </div>
     <div class="deal-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;">
       <a target="_top" href="/en" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">海外の方</div><h3 style="font-size:1.05rem;">海外の投資家の方へ</h3><span class="deal-more">English page →</span></a>
-      <a target="_top" href="https://dealroom.scix.co.jp/?src=site-for-major" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">大手の方</div><h3 style="font-size:1.05rem;">大手事業者・電力・商社の方へ</h3><span class="deal-more">特別高圧と高圧 →</span></a>
-      <a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage?src=site-for-sme" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">事業会社の方</div><h3 style="font-size:1.05rem;">事業会社の方へ（高圧1件から）</h3><span class="deal-more">1件から買う →</span></a>
+      <a target="_top" href="/request" class="deal-card" style="text-decoration:none;padding:26px 22px;" data-cta="top-entrance" data-cta-target="request"><div class="deal-tag">買いたい会社の方</div><h3 style="font-size:1.05rem;">大手の方も事業会社の方も（特別高圧・高圧1件から）</h3><span class="deal-more">探している条件を送る →</span></a>
       <a target="_top" href="/fund" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">まとめて持ちたい方</div><h3 style="font-size:1.05rem;">ファンドで持つ（複数の蓄電所をまとめて）</h3><span class="deal-more">ファンドのご案内 →</span></a>
-      <a target="_top" href="/partners" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">ご紹介・提携の方へ</div><h3 style="font-size:1.05rem;">案件・お客様・投資家を紹介する（成功報酬）</h3><span class="deal-more">紹介の条件・ご紹介コード →</span></a>
+      <a target="_top" href="/partners" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">ご紹介・提携の方へ</div><h3 style="font-size:1.05rem;">案件・お客様・投資家を紹介する（成功報酬）</h3><span class="deal-more">紹介の条件・提携用URL →</span></a>
     </div>
-    <p style="margin-top:22px;font-size:.88rem;color:var(--text-secondary);">売却のご相談は<a target="_top" href="/sell-form">無料の売却査定</a>から。投資の考え方は<a target="_top" href="/investors">実物資産としての投資</a>、市場としくみは<a target="_top" href="/grid-storage">系統用蓄電池とは</a>に。迷ったときは<a target="_top" href="/faq">よくあるご質問</a>もご覧ください。</p>
+    <p style="margin-top:22px;font-size:.88rem;color:var(--text-secondary);">売却のご相談は<a target="_top" href="/sourcing">無料の売却査定</a>から。投資の考え方は<a target="_top" href="/investors">実物資産としての投資</a>、市場としくみは<a target="_top" href="/qa">系統用蓄電池とは</a>にまとめています。</p>
   </div>
 </section>
 
@@ -1238,11 +1307,11 @@ body {
     <p class="rp-home-lead" style="font-size:.8rem;margin:0 0 14px">需給調整市場の数字: 一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工</p>
     <p class="rp-home-btns"><a class="btn-primary" href="/research/2026-12">12月号を読む</a><a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/research/2026-12/scix-bess-monthly-2026-12.pdf" download>PDF をダウンロード</a><a href="/research" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none">バックナンバー</a><a href="/research/flash" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none">毎朝の見通し</a></p>
   </div>
-  <a class="rp-home-fig" href="/research/2026-12#s8"><img src="/research/2026-12/f4.png" alt="図4　一次調整力の、申し込み ÷ 買う量（棒）と値段の平均（線）（月ごと。左が一次調整力の全体、右がそのうちの蓄電池向けの枠。橙の棒は、申し込みが買う量を上回った月）" width="1504" height="801" loading="lazy">図4　一次調整力の、申し込み ÷ 買う量（棒）と値段の平均（線）（月ごと。左が一次調整力の全体、右がそのうちの蓄電池向けの枠。橙の棒は、申し込みが買う量を上回った月）</a>
+  <a class="rp-home-fig" href="/research/2026-12#s8"><img src="/research/2026-12/f4.png" alt="図4　一次調整力の、申し込み ÷ 買う量（棒）と値段の平均（線）（月ごと。左が一次調整力の全体、右がそのうちの蓄電池向けの枠。濃い青の棒は、申し込みが買う量を上回った月）" width="1504" height="801" loading="lazy">図4　一次調整力の、申し込み ÷ 買う量（棒）と値段の平均（線）（月ごと。左が一次調整力の全体、右がそのうちの蓄電池向けの枠。濃い青の棒は、申し込みが買う量を上回った月）</a>
 </div></div></section>
 <!--/R:latest-->
 
-<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">市場データ：</span><a target="_top" href="/column-bess-earnings">2MW の蓄電所は、どこで、いくら稼げるか（管区ごとの地図）</a>｜<a target="_top" href="/research/data">蓄電所の市場データ</a>｜<a target="_top" href="/market-data">系統用蓄電池の売り案件 市場データ</a></p>
+<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">市場データ：</span><a target="_top" href="/research/data">蓄電所の市場データ</a>｜<a target="_top" href="/market-data">系統用蓄電池の売り案件 市場データ</a></p>
 
 <!-- ===== 買うまでの流れ ===== -->
 <section class="strengths" id="flow">
@@ -1257,36 +1326,36 @@ body {
         <div class="strength-num">01</div>
         <h4>蓄電所マーケットで選ぶか、リクエストする</h4>
         <p>案件名・県と市区町村・規模・電力の手続きの段・写真までは、登録なしで見られます。ほしい蓄電所の条件をリクエストすることもできます。</p>
-        <p style="margin-top:8px"><a target="_top" href="https://dealroom.scix.co.jp/" data-cta="flow" data-cta-target="market" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">蓄電所マーケットの一覧を見る（登録なし）→</a></p>
+        <p style="margin-top:8px"><a class="bt-go" target="_top" href="https://dealroom.scix.co.jp/" data-cta="flow" data-cta-target="market">蓄電所マーケットの一覧を見る（登録なし）→</a></p>
       </div>
       <div class="strength-card">
         <div class="strength-num">02</div>
-        <h4>無料登録（秘密保持の誓約）のあと、価格と資料を見る</h4>
-        <p>接続検討回答書・登記・工事費負担金の証憑・JC-STARの登録番号・契約書のひな形。蓄電所マーケットでまとめてご覧いただけます。</p>
+        <h4>無料の登録で、価格と資料を見る</h4>
+        <p>登録画面で秘密保持の誓約に同意すると、すぐに見られます。書面の署名は要りません。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">03</div>
-        <h4>買付意向書を出す</h4>
-        <p>文書で先着です。社内の稟議が途中でも出せます。ここで初めて、他の買い手より前に立てます。</p>
+        <h4>質問・希望の価格・面談の希望を送る</h4>
+        <p>社名を出さずに、売主に届きます。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">04</div>
-        <h4>手付で案件を止める</h4>
-        <p>手付を入れて案件を確保します。本回答で条件が変わった場合の扱いは、契約書に書いてから入れていただきます。</p>
+        <h4>売主と面談する</h4>
+        <p>日時が決まったら、お互いの社名と出席者をお知らせします（Zoom・当社が同席）。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">05</div>
-        <h4>契約 → 名義変更 → 残金</h4>
-        <p>電力会社の名義変更には時間がかかります。申請の時点と完了の時点で支払いを分けるのが通例です。</p>
+        <h4>買付意向書と手付</h4>
+        <p>金額と条件を書面にし、手付で案件を確保します。契約書のひな形は、先にお渡しします。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">06</div>
-        <h4>稟議に添える書類は、先にお渡しします</h4>
-        <p>契約書のひな形もDDのチェック項目も、意思決定の前にお出しします。社内で回す時間を短くするためです。</p>
+        <h4>契約 → 名義変更 → 残金</h4>
+        <p>電力会社の名義変更の申請と完了で、支払いを分けるのが通例です。</p>
       </div>
     </div>
     <p style="text-align:center;margin-top:32px;">
-      <a target="_top" href="/transfer" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px;">買い方をくわしく読む（用意するもの・決済の順序）→</a>
+      <a class="bt-go" target="_top" href="/transfer">買い方をくわしく読む（用意するもの・決済の順序）→</a>
     </p>
   </div>
 </section>
@@ -1297,17 +1366,17 @@ body {
     <div class="sellflow-header">
       <div class="section-label">売る</div>
       <h2 class="section-title">売るまでの流れ</h2>
-      <p class="section-subtitle">期間は案件と電力会社で変わるため、日数は書きません。お預かりの段階で費用はいただきません。</p>
+      <p class="section-subtitle">成約するまで、費用はいただきません。下は、当社に査定を頼む時の流れです。ご自身で蓄電所の頁を作る方は<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="sellflow" data-cta-target="market_sell_start">自分で蓄電所を出す（無料・約5分）</a>へ。</p>
     </div>
     <div class="sellflow-grid">
-      <div class="sellflow-card"><div class="sellflow-num">01</div><h4>5行で、売却査定を申し込む</h4><p>所在の県と電力管内、出力、お売りになる形、電力会社の回答の段階、工事費負担金の状況。接続検討回答書があれば添付できます。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">02</div><h4>秘密保持契約を結び、書類を一括で</h4><p>当社のひな形でも、御社のひな形でも構いません。社名は、買い手との面談の日時が決まるまで出しません。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">03</div><h4>工学博士が書類を確かめる</h4><p>回答書、契約申込みの状態と負担金、用地の権原、区域と許認可、設備計画。値に響くところを洗い出します。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">04</div><h4>当社が買うか、買い手につなぐか</h4><p>当社が買う場合は条件をお示しします。つなぐ場合は掲載の可否を確認したうえで、名前・口座などを消した版を作り、蓄電所マーケットで買い手にお見せします。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">05</div><h4>買い手との面談と、基本合意</h4><p>買い手の候補が希望すれば、オンライン（Zoom・当社が同席）で直接お話しいただく場を早めに組みます。金額と条件を書面にします。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">06</div><h4>契約、名義変更、残金</h4><p>本回答で条件が変わったときの扱いを契約書に書いてから、手付を受けます。名義変更の申請と完了で支払いを分けるのが通例です。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">01</div><h4>査定を依頼する</h4><p>必須は、お名前などの連絡先と、希望の価格・渡し方・時期です。資料は、ある物だけで大丈夫です。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">02</div><h4>買い取りか、おつなぎかを決める</h4><p>書類を工学博士が確かめ、当社が買う条件か、買い手への出し方をお示しします。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">03</div><h4>買い手に見せる</h4><p>名前・口座などを消した版を当社が作り、蓄電所マーケットに載せます。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">04</div><h4>買い手と面談する</h4><p>オンライン（Zoom）で、当社が同席します。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">05</div><h4>契約と手付</h4><p>金額と条件を書面にして、売買契約を結びます。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">06</div><h4>名義変更と残金</h4><p>電力会社の名義変更が終わったら、残金を受け取ります。</p></div>
     </div>
-    <p class="sellflow-more"><a target="_top" href="/sourcing">売るまでの流れをくわしく読む（用意するもの・止まる型）→</a></p>
+    <p class="sellflow-more"><a target="_top" href="/sourcing">無料で売却査定を依頼する →</a></p>
   </div>
 </section>
 
@@ -1332,12 +1401,12 @@ body {
       <div class="strength-card">
         <div class="strength-num">03</div>
         <h4>銀行の融資</h4>
-        <p>FITのような固定収入がないため、蓄電池は担保になりにくく、都市銀行の融資は付きにくいのが実情です。自己資金で買える会社にお渡ししています。融資が前提の方には、最初にそうお伝えします。</p>
+        <p>FITのような固定収入がないため、蓄電池は担保になりにくく、都市銀行の融資は付きにくいのが実情です。自己資金か、公庫・地銀との組み合わせで進めます。銀行に出す資料もご用意します。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">04</div>
         <h4>住宅との距離</h4>
-        <p>機器は24時間ファンが回ります。人が住んでいる建物との距離と、敷地境界での騒音の見込みを、案件ごとに書いてお渡しします。</p>
+        <p>機器は24時間ファンが回ります。人が住んでいる建物との距離は、案件ごとにお示しします。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">05</div>
@@ -1379,7 +1448,7 @@ body {
       </div>
     </div>
     <p style="text-align:center;margin-top:32px;">
-      <a target="_top" href="/column-project-price" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px;">蓄電所の値段の3つの段を読む →</a>
+      <a class="bt-go" target="_top" href="/column-project-price">蓄電所の値段の3つの段を読む →</a>
     </p>
   </div>
 </section>
@@ -1426,13 +1495,13 @@ body {
     </div>
     <div class="hello-grid">
       <div class="hello-card"><img src="/img/site/talk.svg" alt="" width="260" height="170" loading="lazy"><b>相談も査定も無料</b><span>報酬は成約したときだけです。ご検討の途中で費用はいただきません。</span></div>
-      <div class="hello-card"><img src="/img/site/hello.svg" alt="" width="260" height="170" loading="lazy"><b>最初の連絡は5行で</b><span>原則1営業日以内にお返事します。</span></div>
-      <div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>社名は伏せたままで</b><span>社名は、面談の日時が決まるまで相手に出しません。</span></div>
+      <div class="hello-card"><img src="/img/site/hello.svg" alt="" width="260" height="170" loading="lazy"><b>1営業日以内にお返事</b><span>書類がそろっていなくても、ご相談いただけます。</span></div>
+      <div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>買いたい方は、社名を伏せて始められます</b><span>面談の日時が決まるまで、売主に社名をお伝えしません。</span></div>
       <div class="hello-card"><img src="/img/site/hand.svg" alt="" width="260" height="170" loading="lazy"><b>契約は売主と買主が直接</b><span>当社は名義を挟みません。建設は請け負いません。</span></div>
     </div>
     <div class="credibility-bar">
       <div class="cred-inner">
-        <div class="cred-item"><div class="cred-icon">✓</div>扱うのは接続検討の回答が出た案件だけ</div>
+        <div class="cred-item"><div class="cred-icon">✓</div>高圧・特別高圧は、接続検討の回答が出た案件だけ</div>
         <div class="cred-item"><div class="cred-icon">✓</div>売主（権利者）と直接お会いいただける</div>
         <div class="cred-item"><div class="cred-icon">✓</div>書類は工学博士が確かめる</div>
         <div class="cred-item"><div class="cred-icon">✓</div>メーカー・EPCと資本関係なし</div>
@@ -1440,7 +1509,7 @@ body {
     </div>
     <div class="hello-go">
       <a class="btn-primary" target="_top" href="/contact" onclick="window.gtag&&gtag('event','cta_click',{target:'hello_contact'})">相談する（無料）→</a>
-      <a class="btn-secondary" target="_top" href="/sell-form" onclick="window.gtag&&gtag('event','cta_click',{target:'hello_sell'})">当社への売却の査定（無料）→</a>
+      <a class="btn-secondary" target="_top" href="/sourcing" onclick="window.gtag&&gtag('event','cta_click',{target:'hello_sell'})">無料で売却査定を依頼する →</a>
       <a class="btn-secondary" target="_top" href="/company">会社案内を見る →</a>
     </div>
   </div>
@@ -1454,14 +1523,13 @@ body {
       <h2 class="section-title">よくいただくご質問</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item"><h3>サイエンスエックスは、何をしている会社ですか。</h3><p>系統用蓄電池（蓄電所）の案件の売買を行う会社です。案件を売りたい方からは、当社が買い取るか、買い手におつなぎします。案件を買いたい方には、接続検討の回答が出た案件を販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真までは、蓄電所マーケットで登録なしで見られます。建設は請け負わず、特定のメーカー・EPCと資本関係はありません。</p></div>
-      <div class="faq-item"><h3>系統用蓄電池の案件を売りたいときは、何から始めればいいですか。</h3><p>売却査定のフォームから、所在の県と電力管内、出力、お売りになる形（権利譲渡・完成渡し・稼働中）、電力会社の回答の段階、工事費負担金の状況をお送りください。5行で足ります。接続検討回答書があれば添付できます。査定は無料で、返信は代表の中島がします。</p></div>
-      <div class="faq-item"><h3>当社が案件を買い取ることはありますか。</h3><p>あります。出口は、当社が買い取るか、買い手におつなぎするかの2つです。当社が買い取る形では手数料はなく、買取の値段が条件です。どちらになるかの見立ては最初の返事で、決めるのは書類を見てからです。</p></div>
-      <div class="faq-item"><h3>どの段階の案件なら扱ってもらえますか。</h3><p>接続検討の回答が出た案件からです。連系承諾済みの権利、完成渡しの案件、稼働している蓄電所も扱います。事前相談の段階では買い手が付きません。長期脱炭素電源オークション（LDA）で落札した案件は、途中で売る商流がないため扱いません。</p></div>
-      <div class="faq-item"><h3>土地だけでも、買い取ってもらえますか。</h3><p>土地だけの買取・お借り受けは、承っていません。電力会社の接続検討の回答が出て、案件になっていればお預かりします。</p></div>
-      <div class="faq-item"><h3>案件を買うのに、先に秘密保持契約が要りますか。</h3><p>要りません。案件名・県と市区町村・電圧・渡し方・規模・運転開始の見込み・電力の手続きの段・写真・見た人の数までは、蓄電所マーケットで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。</p></div>
-      <div class="faq-item"><h3>手数料はかかりますか。</h3><p>報酬は、成約したときだけの成功報酬です。料率は案件の建て付けごとに決まり、初回のご案内で明示します。検討の途中で費用をいただくことはありません。当社が買い取る形では、手数料はありません。</p></div>
-      <div class="faq-item"><h3>売主名や案件の場所は、買い手に知られますか。</h3><p>売主名は、面談の日時が決まるまで買い手に出しません。蓄電所マーケットでは、案件名・県と市区町村・規模・写真までを登録なしでお見せし、くわしい所在地と地図・価格・資料（名前・口座などを消した版）は無料登録（秘密保持の誓約）のあとに、社名は面談の日時が決まってからお互いにお知らせします。</p></div>
+      <div class="faq-item"><h3>サイエンスエックスは、何をしている会社ですか。</h3><p>系統用蓄電池（蓄電所）の案件の売買を行う会社です。売りたい方からは、当社が買い取るか、買い手におつなぎします。買いたい方には、蓄電所マーケットで案件を販売しています。建設は請け負わず、特定のメーカー・EPCと資本関係はありません。</p></div>
+      <div class="faq-item"><h3>系統用蓄電池の案件を売りたいときは、何から始めればいいですか。</h3><p>売却査定のフォームに、お名前・会社名・メールアドレスと、希望の価格・渡し方・時期を入れて送ってください。接続検討の回答書などの資料は、ある物をその場で上げられます。査定は無料で、代表の中島がお返事します。</p></div>
+      <div class="faq-item"><h3>当社が案件を買い取ることはありますか。</h3><p>あります。当社が買い取るか、買い手におつなぎするかのどちらかです。どちらになるかの見立ては、最初の返事でお伝えします。</p></div>
+      <div class="faq-item"><h3>どの段階の案件なら扱ってもらえますか。</h3><p>接続検討の回答が出た案件からです。連系承諾済みの権利、完成渡しの案件、稼働している蓄電所も扱います。土地だけの買取・お借り受けと、長期脱炭素電源オークション（LDA）で落札した案件は、承っていません。</p></div>
+      <div class="faq-item"><h3>案件を買うのに、先に秘密保持契約が要りますか。</h3><p>要りません。案件名・県と市区町村・規模・写真などは、蓄電所マーケットで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。</p></div>
+      <div class="faq-item"><h3>手数料はかかりますか。</h3><p>報酬は、成約したときだけです。料率は、最初のご案内でお伝えします。当社が買い取る形では、手数料はありません。</p></div>
+      <div class="faq-item"><h3>売主名や案件の場所は、買い手に知られますか。</h3><p>売主様の社名は、蓄電所の名前に付けて出すのが基本です（付けずに載せることもできます）。見えるのは、ログインした方だけです。登録なしで見える場所は、町の名前までです。番地と地番が見えるのは、登録してログインした方だけです。資料（名前・口座などを消した版）は、無料で登録してログインしたあとに見られます。</p></div>
     </div>
   </div>
 </section>
@@ -1470,10 +1538,10 @@ body {
 <section class="cta" id="contact">
   <div class="container">
     <h2>お問い合わせ</h2>
-    <p>売りたい方は、案件の段階と規模を5行で。買いたい方は、蓄電所マーケットで案件を見るか、ほしい蓄電所をリクエストしてください。<br>価格と資料は、無料登録（秘密保持の誓約）のあとに見られます。返信は代表の中島がします。</p>
+    <p>売りたい方は売却査定から、買いたい方は蓄電所マーケットからお進みください。<br>原則1営業日以内に、代表の中島がお返事します。</p>
     <div class="cta-actions">
       <a target="_top" href="/contact" class="btn-primary">お問い合わせ →</a>
-      <a target="_top" href="/sell-form" class="btn-primary">無料で売却査定を申し込む →</a>
+      <a target="_top" href="/sourcing" class="btn-primary">無料で売却査定を依頼する →</a>
     </div>
     <p style="margin-top:20px;font-size:0.75rem;color:rgba(255,255,255,0.35);">s@scix.co.jp ｜ 03-6691-3484</p>
   </div>
@@ -1575,6 +1643,9 @@ body {
   }
 </style>
 
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>電力需給調整力取引所の免責事項（全文）。ご利用の方は、これに同意いただいたものとします</summary><div class="eprx-terms-b"><p>この頁には、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。</p><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
 
@@ -1595,14 +1666,12 @@ body {
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
@@ -1612,7 +1681,7 @@ body {
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>

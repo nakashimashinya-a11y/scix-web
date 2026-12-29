@@ -24,7 +24,7 @@
   robots     index の頁に max-image-preview:large が無い
   sitemap    hreflang が頁の中と違う（x-default を含む）・lastmod が頁の dateModified と違う
   llms.txt   sitemap の頁の題を全部載せていない
-  入口リンク コラムの末尾の蓄電所マーケットの入口が絞り込みの検索（?area=・?voltage=）・件数0の入口を指している
+  入口リンク コラムの末尾の蓄電所マーケットの入口が絞り込みの検索（?area=・?voltage=）・マーケットに無い名前の入口を指している
   市場データ 表に caption・th scope・time が無い・「いちばん新しい行の1文」の数字が表に無い・月報の img に width・height が無い
   対の頁     英語・中国語のコラムに「あわせて読む」・用語集へのリンクが無い（日本語の対にあるものだけ）
   GA の区画  全 html（404・thanks も）の gtag の区画が scripts/build_ga_tag.py の形でない・無い・2個ある（2026-11-22 指示4＝計測のノイズ）
@@ -34,6 +34,12 @@
              scripts/data の要点・よくある質問のデータがある頁に、その区画が無い・
              Article の author が /company の Person（@id）の参照でない・著者の欄の氏名に会社案内へのリンクが無い
              （注意＝--strict に数えない: 要点の枠が無いコラム・画面に「よくある質問」が無いコラム。上位31本の後の回で埋める）
+  2026-12-26 に足した物（技術の側の総点検）:
+  hreflang   言葉の対がある頁に x-default が無い（scripts/xdefault.py）。日本語だけ・英語だけの頁は付けない物なので、数だけを頭の行に出す
+  リンク     自社の頁へのリンクが、vercel.json の転送の元か、無い頁を指している
+  img        画面に出す写真・絵（svg のほか）に width・height が無い
+  Dataset    license（利用の決まりが書いてある頁＝/press#scope）が無い
+  ProfilePage dateModified・datePublished に時刻と時差が無い（検索の検査が「日時の値が無効」にする）
 「注意」（title・description の長さ）は --strict の判定に数えない（全頁の見直しが済むまでの目安）。
 
 使い方:
@@ -50,6 +56,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.parse
 from collections import defaultdict
 from html.parser import HTMLParser
 
@@ -92,7 +99,7 @@ def column_block_issues(rel, raw):
     tail = raw[i:] if i >= 0 else ""
     f = re.search(r"<!-- ScienceX Footer|<style>\s*\.scix-footer|<footer", tail)
     tail = tail[: f.start()] if f else tail
-    if not re.search(r'href="[^"]*(?:dealroom\.scix\.co\.jp|contact|sell-form)[^"]*"', tail):
+    if not re.search(r'href="[^"]*(?:dealroom\.scix\.co\.jp|contact|sourcing)[^"]*"', tail):
         out.append(("コラムに末尾の導線が無い（add_column_entrances.py）", ""))
     want = "/en/company" if rel.startswith("en/") else ("/zh-company" if rel.startswith("zh-") else "/company")
     if i >= 0 and f'class="ab-name"><a href="{want}"' not in raw:
@@ -110,7 +117,7 @@ class Head(HTMLParser):
         self.title = None; self._in_title = False; self._buf = []
         self.desc = None; self.canonical = None; self.robots = ""
         self.h1 = 0; self.og = {}; self.alts = {}; self.ld = []; self._in_ld = False
-        self.img_noalt = []
+        self.img_noalt = []; self.img_nodim = []; self.links = []
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
@@ -137,6 +144,12 @@ class Head(HTMLParser):
         elif tag == "img":
             if "alt" not in a:
                 self.img_noalt.append(a.get("src", "")[:80])
+            src = a.get("src", "")
+            if src and not src.startswith("data:") and not re.search(r"\.svg(?:$|\?)", src) and not (a.get("width") and a.get("height")) \
+                    and "aspect-ratio" not in a.get("style", ""):
+                self.img_nodim.append(src[:80])
+        elif tag == "a" and a.get("href"):
+            self.links.append(a["href"])
 
     def handle_endtag(self, tag):
         if tag == "title" and self._in_title:
@@ -168,6 +181,31 @@ def file_of(url: str) -> str | None:
         if os.path.isfile(os.path.join(ROOT, cand)):
             return cand
     return None
+
+
+def own_path(href: str) -> str | None:
+    """自社の頁へのリンクの道（# と ? を落とした /… ）。よその頁・頁の中だけのリンクは None。"""
+    if href.startswith(BASE):
+        href = href[len(BASE):] or "/"
+    if not href.startswith("/") or href.startswith("//"):
+        return None
+    p = re.split(r"[?#]", href)[0]
+    return p.rstrip("/") or "/"
+
+
+_REWRITES = None
+
+
+def exists(path: str) -> bool:
+    """その道が、頁・ファイル・vercel.json の rewrites のどれかに在るか。"""
+    global _REWRITES
+    if _REWRITES is None:
+        try:
+            v = json.load(open(os.path.join(ROOT, "vercel.json"), encoding="utf-8"))
+        except (OSError, ValueError):
+            v = {}
+        _REWRITES = {r.get("source") for r in v.get("rewrites") or []}
+    return path in _REWRITES or bool(file_of(BASE + path)) or os.path.isfile(os.path.join(ROOT, urllib.parse.unquote(path).lstrip("/")))
 
 
 def ld_types(blocks):
@@ -206,21 +244,14 @@ def ld_objects(blocks):
                 yield o
 
 
-def projects_counts():
-    try:
-        ps = json.load(open(os.path.join(ROOT, "projects.json"), encoding="utf-8"))["projects"]
-    except (OSError, ValueError, KeyError):
-        return {}, {}
-    area, volt = {}, {}
-    for x in ps:
-        area[x.get("area")] = area.get(x.get("area"), 0) + 1
-        volt[x.get("voltage")] = volt.get(x.get("voltage"), 0) + 1
-    return area, volt
+# マーケットに在る入口の名前。売り案件が0件の入口も 200 で「いまはありません・買主のリクエスト・ほかの管区」を返す（2026-12-27 に本番の13か所を開いて確かめた。前は404）
+MARKET_ENTRY = {"area": {"hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu", "okinawa"},
+                "voltage": {"extra-high-voltage", "high-voltage", "low-voltage"}}
 
 
-AREA_SLUG = {"hokkaido": "北海道", "tohoku": "東北", "tokyo": "東京", "chubu": "中部", "hokuriku": "北陸", "kansai": "関西",
-             "chugoku": "中国", "shikoku": "四国", "kyushu": "九州"}
-VOLT_SLUG = {"extra-high-voltage": "特別高圧", "high-voltage": "高圧", "low-voltage": "低圧"}   # 低圧の入口はマーケットの /catalog/voltage/low-voltage（2026-12-02 コラムの1行の入口から）
+def missing_entries(raw):
+    """頁の中のマーケットの入口のうち、マーケットに無い名前（開くと404）。"""
+    return [f"{kind}/{slug}" for kind, slug in re.findall(r"dealroom\.scix\.co\.jp/catalog/(area|voltage)/([a-z-]+)", raw) if slug not in MARKET_ENTRY[kind]]
 
 
 def pages():
@@ -341,6 +372,18 @@ def main():
             other = info.get(f)
             if isinstance(other, Head) and other.alts and me.rstrip("/") not in {u.rstrip("/") for u in other.alts.values()}:
                 issues["hreflang が対になっていない"].append((rel, f"{lang} → {f}"))
+        if len(h.alts) > 1 and "x-default" not in h.alts:
+            issues["言葉の対がある頁に x-default が無い（scripts/xdefault.py）"].append((rel, ""))
+        for href in sorted(set(h.links)):
+            to = own_path(href)
+            if to is None:
+                continue
+            if (BASE + to if to != "/" else BASE + "/") in moved:
+                issues["中のリンクが転送の元の住所を指している"].append((rel, href))
+            elif not exists(to):
+                issues["中のリンクの行き先が無い"].append((rel, href))
+        for src in h.img_nodim:
+            issues["img の width・height 無し"].append((rel, src))
         types, bad = ld_types(h.ld)
         if bad:
             issues["JSON-LD が読めない"].append((rel, f"{bad} 個"))
@@ -367,6 +410,10 @@ def main():
                 for q in o.get("mainEntity", []):
                     if norm_text(q.get("name", "")) not in body:
                         issues["FAQPage の問いが本文に無い"].append((rel, q.get("name", "")[:50]))
+            if t == "Dataset" and not o.get("license"):
+                issues["Dataset に license が無い（利用の決まりの頁＝/press#scope）"].append((rel, str(o.get("name", ""))[:40]))
+            if t == "ProfilePage" and any(o.get(k) and not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)", o[k]) for k in ("dateModified", "datePublished")):
+                issues["ProfilePage の日時に時刻と時差が無い"].append((rel, str(o.get("dateModified"))))
             if t == "Article":
                 a, pub = o.get("author") or {}, o.get("publisher") or {}
                 if isinstance(a, dict) and "@id" not in a:
@@ -387,12 +434,8 @@ def main():
             issues["robots に max-image-preview:large 無し"].append((rel, ""))
         if re.search(r"catalog\?(?:area|voltage)=", raw):
             issues["マーケットの絞り込み検索（?area=・?voltage=）へのリンク"].append((rel, ""))
-        if rel.startswith(("column-", "zh-column-", "en/column-")) or rel.startswith("research/area/"):
-            area_n, volt_n = projects_counts()
-            for kind, slug in re.findall(r"dealroom\.scix\.co\.jp/catalog/(area|voltage)/([a-z-]+)", raw):
-                n = (area_n if kind == "area" else volt_n).get((AREA_SLUG if kind == "area" else VOLT_SLUG).get(slug), 0)
-                if not n:
-                    issues["件数0の入口を指している（入口は404）"].append((rel, f"{kind}/{slug}"))
+        for x in missing_entries(raw):
+            issues["マーケットに無い入口を指している（入口は404）"].append((rel, x))
         if rel.startswith(("research/", "en/research/")) and "<table" in raw:
             n_tab = raw.count("<table")
             if raw.count("<caption>") < n_tab or len(re.findall(r'<th scope="(?:col|row)"', raw)) < n_tab or "<time " not in raw:
@@ -479,7 +522,8 @@ def main():
     if as_json:
         print(json.dumps({k: v for k, v in issues.items()}, ensure_ascii=False, indent=1))
     else:
-        print(f"頁 {len(info)} 本・sitemap {len(sm_locs)} 本")
+        solo = sum(1 for h in info.values() if isinstance(h, Head) and len(h.alts) == 1)
+        print(f"頁 {len(info)} 本・sitemap {len(sm_locs)} 本・言葉の対が無いので x-default を付けない頁 {solo} 本")
         for k in sorted(issues, key=lambda k: -len(issues[k])):
             print(f"\n## {k}（{len(issues[k])}）" + ("（注意・--strict に数えない）" if k in ADVISORY else ""))
             for rel, d in issues[k][:400]:

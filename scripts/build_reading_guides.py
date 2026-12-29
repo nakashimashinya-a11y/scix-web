@@ -14,7 +14,9 @@
 決まり:
   ・同じ話題に新旧があるコラムは新しい方を並べ、古い方は「前の回」として小さく添える（データの prev）。
   ・英語の頁は、英語の頁があるコラムだけを並べる（日本語だけのコラムは英語の頁から落とす）。
-  ・土地の持ち主向けの4本（column_blocks.LAND）のうち用地の値段・貸し借りの3本は、案件を開発して売る人の頁の
+  ・2026-12-26: 買う人・売る人・リスク・需給調整市場・はじめての5本は、同じ話の柱の頁（/guide-buy-sell・/guide-sell-documents・
+    /guide-siting-risk・/guide-balancing-market）と /qa へまとめた（並びは scripts/data/guides/_reading.json・柱の頁の終わりに畳んで出る）。残るのは税と制度の1本。
+  ・土地の持ち主向けの4本（column_blocks.LAND）のうち用地の値段・貸し借りの3本は、柱の頁 /guide-sell-documents の
     「用地の条件」にだけ並べる（市街化調整区域の1本は、柱の頁 /guide-siting-risk と同じく買う前の確かめにも並べる）。
     土地の持ち主を呼ぶ題・導線は作らない（O16-5）。4本とも英語の頁には出さない。
   ・蓄電所マーケットへのリンクの印は ?src=site-<頁の名>（英語は -en）。header.js の pageMark と同じ形で、
@@ -43,6 +45,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import add_column_market_entry as entry  # noqa: E402  マーケットの入口の表（DEST・LINK・live_dest・SITE_MARK_RX）
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
+from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 import build_guides as pillar  # noqa: E402  柱の頁の見た目（CSS・下の帯）と、書かない語の表
 import column_blocks as cb  # noqa: E402  土地の持ち主向けの4本（LAND）
 
@@ -57,7 +60,7 @@ COL_RX = re.compile(r"^column-[a-z0-9-]+$")
 # 題の終わりの会社名（「｜サイエンスエックス」「｜サイエンスエックス ナレッジ」「| ScienceX」）は落とす。ほかの字は題のまま
 SUFFIX_RX = re.compile(r"\s*(｜|\|)\s*(サイエンスエックス|ScienceX|Science X)(\s*ナレッジ|\s+Knowledge)?\s*$")
 LAND_COLS = {"column-" + s for s in cb.LAND}
-SELLER_SLUG = "guide-reading-sellers"   # 用地の値段・貸し借りの3本を並べてよいただ1つの頁（案件を開発して売る人）
+SELLER_SLUG = "guide-sell-documents"   # 用地の値段・貸し借りの3本を並べてよいただ1つの頁（売る時の資料のガイド＝build_guides.py。この生成器の頁には並べない）
 LAND_SELLER_ONLY = LAND_COLS - {"column-land-zoning"}   # 市街化調整区域の1本は、柱の頁 /guide-siting-risk と同じく買う前の確かめにも並べる
 
 # 生成器の決まった枠の字（ここに説明の文を足さない）
@@ -70,11 +73,12 @@ F = {
         desc_head="{h1}。当社のコラム{n}本を、読む順に並べた案内です。", desc_tail="の順。", desc_more="ほか。", sec_join="、",
         lead="当社のコラム{n}本を、読む順に並べました。",
         note="各コラムの下の文は、そのコラムの紹介文をそのまま引いています。日付は各コラムの公開日と更新日です。",
+        note_ref="紹介文でほかの回を番号で指した所は、頁の名前に替えています。",
         pub="公開", mod="更新", prev="前の回", list_name="読む順（コラム{n}本）",
         pillar="あわせて読む案内", others="ほかの読む順のガイド", next="次にすること",
         market={"buy": "いま売りに出ている案件は、蓄電所マーケットで登録なしで見られます。",
                 "sell": "案件を売る側の方は、買主がいま探している案件の条件を先に見られます。"},
-        sell=("接続検討の回答が出た案件をお持ちの方は、当社が買い取るか、買い手におつなぎします。", "案件・権利の売却査定（無料）", "/sell-form"),
+        sell=("接続検討の回答が出た案件をお持ちの方は、当社が買い取るか、買い手におつなぎします。", "無料で売却査定を依頼する", "/sell-form"),
         contact=("ご質問・個別のご相談は", "お問い合わせ", "/contact", "から。"),
     ),
     "en": dict(
@@ -85,6 +89,7 @@ F = {
         desc_head="{h1} {n} ScienceX columns in reading order: ", desc_tail=".", desc_more="; and more.", sec_join="; ",
         lead="{n} ScienceX columns, in reading order.",
         note="The text under each column is that column's own summary, quoted unchanged. Dates are each column's publication and last-update dates.",
+        note_ref=" Where a summary points to another column by its number, we show that page's name instead.",
         pub="Published", mod="Updated", prev="Earlier column", list_name="Reading order ({n} columns)",
         pillar="Related guides", others="Other reading guides", next="What to do next",
         market={"buy": "To see how this applies to real projects, browse the ones on sale now.",
@@ -92,6 +97,12 @@ F = {
         sell=None,
         contact=("Questions are welcome through the", "contact form", "/en/contact", "."),
     ),
+}
+
+# 紹介文の下に添える一言（紹介文の件数だけ読むと合わなく見えるもの）
+COL_NOTE = {
+    ("column-bess-buyer-questions", "ja"): "この連載では、1件に用件が2つあれば両方に数えています。分類を足すと203件を超えます。",
+    ("column-bess-buyer-questions", "en"): "In this series a question with two points is counted under both, so the categories add up to more than 203.",
 }
 
 CSS_MORE = """.rg-note{font-size:.88em;color:var(--text-light);margin:0 0 24px}
@@ -142,10 +153,49 @@ def column(col: str, lang: str) -> dict | None:
             dm = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})', s)
             _COLS[key] = dict(
                 col=col, path=col_path(col, lang),
-                title=SUFFIX_RX.sub("", html.unescape(t.group(1)).strip()) if t else "",
+                title=link_name(SUFFIX_RX.sub("", html.unescape(t.group(1)).strip())) if t else "",
                 desc=html.unescape(d.group(1)).strip() if d else "",
                 pub=dp.group(1) if dp else "", mod=dm.group(1) if dm else "")
     return _COLS[key]
+
+
+# 紹介文の中で、ほかの回を番号だけで指した所（「（49）」「（COLUMN 14）」「39 で見ます」）。この頁の通し番号とは違うので、頁の名前に替える
+REF_PAREN = {"ja": re.compile(r"（(?:COLUMN )?(\d{2}(?:-\d{1,2})?)）"), "en": re.compile(r"\((?:COLUMN )?(\d{2}(?:-\d{1,2})?)\)")}
+REF_BARE_JA = re.compile(r" ?(?<![\d.,-])(\d{2}(?:-\d{1,2})?)"
+                         r"(?=(?:、[^。0-9]{0,30}は \d{2}(?:-\d{1,2})?)? (?:で見|にあります|にまとめ|で挙げた)) ?")
+_NUMS: dict = {}
+
+
+def column_numbers(lang: str) -> dict:
+    """コラムの番号（頁の上の COLUMN 49-3）→ コラム名。"""
+    if lang not in _NUMS:
+        d = os.path.join(ROOT, "" if lang == "ja" else "en")
+        out = {}
+        for f in sorted(os.listdir(d)):
+            if re.match(r"^column-[a-z0-9-]+\.html$", f):
+                m = re.search(r'class="header-num">COLUMN ([\d-]+)<', open(os.path.join(d, f), encoding="utf-8").read())
+                if m:
+                    out[m.group(1)] = f[:-5]
+        _NUMS[lang] = out
+    return _NUMS[lang]
+
+
+def name_refs(quote: str, lang: str) -> str:
+    """番号の参照を、リンクの付いた頁の名前に替える。名前は題の「―」より前（同じ物が2本ある時は題の全部）。quote は HTML にした後の字。"""
+    def link(m: re.Match, left: str, right: str) -> str:
+        col = column_numbers(lang).get(m.group(1))
+        c = column(col, lang) if col else None
+        if not c:
+            return m.group(0)
+        short = c["title"].split(" ― ")[0]
+        same = [x for x in column_numbers(lang).values() if column(x, lang)["title"].split(" ― ")[0] == short]
+        name = html.escape(c["title"] if len(same) > 1 else short, quote=True)
+        return f'{left}<a target="_top" href="{c["path"]}">{name}</a>{right}'
+
+    if lang == "ja":
+        quote = REF_PAREN[lang].sub(lambda m: link(m, "（", "）"), quote)
+        return REF_BARE_JA.sub(lambda m: link(m, "「", "」"), quote)
+    return REF_PAREN[lang].sub(lambda m: link(m, "(", ")"), quote)
 
 
 def page_title(path: str) -> str:
@@ -155,7 +205,18 @@ def page_title(path: str) -> str:
         return ""
     s = open(os.path.join(ROOT, f), encoding="utf-8").read()
     m = re.search(r"<title>(.*?)</title>", s, re.S)
-    return SUFFIX_RX.sub("", html.unescape(m.group(1)).strip()) if m else ""
+    return link_name(SUFFIX_RX.sub("", html.unescape(m.group(1)).strip())) if m else ""
+
+
+def release_columns() -> set:
+    """目次の表（scripts/data/knowledge_toc.json）で "kind": "release" の記事（プレスリリース。読む順の案内には並べない）。"""
+    tb = json.load(open(os.path.join(ROOT, "scripts", "data", "knowledge_toc.json"), encoding="utf-8"))
+    return {"column-" + r["slug"] for th in tb["themes"] for r in th["rows"] if r.get("kind") == "release"}
+
+
+def guide_columns() -> set:
+    """読む順の案内に並べる日本語のコラム全部（プレスリリースの記事を除く）。"""
+    return {f[:-5] for f in os.listdir(ROOT) if re.match(r"^column-[a-z0-9-]+\.html$", f)} - release_columns()
 
 
 # ---------------- データ ----------------
@@ -264,6 +325,7 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
 
     # 並び（番号は見出しをまたいで通し）
     toc, body, items, prevs, no = [], [], [], [], 0
+    named = False   # 紹介文の番号の参照を頁の名前に替えたか（替えた頁だけ、そう断る）
     for i, (head, rows) in enumerate(secs, 1):
         hid = f"r{i}"
         toc.append(f'<li><a href="#{hid}">{e(head)}</a></li>')
@@ -277,10 +339,14 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
                 prev_html = "".join(
                     f'\n  <p class="rg-prev">{e(c["prev"])}: <a target="_top" href="{p["path"]}">{e(p["title"])}</a>'
                     f'（{e(c["pub"])} <time datetime="{p["pub"]}">{p["pub"]}</time>）</p>' for p in ps)
+            quote = name_refs(e(col["desc"]), lang)
+            named = named or quote != e(col["desc"])
+            add = COL_NOTE.get((col["col"], lang))
+            add_html = f'  <p class="rg-meta">{e(add)}</p>\n' if add else ""
             lis.append(
                 f'<li id="c{no}">\n  <span class="rg-no" aria-hidden="true">{no}</span>\n'
                 f'  <p class="rg-title"><a target="_top" href="{col["path"]}">{e(col["title"])}</a></p>\n'
-                f'  <blockquote class="rg-quote" cite="{BASE}{col["path"]}">{e(col["desc"])}</blockquote>\n'
+                f'  <blockquote class="rg-quote" cite="{BASE}{col["path"]}">{quote}</blockquote>\n{add_html}'
                 f'  <p class="rg-meta">{e(c["pub"])} <time datetime="{col["pub"]}">{col["pub"]}</time>・{e(c["mod"])} '
                 f'<time datetime="{col["mod"]}">{col["mod"]}</time>・{BASE}{col["path"]}</p>{prev_html}\n</li>')
         body.append(f'<h2 id="{hid}">{i}. {e(head)}</h2>\n<ol class="rg-list" start="{no - len(rows) + 1}">\n' + "\n".join(lis) + "\n</ol>")
@@ -333,7 +399,7 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
         "name": title, "description": desc, "inLanguage": c["in_lang"],
         "isPartOf": {"@type": "WebSite", "@id": SITE_ID, "url": BASE + "/", "name": "ScienceX"},
         "author": org, "publisher": {"@id": ORG_ID},
-        "datePublished": data["published"], "dateModified": data["modified"],
+        "datePublished": data["published"], "dateModified": g.get("modified") or data["modified"],
         "image": {"@type": "ImageObject", "url": BASE + c["og_img"], "width": 1200, "height": 630},
         "breadcrumb": {"@id": url + "#breadcrumb"}, "mainEntity": {"@id": url + "#itemlist"},
     }
@@ -403,7 +469,7 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
 <div class="article-body" data-scix-reading-guide="{slug}">
 <a target="_top" href="{c['kn'][1]}" class="back-link">{e(c['back'])}</a>
 
-<p class="rg-note">{e(c['note'])}</p>
+<p class="rg-note">{e(c['note'] + (c['note_ref'] if named else ''))}</p>
 
 <nav class="guide-toc" aria-label="{e(c['toc'])}">
 <div class="box-label">{e(c['toc'])}</div>
@@ -494,7 +560,7 @@ def sitemap_text(data: dict) -> str:
             ls = langs_of(g)
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{F[x]["hreflang"]}" href="{BASE + me_path(g["slug"], x)}"/>' for x in ls)
             alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE + me_path(g["slug"], "en" if "en" in ls else "ja")}"/>'
-            rows.append(f"  <url><loc>{BASE + me_path(g['slug'], lang)}</loc>{alt}<priority>0.8</priority><lastmod>{data['modified']}</lastmod></url>")
+            rows.append(f"  <url><loc>{BASE + me_path(g['slug'], lang)}</loc>{alt}<priority>0.8</priority><lastmod>{g.get('modified') or data['modified']}</lastmod></url>")
     block = SM_BEGIN + "\n" + "\n".join(rows) + "\n" + SM_END
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     if SM_BEGIN in sm:
@@ -503,7 +569,7 @@ def sitemap_text(data: dict) -> str:
 
 
 def check_data(data: dict) -> list:
-    """データの形: 書いてよい鍵だけ（説明の文を足す置き場を作らない）・住所の形・同じ頁の中の重なり・全コラムを並べたか。"""
+    """データの形: 書いてよい鍵だけ（説明の文を足す置き場を作らない）・住所の形・同じ頁の中の重なり。全部のコラムの一覧は /knowledge が持つ。"""
     errs = []
     if set(data) - {"_note", "published", "modified", "guides"}:
         errs.append(f"データに決まっていない鍵: {sorted(set(data) - {'_note', 'published', 'modified', 'guides'})}")
@@ -513,7 +579,7 @@ def check_data(data: dict) -> list:
         if not SLUG_RX.match(slug) or slug in seen_slugs:
             errs.append(f"頁の名前の形が違うか、重なっている: {slug!r}")
         seen_slugs.add(slug)
-        extra = set(g) - {"slug", "market", "sell_form", "pillar", "ja", "en", "sections"}
+        extra = set(g) - {"slug", "modified", "market", "sell_form", "pillar", "ja", "en", "sections"}
         if extra:
             errs.append(f"{slug}: 決まっていない鍵 {sorted(extra)}")
         if "ja" not in g:
@@ -541,9 +607,12 @@ def check_data(data: dict) -> list:
         if dup:
             errs.append(f"{slug}: 同じ頁に同じコラムが2度 {dup}")
         placed |= set(here)
-    all_cols = {f[:-5] for f in os.listdir(ROOT) if re.match(r"^column-[a-z0-9-]+\.html$", f)}
-    if all_cols - placed:
-        errs.append(f"どの頁にも並べていないコラム: {sorted(all_cols - placed)}")
+    all_cols = guide_columns()
+    releases = release_columns()
+    if placed & releases:
+        errs.append(f"プレスリリースの記事は読む順に並べない: {sorted(placed & releases)}")
+    if placed - all_cols:
+        errs.append(f"並べられないコラム: {sorted(placed - all_cols)}")
     return errs
 
 

@@ -68,8 +68,8 @@
 <!-- scripts/build_guides.py が scripts/data/guides/guide-revenue-cost.en.md から作る頁（手で直さない） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -110,6 +110,7 @@ li{margin-bottom:8px}
 .guide-cols ul{list-style:none;margin:0;padding:0}
 .guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
 .guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-rest{margin:16px 0 0}.guide-rest summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}.guide-rest h3{font-size:1em;margin:18px 0 4px}
 .guide-cols .note{font-size:.85em;color:var(--text-light)}
 .faq-item{border-bottom:1px solid var(--border);padding:20px 0}
 .faq-item:last-child{border-bottom:none}
@@ -124,7 +125,7 @@ li{margin-bottom:8px}
 @media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
 </style>
 <title>Battery Revenue Stacking and Cost in Japan | ScienceX</title>
-<meta name="description" content="Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.">
+<meta name="description" content="Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit, cost per kWh, IRR and DSCR.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/en/guide-revenue-cost">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/guide-revenue-cost">
@@ -133,14 +134,14 @@ li{margin-bottom:8px}
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/guide-revenue-cost">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Battery Revenue Stacking and Cost in Japan | ScienceX">
-<meta property="og:description" content="Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.">
+<meta property="og:description" content="Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit, cost per kWh, IRR and DSCR.">
 <meta property="og:url" content="https://www.scix.co.jp/en/guide-revenue-cost">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Battery Revenue Stacking and Cost in Japan | ScienceX">
-<meta name="twitter:description" content="Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.">
+<meta name="twitter:description" content="Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit, cost per kWh, IRR and DSCR.">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
 <script type="application/ld+json">
 {
@@ -149,7 +150,7 @@ li{margin-bottom:8px}
   "@id": "https://www.scix.co.jp/en/guide-revenue-cost#webpage",
   "url": "https://www.scix.co.jp/en/guide-revenue-cost",
   "name": "Battery Revenue Stacking and Cost in Japan | ScienceX",
-  "description": "Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.",
+  "description": "Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit, cost per kWh, IRR and DSCR.",
   "inLanguage": "en",
   "isPartOf": {
     "@type": "WebSite",
@@ -177,7 +178,7 @@ li{margin-bottom:8px}
     "@id": "https://www.scix.co.jp/#organization"
   },
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-27",
   "image": {
     "@type": "ImageObject",
     "url": "https://www.scix.co.jp/img/ogp-m-en.png",
@@ -231,43 +232,43 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 1,
       "url": "https://www.scix.co.jp/en/column-bess-earnings",
-      "name": "Where, and how much, can a 2MW battery storage plant earn?"
+      "name": "Revenue Lab: what a 2MW battery plant earns in Japan, by area"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "url": "https://www.scix.co.jp/en/column-bess-earnings-areas",
-      "name": "How much will your plant earn?"
+      "name": "BESS revenue in Japan: pick your grid area"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "url": "https://www.scix.co.jp/en/column-revenue",
-      "name": "How much does a battery storage plant earn?"
+      "name": "Battery revenue stacking in Japan: 3 markets"
     },
     {
       "@type": "ListItem",
       "position": 4,
       "url": "https://www.scix.co.jp/en/column-regional-revenue",
-      "name": "How much does battery storage revenue differ by area?"
+      "name": "Battery storage revenue by area in Japan, Sep–Nov 2026"
     },
     {
       "@type": "ListItem",
       "position": 5,
       "url": "https://www.scix.co.jp/en/column-construction-cost",
-      "name": "What does a grid-scale battery cost to build per kWh?"
+      "name": "BESS construction cost in Japan: price per kWh"
     },
     {
       "@type": "ListItem",
       "position": 6,
       "url": "https://www.scix.co.jp/en/column-biz",
-      "name": "How do 2MW and 30MW battery storage plants differ in how they earn?"
+      "name": "2MW vs 30MW battery storage in Japan: how each earns"
     },
     {
       "@type": "ListItem",
       "position": 7,
       "url": "https://www.scix.co.jp/en/column-cashflow",
-      "name": "20 years of cash flow at a battery storage plant"
+      "name": "Battery storage IRR and DSCR in Japan: 20-year cash flow"
     }
   ]
 }
@@ -282,10 +283,10 @@ li{margin-bottom:8px}
     <div class="header-meta">
       <span class="header-tag">Guide</span>
       <time class="header-date" datetime="2026-11-22">Published 2026.11.22</time>
-      <time class="header-date" datetime="2026-12-23">Updated 2026.12.23</time>
+      <time class="header-date" datetime="2026-12-27">Updated 2026.12.27</time>
     </div>
     <h1>Grid battery revenue and cost in Japan — revenue stacking, the nine areas, build cost and 20-year cash flow</h1>
-    <p class="header-desc">Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.</p>
+    <p class="header-desc">Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit, cost per kWh, IRR and DSCR.</p>
   </div>
 </div>
 <div class="article-body">
@@ -293,7 +294,7 @@ li{margin-bottom:8px}
 
 <div class="highlight-box" data-scix-guide-tldr>
 <div class="box-label">In three lines</div>
-<ul><li>A grid battery in Japan earns by stacking three markets: the balancing market, JEPX (wholesale price spreads) and the capacity market. On ScienceX's calculation from published data for November 2026, one 2 MW / 8 MWh unit offered to all markets plus the capacity market earned ¥5.88 million (Tokyo) to ¥16.41 million (Hokkaido) in a month, before charges, depending on the area. That is far below November 2025.</li><li>Read construction cost per kWh. The government's FY2025 average for subsidised projects is 67,000 yen/kWh (72,000 yen for plants under 10 MWh, the class closest to 2 MW / 8 MWh), and it includes neither land nor the grid connection contribution charge.</li><li>The price cap on standby in the balancing market was cut twice in 2026. Whatever the scale or strategy, the one common success factor is securing a site with low grid connection costs.</li></ul>
+<ul><li>A grid battery in Japan earns by stacking three markets: the balancing market, JEPX (wholesale price spreads) and the capacity market. On ScienceX's calculation from published data for November 2026, one 2 MW / 8 MWh unit offered to all markets plus the capacity market earned from ¥5.61 million (Tokyo) to around ¥14 million (Hokuriku, Kyushu, Hokkaido and Kansai) in a month, before charges, depending on the area. Outside Hokkaido, that is far below November 2025.</li><li>Read construction cost per kWh. The government's FY2025 average for subsidised projects is 67,000 yen/kWh (72,000 yen for plants under 10 MWh, the class closest to 2 MW / 8 MWh), and it includes neither land nor the grid connection contribution charge.</li><li>The price cap on standby in the balancing market was cut twice in 2026. Whatever the scale or strategy, the one common success factor is securing a site with low grid connection costs.</li></ul>
 </div>
 
 <nav class="guide-toc" aria-label="On this page">
@@ -316,15 +317,15 @@ li{margin-bottom:8px}
 <p>How you design the balance across the three markets is the biggest variable affecting IRR (internal rate of return). Taking part in all three at once needs advanced operational expertise, so many project owners use aggregators (market trading agents).</p>
 <p class="guide-more">Read more: <a href="/en/column-revenue" target="_top">How much does a battery storage plant earn? — Stacking earnings from 3 markets (revenue stacking)</a></p>
 <h2 id="g2">2. How much it earns — the area decides</h2>
-<p>ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage plant earned in one month — November 2026 — when offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, the composite product and the wholesale power market) plus the capacity market (“How much can a 2MW battery storage plant earn?”).</p>
-<ul><li>Revenue was ¥16.41 million in Hokkaido, ¥12.95 million in Tohoku, ¥5.88 million in Tokyo, ¥9.47 million in Chubu, ¥11.27 million in Hokuriku, ¥13.44 million in Kansai, ¥9.26 million in Chugoku, ¥7.63 million in Shikoku and ¥15.07 million in Kyushu (excluding tax, before charges). Multiplied by 12, that is roughly ¥70 million a year in Tokyo and ¥200 million in Hokkaido. The figure moves every month, so read the annual number as a rough guide only.</li><li>What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥14.60 million in Hokkaido, ¥11.29 million in Tohoku, ¥4.75 million in Tokyo, ¥8.34 million in Chubu, ¥9.96 million in Hokuriku, ¥11.86 million in Kansai, ¥8.01 million in Chugoku, ¥6.43 million in Shikoku and ¥13.50 million in Kyushu. The aggregator's fee is not subtracted.</li><li>Of this, the capacity market part is ¥1.13–1.47 million per month.</li><li>One year earlier, in November 2025, counted the same way, revenue was ¥21.13 million in Hokkaido, ¥56.40 million in Tohoku, ¥48.45 million in Tokyo, ¥57.00 million in Chubu, ¥52.25 million in Hokuriku, ¥44.46 million in Kansai, ¥56.68 million in Chugoku, ¥52.35 million in Shikoku and ¥54.80 million in Kyushu. It has fallen sharply in every area over the year. In that time the price cap on standby was cut twice in 2026, and standby came to be bought the day before, in 30-minute slots.</li><li>The biggest source of revenue differs by area. In Kansai, 75% of revenue comes from Primary Reserve; in Hokkaido, 48% from Tertiary Reserve 2; in Tohoku and Kyushu, Secondary Reserve 2 and the composite product together make up 60–70%.</li><li>Capacity is credited not on nameplate kW but on expected capacity = installed capacity × derating coefficient. A 4-hour unit is credited at 61–91% of its output, depending on area and month (Tokyo 61–81%; COLUMN 28-2).</li></ul>
+<p>ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage plant earned in one month — November 2026 — when offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, the composite product and the wholesale power market; Secondary Reserve 1, which needs a dedicated communication line, is not included) plus the capacity market (“How much can a 2MW battery storage plant earn?”).</p>
+<ul><li>Revenue was ¥14.14 million in Hokkaido, ¥12.32 million in Tohoku, ¥5.61 million in Tokyo, ¥8.64 million in Chubu, ¥14.49 million in Hokuriku, ¥13.99 million in Kansai, ¥9.02 million in Chugoku, ¥7.39 million in Shikoku and ¥14.45 million in Kyushu (excluding tax, before charges). Multiplied by 12, that is roughly ¥70 million a year in Tokyo, the lowest, and ¥170 million in the highest areas. The figure moves every month, so read the annual number as a rough guide only.</li><li>What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥13.01 million in Hokkaido, ¥11.28 million in Tohoku, ¥4.95 million in Tokyo, ¥7.90 million in Chubu, ¥13.46 million in Hokuriku, ¥12.92 million in Kansai, ¥8.17 million in Chugoku, ¥6.56 million in Shikoku and ¥13.38 million in Kyushu. The aggregator's fee is not subtracted.</li><li>Of this, the capacity market part is ¥0.96–1.26 million per month.</li><li>One year earlier, in November 2025, counted the same way, revenue was ¥14.05 million in Hokkaido, ¥55.37 million in Tohoku, ¥47.34 million in Tokyo, ¥56.08 million in Chubu, ¥51.70 million in Hokuriku, ¥44.17 million in Kansai, ¥55.85 million in Chugoku, ¥51.75 million in Shikoku and ¥54.07 million in Kyushu. It has fallen sharply over the year in the 8 areas other than Hokkaido. In that time the price cap on standby was cut twice in 2026, and standby came to be bought the day before, in 30-minute slots.</li><li>The biggest source of revenue differs by area. Composite products bring 87% in Hokuriku and 92% in Kansai. In Hokkaido they bring 55%, and Tertiary Reserve 2 brings 34%. In Tohoku and Kyushu the largest source is Secondary Reserve 2: 63% in Tohoku and 63% in Kyushu.</li><li>Capacity is credited not on nameplate kW but on expected capacity = installed capacity × derating coefficient. A 4-hour unit is credited at 61–91% of its output, depending on area and month (Tokyo 61–81%; see <a href="/en/column-capacity-market-battery" target="_top">How much can a battery storage plant receive from the capacity market?</a>).</li></ul>
 <p>“How much can a 2MW battery storage plant earn?” gives revenue and the breakdown for each area; its page “How much will your plant earn?” lets you move between months and compare the areas.</p>
 <div class="source">Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.</div>
 <p class="guide-more">Read more: <a href="/en/column-bess-earnings" target="_top">Where, and how much, can a 2MW battery storage plant earn?</a></p>
 <p class="guide-more">Compare the areas month by month: <a href="/en/column-bess-earnings-areas" target="_top">Revenue in your area, and what you keep</a></p>
 <p class="guide-more">A column comparing the areas over the 3 months after the ¥10 cap, and the events behind the gaps: <a href="/en/column-regional-revenue" target="_top">How much does battery storage revenue differ by area?</a></p>
 <h2 id="g3">3. What it costs to build — read it per kWh</h2>
-<ul><li>Compare construction cost per kWh, not per MW. The largest cost item, the battery cells, is priced by energy capacity (kWh), not by output (kW). Two projects can both be 2 MW, yet an 8 MWh unit contains twice as much battery as a 4 MWh one.</li><li>In a survey report compiled by Mitsubishi Research Institute for the Agency for Natural Resources and Energy (March 2026), the FY2025 average for 37 subsidised projects is 67,000 yen/kWh, excluding tax and similar charges (per-project average): battery 48,000, PCS 4,000, other 5,000 and construction works 10,000 yen/kWh. The battery alone is roughly 70% of the total.</li><li>By size, the same report gives 72,000 yen/kWh under 10 MWh (about 580 million yen for 8 MWh), 75,000 yen for 10-50 MWh and 50,000 yen for 50 MWh or more. A government study-group document (29 August 2024) states that cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made storage systems.</li><li>The 67,000 yen/kWh figure includes neither land, nor the grid connection contribution charge, nor substation equipment. That charge is fixed project by project in the connection study response. Japan's cross-regional grid body (OCCTO) publishes ranges of standard unit prices for lines and transformers (<a href="/en/column-land-distance" target="_top">How much does distance from a power line cost?</a>).</li></ul>
+<ul><li>Compare construction cost per kWh, not per MW. The largest cost item, the battery cells, is priced by energy capacity (kWh), not by output (kW). Two projects can both be 2 MW, yet an 8 MWh unit contains twice as much battery as a 4 MWh one.</li><li>In a survey report compiled by Mitsubishi Research Institute for the Agency for Natural Resources and Energy (March 2026), the FY2025 average for 37 subsidised projects is 67,000 yen/kWh (per-project average; the report does not say how tax is treated): battery 48,000, PCS 4,000, other 5,000 and construction works 10,000 yen/kWh. The battery alone is roughly 70% of the total.</li><li>By size, the same report gives 72,000 yen/kWh under 10 MWh (about 580 million yen for 8 MWh), 75,000 yen for 10-50 MWh and 50,000 yen for 50 MWh or more. A government study-group document (29 August 2024) states that cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made storage systems.</li><li>The 67,000 yen/kWh figure includes neither land, nor the grid connection contribution charge, nor substation equipment. That charge is fixed project by project in the connection study response. Japan's cross-regional grid body (OCCTO) publishes ranges of standard unit prices for lines and transformers (<a href="/en/column-land-distance" target="_top">How much does distance from a power line cost?</a>).</li></ul>
 <p>When you line up quotations, first restate them all on a kWh basis, then ask each supplier for the four-way split: battery, PCS, other, construction works.</p>
 <p class="guide-more">Read more: <a href="/en/column-construction-cost" target="_top">What does a grid-scale battery cost to build per kWh?</a></p>
 <h2 id="g4">4. Size changes which markets are open — 2 MW and 30 MW</h2>
@@ -332,7 +333,7 @@ li{margin-bottom:8px}
 <p class="guide-more">Read more: <a href="/en/column-biz" target="_top">How do 2MW and 30MW battery storage plants differ in how they earn?</a></p>
 <h2 id="g5">5. Reading the 20-year cash flow — IRR and DSCR</h2>
 <p>We check how to read the two numbers with assumed figures.</p>
-<ul><li>The years to get your money back are the purchase price ÷ the amount left each year. Buy for ¥400 million with ¥80 million left each year, and it takes 5 years.</li><li><strong>IRR (internal rate of return)</strong> is the return across all 20 years. Buy for ¥400 million with the same amount left every year for 20 years: ¥80 million a year gives about 19%, ¥40 million about 8%, ¥20 million about 0%.</li><li><strong>DSCR (debt service coverage ratio)</strong> is the cash left in a year ÷ that year's principal and interest. Below 1, you cannot repay without adding cash. Borrow ¥300 million over 10 years at 2.5% and the repayment is about ¥34.3 million a year; with ¥40 million left, DSCR is about 1.2.</li><li>The amount left each year changes a lot with the months it is based on. For one 2 MW / 8 MWh plant in Kyushu, the money left in hand was about ¥287 million over the 12 months from December 2025 to November 2026, and about ¥148 million when the September–November average after the ¥10 cap is multiplied by 12.</li><li>What goes into IRR and DSCR is the money left in hand minus the aggregator's fee, maintenance, insurance, land rent and tax.</li></ul>
+<ul><li>The years to get your money back are the purchase price ÷ the amount left each year. Buy for ¥400 million with ¥80 million left each year, and it takes 5 years.</li><li><strong>IRR (internal rate of return)</strong> is the return across all 20 years. Buy for ¥400 million with the same amount left every year for 20 years: ¥80 million a year gives about 19%, ¥40 million about 8%, ¥20 million about 0%.</li><li><strong>DSCR (debt service coverage ratio)</strong> is the cash left in a year ÷ that year's principal and interest. Below 1, you cannot repay without adding cash. Borrow ¥300 million over 10 years at 2.5% and the repayment is about ¥34.3 million a year; with ¥40 million left, DSCR is about 1.2.</li><li>The amount left each year changes a lot with the months it is based on. For one 2 MW / 8 MWh plant in Kyushu, the money left in hand was about ¥288 million over the 12 months from December 2025 to November 2026, and about ¥148 million when the September–November average after the ¥10 cap is multiplied by 12.</li><li>What goes into IRR and DSCR is the money left in hand minus the aggregator's fee, maintenance, insurance, land rent and tax.</li></ul>
 <p class="guide-more">Read more: <a href="/en/column-cashflow" target="_top">20 years of cash flow at a battery storage plant — How to read IRR and DSCR</a></p>
 <h2 id="g6">6. What to watch — rule changes that move the revenue</h2>
 <ul><li>From deliveries on 14 March 2026, the balancing-market cap for primary, secondary-① and the composite product was cut from ¥19.51 to ¥15.00 (secondary-② and tertiary-① stay at ¥7.21; tertiary-② remains uncapped). From the same deliveries, procurement for primary and secondary-① was cut from a 3σ to a 1σ equivalent (about 13% down).</li><li>From delivery on 1 September 2026, the cap for primary, secondary 1 and the combined product has fallen to 10.00 yen/ΔkW per 30 minutes.</li><li>The price of standby is set by the amount batteries offer against the amount the grid operators buy. In November 2026, in Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku the batteries on offer still fell short of the amount to buy; in Tokyo, Chubu and Kyushu they exceeded it. As more batteries start operating, prices can fall even in areas where they are high today. Not relying on Primary Reserve alone — combining the composite product, other products and the capacity market — is the shape that keeps earning.</li><li>The capacity market comes with obligations. Failure to meet the capacity-securing requirements carries an economic penalty; the floor is not "revenue you receive" but "revenue in exchange for obligations".</li></ul>
@@ -343,13 +344,13 @@ li{margin-bottom:8px}
 <h2>Columns in this guide (7)</h2>
 <p class="note">Each column gives the data window and sources for its figures.</p>
 <ul>
-<li><a href="/en/column-bess-earnings" target="_top">Where, and how much, can a 2MW battery storage plant earn?</a></li>
-<li><a href="/en/column-bess-earnings-areas" target="_top">How much will your plant earn?</a></li>
-<li><a href="/en/column-revenue" target="_top">How much does a battery storage plant earn?</a></li>
-<li><a href="/en/column-regional-revenue" target="_top">How much does battery storage revenue differ by area?</a></li>
-<li><a href="/en/column-construction-cost" target="_top">What does a grid-scale battery cost to build per kWh?</a></li>
-<li><a href="/en/column-biz" target="_top">How do 2MW and 30MW battery storage plants differ in how they earn?</a></li>
-<li><a href="/en/column-cashflow" target="_top">20 years of cash flow at a battery storage plant</a></li>
+<li><a href="/en/column-bess-earnings" target="_top">Revenue Lab: what a 2MW battery plant earns in Japan, by area</a></li>
+<li><a href="/en/column-bess-earnings-areas" target="_top">BESS revenue in Japan: pick your grid area</a></li>
+<li><a href="/en/column-revenue" target="_top">Battery revenue stacking in Japan: 3 markets</a></li>
+<li><a href="/en/column-regional-revenue" target="_top">Battery storage revenue by area in Japan, Sep–Nov 2026</a></li>
+<li><a href="/en/column-construction-cost" target="_top">BESS construction cost in Japan: price per kWh</a></li>
+<li><a href="/en/column-biz" target="_top">2MW vs 30MW battery storage in Japan: how each earns</a></li>
+<li><a href="/en/column-cashflow" target="_top">Battery storage IRR and DSCR in Japan: 20-year cash flow</a></li>
 </ul>
 </section>
 
@@ -357,34 +358,34 @@ li{margin-bottom:8px}
 <h2>Frequently asked questions</h2>
 <div class="faq-item">
   <div class="faq-q">How much does a grid battery earn in Japan?</div>
-  <div class="faq-a"><p>On ScienceX's calculation for November 2026, one 2 MW / 8 MWh unit offered to all markets and the capacity market earned ¥5.88 million (Tokyo) to ¥16.41 million (Hokkaido) in a month before charges, depending on the area. What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥4.75 million (Tokyo) to ¥14.60 million (Hokkaido). Multiplied by 12, that is roughly ¥70 million to ¥200 million a year. A year earlier, in November 2025, the same count gave ¥21.13 million to ¥57.00 million. The aggregator's fee is not subtracted.</p>
-<p class="guide-more">Read more: <a href="/en/column-bess-earnings" target="_top">Where, and how much, can a 2MW battery storage plant earn?</a></p></div>
+  <div class="faq-a"><p>On ScienceX's calculation for November 2026, one 2 MW / 8 MWh unit offered to all markets and the capacity market earned from ¥5.61 million (Tokyo) to around ¥14 million (Hokuriku, Kyushu, Hokkaido and Kansai) in a month before charges, and kept from ¥4.95 million (Tokyo) to around ¥13 million (Hokuriku, Kyushu, Hokkaido and Kansai), with the aggregator's fee not subtracted. A year earlier, in November 2025, the same count gave revenue of ¥14.05 million to ¥56.08 million: it varies widely by area and month.</p>
+<p class="guide-more">Read more: <a href="/en/column-bess-earnings" target="_top">Revenue Lab: what a 2MW battery plant earns in Japan, by area</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">What is battery revenue stacking?</div>
   <div class="faq-a"><p>Building revenue not from one market but by layering three: JEPX arbitrage, the balancing market and the capacity market. The same electricity cannot be sold twice for the same time, so the aggregator decides every 30 minutes whether to sell electricity or standby.</p>
-<p class="guide-more">Read more: <a href="/en/column-revenue" target="_top">How much does a battery storage plant earn?</a></p></div>
+<p class="guide-more">Read more: <a href="/en/column-revenue" target="_top">Battery revenue stacking in Japan: 3 markets</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">What does grid-scale battery storage cost per kWh in Japan?</div>
-  <div class="faq-a"><p>The government's FY2025 average for subsidised projects is 67,000 yen/kWh, excluding tax and similar charges; for plants under 10 MWh, the class closest to 2 MW / 8 MWh, it is 72,000 yen/kWh (about 580 million yen for 8 MWh). Cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made systems. The 67,000 yen/kWh figure includes neither land nor the grid connection contribution charge.</p>
-<p class="guide-more">Read more: <a href="/en/column-construction-cost" target="_top">What does a grid-scale battery cost to build per kWh?</a></p></div>
+  <div class="faq-a"><p>The government's FY2025 average for subsidised projects is 67,000 yen/kWh (the report does not say how tax is treated); for plants under 10 MWh, the class closest to 2 MW / 8 MWh, it is 72,000 yen/kWh (about 580 million yen for 8 MWh). Cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made systems. The 67,000 yen/kWh figure includes neither land nor the grid connection contribution charge.</p>
+<p class="guide-more">Read more: <a href="/en/column-construction-cost" target="_top">BESS construction cost in Japan: price per kWh</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">How are IRR and DSCR used to compare battery storage projects?</div>
   <div class="faq-a"><p>IRR is the return across all 20 years; DSCR is the cash left in a year ÷ that year's principal and interest, and below 1 that year cannot be repaid without adding cash. Lenders check that DSCR stays above 1 even in a bad year. The level they ask for is set by each lender and project; there is no published fixed value. Always check which months the yearly amount is based on.</p>
-<p class="guide-more">Read more: <a href="/en/column-cashflow" target="_top">20 years of cash flow at a battery storage plant</a></p></div>
+<p class="guide-more">Read more: <a href="/en/column-cashflow" target="_top">Battery storage IRR and DSCR in Japan: 20-year cash flow</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">Can a 2 MW battery bid in the LDA?</div>
   <div class="faq-a"><p>No. The LDA requires 30 MW or more of output, so a 2 MW plant earns in the wholesale, balancing and capacity markets. A fixed income is still possible through a tolling agreement; one has been signed for a 1,997 kW high-voltage plant.</p>
-<p class="guide-more">Read more: <a href="/en/column-biz" target="_top">How do 2MW and 30MW battery storage plants differ in how they earn?</a></p></div>
+<p class="guide-more">Read more: <a href="/en/column-biz" target="_top">2MW vs 30MW battery storage in Japan: how each earns</a></p></div>
 </div>
 </section>
 
 <div class="cta-section" data-scix-guide-cta="end">
 <h2>What to do next</h2>
-<ul><li><strong>To buy a project</strong>: projects for sale are listed on Chikudensho Market, open to view without registration; prices and documents follow a free registration. → <a href="https://dealroom.scix.co.jp/en" target="_top" data-cta="end" data-cta-target="market">Chikudensho Market</a></li><li><strong>To sell a project</strong>: if you hold a project with a connection study response, we buy it ourselves or connect you with a buyer. → <a href="/en/contact" target="_top" data-cta="end" data-cta-target="contact">Contact us</a> ・ <a href="/sell-form" target="_top" data-cta="end" data-cta-target="sell_form">Free sale valuation (Japanese page)</a></li><li><strong>Start from the basics</strong>: <a href="/en/primer" target="_top" data-cta="end">Japan Grid-Scale Storage — A Primer for Overseas Investors</a> ・ <a href="/en/glossary" target="_top" data-cta="end">Glossary</a></li></ul>
+<ul><li><strong>To buy a project</strong>: projects for sale are listed on Chikudensho Market, open to view without registration; prices and documents follow a free registration. → <a href="https://dealroom.scix.co.jp/en" target="_top" data-cta="end" data-cta-target="market">Chikudensho Market</a></li><li><strong>To sell a project</strong>: if you hold a project with a connection study response, we buy it ourselves or connect you with a buyer. → <a href="/en/contact?intent=seller" target="_top" data-cta="end" data-cta-target="contact">Request a free sale valuation</a></li><li><strong>Start from the basics</strong>: <a href="/en/market-entry-guide" target="_top" data-cta="end">Japan Grid-Scale Storage — A Primer for Overseas Investors</a> ・ <a href="/en/glossary" target="_top" data-cta="end">Glossary</a></li></ul>
 </div>
 
 </div>
@@ -404,6 +405,9 @@ li{margin-bottom:8px}
   .scix-footer-company a:hover { color: #C49A3C; }
   .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
 </style>
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>Disclaimer of the Electric Power Reserve eXchange (EPRX), full text. Anyone who uses this page is deemed to have agreed to it</summary><div class="eprx-terms-b"><p>This page contains figures that ScienceX processed from data EPRX publishes on its website. Below is the full text of the EPRX disclaimer in Japanese, followed by a translation for reference. The Japanese text governs. “This website” in the disclaimer means the EPRX website.</p><div lang="ja"><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div><p>Translation for reference (the Japanese text governs)</p><p>The Electric Power Reserve eXchange, a general incorporated association (hereinafter “EPRX”), endeavors to ensure that the content published on this website is accurate. However, EPRX makes no representation or warranty whatsoever that the information on this website is complete or accurate. EPRX is also not liable for any damage arising from your use of, or inability to use, this information, or from your use of this website.</p><p>EPRX may change or discontinue the structure, terms of use, URLs, content and other elements of this website without notice. It may also suspend or discontinue the operation of this website without notice.</p><p>Note: To use the public data on this website for commercial purposes (excluding personal use and use within an organization), you must enter into an agreement with EPRX in advance. In addition, automated bulk collection of the data (scraping, etc.) always requires EPRX's prior consent. If you wish to use the data in these ways, please contact EPRX through its inquiry form.</p><p>Anyone who uses this page is deemed to have agreed to it.</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
 
@@ -424,7 +428,7 @@ li{margin-bottom:8px}
         BIZMARKS Nihonbashi Kayabacho<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+        <div class="representative"><a href="/en/nakashima">Shinya Nakashima, Ph.D. (Eng.), Representative Director</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>

@@ -1,0 +1,685 @@
+/* ======================================================
+   売上ラボ（/column-bess-earnings* の8頁・日英中）の見た目（2026-12-27）。市場リサーチの頁も、板（.sim-bd）と部品を使う。
+   頁は /sim.css?v=<中身の印8字> で読む（印は scripts/sim_earn.py の ver() が付ける。頁と見た目が必ずそろう）。
+   決まり（中島さん 2026-12-27「もっとシンプルにして」「ユーザーが見たいことって決まってるよね」）: 答えは1つ・選ぶ所は左の1列・図は2つまで。同じ数を2度出さない。迷ったら外す。
+   並び: 押す物の部品 → 頁の頭と予定 → 市場リサーチの板（.sim-bd） → 1日（.sim-dy） → 左の列（.sim-rail・.sim-pk） → ①（.sim-v）。
+   指の画面では、押せる物は高さ44px以上。字は12px以上。
+   作り手は scripts/sim_earn.py・scripts/sim_day.py と、作業域の column56/台本/sim_ui.py。動きは /sim.js・/sim-earn.js・/sim-day.js。
+   ====================================================== */
+:root{--sim-rail:0px;--sim-top:52px;--sim-navy:#1F2A48;--sim-blue:#1D4ED8;--sim-line:#7EA2EE;--sim-soft:#EAF1FF}
+/* --- 操作盤の箱 --- */
+.sim-panel{display:none;margin:4px 0 14px;border:2px solid var(--sim-navy);border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(31,42,72,.13);font-family:var(--m-cjk);color:var(--sim-navy);text-align:left}
+.c56js>.sim-panel,.sim-js>.sim-panel{display:block}
+.sim-panel-h{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;padding:7px 14px;background:var(--sim-navy);color:#fff;border-radius:11px 11px 0 0}
+.sim-panel-h b{font-size:15px;line-height:1.4;font-weight:800;color:#fff}
+.sim-panel-h b::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:50%;border:3px solid #7FB0FF;box-sizing:border-box;background:#fff;vertical-align:-1px}
+.sim-panel-h span{font-size:13px;line-height:1.5;color:#DCE7FD}
+.sim-panel-b{padding:12px 14px 14px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end}
+.sim-lb{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 6px;font-size:14px;line-height:1.4;font-weight:800;color:var(--sim-navy)}
+.sim-lb small{font-size:12px;font-weight:700;color:#4A5568}
+.sim-lb .no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:7px;border-radius:50%;background:var(--sim-navy);color:#fff;font:700 12px/1 var(--m-num,sans-serif)}
+.sim-f{min-width:0}
+/* --- 押す物の共通 --- */
+.sim-seg button,.sim-seg label,.sim-month button,.sim-month select,.sim-pick select{box-sizing:border-box;margin:0;font-family:inherit;color:var(--sim-blue);background:#fff;border:2px solid var(--sim-line);cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.sim-panel :is(button,select,input):focus-visible,.sim-seg label:focus-within:has(:focus-visible),details.sim-open>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+/* --- つながった切り替え --- */
+.sim-seg{display:flex;border-radius:12px;box-shadow:0 3px 0 rgba(29,78,216,.16);background:#fff}
+.sim-seg>button,.sim-seg>label{position:relative;flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:5px 12px;border-radius:0;font-size:14.5px;line-height:1.25;font-weight:800;text-align:center}
+.sim-seg>*+*{margin-left:-2px}
+.sim-seg>:first-child{border-radius:12px 0 0 12px}
+.sim-seg>:last-child{border-radius:0 12px 12px 0}
+.sim-seg>:only-child{border-radius:12px}
+.sim-seg small{display:block;margin-top:1px;font-size:11px;line-height:1.3;font-weight:600;color:#4A5568}
+.sim-seg>button:hover{background:var(--sim-soft)}
+.sim-seg>button[aria-pressed="true"]{z-index:1;background:var(--sim-blue);border-color:var(--sim-blue);color:#fff}
+.sim-seg>button[aria-pressed="true"] small{color:#DCE7FD}
+.sim-seg>button[aria-pressed="true"] .t::before,.sim-seg>button.sim-t[aria-pressed="true"]::before{content:"✓";margin-right:.35em}
+.sim-seg>button.sim-t[aria-pressed="true"]{flex-direction:row}
+.sim-seg>button:disabled{cursor:not-allowed;background:#F1F4F9;border-color:#D3DAE6;color:#6B7688}
+.sim-seg>button:disabled[aria-pressed="true"]{background:#CBD5E1;border-color:#B7C2D3;color:#334155}
+/* 管区の9枚（つながった形のまま、狭い画面では5枚ずつの2段） */
+.sim-seg.sim-areas>button{padding:5px 13px}
+@media(max-width:700px){.sim-seg.sim-areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;box-shadow:none;background:none}.sim-seg.sim-areas>button{margin:0;border-radius:10px;padding:4px 2px;font-size:14px;box-shadow:0 3px 0 rgba(29,78,216,.16)}.sim-seg.sim-areas>button[aria-pressed="true"]::before{content:none!important}html[lang="en"] .sim-seg.sim-areas>button{font-size:12.5px}}
+/* --- 月の送り --- */
+.sim-month{display:flex;box-shadow:0 3px 0 rgba(29,78,216,.16);border-radius:12px;background:#fff;max-width:320px}
+.sim-month button{flex:0 0 50px;min-height:48px;padding:0;font-size:17px;line-height:1}
+.sim-month button:first-child{border-radius:12px 0 0 12px}
+.sim-month button:last-child{border-radius:0 12px 12px 0}
+.sim-month button:hover{background:var(--sim-blue);color:#fff;border-color:var(--sim-blue)}
+.sim-month button:disabled{color:#94A0B3;background:#F1F4F9;border-color:#D3DAE6;cursor:default}
+figure .sim-month select,figure .sim-pick select{appearance:none;-webkit-appearance:none;min-height:48px;padding:0 30px 0 14px;font-size:16px;line-height:1.2;font-weight:800;color:var(--sim-navy);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D4ED8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+figure .sim-month select{flex:1 1 auto;min-width:0;margin:0 -2px;border-radius:0;text-align:center;text-align-last:center;padding:0 24px 0 8px;border:2px solid var(--sim-line)!important;border-radius:0!important}
+figure .sim-pick select{border:2px solid var(--sim-line)!important;border-radius:12px!important;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.sim-month select:hover,.sim-pick select:hover{background-color:var(--sim-soft)}
+/* --- つまみ（値段を動かす） --- */
+.sim-range{display:flex;align-items:center;gap:12px;min-height:48px}
+.sim-range input[type=range]{flex:1 1 220px;min-width:120px;height:44px;margin:0;accent-color:var(--sim-blue);cursor:pointer}
+.sim-range output{flex:none;min-width:4.4em;padding:7px 10px;border-radius:10px;background:var(--sim-soft);font-size:20px;line-height:1.2;font-weight:800;color:var(--sim-navy);text-align:center;font-variant-numeric:tabular-nums}
+/* --- 市場のスイッチ --- */
+/* --- 1行の答え --- */
+/* --- 地図と棒 --- */
+.sim-map .sim-a{cursor:pointer;stroke:#fff;stroke-width:1;stroke-linejoin:round;transition:fill .3s}
+.sim-map .sim-a:hover,.sim-map .sim-a.on{stroke:#0B1530;stroke-width:1.6}
+.sim-map .sim-ld{fill:none;stroke:#64748B;stroke-width:.7;pointer-events:none}
+.sim-map .sim-dt{fill:#fff;stroke:#0B1530;stroke-width:.8;pointer-events:none}
+.sim-map .sim-l{cursor:pointer}
+.sim-map text{font-family:var(--m-cjk);font-size:10.5px;font-weight:800;fill:#0B1530;text-anchor:middle;paint-order:stroke;stroke:#F4F8FD;stroke-width:3;stroke-linejoin:round}
+.sim-map text.v{font-size:12.5px;font-weight:900}
+.sim-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* --- 選んでいる管区の、毎月の棒（いつも出す。数を読む前は高さだけ取る） --- */
+/* --- 開く所 --- */
+details.sim-open{margin:14px 0;border:0;background:none}
+details.sim-open>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;box-sizing:border-box;padding:8px 14px 8px 16px;border:2px solid var(--sim-line);border-radius:12px;background:#fff;color:var(--sim-blue);font-family:var(--m-cjk);font-size:15px;line-height:1.45;font-weight:800;list-style:none;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16);transition:background-color .15s}
+details.sim-open>summary::-webkit-details-marker{display:none}
+details.sim-open>summary::before,details.sim-open>summary::after{content:none!important;display:none!important}
+details.sim-open>summary:hover{background:var(--sim-soft)}
+details.sim-open[open]>summary{border-radius:12px;background:var(--sim-soft)}
+.sim-open-i{flex:none;padding:5px 11px;border-radius:9px;background:var(--sim-blue);color:#fff;font-size:13px;line-height:1.4;white-space:nowrap}
+.sim-open-i .c,details.sim-open[open] .sim-open-i .o{display:none}
+details.sim-open[open] .sim-open-i .c{display:inline}
+/* --- 狭い画面 --- */
+@media(max-width:700px){
+.sim-panel{margin:2px 0 10px;border-radius:12px}
+.sim-panel-h{padding:5px 11px;border-radius:9px 9px 0 0;gap:0 9px}.sim-panel-h b{font-size:14px}.sim-panel-h span{font-size:11.5px}
+.sim-panel-b{padding:9px 9px 11px;gap:10px}.sim-f{flex:1 1 100%}
+.sim-lb{margin:0 0 4px;font-size:13px}.sim-lb .no{display:none}
+.sim-month{max-width:none}
+}
+/* --- 札の頁の頭と幅（column-bess-earnings*） --- */
+body .article-header.c56head.sim-top{--w:1040px;width:min(var(--w),calc(100vw - var(--sim-rail) - 48px))!important;max-width:none!important;padding:8px 0 0!important}
+body .article-header.c56head.sim-top.sim-wide{--w:1180px}
+body .sim-bar:has(.sim-wide){--bw:1180px}
+body .sim-bar>nav[data-scix-breadcrumb]{max-width:none!important;width:min(var(--bw,1040px),calc(100vw - var(--sim-rail) - 48px))!important;padding:10px 0 0!important;box-sizing:border-box}
+.sim-month select{text-align:center!important;text-align-last:center!important}
+body .article-header.c56head.sim-top .header-num{display:inline-block!important;padding:2px 11px!important;border-radius:999px!important;background:var(--sim-navy)!important;color:#fff!important;font-size:12.5px!important;line-height:1.7!important;font-weight:800!important}
+body .article-header.c56head.sim-top h1{font-family:var(--m-cjk);font-size:clamp(21px,2.3vw,28px)!important;font-weight:900!important}
+body .article-header.c56head.sim-top h1 .sim-h1{margin-right:.7em}
+body .article-header.c56head.sim-top h1 .sim-h1s{display:inline-block;font-size:.66em;font-weight:700;color:#24304A}
+body .article-header.c56head.sim-top .sim-intro{margin:4px 0 0!important;font-size:15.5px!important;line-height:1.75!important;color:#24304A!important}
+body.article-page .sim-h2,.sim-h2{margin:26px 0 10px;padding:0;border:0;font-family:var(--m-cjk);font-size:clamp(19px,2vw,24px);line-height:1.45;font-weight:900;color:#0B1530}
+.sim-h2::before,.sim-h2::after{display:none!important}
+.sim-f-area,.sim-f-wide{flex:1 1 100%}
+/* --- 「これからどうなる？」: 答え1行・近い順の表・畳んだ全部の予定。幅は「どこに建てるか」の図とそろえる --- */
+.sim-plan,.sim-h2#where{box-sizing:border-box;width:min(1528px,calc(100vw - var(--sim-rail) - 32px));margin:0 auto;font-family:var(--m-cjk);color:#0B1530}
+.sim-h2#where{margin-top:22px;padding:0 2px;scroll-margin-top:130px}
+.sim-plan :is(p,ol,h3){margin:0;padding:0}
+.sim-plan .sim-a1 strong.tx{font-size:28px;line-height:1.3}
+.sim-plan ol{list-style:none}.sim-plan ol>li{margin:0}.sim-plan ol>li::before{content:none}.sim-plan li[hidden]{display:none}
+.pl-h,.pl-t>li{display:grid;grid-template-columns:minmax(0,22fr) minmax(0,36fr) minmax(0,42fr);gap:0 20px;align-items:center}
+.sim-plan .pl-h{padding-bottom:7px;font-size:13px;line-height:1.5;font-weight:700;color:#4A5568}
+.pl-t>li{min-height:50px;padding:5px 0;border-top:1px solid #DDE3EC;font-size:16px;line-height:1.45}
+.pl-t>li{position:relative}.pl-t a::after{content:"";position:absolute;inset:0}
+.pl-t .w{font-weight:800;word-break:keep-all}.pl-t .e{font-weight:600;color:#24304A}
+.pl-t a{font-weight:900;color:var(--sim-blue);text-decoration:underline;text-underline-offset:3px}
+.pl-l{border-radius:14px;background:#fff}
+.pl-l>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 20px;padding:14px 18px;border-top:1px solid #DDE3EC;font-size:14.5px;line-height:1.75;color:#24304A;scroll-margin-top:90px}
+.pl-l>li:first-child{border-top:0}.pl-l>li:target{background:var(--sim-soft)}
+.pl-l .w{font-weight:800;color:#0B1530}
+.sim-plan .pl-l h3{border:0;font-size:16.5px;line-height:1.5;font-weight:900;color:#0B1530}.pl-l h3::before,.pl-l h3::after{content:none}
+.sim-plan :is(.pl-l,.pl-n) a{font-weight:700;color:var(--sim-blue);text-decoration:underline;text-underline-offset:3px}
+.sim-plan .pl-n{padding:10px 2px;font-size:13px;line-height:1.75;color:#4A5568}
+@media(max-width:767px){.sim-plan,.sim-h2#where{width:auto;margin:0 12px}.sim-h2#where{margin-top:20px}.sim-plan .sim-a1 strong.tx{font-size:19px;white-space:normal}html[lang="en"] .sim-plan .sim-a1 strong.tx{font-size:23px}
+.sim-plan .pl-h{display:none}.pl-t>li{grid-template-columns:minmax(0,1fr);gap:1px;padding:9px 0;font-size:15px}.pl-t>li:first-child{border-top:0}.pl-t .w{font-size:13px;color:#4A5568}.pl-t a{display:block;padding:2px 0;font-size:16px}
+.pl-l>li{grid-template-columns:minmax(0,1fr);padding:12px 14px}}
+@media(min-width:768px) and (max-width:1023px){.pl-t>li{font-size:14.5px}.sim-plan .pl-t .w{font-size:14px}}
+@media(max-width:1023px){.sim-plan .sim-a1{padding-bottom:10px}}
+/* 「どこに建てるか」: 文1つと図1つ */
+.sim-plan~.c56top{padding-top:0!important}
+.sim-plan~.c56top details.sim-open>summary{justify-content:flex-start;min-height:40px;padding:4px 2px;border:0;background:none;box-shadow:none;font-size:14px}.sim-plan~.c56top .sim-open-i{padding:0;background:none;color:var(--sim-blue)}
+.sim-plan~.c56top>h3.c56msgtop:has(+figure.c56big){width:auto;max-width:none;margin:2px 2px 10px;transform:none;font-size:17px}
+.sim-plan~.c56top>figure.c56fig.c56big{width:auto!important;max-width:1180px;margin:0!important;transform:none}
+@media(max-width:700px){body .article-header.c56head.sim-top,body .article-header.c56head.sim-top.sim-wide{padding:6px 14px 0!important;width:auto!important}body .sim-bar>nav[data-scix-breadcrumb]{width:auto!important;padding:10px 14px 0!important}body .article-header.c56head.sim-top .header-upd{border:0!important;padding-left:0!important}body .article-header.c56head.sim-top .header-meta::before{content:"";order:1;flex-basis:100%;height:0}body .article-header.c56head.sim-top .header-meta>:is(.header-date,.header-upd){order:2}body .article-header.c56head.sim-top .sim-intro{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){[class*="sim-"],[class*="sim-"]::after,.sim-map .sim-a{transition:none!important}}
+@media print{.sim-panel{display:none!important}}
+/* ======================================================
+   画面の並べ方
+   ====================================================== */
+@media(min-width:1101px){:root{--sim-top:44px}}
+@media(min-width:768px){:root{--sim-rail:200px}}
+@media(min-width:1024px){:root{--sim-rail:236px}}
+/* 道の無い頁（板だけを使う頁＝市場リサーチ）は、寄せない */
+html:not(:has(nav.sim-rail)){--sim-rail:0px}
+/* 道の分だけ頁を右へ寄せる（幅いっぱいに広げる物は 100vw から --sim-rail を引く） */
+body{padding-left:var(--sim-rail)!important}
+@media(min-width:801px){.c56top>h3.c56msgtop:has(+figure.c56big){width:min(1040px,calc(100vw - var(--sim-rail) - 64px));margin-left:50%;transform:translateX(-50%)}
+figure.c56fig.c56big{width:min(1040px,calc(100vw - var(--sim-rail) - 64px))!important}}
+/* --- 左の道（横1024以上） --- */
+/* --- 道具の頁（.sim-app）: 題の1行 --- */
+body .sim-bar.sim-app .article-header.c56head.sim-top .header-num{display:none!important}
+.sim-bar.sim-app,.sim-app~.c56top{box-sizing:border-box;width:min(1528px,calc(100vw - var(--sim-rail) - 32px))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+@media(min-width:768px){
+.sim-bar.sim-app{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;padding:7px 0 5px}
+.sim-app>.article-header,.sim-app .header-inner{display:contents!important}
+body .sim-bar.sim-app>nav[data-scix-breadcrumb]{order:1;flex:none;width:auto!important;margin:0!important;padding:0!important;font-size:12px!important}
+body .sim-app .article-header.c56head.sim-top h1{order:2;flex:0 1 auto;font-size:17px!important;line-height:1.4!important;margin:0!important}
+body .sim-app .article-header.c56head.sim-top h1 .sim-h1s{font-size:.86em}
+body .sim-app .article-header.c56head.sim-top p.sim-h1s{order:2;flex:0 1 auto;margin:0!important;font-size:14.6px!important;line-height:1.4!important;font-weight:700;color:#24304A}
+body .sim-app .article-header.c56head.sim-top .header-meta{order:3;flex:none;margin:0 0 0 auto!important}
+}
+@media(min-width:768px) and (max-width:1100px){body .sim-app .article-header.c56head.sim-top .header-date,body .sim-app .article-header.c56head.sim-top .header-upd{font-size:12px!important}}
+@media(min-width:768px) and (max-width:1439px){html[lang="en"] .sim-app .header-meta .header-date{display:none!important}}
+/* --- 条件の板と結果 --- */
+.sim-app~.c56top{padding:0!important}
+figure.c56fig.sim-w,figure.c56fig.c56big.sim-w{position:relative;width:auto!important;max-width:none;margin:0!important;padding:0;transform:none;background:none;border:0;border-radius:0}
+.sim-res{min-width:0}
+.sim-res>.c56msg.c56msgtop{margin:2px 0 6px;font-size:18px;line-height:1.4}
+.sim-res .c56cap,figure.c56fig .sim-res .c56cap{margin:0 0 5px;font-size:12px;line-height:1.5;color:#4A5568}
+.sim-res .c56cap b{color:#0B1530}
+.sim-bd,.sim-on .sim-off>.sim-bd{display:none}
+.sim-dk{display:none}
+.sim-on .sim-bd{display:block;margin:0;border:1.5px solid var(--sim-navy);border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(31,42,72,.12);color:var(--sim-navy);font-family:var(--m-cjk);text-align:left}
+.sim-bd-h{display:flex;align-items:center;gap:5px;min-height:38px;padding:2px 4px 2px 11px;background:var(--sim-navy);border-radius:10px 10px 0 0}
+.sim-bd-h>b{margin-right:auto;font-size:14px;line-height:1.3;font-weight:800;color:#fff;white-space:nowrap}
+.sim-mini{box-sizing:border-box;min-height:34px;margin:0;padding:2px 8px;border:1px solid rgba(255,255,255,.5);border-radius:7px;background:none;color:#fff;font:700 12px/1.3 var(--m-cjk);cursor:pointer;white-space:nowrap}
+.sim-mini:hover{background:#fff;color:var(--sim-navy)}
+.sim-mini:disabled{opacity:.5;cursor:default;background:none;color:#fff}
+.sim-bd .sim-x{display:none}
+.sim-bd :is(button,select,input):focus-visible{outline:3px solid #C2560A;outline-offset:1px}
+.sim-bd-b{display:flex;flex-direction:column;gap:7px;padding:8px 9px 9px}
+.sim-bd .sim-g{min-width:0}
+.sim-bd .sim-g[hidden]{display:none}
+.sim-bd .sim-lb{margin:0 0 3px;font-size:12.5px;line-height:1.3}
+.sim-bd .sim-lb small{margin-left:4px;font-size:12px;font-weight:600}
+.sim-bd .sim-g.in{display:flex;align-items:center;gap:8px}
+.sim-bd .sim-g.in>.sim-lb{flex:none;margin:0;min-width:2.9em}
+.sim-bd .sim-g.in>:not(.sim-lb){flex:1 1 auto;min-width:0}
+.sim-bd .sim-month,.sim-bd .sim-seg{max-width:none;box-shadow:none;border-radius:9px}
+.sim-bd .sim-month button{flex:0 0 36px;min-height:36px;font-size:14px;border-width:1.5px}
+.sim-bd .sim-month button:first-child{border-radius:9px 0 0 9px}.sim-bd .sim-month button:last-child{border-radius:0 9px 9px 0}
+figure .sim-bd .sim-month select{min-height:36px;font-size:14.5px;border-width:1.5px!important;padding:0 20px 0 4px;background-position:right 6px center;background-size:11px}
+.sim-bd .sim-seg>button{min-height:34px;padding:2px 4px;font-size:13px;border-width:1.5px}
+.sim-bd .sim-seg>:first-child{border-radius:9px 0 0 9px}.sim-bd .sim-seg>:last-child{border-radius:0 9px 9px 0}
+.sim-bd .sim-seg small{display:none}
+.sim-bd .sim-seg.two small{display:block;font-size:12px;letter-spacing:-.02em}
+.sim-bd .sim-seg.col{flex-direction:column}
+.sim-bd .sim-seg.col>button{min-height:42px;border-radius:0}
+.sim-bd .sim-seg.col>*+*{margin:-1.5px 0 0}
+.sim-bd .sim-seg.col>:first-child{border-radius:9px 9px 0 0}.sim-bd .sim-seg.col>:last-child{border-radius:0 0 9px 9px}
+/* 9つの管区は 3×3 */
+.sim-bd .sim-seg.sim-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:none}
+.sim-bd .sim-seg.sim-areas>button{margin:0;padding:2px;border-radius:8px;font-size:13.5px}
+.sim-bd .sim-seg.sim-areas>button[aria-pressed="true"]::before,.sim-bd .sim-seg>button[aria-pressed="true"] .t::before{margin-right:.2em}
+html[lang="en"] .sim-bd .sim-seg.sim-areas>button{font-size:12.5px}
+/* 市場は 色の点＋名前＋入／切 の1行ずつ */
+/* 結果の中 */
+/* 毎月の棒: 小さいノートPC（高さ660まで）は見出しが、横1500・高さ800からは棒の全部が、下へ動かさずに見える */
+@media(min-width:768px){
+figure.c56fig.sim-w{display:block}
+.sim-on :is(figure.c56fig,.sim-page).sim-w:not(.sim-off){display:grid;grid-template-columns:272px minmax(0,1fr);gap:0 16px;align-items:start}
+.sim-page>.sim-res{grid-column:2}
+.sim-on .sim-bd{position:sticky;top:calc(var(--sim-top) + 8px);max-height:calc(100vh - var(--sim-top) - 16px);overflow:hidden auto;overscroll-behavior:auto;scrollbar-width:thin}
+}
+@media(min-width:768px) and (max-width:1023px){
+.sim-on :is(figure.c56fig,.sim-page).sim-w:not(.sim-off){grid-template-columns:248px minmax(0,1fr);gap:0 12px}
+.sim-on .sim-bd{top:calc(var(--sim-top) + 62px);max-height:calc(100vh - var(--sim-top) - 70px)}
+.sim-on .sim-page>.sim-bd{top:calc(var(--sim-top) + 8px);max-height:calc(100vh - var(--sim-top) - 16px)}
+.sim-bd :is(.sim-month) button{flex-basis:32px!important}
+figure .sim-bd .sim-month select{font-size:13px;padding:0 14px 0 2px;background-position:right 3px center}
+}
+/* --- 「中身」: 円9つを 3×3 に（月を替えた時に、9つの管区の違いが1画面で見える） --- */
+@media(min-width:1024px){
+#f56-pies .sim-res .gr{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#f56-pies .sim-res .cd{grid-template-columns:92px minmax(0,1fr);grid-template-areas:"hd hd" "pie ft";align-items:start;align-content:start;gap:3px 11px;padding:7px 11px 8px}
+#f56-pies .sim-res .ft{grid-area:ft}#f56-pies .sim-res .pie{grid-area:pie;width:92px}#f56-pies .sim-res .pie svg{width:92px}
+#f56-pies .sim-res .cd .hd{grid-area:hd;flex-flow:row wrap;align-items:baseline;gap:0 10px}
+#f56-pies .sim-res .cd .hd .an{font-size:16px}
+#f56-pies .sim-res .cd .hd .sv{flex-direction:row;align-items:baseline;gap:5px;margin-left:auto}
+#f56-pies .sim-res .cd .hd .sv small{display:none}
+#f56-pies .sim-res .cd .hd .sv b{font-size:18px}
+#f56-pies .sim-res .cd .hd .ax{flex:0 0 100%;font-size:12px;line-height:1.35}
+#f56-pies .sim-res .ft p{margin:0 0 3px;font-size:12.5px;line-height:1.5}
+}
+/* --- スマホ（横767以下）: 上に答えと図、条件は下からの引き出し --- */
+@media(max-width:767px){
+.sim-bar.sim-app,.sim-app~.c56top{width:auto!important;padding:0 12px!important}
+.sim-bar.sim-app{padding:0!important}
+.sim-res{padding-top:6px;scroll-margin-top:60px}
+.sim-res>.c56msg.c56msgtop{font-size:16px}
+body .sim-bar.sim-app>nav[data-scix-breadcrumb]{padding:7px 0 0!important;font-size:12px!important}
+body .sim-app .article-header.c56head.sim-top{padding:0 14px!important}
+body .sim-app .article-header.c56head.sim-top .header-meta{gap:0 10px;margin:0!important;font-size:12px!important}
+body .sim-app .article-header.c56head.sim-top .header-meta::before{content:none}
+body .sim-app .article-header.c56head.sim-top h1{font-size:19px!important;line-height:1.4!important;margin:1px 0 5px!important}
+body .sim-app .article-header.c56head.sim-top h1 .sim-h1s{font-size:.78em}
+.sim-on .sim-w:not(.sim-off)>.sim-dk{position:fixed;left:0;right:0;bottom:0;z-index:9001;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:58px;margin:0;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border:0;border-top:2px solid var(--sim-navy);background:#fff;box-shadow:0 -6px 18px rgba(31,42,72,.18);font-family:var(--m-cjk);color:var(--sim-navy);text-align:left;cursor:pointer;transition:transform .2s}
+.sim-dk .go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-radius:10px;background:var(--sim-blue);color:#fff;font-size:15px;font-weight:800}
+.sim-dk .x{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.sim-dk:focus-visible{outline:3px solid #C2560A;outline-offset:-3px}
+.sim-on .sim-w>.sim-dk.away,.sim-drawer .sim-w>.sim-dk{transform:translateY(110%);visibility:hidden}
+html.sim-dkon .scix-float-cta{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+html.sim-drawer .scix-float-cta{display:none!important}
+.sim-on .sim-bd{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;flex-direction:column;max-height:58vh;border-width:2px 0 0;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(11,21,48,.28);transform:translateY(105%);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s}
+.sim-on.sim-drawer .sim-bd{transform:none;visibility:visible;transition:transform .22s ease-out}
+.sim-bd-h{min-height:50px;padding:3px 6px 3px 14px;border-radius:14px 14px 0 0}
+.sim-bd-h>b{font-size:16px}
+.sim-mini{min-height:44px;padding:4px 10px;font-size:13px}
+.sim-bd .sim-x{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0 10px;border:0;border-radius:9px;background:#fff;color:var(--sim-navy);font:800 14px/1 var(--m-cjk);cursor:pointer}
+.sim-bd-b{overflow:hidden auto;overscroll-behavior:contain;gap:12px;padding:11px 12px calc(16px + env(safe-area-inset-bottom))}
+.sim-bd .sim-lb{font-size:13.5px}
+.sim-bd .sim-month button{flex-basis:52px;min-height:46px;font-size:17px}
+figure .sim-bd .sim-month select{min-height:46px;font-size:16px}
+.sim-bd .sim-seg>button{min-height:46px;font-size:14.5px}
+.sim-bd .sim-seg.sim-areas>button,.sim-bd .sim-seg.col>button{min-height:46px}
+.sim-bd .sim-seg.sim-areas>button{font-size:15px}
+html[lang="en"] .sim-bd .sim-seg.sim-areas>button{font-size:13.5px}
+.sim-bd .sim-seg small{display:block}
+/* 引き出しを開いている間: 画面の上に、答えと9つの管区の額を小さく全部見せる */
+.sim-drawer .sim-res>.c56cap,.sim-drawer .sim-res>.lg{display:none!important}
+}
+/* ======================================================
+   「1日の動き」（.sim-dy・作り手 scripts/sim_day.py・動き /sim-day.js）。答え・地図・箱・下の1行の形は「どこで、いくら？」（.sim-v）と同じ
+   ====================================================== */
+.sim-dy .pdef{position:absolute;width:0;height:0;overflow:hidden;border:0}
+.sim-dy [hidden]{display:none!important}
+.sim-dy .q{display:inline-block;flex:none;width:12px;height:12px;margin-right:5px;border-radius:3px;box-sizing:border-box;vertical-align:-1px}
+.sim-dy .dy-loss{margin:-2px 2px 8px;font-size:13.5px;line-height:1.5;font-weight:600;color:#24304A}
+html[lang="en"] .sim-dy .dy-loss{font-size:13px;letter-spacing:-.01em}
+.sim-dy :is(.dy-one,.dy-mon,.dy-bid){display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}
+/* 30分ごとの図 */
+.dy-ch{position:relative;flex:1 1 auto;min-height:0;display:grid;grid-template:minmax(0,1fr) 17px / 78px minmax(0,1fr)}
+html[lang="en"] .dy-ch{grid-template-columns:86px minmax(0,1fr)}
+.dy-ch .yx{position:relative;font-size:12px;line-height:1.2;color:#4A5568}
+.dy-ch .yx b{position:absolute;left:0;font-weight:700;color:#24304A;white-space:nowrap}
+.dy-ch .yx b:first-child{line-height:24px}
+.dy-ch .yx b small{display:block;font-size:12px;font-weight:600;color:#4A5568}
+.dy-ch .yx b:nth-of-type(3){transform:translateY(-100%)}   /* 「稼ぎ（30分）」は線の上に置く（いちばん上の目盛りと重ねない） */
+.dy-ch .yx i{position:absolute;right:6px;font-style:normal;transform:translateY(-50%);white-space:nowrap}
+.dy-ch .yx i.hi{transform:translateY(20%)}
+.dy-ch .pl{position:relative;min-height:0;cursor:crosshair;touch-action:pan-y;border-radius:4px}
+.dy-ch .pl:focus-visible,.gp:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+.sim-dy :is(.dy-ch,.gt) svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.sim-dy svg .g{fill:none;stroke:#E1E5EC;stroke-width:1px;vector-effect:non-scaling-stroke}
+.sim-dy svg .z{fill:none;stroke:#7D8694;stroke-width:1px;vector-effect:non-scaling-stroke}
+.sim-dy svg .gh{fill:none;stroke:#7C879B;stroke-width:1.3px;stroke-dasharray:3 2.2;vector-effect:non-scaling-stroke}
+.sim-dy svg .pr{fill:none;stroke:#0F766E;stroke-width:1.8px;vector-effect:non-scaling-stroke}
+.sim-dy svg .pa{fill:#0F766E;fill-opacity:.1}
+.sim-dy .sim-keys .ln{width:16px;height:0;border-radius:0;border-top:2.5px solid #0F766E;vertical-align:4px}
+.dy-ch .cur{position:absolute;top:-2px;bottom:0;width:calc(100%/48);box-sizing:border-box;border:2px solid #0B1530;border-radius:3px;pointer-events:none}
+/* 選んだ所の額（青い札・①の選んだ月と同じ）。30分の棒・色の表のます・値段ごとの棒の、すぐ上に出す */
+.sim-dy .tg{position:absolute;z-index:3;box-sizing:border-box;height:24px;margin-bottom:4px;padding:0 7px;border-radius:7px;background:var(--sim-blue);color:#fff;font-size:15px;line-height:24px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+.sim-dy .gn{position:absolute;inset:0;pointer-events:none}
+.sim-dy .hx{position:relative;height:17px;font-size:12px;line-height:17px;color:#4A5568}
+.sim-dy .hx i{position:absolute;top:1px;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.sim-dy .hx .h0{transform:none}.sim-dy .hx .h24{transform:translateX(-100%)}
+.sim-dy .px .e{transform:translateX(-85%)}
+.sim-dy :is(.dy-slot,.dy-gslot){display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:0 14px;box-sizing:border-box;min-height:32px;margin:5px 0 6px;padding:3px 11px;border-radius:8px;background:var(--sim-soft);font-size:13.5px;line-height:1.45;color:#0B1530}
+.sim-dy :is(.dy-slot,.dy-gslot) .t{font-weight:900;font-variant-numeric:tabular-nums}
+.sim-dy .dy-slot small{font-size:12px;font-weight:700;color:var(--sim-blue)}
+.sim-dy .dy-gslot small{font-size:12px;color:#4A5568}
+.sim-dy .dy-best{box-sizing:border-box;min-height:28px;margin:-3px 0 -3px auto;padding:2px 12px;border:1.5px solid var(--sim-blue);border-radius:99px;background:#fff;font:800 13px/1.25 var(--m-cjk);color:var(--sim-blue);cursor:pointer}.sim-dy .dy-best:hover{background:var(--sim-blue);color:#fff}.sim-dy .dy-best:focus-visible{outline:3px solid #C2560A;outline-offset:1px}
+.sim-dy .dy-wx{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:3px;font-size:12.5px;line-height:1.6;color:#4A5568}
+.sim-dy .dy-wx b{color:#24304A}
+/* 毎日: 日ごとの棒（.sim-cols と同じ部品）と、していた事の帯 */
+.sim-dy .dy-grid{display:flex;flex:1 1 auto;min-height:200px}.sim-dy .dy-grid .sim-bars{width:100%;margin-top:4px}
+html[lang] .sim-dy .dy-grid ol.sim-cols{padding-left:40px}
+.dy-grid .sim-cols button{border-radius:6px}
+.dy-grid .sim-cols b{font-size:12px;letter-spacing:-.03em}
+.dy-grid .sim-cols li.on b{font-size:15px;letter-spacing:0;padding:0 6px}
+.dy-grid .sim-cols li.mi:not(.on) b{color:#B42318}
+.dy-grid .sim-cols.few li:not(.k,.on) b,.dy-grid .sim-cols li.hid b{visibility:hidden}
+.dy-grid .sim-cols .p :is(i,u){left:12%;right:12%}
+/* 列が細い時（スマホなど）: 日の番号は 1・5・10… と選んだ日だけ */
+.dy-grid .sim-cols.nar em{margin-left:-8px;margin-right:-8px}.dy-grid .sim-cols.nar li:not(.d5,.on) em,.dy-grid .sim-cols.nar small{visibility:hidden}.dy-grid .sim-cols.nar li.on small{visibility:visible;margin:0 -8px}
+.dy-grid .sim-cols em{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.dy-grid .sa{color:#1D4ED8}.dy-grid .su{color:#C81E1E}
+.sim-dy .dy-gt{overflow:hidden;height:20px;margin-top:5px;font-size:12.5px;line-height:20px;font-weight:600;white-space:nowrap;text-overflow:ellipsis;color:#24304A}
+.dy-band{flex:none;display:grid;grid-template-columns:40px minmax(0,1fr);height:84px}
+.dy-band .by{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:12px;color:#4A5568;letter-spacing:-.03em}.dy-band .by i{font-style:normal}
+.dy-band .bd{position:relative;cursor:pointer}
+.sim-dy .dy-band svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.dy-band .bc{position:absolute;top:-2px;bottom:-2px;box-sizing:border-box;border:2px solid var(--sim-blue);border-radius:3px;pointer-events:none}
+.dy-band .gc{min-height:5px;border-width:1.5px}
+html[lang] .sim-dy .dy-mon .sim-keys.mix{min-height:44px}
+/* 自分の値段（日×値段）の色の表 */
+.gt{--h:clamp(13px,calc((100vh - var(--sim-top) - 314px)/31),20px);display:grid;grid-template-columns:64px minmax(0,1fr) 154px;gap:0 7px;align-items:stretch}
+html[lang="en"] .gt{grid-template-columns:52px minmax(0,1fr) 150px}
+html[lang^="zh"] .gt{grid-template-columns:74px minmax(0,1fr) 164px}
+.gt .gh{font-size:12px;line-height:17px;font-weight:700;color:#4A5568;white-space:nowrap}
+.gl i,.gb i{display:block;height:var(--h);font:700 12px/var(--h) var(--m-cjk);font-style:normal;white-space:nowrap;text-align:right;color:#24304A;font-variant-numeric:tabular-nums}
+.gl .sa{color:#1D4ED8}.gl .su{color:#C81E1E}
+.gl .on{background:var(--sim-navy);color:#fff;border-radius:3px;padding-right:2px}
+.gp{position:relative;height:calc(var(--n)*var(--h));cursor:pointer;background:#fff}
+.gc{position:absolute;display:none;box-sizing:border-box;border:2px solid #0B1530;box-shadow:0 0 0 1.5px #fff;pointer-events:none}
+.gl,.gb{cursor:pointer}
+.gb i{position:relative}
+.gb s{position:absolute;left:0;top:2px;bottom:2px;display:block;width:calc((100% - 68px)*var(--w));background:#DFA9CB;border-radius:0 3px 3px 0;text-decoration:none}
+.gb .on s{background:#B0247E}
+.gb b{position:relative}.gb .on b{margin-right:-4px;padding:0 4px;border-radius:4px;background:var(--sim-blue);color:#fff}.gb i:not(.on) b.mi{color:#B42318}
+:is(.dy-mon,.dy-bid)>.sim-keys:not(.mix){margin-top:7px}
+.sim-dy .dy-gslot{margin-top:2px}
+.bd.gt{grid-template-columns:64px minmax(0,1fr) 138px}
+html[lang="en"] .bd.gt{grid-template-columns:52px minmax(0,1fr) 124px}html[lang^="zh"] .bd.gt{grid-template-columns:74px minmax(0,1fr) 146px}
+.bd .ov{position:absolute;inset:0;pointer-events:none}
+.bd .ov em{position:absolute;left:0;right:0;height:var(--h);overflow:hidden;background:#EEF1F6;color:#4A5568;font:600 12px/var(--h) var(--m-cjk);text-align:center;white-space:nowrap}
+.bd .ov u{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#0B1530;box-shadow:0 0 0 1.5px #fff}
+.bd .gx{position:absolute;top:0;bottom:0;box-sizing:border-box;border:2px solid #0B1530;border-width:0 2px;pointer-events:none}
+.bd.sh .gb s{background:#A9C1F5}.bd.sh .gb .on s{background:#1D4ED8}
+.sim-dy .sim-keys.bl i{width:54px;height:10px;background:linear-gradient(90deg,#F9E3F0,#B0247E)}
+/* この月のまとめ（畳んだ中）: 時刻ごとの割合と、値段ごとの月の合計 */
+.dy-sum .bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px;padding:12px 16px;border-radius:14px;background:#fff}
+.dy-sum ul.bl2{grid-column:1/-1;margin:0 0 8px;padding:0;list-style:none;font-size:14px;line-height:1.7}
+.dy-sum ul.bl2 li{margin:0;padding:0}.dy-sum ul.bl2 li::before{content:none}
+.sim-dy .dh{margin:0 0 5px;font-size:13px;line-height:1.45;font-weight:800;color:#0B1530}
+.sim-dy .dh small{display:block;font-size:12px;font-weight:600;color:#4A5568}
+.bh{display:grid;grid-template-columns:34px minmax(0,1fr)}
+.bh .by{position:relative;font-size:12px;line-height:1}.bh .by i{position:absolute;right:5px;font-style:normal;color:#4A5568;transform:translateY(-50%)}.bh .by i:first-child{transform:none}.bh .by i:last-child{transform:translateY(-100%)}
+.sim-dy :is(.bh,.bm) svg{display:block;width:100%;height:104px;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.bm{position:relative;cursor:pointer}.sim-dy .bm .gn{inset:0 0 auto;height:104px}.sim-dy .bm{padding-top:26px}.sim-dy .bm .gn{top:26px}
+.bh .hx i:nth-child(even){display:none}
+.sim-dy .bn{margin:4px 0;font-size:12.5px;color:#4A5568}
+/* 左の列: 日と月・値段のつまみ */
+.dy-when>div+div{margin-top:6px}
+figure.sim-dy .sim-pk .sim-pick select{width:100%;min-height:38px;border:1.5px solid #CBD5E1;border-radius:9px;font-size:14px}
+.dy-gx .sim-lb{display:flex;align-items:baseline;flex-wrap:wrap}.sim-dy .dy-gx .sim-lb small{margin:0;font-size:12px;font-weight:600;letter-spacing:-.03em}.dy-gx .px-v{margin-left:auto;font-size:20px;line-height:1.1;font-weight:900;color:#0B1530;font-variant-numeric:tabular-nums}
+.px-r{display:flex;align-items:center;gap:8px}
+.px-r button{flex:0 0 38px;box-sizing:border-box;height:36px;margin:0;padding:0;border:1.5px solid var(--sim-line);border-radius:9px;background:#fff;color:var(--sim-blue);font:800 19px/1 var(--m-cjk);cursor:pointer}
+.px-r button:hover{background:var(--sim-soft)}.px-r button:disabled{background:#F1F4F9;border-color:#D3DAE6;color:#6B7688;cursor:default}
+.px-r input{flex:1 1 auto;min-width:0;height:36px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.px-r input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--sim-blue) var(--p,50%),#D3DDF0 var(--p,50%))}
+.px-r input::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--sim-blue) var(--p,50%),#D3DDF0 var(--p,50%))}
+.px-r input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border:3px solid #fff;border-radius:50%;background:var(--sim-blue);box-shadow:0 1px 5px rgba(11,21,48,.45)}
+.px-r input::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--sim-blue);box-shadow:0 1px 5px rgba(11,21,48,.45)}
+@media(min-width:1024px){.sim-dy[data-mode="1"] .sim-two{height:auto;min-height:clamp(480px,calc(100vh - var(--sim-top) - 222px),640px)}.sim-dy[data-mode="2"] .sim-two{height:auto;align-items:start}.sim-dy[data-mode="2"] svg.sim-map{height:clamp(300px,calc(100vh - var(--sim-top) - 230px),560px)}
+.sim-dy .sim-ch{gap:5px}.sim-dy .sim-ch button{min-height:34px}}
+@media(min-width:768px) and (max-width:1023px){.dy-ch{height:330px;flex:none}html figure .sim-pk .pk-m .sim-month select{padding:0 1px;font-size:14px;letter-spacing:-.02em}}
+/* 日・管区・市場を替えて見本や天気の行の数が替わっても、図の高さが替わらないように、行の場所を取っておく */
+.sim-dy :is(.dy-ft,.dy-mon,.dy-bid) .sim-keys{min-height:0}
+@media(min-width:768px){.sim-dy .dy-ft{min-height:85px}}
+/* 選んだ30分の1行: 字が1行でも2行でも、場所は2行ぶん（選ぶ30分で図の高さが動かないように・2026-12-28） */
+.sim-dy .dy-slot .in{display:block}.sim-dy .dy-slot .in>*+*{margin-left:10px}
+@media(min-width:768px){.sim-dy .dy-slot{height:46px}}
+@media(min-width:768px) and (max-width:1279px){html[lang="en"] .sim-dy .dy-slot{height:66px}}
+@media(min-width:768px) and (max-height:760px){.dy-ch .yx b small{display:none}}
+@media(min-width:768px) and (max-width:1279px){.sim-dy .dy-ft{min-height:125px}}
+@media(max-width:767px){
+.sim-dy .sim-a1{order:0}.sim-on .sim-dy .dy-loss{order:0;margin:0 2px 8px;font-size:13px}
+.sim-dy>.sim-pk>.dy-when{order:1;margin:0 0 8px}
+.sim-dy>.sim-pk>:is(.dy-gk,.dy-gx){order:2;margin:0 0 8px}
+figure.sim-dy:not(.sim-rd)>.sim-pk>.dy-gv{order:4;margin:4px 0 8px}.sim-dy>.dy-sum{order:6}
+figure.sim-dy .dy-gx>.sim-lb{display:flex}figure.sim-dy .sim-pk .sim-pick select{min-height:46px}
+html[lang] .sim-dy .sim-keys{min-height:0}html[lang="en"] .sim-dy .dy-slot{height:88px}
+.dy-ch,html[lang="en"] .dy-ch{grid-template:250px 17px / minmax(0,1fr)}.dy-ch>span,.dy-ch .yx b{display:none}
+.dy-ch .yx{position:absolute;z-index:1;pointer-events:none;inset:0 auto 17px 0}
+.dy-ch .yx i{left:1px;right:auto;padding:0 3px;color:#24304A;font-weight:600;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;transform:translateY(-100%)}.dy-ch .yx i.hi:not(.tp){transform:translateY(-100%)}.dy-ch .yx i.tp{transform:none}
+.dy-ch .yx i:last-child,.sim-dy .hx i:nth-child(even){display:none}
+.sim-dy :is(.dy-slot,.dy-gslot){gap:0 10px;height:68px}.sim-dy .dy-bid .dy-gslot{height:auto;min-height:50px}
+.gt,html[lang="en"] .gt,html[lang^="zh"] .gt{--h:15px;grid-template-columns:auto minmax(0,1fr) auto;gap:0 4px}
+.bd.gt,html[lang="en"] .bd.gt,html[lang^="zh"] .bd.gt{grid-template-columns:auto minmax(0,1fr) auto}
+.px-r button{flex-basis:46px;height:46px}.px-r input{height:46px}
+.gb i{min-width:0}.gb s{display:none}.gb i b{letter-spacing:-.03em}
+.gt .gh{max-width:4.4em;white-space:normal;line-height:1.25}
+.dy-sum .bs{grid-template-columns:minmax(0,1fr);padding:12px 10px}
+}
+@media print{.sim-bd,.sim-dk{display:none!important}body{padding-left:0!important}}
+@media(prefers-reduced-motion:reduce){.sim-bd,.sim-dk{transition:none!important;animation:none!important}}
+/* ======================================================
+   左の列（.sim-rail＝行き先・.sim-pk＝その頁で選ぶ物）。どの頁でも使える部品（作り手 scripts/sim_earn.py の rail()・picks()）
+   ====================================================== */
+nav.sim-rail{font-family:var(--m-cjk)}
+nav.sim-rail ul{list-style:none;margin:0;padding:0}
+nav.sim-rail li{margin:0;padding:0}
+nav.sim-rail li::before{content:none}
+/* 行き先はどれも、枠・影・右の「›」のあるボタン（中島さん 2026-12-28「これが押せると気付けない」）。いまいる頁は青、計算の数式は橙 */
+nav.sim-rail a{position:relative;display:flex;align-items:center;gap:9px;box-sizing:border-box;min-height:44px;padding:3px 24px 3px 11px;border:1.5px solid #B9C6DC;border-radius:10px;background:#fff;box-shadow:0 2px 0 #D5DEEC;font-size:15px;line-height:1.25;font-weight:800;color:var(--sim-navy);text-decoration:none;transition:border-color .12s,background-color .12s}
+nav.sim-rail a::after{content:"›";position:absolute;right:10px;top:50%;margin-top:-.62em;font-size:19px;line-height:1.1;font-weight:700;color:var(--sim-blue)}
+nav.sim-rail a:hover{border-color:var(--sim-blue);background:var(--sim-soft)}
+nav.sim-rail a:active{transform:translateY(1px);box-shadow:0 1px 0 #D5DEEC}
+nav.sim-rail a[aria-current]{border-color:var(--sim-blue);background:var(--sim-blue);box-shadow:none;color:#fff}
+nav.sim-rail a[aria-current]::after{content:none}
+nav.sim-rail .ic{flex:none;width:21px;height:21px;fill:none;stroke:var(--sim-blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.sim-rail i.ic{display:block;font:italic 700 20px/21px "STIX Two Text",Georgia,serif;color:#B4500A;text-align:center;white-space:nowrap}
+nav.sim-rail i.ic small{font-size:13px}
+nav.sim-rail a[aria-current] .ic{stroke:#fff;color:#fff}
+nav.sim-rail .tx{display:block;min-width:0}
+nav.sim-rail .tx b{display:block;font-weight:800}
+nav.sim-rail .tx small{display:none;margin-top:1px;font-size:12px;line-height:1.25;font-weight:600;color:#4A5568}
+nav.sim-rail a[aria-current] .tx small{color:#DCE7FF}
+nav.sim-rail .tx em{display:none;font-style:normal}
+nav.sim-rail li.fx a:not([aria-current]){border-color:#E08A45;background:#FFF5EB;box-shadow:0 2px 0 #F0C9A2;color:#8A3B05}
+nav.sim-rail li.fx a:not([aria-current]):hover{background:#FFE9D2}
+nav.sim-rail li.fx a:not([aria-current]) .tx small{color:#8A4A1C}
+nav.sim-rail li.fx a:not([aria-current])::after{color:#B4500A}
+nav.sim-rail a:focus-visible,.sim-pk :is(button,select,summary):focus-visible,:is(.sim-fx,.sim-dayl,.sim-chk a):focus-visible{outline:3px solid #C2560A;outline-offset:1px}
+html[lang="en"] nav.sim-rail a{font-size:14px}
+.sim-pk{display:none;font-family:var(--m-cjk);color:var(--sim-navy);text-align:left}
+.sim-pk .sim-lb{margin:0 0 7px;font-size:13px;line-height:1.4;font-weight:700;color:#4A5568}
+.sim-ch{display:flex;flex-direction:column;gap:6px}
+.sim-ch button{box-sizing:border-box;width:100%;min-height:38px;margin:0;padding:4px 13px;border:1.5px solid #CBD5E1;border-radius:9px;background:#fff;font:700 14px/1.3 var(--m-cjk);color:var(--sim-navy);text-align:left;cursor:pointer}
+.sim-ch button:hover{border-color:var(--sim-blue)}
+.sim-ch button[aria-pressed="true"]{border-color:var(--sim-blue);background:var(--sim-soft);color:var(--sim-blue);box-shadow:inset 0 0 0 .5px var(--sim-blue)}
+.pk-more>summary{display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:14px;font-weight:800;color:var(--sim-blue);list-style:none;cursor:pointer}
+.pk-more>summary::-webkit-details-marker{display:none}
+.pk-more>summary::after{content:"＋";margin-left:6px}
+.pk-more[open]>summary::after{content:"－"}
+.sim-tg{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:34px;margin:0;padding:3px 4px;border:0;border-radius:7px;background:none;font:600 13px/1.3 var(--m-cjk);color:var(--sim-navy);text-align:left;cursor:pointer}
+.sim-tg:hover{background:var(--sim-soft)}
+.sim-tg i{flex:none;width:11px;height:11px;border-radius:3px}
+.sim-tg i.no{display:none}
+.sim-tg span{flex:1 1 auto;min-width:0}
+.sim-tg em{flex:none;position:relative;width:38px;height:21px;border-radius:99px;background:var(--sim-blue);transition:background-color .15s}
+.sim-tg em::after{content:"";position:absolute;top:3px;left:20px;width:15px;height:15px;border-radius:50%;background:#fff;transition:left .15s}
+.sim-tg[aria-checked="false"] em{background:#A9B4C6}
+.sim-tg[aria-checked="false"] em::after{left:3px}
+.sim-tg[aria-checked="false"] span{color:#5B6677}
+.sim-tg:disabled{opacity:.5;cursor:default;background:none}
+.sim-tg.ng{margin-top:6px;border-top:1px solid #DCE3EE;border-radius:0}
+/* 読む頁の図の選ぶ所（9つの管区は3×3・期間は縦・月は ◀ ▶） */
+.sim-pk :is(.sim-seg,.sim-month){box-shadow:none;border-radius:9px;max-width:none;background:none}
+.sim-pk .sim-seg.sim-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.sim-pk .sim-seg.col{flex-direction:column;gap:6px}
+.sim-pk .sim-seg>button{min-height:38px;margin:0;padding:4px 6px;border:1.5px solid #CBD5E1;border-radius:9px;font-size:13.5px;color:var(--sim-navy);box-shadow:none}
+.sim-pk .sim-seg>button[aria-pressed="true"]{border-color:var(--sim-blue);background:var(--sim-soft);color:var(--sim-blue)}
+.sim-pk .sim-seg>button[aria-pressed="true"]::before,.sim-pk .sim-seg>button[aria-pressed="true"] .t::before{content:none!important}
+.sim-pk .sim-seg>button small,.sim-pk .sim-seg>button[aria-pressed="true"] small{font-size:12px;color:#4A5568}
+html[lang="en"] .sim-pk .sim-seg.sim-areas>button{font-size:12.5px}
+.sim-pk .sim-month :is(button,select){min-height:38px;border:1.5px solid #CBD5E1!important}
+.sim-pk .sim-month button{flex:0 0 38px;font-size:13px}
+figure .sim-pk .sim-month select{padding:0 6px;font-size:14px;background-image:none}
+/* 月を選ぶ（①の左の列のいちばん上）: 矢印は青い大きなボタン・真ん中は押すと一覧 */
+.sim-pk .pk-m .sim-month button{flex:0 0 46px;min-height:46px;border-color:var(--sim-blue)!important;background:var(--sim-blue);color:#fff;font-size:17px}
+.sim-pk .pk-m .sim-month button:hover{background:var(--sim-navy);border-color:var(--sim-navy)!important}
+.sim-pk .pk-m .sim-month button:disabled{background:#E6EBF3;border-color:#CBD5E1!important;color:#98A4B7}
+figure .sim-pk .pk-m .sim-month select{min-height:46px;padding:0 4px;border-color:var(--sim-blue)!important;font-size:16px;font-weight:900}
+@media(min-width:768px){
+nav.sim-rail{position:fixed;top:var(--sim-top);left:0;z-index:90;box-sizing:border-box;width:var(--sim-rail);height:var(--sim-nav);padding:14px 0 0 16px}
+:root{--sim-nav:162px}:root:has(nav.n6){--sim-nav:258px}
+nav.sim-rail li+li{margin-top:7px}
+nav.n6 li+li{margin-top:5px}
+nav.n6 a{min-height:33px;padding-top:1px;padding-bottom:1px}
+nav.n6 li:first-child a{min-height:49px}nav.n6 li:first-child small{display:block}
+nav.n6 .ic{width:19px;height:19px}nav.n6 i.ic{font-size:18px;line-height:19px}
+.sim-on :not(.sim-off)>.sim-pk{position:fixed;top:calc(var(--sim-top) + var(--sim-nav));left:0;z-index:90;display:block;box-sizing:border-box;width:var(--sim-rail);max-height:calc(100vh - var(--sim-top) - var(--sim-nav));padding:10px 0 10px 16px;overflow:hidden auto;overscroll-behavior:auto;scrollbar-width:thin}
+.sim-pk .pk+.pk{margin-top:12px}.sim-pk .pk+.pk-more{margin-top:4px}.sim-pk .pk+.pk-net{margin-top:8px}
+}
+/* 縦に余りのある画面: 行き先のボタンに、中身を言う小さい字を足す */
+@media(min-width:768px) and (min-height:861px){:root:has(nav.n6){--sim-nav:342px}nav.n6 a{min-height:49px}nav.n6 .tx small{display:block}nav.n6 .ic{width:22px;height:22px}nav.n6 i.ic{font-size:21px;line-height:22px}}
+@media(min-width:768px) and (max-width:1023px){nav.sim-rail{padding-left:10px}.sim-on :not(.sim-off)>.sim-pk{padding-left:10px}nav.sim-rail a,html[lang="en"] nav.sim-rail a{gap:6px;padding:2px 16px 2px 7px;font-size:13.5px}nav.sim-rail a::after{right:5px}nav.n6 .tx small{font-size:12px;letter-spacing:-.03em}}
+@media(min-width:768px) and (pointer:coarse){.sim-ch button,.sim-tg,.pk-more>summary,.sim-pk .sim-seg>button,.sim-pk .sim-month :is(button,select){min-height:44px}}
+@media(max-width:767px){
+nav.sim-rail{padding:6px 12px 0}
+nav.sim-rail ul{display:flex;gap:6px}
+nav.sim-rail li{flex:1 1 auto}
+nav.sim-rail a,html[lang="en"] nav.sim-rail a{justify-content:center;gap:4px;min-height:44px;padding:3px 4px;font-size:13px;text-align:center;letter-spacing:-.01em}
+html[lang="en"] nav.sim-rail a{padding:3px 6px;font-size:12.5px;letter-spacing:-.02em;line-height:1.2}
+nav.sim-rail a::after,nav.sim-rail svg.ic{display:none}
+/* 6つは2段（3つずつ）。字は短い名前 */
+nav.n6 ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 6px}
+nav.n6 li:first-child a{min-height:44px}
+nav.n6 .tx em{display:block}nav.n6 .tx :is(b,small),nav.n6 li:first-child small{display:none}
+nav.n6 li.fx .tx b{display:block}nav.n6 li.fx .tx em{display:none}
+.sim-on .sim-rd:not(.sim-off)>.sim-pk{display:block;margin:4px 0 8px}
+.sim-pk .pk+.pk{margin-top:12px}
+.sim-pk .sim-seg>button,.sim-pk .sim-month :is(button,select){min-height:44px}.sim-pk .sim-month button{flex-basis:48px}
+.sim-pk .sim-seg.col{flex-direction:row}
+}
+@media print{nav.sim-rail,.sim-pk{display:none!important}}
+.sim-all{margin:0 0 8px;font-size:13.5px;line-height:1.6;font-weight:700;color:#4A5568}
+/* 数式の頁の題の下: 計算の確かめの頁へ */
+.sim-chk{width:min(1040px,calc(100vw - var(--sim-rail) - 48px));margin:2px auto 6px;font:600 13.5px/1.5 var(--m-cjk)}
+.sim-chk a{display:inline-flex;align-items:center;min-height:36px;color:var(--sim-blue);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:767px){.sim-chk{width:auto;margin:0;padding:0 14px}.sim-chk a{min-height:44px}}
+/* 図の下の大きい入口（計算の数式へ）。全体が1つのリンク */
+.sim-fx{display:flex;align-items:center;gap:20px;box-sizing:border-box;margin:8px 0 0;padding:7px 9px 7px 20px;border-radius:14px;background:linear-gradient(100deg,#16213D,#243763 62%,#2B4580);box-shadow:0 4px 16px rgba(22,33,61,.22);font-family:var(--m-cjk);color:#fff!important;text-decoration:none!important;transition:box-shadow .15s,transform .15s}
+.sim-fx:hover{box-shadow:0 7px 22px rgba(22,33,61,.34);transform:translateY(-1px)}
+.sim-fx .t{flex:0 1 auto;min-width:0;order:1}
+.sim-fx .t b{display:block;font-size:17px;line-height:1.35;font-weight:800}
+.sim-fx .t small{display:block;margin-top:1px;font-size:12.5px;line-height:1.45;font-weight:600;color:#C9D8F8}
+.sim-fx .m{flex:1 1 0;min-width:0;order:2;overflow:hidden;color:#F4D9A6;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.sim-fx .m math{display:block math;width:max-content;margin:0;font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-size:15px}
+.sim-fx .go{flex:none;order:3;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:11px;background:#D9600F;font-size:16.5px;line-height:1.2;font-weight:900;white-space:nowrap;box-shadow:0 2px 0 #9A3F05}
+.sim-fx:hover .go{background:#EA6D17}
+.sim-fx .go i{font-style:normal;transition:transform .15s}.sim-fx:hover .go i{transform:translateX(4px)}
+@media(min-height:861px){.sim-fx{margin-top:12px;padding:13px 14px 13px 24px}.sim-fx .t b{font-size:19px}.sim-fx .t small{font-size:13.5px}.sim-fx .m math{font-size:18px}.sim-fx .go{min-height:54px;padding:0 26px;font-size:18px}}
+@media(max-width:1023px){.sim-fx .m{display:none}.sim-fx{justify-content:space-between}}
+@media(max-width:767px){
+.sim-fx{flex-direction:column;align-items:stretch;gap:9px;margin-top:12px;padding:14px 14px 15px}
+.sim-fx .m{display:block;flex:none}.sim-fx .m math{font-size:15px}.sim-fx .go{justify-content:center;min-height:52px;font-size:17px}
+}
+@media print{.sim-fx{display:none}}
+/* 毎月・毎日・30分ごと の切り替え（図の上・3つの画面で同じ場所） */
+.sim-hd{display:flex;align-items:center;gap:0 22px;margin:2px 0 8px}
+.sim-hd .sim-a1{flex:1 1 0;min-width:0}
+.sim-vw{flex:none;display:flex;box-shadow:0 3px 12px rgba(29,78,216,.2);border-radius:13px;font-family:var(--m-cjk)}
+.sim-vw a{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:112px;min-height:52px;padding:4px 16px;border:2px solid var(--sim-blue);background:#fff;font-size:17px;line-height:1.2;font-weight:900;white-space:nowrap;color:var(--sim-blue)!important;text-decoration:none!important}
+.sim-vw a+a{margin-left:-2px}
+.sim-vw a:first-child{border-radius:13px 0 0 13px}.sim-vw a:last-child{border-radius:0 13px 13px 0}
+.sim-vw a:hover{background:var(--sim-soft)}
+.sim-vw a[aria-current]{background:var(--sim-blue);color:#fff!important}
+.sim-vw a:focus-visible,a.sim-dayl:focus-visible{outline:3px solid #C2560A;outline-offset:2px;position:relative;z-index:1}
+.sim-vw svg.ic{display:block;flex:none;width:23px;height:23px;margin:0;padding:0;border:0;border-radius:0;background:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sim-hd .sim-a1 .w{word-break:keep-all;overflow-wrap:anywhere}
+.sim-pk .sim-late{margin:6px 0 0;font-size:12.5px;line-height:1.45;font-weight:700;color:#B42318}
+@media(min-width:768px) and (max-width:1279px){.sim-hd{gap:0 14px}.sim-vw a{min-width:0;gap:6px;padding:4px 12px;font-size:15.5px}.sim-vw svg.ic{width:20px;height:20px}}
+@media(min-width:768px) and (max-width:1023px){.sim-hd{flex-wrap:wrap}.sim-vw{flex:1 1 100%}.sim-vw a{flex:1 1 0}}
+@media(max-width:767px){.sim-hd{display:block;margin:0}.sim-hd .sim-a1{padding:2px 2px 4px}.sim-vw{margin:4px 0 2px}.sim-vw a{flex:1 1 0;min-width:0;min-height:46px;gap:5px;padding:3px 4px;font-size:16px}.sim-vw svg.ic{width:20px;height:20px}html[lang="en"] .sim-vw a{font-size:15px}}
+@media(min-width:1024px) and (max-width:1439px){html[lang="en"] .sim-hd .sim-a1 strong{font-size:33px}html[lang="en"] .sim-hd .sim-a1 .w{font-size:13px}}
+@media(min-width:1024px) and (max-width:1279px){html[lang="en"] .sim-vw a{padding:4px 9px;font-size:14.5px}html[lang="en"] .sim-hd .sim-a1{column-gap:11px}html[lang="en"] .sim-hd .sim-a1 .n{font-size:21px}html[lang="en"] .sim-hd .sim-a1 strong{font-size:31px}.sim-hd .sim-a1 .w,.sim-hd .sim-a1 .df~.w{font-size:12.5px}}
+@media print{.sim-vw{display:none}}
+/* 図の題の行のボタン: 右＝次の見方へ・左（.bk）＝戻る */
+a.sim-dayl{display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;min-height:32px;margin-left:auto;padding:3px 13px;border:1.5px solid var(--sim-blue);border-radius:99px;background:#fff;font-size:13px;line-height:1.25;font-weight:800;color:var(--sim-blue)!important;text-decoration:none!important}
+a.sim-dayl:hover{background:var(--sim-blue);color:#fff!important}
+a.sim-dayl i{font-style:normal}
+a.sim-dayl.bk{flex:none;margin:0 6px 0 0}.sim-dy .sim-card.c2 .h .t{flex:1 1 auto;min-width:0}
+.sim-dy a.sim-dayl.fw{flex:none}
+/* 題とボタンが1行に入らない幅: 題を上に、ボタンを下の行に */
+@media(max-width:1279px){.sim-dy .sim-card.c2 .h{flex-wrap:wrap;margin-bottom:6px}.sim-dy .sim-card.c2 .h .t{order:-1;flex:1 1 100%}}
+@media(min-width:1280px) and (max-width:1439px){html[lang="en"] .sim-dy .sim-card.c2 .h{flex-wrap:wrap}html[lang="en"] .sim-dy .sim-card.c2 .h .t{order:-1;flex:1 1 100%}}
+@media(max-width:767px){a.sim-dayl{min-height:44px;padding:3px 11px;font-size:12.5px;text-align:center}}
+/* ======================================================
+   ①「どこで、いくら？」（.sim-v）: 答え1行・地図・毎月の棒・下の1行
+   ====================================================== */
+figure.c56fig.sim-v,figure.c56fig.c56big.sim-v{width:auto!important;max-width:none;margin:0!important;padding:0;transform:none;background:none;border:0;border-radius:0;font-family:var(--m-cjk);color:#0B1530}
+.sim-v p{margin:0}
+.sim-a1{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;min-height:56px;padding:2px 2px 8px;box-sizing:border-box}
+.sim-a1 .n{font-size:26px;line-height:1.3;font-weight:800}
+.sim-a1 strong{word-spacing:-.12em;font-size:40px;line-height:1.15;font-weight:900;color:var(--sim-blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim-a1 .w{font-size:14.5px;line-height:1.5;font-weight:600;color:#4A5568}
+.sim-two{display:grid;gap:16px}
+.sim-two[hidden]{display:none}
+.sim-card{box-sizing:border-box;min-width:0;padding:12px 16px 14px;border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(31,42,72,.09);border-top:4px solid var(--sim-blue)}
+.sim-card.c2{border-top-color:#D9682B;display:flex;flex-direction:column}
+.sim-card .h{display:flex;align-items:center;gap:6px;min-height:34px;font-size:15.5px;line-height:1.35;font-weight:800}
+.sim-card :is(button,.sim-a):focus-visible{outline:3px solid #C2560A;outline-offset:1px}
+figure.sim-v svg.sim-map{display:block;width:100%;height:auto;border:0;border-radius:0;background:none}
+.sim-v .sim-map text{font-size:13px;stroke:#fff;stroke-width:3.4}.sim-v .sim-map text.v{font-size:14px}
+html[lang^="zh"] .sim-v .sim-map text.v{font-size:12.6px}
+.sim-v .sim-a.on{stroke:#0B1530;stroke-width:2}
+.sim-keys{display:flex;flex-wrap:wrap;gap:2px 14px;min-height:20px;font-size:12.5px;line-height:1.6;font-weight:600;color:#24304A}
+/* 選んだ月の中身（色の見本を兼ねる）: 市場ごとの額。0の市場は薄く */
+.sim-keys.mix{gap:2px 13px;font-size:13px}
+.sim-keys.mix b{font-weight:800;color:#0B1530}
+.sim-keys.mix em{font-style:normal;font-weight:800;color:#0B1530;font-variant-numeric:tabular-nums}
+.sim-keys.mix span{white-space:nowrap}
+.sim-keys.mix .z,.sim-keys.mix .z em{color:#66728A;font-weight:600}.sim-keys.mix .z i{opacity:.45}
+.sim-keys.mix small{flex:0 0 100%;font-size:12.5px;line-height:1.5;font-weight:600;color:#4A5568}
+.sim-keys i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:3px;vertical-align:-1px}
+/* 毎月の棒: 目盛りの線（.sim-ax）は、棒の箱（.p）と同じ高さの所に敷く。上 30px＝額の字・下 43px＝月と年 */
+.sim-bars{position:relative;display:flex;flex:1 1 auto;min-height:280px;margin-top:8px}
+.sim-ax{position:absolute;top:30px;bottom:43px;left:0;right:0}
+.sim-ax i{position:absolute;left:0;right:0;height:0;border-top:1px solid #DDE3EC}
+.sim-ax i:first-child{border-color:#94A3B8}
+.sim-ax span{position:absolute;left:0;top:2px;font:600 12px/1.2 var(--m-cjk);color:#5B6677;font-variant-numeric:tabular-nums}
+ol.sim-cols{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1 1 auto;margin:0;padding:0 0 0 42px;list-style:none}
+html[lang="en"] ol.sim-cols{padding-left:26px}
+ol.sim-cols li{display:flex;min-width:0;margin:0;padding:0}
+ol.sim-cols li::before{content:none}
+.sim-cols button{display:flex;flex-direction:column;width:100%;margin:0;padding:4px 0;border:0;border-radius:9px;background:none;font-family:inherit;color:#0B1530;text-align:center;cursor:pointer}
+.sim-cols button:hover{background:rgba(29,78,216,.04)}
+.sim-cols li.on button{background:rgba(29,78,216,.08);box-shadow:inset 0 0 0 2px var(--sim-blue)}
+/* 額の字は、棒のすぐ上（全部でない時は灰色の棒の上に重なる）。選んだ月は、青い札に白い字 */
+.sim-cols b{position:absolute;left:50%;z-index:1;transform:translateX(-50%);height:20px;margin-bottom:1px;font-size:13px;line-height:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 3px #fff,0 0 3px #fff;transition:bottom .3s ease}
+.sim-cols li.on b{z-index:2;height:24px;margin-bottom:4px;padding:0 7px;border-radius:7px;background:var(--sim-blue);color:#fff;font-size:16px;line-height:24px;font-weight:900;text-shadow:none}
+.sim-cols .p{position:relative;flex:1 1 auto;display:block;min-height:0;margin-top:26px}
+.sim-cols .p :is(i,u){position:absolute;left:16%;right:16%;display:block;transition:height .3s ease,bottom .3s ease}
+.sim-cols .p i{box-shadow:inset 0 1.5px 0 #fff}
+/* 全部の市場に出した時の高さは、塗らずに点線の枠だけ（塗ると、実際にある売上に見える・2026-12-27 中島さん） */
+.sim-cols .p u{bottom:.99%;box-sizing:border-box;border:1.5px dashed #7C879B;border-bottom:0;border-radius:3px 3px 0 0;background:none;opacity:0}
+.sim-cols.part .p u{opacity:1}
+.sim-cols em{flex:none;height:18px;margin-top:6px;font-style:normal;font-size:13px;line-height:18px;font-weight:700}
+.sim-cols small{flex:none;height:15px;font-size:12px;line-height:15px;color:#4A5568}
+.sim-keys i.gr{box-sizing:border-box;width:14px;border:1.5px dashed #7C879B;background:none}
+.sim-a1 .df{font-size:17px;line-height:1.4;font-weight:800;color:#B42318}
+.sim-a1 .df.up{color:#0F7A52}.sim-a1 .df.eq{color:#4A5568}
+@media(prefers-reduced-motion:reduce){.sim-cols .p :is(i,u,b){transition:none!important}}
+.sim-foot{padding:10px 2px 0;font-size:13px;line-height:1.6;color:#4A5568}
+figure .sim-foot a{margin:0 6px;font-weight:700;color:var(--sim-blue)!important;text-decoration:underline;text-underline-offset:3px}
+.sim-foot .sim-upd{white-space:nowrap;font-size:12px}
+.sim-one .header-meta{display:none!important}
+@media(min-width:768px){.sim-app~.c56top:has(>.sim-v){padding-top:2px!important}}
+@media(min-width:1024px){
+.sim-two{grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:minmax(0,1fr);height:clamp(380px,calc(100vh - var(--sim-top) - 222px),640px)}
+.sim-card.c1{display:flex;flex-direction:column}
+.sim-a1{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;height:64px;min-height:0;padding:0 2px 6px}
+.sim-a1 :is(.n,strong){grid-row:1/3}.sim-a1 .n{padding-top:8px}
+.sim-a1 .w{grid-column:3;grid-row:1/3;line-height:1.35}
+.sim-a1 .df{grid-column:3;grid-row:1;font-size:16px;line-height:1.35}
+.sim-a1 .df~.w,.sim-a1:has(.df) .w{grid-row:2;font-size:13px}
+figure.sim-v svg.sim-map{flex:1 1 auto;min-height:0;height:100%}
+.sim-bars{min-height:0}
+}
+@media(min-width:1024px) and (min-height:861px){.sim-two{height:clamp(420px,calc(100vh - var(--sim-top) - 268px),640px)}.sim-dy[data-mode="1"] .sim-two{min-height:clamp(480px,calc(100vh - var(--sim-top) - 268px),640px)}}
+/* 色の見本の行の数が替わっても、棒の箱の高さが替わらないように、行の場所を取っておく */
+html[lang] .sim-keys.mix{min-height:88px;align-content:start}
+@media(min-width:768px){.sim-v .c2 .h{min-height:42px}}      /* 題が2行になっても（長い管区の名前・料金を引いた後）、棒の箱の高さは同じ */
+@media(min-width:768px) and (max-width:1279px){html[lang^="zh"] .sim-keys.mix{min-height:110px}html[lang="en"] .sim-keys.mix{min-height:128px}}
+@media(max-width:1279px){.sim-keys{min-height:42px;align-content:start}}
+@media(min-width:1024px) and (max-width:1199px){.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{font-size:15px;padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}ol.sim-cols{padding-left:36px}}
+@media(min-width:1024px) and (max-width:1365px){html[lang="en"] .sim-tg{font-size:12.5px}}
+@media(min-width:768px) and (max-width:1439px){html[lang="en"] .sim-keys{min-height:42px;align-content:start}}
+@media(max-width:767px){html[lang="en"] .sim-keys{min-height:62px}html[lang] .sim-keys.mix{min-height:106px}html[lang="en"] .sim-keys.mix{min-height:152px}}
+@media(min-width:768px) and (max-width:1023px){figure.sim-v:not(.sim-rd) svg.sim-map{max-height:430px}}
+@media(max-width:767px){
+.sim-on figure.c56fig.sim-v:not(.sim-off){display:flex!important;flex-direction:column}
+.sim-on .sim-v:not(.sim-off,.sim-rd)>.sim-pk{display:contents}
+.sim-v:not(.sim-rd)>.sim-pk>.pk{order:2}.sim-v:not(.sim-rd)>.sim-two{order:3}.sim-v:not(.sim-rd)>.sim-pk>:is(.pk-net,.pk-more){order:4;margin:4px 0 0}.sim-v:not(.sim-rd)>.sim-foot{order:5}.sim-v:not(.sim-rd)>.sim-fx{order:7}
+.sim-v .pk>.sim-lb{display:none}
+.sim-a1{gap:0 10px;min-height:0;padding:4px 2px 6px}
+.sim-a1 .n{font-size:20px}.sim-a1 strong{font-size:31px}.sim-a1 .w{flex:1 1 100%;font-size:13px}.sim-a1 .df{font-size:14px}
+.sim-ch{flex-direction:row;gap:6px;margin:0 0 10px}
+.sim-ch button{flex:1 1 auto;width:auto;min-height:44px;padding:3px 6px;font-size:13.5px;text-align:center}
+.sim-two{gap:12px}
+.sim-card{padding:8px 10px 10px}
+.sim-card.c1 .h{min-height:26px}
+.sim-bars{height:300px;min-height:0;margin-top:4px}ol.sim-cols{padding-left:36px}.sim-ax span{font-size:12px;letter-spacing:-.03em}
+.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}
+.sim-cols em{font-size:12px}.sim-cols em span{display:none}
+.sim-cols small{margin:0 -8px}.sim-cols li:first-child:has(+.j) small{visibility:hidden}
+.pk-more>summary{min-height:44px;font-size:15px}
+.sim-tg{min-height:46px;font-size:15px}
+.sim-tg em{width:46px;height:26px}.sim-tg em::after{width:20px;height:20px;left:23px}
+}
+/* --- 畳んだ説明（「この計算の説明を読む ＋」） --- */
+.sim-rew{margin:4px 0 14px;padding:0 0 0 10px;border-left:3px solid #C49A3C;font-size:13px;line-height:1.75;color:#475569}
+details.sim-read>summary{display:inline-flex;align-items:center;min-height:44px;font-family:var(--m-cjk);font-size:15.5px;font-weight:800;color:var(--sim-blue);list-style:none;cursor:pointer}
+details.sim-read>summary::-webkit-details-marker{display:none}
+details.sim-read>summary::after{content:"＋";margin-left:7px}
+details.sim-read[open]>summary::after{content:"－"}
+details.sim-read>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+.c56top+.article-body:has(>details.sim-read){padding-top:6px;padding-bottom:0}
+@media(min-width:768px){.sim-app~.article-body:has(>details.sim-read){margin-left:0;padding-left:18px}}
+/* 「1日の動き」の題の横の1行: 広い画面は題と同じ行・入らない幅では下の1行の終わり */
+.sim-foot .dy-free{display:none}
+@media(max-width:1199px){body .sim-app .article-header.c56head.sim-top p.dy-free{display:none}.sim-foot .dy-free{display:inline}}
+html[lang="en"] body .sim-app .article-header.c56head.sim-top p.dy-free{font-size:13px!important}
+@media(max-width:1399px){html[lang="en"] body .sim-app .article-header.c56head.sim-top p.dy-free{display:none}html[lang="en"] .sim-foot .dy-free{display:inline}}
+.sim-dy .nb{font-weight:900;color:#B4232A}

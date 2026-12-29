@@ -71,6 +71,7 @@
 <link rel="canonical" href="https://www.scix.co.jp/research/survey/2026-12">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/research/survey/2026-12">
 <link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/research/survey/2026-12">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/research/survey/2026-12">
 <meta property="og:type" content="website">
 <meta property="og:title" content="蓄電所マーケット調べ 2026年12月号｜買主の条件に合う案件は中央値8.5件">
 <meta property="og:description" content="2026年12月6日時点の定点。系統用蓄電池（蓄電所）の売り案件253件のうち、買主のリクエスト1件の条件を全部満たすのは中央値で8.5件。東京の管区で工事費負担金を支払済と分かる案件は23%。運営 サイエンスエックス。図と CSV つき。">
@@ -84,8 +85,8 @@
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--gold:#C49A3C;--green:#1A7A4C;--white:#fff;--off-white:#F5F5F3;--text:#1F2A48;--text-2:#555555;--text-3:#8C8C8C;--border:#E6E6E6;--sans:'Noto Sans JP',sans-serif;--serif:'Noto Sans JP',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}
@@ -103,8 +104,8 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);line-heig
 section.md{padding:40px 0;border-top:1px solid var(--border)}
 h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:10px}
 .md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
-.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:9.5em 1fr 8.5em;align-items:center;gap:10px;font-size:.88rem;padding:4px 0}
-.md-bar-l{color:var(--text)}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
+.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:1fr 8.5em;align-items:center;gap:2px 10px;font-size:.88rem;padding:4px 0}
+.md-bar-l{color:var(--text);grid-column:1/-1}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
 .md-bar-v{color:var(--text-2);text-align:right}.md-bar-v small{color:var(--text-3);font-size:.8em;margin-left:2px}
 .md-note{font-size:.84rem;color:var(--text-3);margin-top:8px}
 .md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
@@ -131,7 +132,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .md-t tbody th{background:none;color:var(--text);font-weight:500}.md-t caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--text-3);padding:0 0 6px}
 .cite p{margin:4px 0}.cite .cite-line{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.cite .cite-meta{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere}
 .md-dl{list-style:none;padding:0;margin:0 0 6px;max-width:760px}.md-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.md-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}.md-dl small{display:block;color:var(--text-3);font-size:.8rem}
-@media(max-width:640px){.md-bar{grid-template-columns:7em 1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
+@media(max-width:640px){.md-bar{grid-template-columns:1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
 
 .sv-wrap{max-width:820px}
 .sv-three{list-style:none;padding:0;margin:22px 0 0;max-width:820px;display:grid;gap:12px}
@@ -250,7 +251,8 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
    "name": "この号の数（CSV）"
   }
  ],
- "mainEntityOfPage": "https://www.scix.co.jp/research/survey/2026-12"
+ "mainEntityOfPage": "https://www.scix.co.jp/research/survey/2026-12",
+ "license": "https://www.scix.co.jp/press#scope"
 }
 </script>
 <script type="application/ld+json">
@@ -358,9 +360,9 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 </div></section>
 <section class="cta"><div class="container">
   <h2>案件そのものは、蓄電所マーケットでご覧いただけます</h2>
-  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、最初の連絡は5行で足ります。</p>
+  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、必須は連絡先と、希望の価格・渡し方・時期だけです。</p>
   <a class="btn-primary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る →</a>
-  <a class="btn-secondary" href="/sell-form">案件・権利の売却査定（無料）</a>
+  <a class="btn-secondary" href="/sourcing">無料で売却査定を依頼する</a>
 </div></section>
 <footer class="scix-footer">
   <div class="scix-footer-inner">
@@ -375,15 +377,13 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">売り案件の市場データ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
@@ -392,7 +392,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>

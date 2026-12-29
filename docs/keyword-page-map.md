@@ -35,8 +35,8 @@
 
 | 束 | 言葉の例 | 正 | 副 | 90日の実際 | 割れと直す向き |
 |---|---|---|---|---|---|
-| 案件・権利の売却・売買・仲介（`sell-project`） | 系統用蓄電池 売買／売却／売りたい／買取／仲介／権利 譲渡（用地・土地だけの語は下の `land`） | www:/sourcing | www:/sell-form・www:/guide-buy-sell・www:/column-trading・www:/column-transfer | 277・3・14.0／/sourcing 152・/land 50（旧）・/column-land-buyback 49・/investors 12 | 「系統用蓄電池 買取」に記事（/column-land-buyback）が並んで出る。売る人は /sourcing へ渡す。売買・仲介の語が /sourcing に集まっているので、買う人には /sourcing から /projects へ渡す |
-| 売却査定（`sell-form`） | 査定／売却査定 ＋ 蓄電 | www:/sell-form | www:/sourcing | 0 | 申込の口は /sell-form の1つだけ（O16-43）。解説の頁は主ボタンを /sell-form へ向ける |
+| 案件・権利の売却・売買・仲介（`sell-project`） | 系統用蓄電池 売買／売却／売りたい／買取／仲介／権利 譲渡（用地・土地だけの語は下の `land`） | www:/sourcing | www:/guide-buy-sell・www:/column-trading・www:/column-transfer | 277・3・14.0／/sourcing 152・/land 50（旧）・/column-land-buyback 49・/investors 12 | 「系統用蓄電池 買取」に記事（/column-land-buyback）が並んで出る。売る人は /sourcing へ渡す。売買・仲介の語が /sourcing に集まっているので、買う人には /sourcing から /projects へ渡す |
+| 売却査定（`sell-form`） | 査定／売却査定 ＋ 蓄電 | www:/sourcing | www:/guide-buy-sell | 0 | 申込の口は /sourcing の1枚（2026-12-26 に /sell-form とまとめた・O16-43。/sell-form は同じ1枚を開く、メール用の別の入口）。解説の頁は主ボタンを /sourcing へ向ける |
 | 用地・土地・蓄電池の買取（相場）（`land`） | 蓄電池用地 買取／土地 買取／買取相場（「系統用」「蓄電所」「案件」「権利」の付く語は `sell-project`） | www:/column-land-buyback | www:/column-land-lease・www:/column-land-value・www:/column-land-zoning・www:/sourcing | 1,257・83・6.7／/column-land-buyback 875・/land 159（旧）・/column-land-value 84・/column-land-zoning 75 | 当社は土地だけの買取・査定をしない（O16-5）。新しい頁は作らず、買取相場の解説の記事で受け、売る人へは記事の末尾から /sourcing（「回答が出た案件の売却」）へ渡す。旧住所 /land に表示が残っている |
 
 ### 投資
@@ -83,7 +83,7 @@
 | 保険・O&M（`info-insurance`） | 蓄電池 保険／蓄電所 保守 | www:/column-bess-insurance | /column-om・/guide-siting-risk | 94・1・5.4／/column-bess-insurance 94 | 割れは無い |
 | アグリゲーター（`info-aggregator`） | アグリゲーター 手数料／アグリゲーター | www:/column-aggregator-fee | アグリゲーターの連載6本（/column-aggregators*） | 275・2・18.5／/column-aggregator-fee 221・/column-aggregators 34 | 割れはほぼ無い |
 | 電力の契約（`info-contracts`） | 揚水特措／蓄電池特措／託送供給承諾待ち／発電量調整供給契約 | www:/column-contracts | /column-contract-flow | 212・3・9.7／/column-contracts 131・/column-contract-flow 74 | 割れはほぼ無い |
-| 系統用蓄電池とは（`info-basics`） | 系統用蓄電池 仕組み／デメリット／メリット／市場規模／とは | www:/grid-storage | /qa・/knowledge・/column-somosomo*（そもそもの連載）・/column-biz | 304・2・22.7／/qa 97・/grid-storage 93・/column-noise 48・/knowledge 46 | 頭の語は 20位台で弱い。/column-noise が「デメリット」に出ている（割れ） |
+| 系統用蓄電池とは（`info-basics`） | 系統用蓄電池 仕組み／デメリット／メリット／市場規模／とは | www:/qa | /knowledge・/column-somosomo*（そもそもの連載）・/column-biz | 304・2・22.7／/qa 97・/grid-storage 93・/column-noise 48・/knowledge 46 | 頭の語は 20位台で弱い。/column-noise が「デメリット」に出ている（割れ） |
 
 ## 表（英語・中国語）
 

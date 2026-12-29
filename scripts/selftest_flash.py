@@ -6,41 +6,46 @@
   節の並びが きょうの要点 → 管区を並べて見る → 全国の流れ → 卸電気 →（見通しの段がある日）予定と材料 → 見通しの決め方 → コラム → データの時点／
   番号の札と目次が節と同じ順／表は0／頁に出す作ってある図は4枚（e4・e5・e6・j4。卸電気の毎日の動きは、頁の台本が10エリアの小さな図で描く）／報道発表の道具が「今月の動き3つ」を読める／
   台本に渡す数字（fl-area-data）が入力のまま・出していない見通しは入れない／月の初め・前月なし・一次オフラインなし・材料の欠けた日でも落ちない／
-  図や日ごとの数字の無い入力は焼かない。"""
+  図や日ごとの数字の無い入力は焼かない／「1日と今月の動き」の段（flash_mid・棚が無い日・管区の実績が遅れた日・月の初め）。"""
 from __future__ import annotations  # launchd の python3 は 3.9
 
+import contextlib
 import copy
 import datetime
 import html as htmllib
+import io
 import json
 import os
 import re
 import shutil
+import sqlite3
 import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_flash as b  # noqa: E402
+import flash_mid as fm  # noqa: E402
+import flash_top as ft  # noqa: E402
 
 CODES = [("1-0", "一次調整力"), ("1-1", "一次調整力（オフライン枠）"), ("2-1", "二次調整力①"), ("2-2", "二次調整力②"),
          ("3-1", "三次調整力①"), ("3-2", "三次調整力②"), ("4-0", "複合商品")]
 ORDER = ["today", "outlook", "national", "jepx", "columns", "asof"]                                  # 見通しの段の無い日
-ORDER_S = ["today", "outlook", "national", "jepx", "schedule", "accuracy", "columns", "asof"]       # 見通しの段がある日
+ORDER_S = ["today", "outlook", "national", "jepx", "schedule", "inputs", "accuracy", "columns", "asof"]       # 見通しの段がある日
 SHOWN_FIGS = ["e4", "e5", "e6", "j4"]                                   # 頁に <img> で出す作ってある図（ほかの7枚は数字の1文だけ使う）
 TITLES = {  # 題・説明・h1（render の中の文字列と同じ＝変えたら試験も直す）
     ("ja", "old"): ("市場ノート 見通し｜需給調整市場・卸電気を毎朝更新｜サイエンスエックス",
                     "需給調整市場（EPRX）と卸電気（JEPX）の最新の数字を、公表データを毎朝取り直して出します。今月1日からの毎日の動きを月号と同じ図で、"
                     "7商品の応札倍率と平均落札価格、システムプライスと9エリアの平均価格と4時間の値差を、今月ここまで・最新の1日・前月（全日）の表で比べます。出典つき、CSV あり。"),
-    ("ja", "v2"): ("需給調整市場の価格推移と取引実績（落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス",
-                   "需給調整市場（EPRX）の取引実績（速報値）から7商品の平均落札価格（約定価格の平均）と応札倍率を、卸電気（JEPX）からシステムプライスと9エリアの平均価格と4時間の値差を、"
-                   "公表データを毎朝取り直して図と表で出します。今月1日からの毎日の推移を、今月ここまで・最新の1日・前月（全日）と比べます。出典つき、CSV あり。"),
-    ("ja", "v2o"): ("需給調整市場の見通しと価格推移（管区ごと・落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス",
-                    "需給調整市場（EPRX）の商品ごと・管区ごとの、あすとこれから1〜4週間の落札価格の見通し（過去の試しで幅が当たっている物だけ）と、取引実績（速報値）の7商品の平均落札価格・応札倍率、"
-                    "卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎日更新。出典つき、CSV あり。"),
+    ("ja", "v2"): ("需給調整市場の価格推移と応札倍率｜電力市場価格（JEPX）も毎日更新｜サイエンスエックス",
+                   "需給調整市場（EPRX）の商品ごとの平均落札価格と応札倍率、卸電力市場（JEPX）のエリア価格と4時間の値差を、公表データから毎日取り直して出します。"
+                   "今月1日からの価格推移を、今月ここまで・前月（全日）と図と表で比べます。速報値・出典つき、CSV あり。"),
+    ("ja", "v2o"): ("需給調整市場の見通しと価格推移｜電力市場価格（JEPX）も毎日更新｜サイエンスエックス",
+                    "需給調整市場（EPRX）の落札価格の見通し（あすと、これから1〜4週間）を、商品ごと・管区ごとに毎日出します。"
+                    "平均落札価格・応札倍率の推移、電力市場価格（JEPX のエリア価格）と4時間の値差も、公表データから毎日更新。出典つき、CSV あり。"),
     ("en", "old"): ("Daily Outlook: Japan EPRX and JEPX figures | ScienceX",
                     "Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the "
                     "monthly issue, plus tables for the month so far, the latest day and last month."),
-    ("en", "v2o"): ("Japan Balancing Market Outlook by Area, Daily EPRX/JEPX | ScienceX",
+    ("en", "v2o"): ("Japan Balancing Market Outlook by Area: EPRX, JEPX | ScienceX",
                     "Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and 1–4 weeks ahead, plus daily EPRX "
                     "and JEPX figures. Sources and CSV."),
 }
@@ -147,7 +152,7 @@ def with_outlook(d, **kw):
 
 def sec(html, sid):
     """1つの節（<section class="md" id=…>）の中身。"""
-    return html.split('<section class="md" id="%s">' % sid)[1].split('<section class="md" id="')[0].split('<script type="application/json"')[0]
+    return html.split('<section class="md" id="%s">' % sid)[1].split('<section class="md" id="')[0].split('<details class="fl-tp"')[0].split('<script type="application/json"')[0]
 
 
 def page_data(html):
@@ -164,11 +169,47 @@ def no_none(h, why=""):
 
 
 def head_of(html):
-    """頭（hero）と、「くわしく」の頭（時点の札・目次）。2026-12-08 から時点の札は「くわしく」の中。"""
+    """頭（hero）と、最初の画面の下の1行（更新の日時・いつ新しくなるか）と、時点の札（「くわしく見る」の「言葉・コラム・出典」の中）。"""
     h = re.split(r'<section class="hero[^"]*"[^>]*>', html)[1].split("</section>")[0]
     if '<details class="fl-more" id="more">' in html:
-        h += html.split('<details class="fl-more" id="more">')[1].split('<section class="md" id="')[0]
+        h += html.split('<p class="sim-foot">')[1].split("</figure>")[0] + html.split('id="asof-top"')[1].split("</ul>")[0]
     return h
+
+
+TOPICS = {"ja": [("値段の訳", ""), ("全国と管区の流れ", ""), ("卸電力", ""), ("これからの予定", "schedule"), ("見通しの材料", "inputs"), ("見通しの確かさ", "accuracy"), ("言葉・コラム・出典", "")],
+          "en": [("Why prices moved", ""), ("Trends: Japan and the nine areas", ""), ("Wholesale market", ""), ("Upcoming schedule", "schedule"), ("Inputs to the outlook", "inputs"),
+                 ("How well the outlook holds", "accuracy"), ("Words, columns and sources", "")]}
+
+
+def check_top(html, lang, d):
+    """最初の画面: 行き先は3つ・選ぶ所は市場2つと待機の種類・図は2つ・なぜは2文まで・道1本・出典の決まった字。数は入力のまま。目盛りは決まった端。"""
+    J = lang == "ja"
+    top = html.split('id="easy"')[1].split('id="more"')[0]
+    pre = "" if J else "/en"
+    nav = html.split('<nav class="sim-rail rs-rail"')[1].split("</nav>")[0]
+    assert re.findall(r'href="([^"]+)"', nav) == [pre + "/research/flash", pre + "/research", pre + "/research#tool"] and nav.count("aria-current") == 1 and "data-sim-link" not in nav, nav
+    assert top.count('<svg class="sim-map"') == 1 and top.count('<svg class="fl-line"') == 1 and top.count("<svg") == 2 and "<img" not in top and "<table" not in top, "図は2つまで"
+    assert re.findall(r'data-mk="(.)"', top) == ["e", "j"] and top.count('class="sim-a1"') == 1 and "sim-bd" not in html.split("</style>")[-1], "選ぶ所は左の列だけ"
+    V = page_data(html)["ez"]["v"]
+    assert re.findall(r'data-code="([^"]+)"', top) == V["codes"] and top.count('class="fl-road"') == 1 and b.eprx_credit.credit(lang) in htmllib.unescape(top), "種類・売上ラボへの道1本・出典"
+    assert V["top"] == {c: list(ft.scale(c)) for c in V["codes"] + ["j"]} and V["top"]["j"] == [50, 10] and all(V["top"][c] == ([80, 20] if c == "3-2" else [10, 2]) for c in V["codes"]), "目盛りは種類と管区で動かない"
+    rd, L = d["eprx"]["latest_day"], (d.get("outlook") or {}).get("long") or {}
+    for c in V["codes"]:
+        k = V["e"][c]
+        assert set(k["a"]) == {"all"} | set(b.AREA_SLUG.values()) and all(len(r[0]) == ft.NACT for r in k["a"].values()), c
+        if k["ld"] == rd:                                        # 全国の値は、入力の日ごとの値のまま
+            q = {x["date"]: (x["rows"].get(c) or {}).get("price") for x in d["eprx"]["daily"]}
+            got = k["a"]["all"][0]
+            assert all(got[-1 - i] == round(q[ft.add(rd, -i)], 2) for i in range(ft.NACT) if q.get(ft.add(rd, -i)) is not None), (c, got)
+        for a in [b.NAT] + list(b.AREA_SLUG):                    # 見通しは、出す印の在る物だけ
+            r, sh = k["a"]["all" if a == b.NAT else b.AREA_SLUG[a]], ((L.get("show") or {}).get(c) or {}).get(a) or {}
+            assert (r[1] is None or sh.get("tomorrow")) and (r[2] is None or (sh.get("weeks") or 0) >= 1), (c, a, r[1:3])
+        for t in (V["why"].get(c) or {}).values():               # なぜの文は、束の文の頭の2文まで
+            assert len(re.findall("。" if J else r"[.](?=\s|$)", re.sub(r"（[^）]*）", "", t))) <= 2, t
+    jd = {x["date"]: x["areas"] for x in d["jepx"]["daily"]}
+    assert V["j"]["ld"] == d["jepx"]["latest_day"] and all(V["j"]["a"][s][0][-1] == round(jd[V["j"]["ld"]][a]["avg"], 2) for a, s in [("システム", "all")] + list(b.AREA_SLUG.items())), "卸電力"
+    dn = V["j"]["a"]["all"]
+    assert dn[1] is None and dn[2] is None, "卸電力は見通しを出さない"
 
 
 def check_page(html, lang, d, order=None):
@@ -183,17 +224,16 @@ def check_page(html, lang, d, order=None):
     # 2026-12-15 中島「ヘッダーが厚すぎでNotePCではいらない」: ひと目での段がある頁の頭は名前と更新の日時の1段だけ（1文の説明は置かない）
     assert len(re.findall(r'<section class="hero', html)) == 1 and ('class="fl-one"' not in hero if 'id="easy"' in html else 'class="fl-one"' in hero), "頭の形"
     assert 'id="easy"' not in html or '<section class="hero fl-hz" id="flhero">' in html, "ひと目での頁の頭は1段（fl-hz）"
-    # 頭は「ひと目で」（あす・1週間・先月・管区の違い）、時点の札・目次・節は「くわしく」の中
-    # （2026-12-08 中島「ほとんどは簡単にみて明日、１週間、先月の結果と数日先の予測、管区の違いを見たい。あとはマニアックな人」）
-    assert html.count('id="easy"') == 1 and html.count('<details class="fl-more" id="more">') == 1, "ひと目でと、くわしくの畳み"
-    assert html.index('<section class="hero') < html.index('id="easy"') < html.index('id="more"') < html.index('<section class="md" id="'), "頭→ひと目で→くわしく（節はその中）"
-    for k in ('id="ez-tiles"', 'id="ez-chart"', 'id="ez-diff"'):
-        assert html.count(k) == 1, k
-    top = html.split('<details class="fl-more" id="more">')[1].split('<section class="md" id="')[0]
-    assert '<ul class="fl-chips"' in top, "時点の札は、くわしくの頭"
-    hero = hero + top
-    toc = re.findall(r'<a class="fl-t" href="#([^"]+)"><b>(\d+)</b>', hero)
-    assert [t for t, _ in toc] == order and [int(n) for _, n in toc] == list(range(1, len(order) + 1)), toc
+    # 最初の画面（答え1行・地図・折れ線・なぜの2文）→「くわしく見る」（題だけの目次・押した段だけ開く）。2026-12-27 中島さん「もっとシンプルにして」
+    assert html.count('id="easy"') == 1 and html.count('<details class="fl-more" id="more">') == 1, "最初の画面と、くわしくの畳み"
+    assert html.index('<nav class="sim-rail rs-rail"') < html.index('<section class="hero') < html.index('id="easy"') < html.index('id="more"') < html.index('<section class="md" id="'), "左の列→頭→最初の画面→くわしく（節はその中）"
+    for k in ('id="ez-tiles"', 'id="ez-chart"', 'id="ez-diff"', 'id="asof-top"', 'id="fl-now"', 'id="fl-kinds"', '<section id="words">'):
+        assert html.count(k) == 1 and html.index(k) > html.index('id="more"'), k
+    check_top(html, lang, d)
+    tp = re.findall(r'<details class="fl-tp" name="fl-tp"><summary><div class="container"><b>([^<]+)</b></div></summary>', html)
+    assert tp == [t for t, sid in TOPICS[lang] if not sid or sid in order], tp
+    hero = hero + html.split('id="asof-top"')[1].split("</ul>")[0].join(['<ul class="fl-chips"', "</ul>"])
+    assert 'class="fl-toc"' not in html, "目次は、くわしくの題の並びだけ"
     assert html.count("<h1") == 1 and H1[lang] in hero, "h1 は頭に1つ"
     assert "<table" not in html, "表は1つも置かない（2026-11-29 中島「表は使わない。全部グラフにして」）"
     srcs = re.findall(r'<img src="([^"?]+)\?v=\d+"', html)
@@ -242,7 +282,7 @@ def check_page(html, lang, d, order=None):
             assert c in b.SIMPLE_ORDER and set(row) <= set(b.AREA_SLUG.values()), (c, sorted(row))
             for k, v in row.items():
                 assert v == {"z": 1} or (v["r"] >= 0 and v["s"] == b._wr(v["r"], lang) and v["l"] == v["s"] + ("倍" if J else "×")), (c, k, v)
-    for i in ("outlook", "schedule", "drivers", "accuracy"):
+    for i in ("outlook", "schedule", "inputs", "drivers", "accuracy"):
         assert html.count('id="%s"' % i) == ((1 if has_o else 0) if i != "outlook" else 1), i
     if J:   # 「需給調整市場の見通し」は見通しの段がある日の頁の字にだけ（<head> の題は除く）
         assert ("需給調整市場の見通し" in visible_text(body_of(html))) == has_o, has_o
@@ -280,8 +320,7 @@ def check_moves(html, moves):
 
 
 def main():
-    _c56 = tempfile.mkdtemp()                                          # 地図の段（COLUMN 56 の図1）: 本物の地図を読まない＝試験の頭は空の置き場（地図の試験は c56map_tests）
-    c56map_use(os.path.join(_c56, "none"))
+    fm.SHELF = os.path.join(tempfile.mkdtemp(), "none.sqlite")                       # 本物の棚を読まない（「1日と今月の動き」の段の試験は mid_tests）
     # 1) ふつうの月の途中
     d = make()
     for lang in ("ja", "en"):
@@ -396,7 +435,7 @@ def main():
         os.remove(os.path.join(t, "figs", "en", "j5.svg"))
         got, why = b.load_figs(d, os.path.join(t, "figs"))
         assert got == {} and "j5" in why, why
-    c56map_tests(d)
+    market_only_tests(d)
     column_tests(d)
     simple_tests(d)
     embed_tests(d)
@@ -407,6 +446,8 @@ def main():
     area_why_v2_tests(d)
     area_reasons_tests(d)
     movers_tests(d)
+    mid_tests()
+    late_tests()
     print("ok")
 
 
@@ -458,138 +499,70 @@ def area_reasons_tests(d):
     b.render(y5, "en", "2026-11-24", "2026-11", allf)
 
 
-C56_REV = {"北海道": 1181, "東北": 1578, "東京": 945, "中部": 864, "北陸": 778, "関西": 691, "中国": 845, "四国": 487, "九州": 1577}   # 合成の額（最多と最少が1つに決まる）
+# 市場リサーチの頁＝市場の値段だけ（2026-12-27 役割の分け）。1基の売上の額（◯万円・¥◯M）と売上の地図は「売上ラボ」だけに置く
+SALES_AMT = re.compile(r"[\d,.]+\s*万円|¥\s*[\d,.]+\s*(?:M\b|million)|\d{2,3},\d{3}\s*円")
+SALES_MAP = ('id="c56map"', 'class="fl-c56', 'id="fl-c56m"', 'id="fl-band"', "data-sim-tool", 'class="pg"', "/sim-earn.js", "c56svg")
 
 
-def c56map_fixture(root, month="2026-10", reader_last=None, rev=None, drop=None, reader_rev=None):
-    """合成の地図（meta.json と日英の SVG）と、合成の 出せるデータ.json（月の並びと 1_売上_20か月 だけ）。"""
-    rev = dict(rev or C56_REV)
-    last = reader_last or month
-    rd = {"月": ["2025-04", last], "1_売上_20か月": {"2025-04": {a: 1 for a in C56_REV}, last: dict(reader_rev or C56_REV)}}
-    json.dump(rd, open(os.path.join(root, "reader.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    meta = {"month": month, "label": {"ja": "%d年%d月" % (int(month[:4]), int(month[5:])), "en": "Oct 2026"}, "rev": rev,
-            "text": {"ja": {"note": "注の字。", "words": "卸＝卸電力市場", "src": "出典: 合成"}, "en": {"note": "Note.", "words": "Words.", "src": "Source: test"}}}
-    json.dump(meta, open(os.path.join(root, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
+def market_only(html, lang, name):
+    """1基の売上の額・売上の地図・売上を選ぶ道具が無い。売上ラボへの道は、頁の中（共通の帯を除く）で1か所に1本。"""
+    J = lang == "ja"
+    body = html.split("</head>", 1)[-1].split('<footer class="scix-footer"')[0]
+    txt = htmllib.unescape(visible_text(body))
+    hit = SALES_AMT.search(txt)
+    assert not hit, (name, "1基の売上の額らしい字", txt[max(0, hit.start() - 40):hit.end() + 20])
+    # 入口の「過去の月を選んで見る」（research_tool.py・id="tool"）の中の図は、市場の値段と量の図なので部品の名前（c56svg）を許す。額はこの中も上で見ている
+    out = re.sub(r'(?s)<section class="md" id="tool">.*?</section>', "", body, count=1) if name in ("research/index.html", "en/research/index.html") else body
+    for k in SALES_MAP:
+        assert k not in (out if k == "c56svg" else body), (name, "売上の地図か道具", k)
+    # 台本に渡す数字と、題・説明・構造化データにも、売上の額を持たせない
+    head = htmllib.unescape(re.sub(r"(?s)<style.*?</style>", " ", html.split("</head>", 1)[0]))
+    for part, t in [("頭", head)] + [("台本", x) for x in re.findall(r"(?s)<script[^>]*>(.*?)</script>", body)]:
+        hit = SALES_AMT.search(t)
+        assert not hit, (name, part + "に1基の売上の額らしい字", t[max(0, hit.start() - 40):hit.end() + 20])
+    roads = re.findall(r'href="((?:/en)?/column-bess-earnings[^"]*)"', body)
+    assert len(roads) <= 1 and not any("research/earnings" in x for x in re.findall(r'href="([^"]*)"', body)), (name, "売上ラボへの道は1本", roads)
+    return roads
+
+
+def market_only_tests(d):
+    """焼いた頁と、リポジトリに在る市場リサーチの頁（見通し・入口・貼れる図）を見る。"""
+    x = with_simple(d)
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
     for lang in ("ja", "en"):
-        os.makedirs(os.path.join(root, lang), exist_ok=True)
-        for k in ("wide", "narrow"):
-            if drop == (lang, k):
-                continue
-            t = "".join("<text>%s</text>" % b.c56_money(v, lang) for v in rev.values())
-            open(os.path.join(root, lang, k + ".svg"), "w", encoding="utf-8").write(
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" class="c56svg c56%ssvg">%s</svg>' % (k[0], t))
-
-
-def c56mini_fixture(root, mrev=None, nomini=None):
-    """小さな地図の合成: 大きな地図の合成に、月ごとの数（2025-04 と 2026-10）と mini.svg を足す。mrev＝meta の月ごとの額を差し替える（合わない日の試し）。"""
-    c56map_fixture(root)
-    meta = json.load(open(os.path.join(root, "meta.json"), encoding="utf-8"))
-    rd = json.load(open(os.path.join(root, "reader.json"), encoding="utf-8"))
-    months = []
-    for ym in rd["月"]:
-        rv = dict((mrev or {}).get(ym) or rd["1_売上_20か月"][ym])
-        months.append({"ym": ym, "rev": rv, "fill": {a: "#336699" for a in rv}, "lo": min(rv.values()), "hi": max(rv.values())})
-    lab = {"ja": {"2025-04": "2025年4月", "2026-10": "2026年10月"}, "en": {"2025-04": "Apr 2025", "2026-10": "Oct 2026"}}
-    meta["months"] = months
-    meta["months_text"] = {lg: [{"ym": m["ym"], "label": lab[lg][m["ym"]], "amt": [b.c56_money(rd["1_売上_20か月"][m["ym"]][a], lg) for a in C56_REV],
-                                 "lo": b.c56_money(m["lo"], lg), "hi": b.c56_money(m["hi"], lg)} for m in months] for lg in ("ja", "en")}
-    json.dump(meta, open(os.path.join(root, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    for lg in ("ja", "en"):
-        if nomini == lg:
+        J = lang == "ja"
+        h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+        assert market_only(h, lang, "render") == [b.EARN_DAY[lang]], "道は1本・1日の頁へ"
+        ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
+        order = [ez.index(k) for k in ('class="sim-pk"', 'class="sim-a1"', 'class="sim-map"', 'class="fl-line"', 'class="fl-w"', 'class="fl-road"', 'class="sim-foot"')]
+        assert order == sorted(order), ("最初の画面の並び: 選ぶ所 → 答え → 地図 → 折れ線 → なぜ → 売上への道 → 出典", order)
+        assert h.count('class="fl-is"') == 1 and ("値段" if J else "price") in h.split('class="fl-is">')[1].split("</p>")[0], "頭のひと言＝市場の値段の頁"
+        for k in ("c56map", "fl-c56m", "fl-band"):                       # 昔のリンクの印で開いた人は「1日」へ
+            assert re.search(r"\^#\([^)]*\b%s\b[^)]*\)\$/\.test\(location\.hash\)\)location\.replace\('%s'\)" % (k, re.escape(b.EARN_DAY[lang])), h), k
+    # 検査そのものが見つけられる事（額・地図・2本目の道を足した頁は落ちる）
+    ok = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
+    for bad in ("<p>北海道 1,410万円</p>", "<p>昨日は 708,000円</p>", '<svg class="c56svg"></svg>', '<a href="/column-bess-earnings">x</a>'):
+        try:
+            market_only(ok.replace("</main>", bad + "</main>") if "</main>" in ok else ok.replace('<footer class="scix-footer"', bad + '<footer class="scix-footer"', 1), "ja", "bad")
+        except AssertionError:
             continue
-        pg = "".join('<polygon class="pg" data-i="%d" points="0,0 1,1 0,1" fill="#336699"/>' % i for i in range(9))
-        open(os.path.join(root, lg, "mini.svg"), "w", encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" aria-label="x">%s</svg>' % pg)
-
-
-def c56map_use(root):
-    b.C56MAP_DIR, b.C56_DATA = root, os.path.join(root, "reader.json")
-    b._C56.clear()
-
-
-def c56map_tests(d):
-    """管区ごとの1か月の売上の地図（COLUMN 56 の図1・2026-12-14 中島「このコラムの図１を…flash に最新を出したほうがいいよね」）:
-    「ひと目で見る」の最後（予定の後・リンクの前）に出る／額が 出せるデータ.json の最後の月と同じ／月や額が合わない・絵が無い日は段を落とす（頁は落ちない）。"""
-    keep = (b.C56MAP_DIR, b.C56_DATA)
-    try:
-        x = with_simple(d)
-        allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
-        with tempfile.TemporaryDirectory() as t:
-            c56map_fixture(t)
-            c56map_use(t)
-            for lang in ("ja", "en"):
-                J = lang == "ja"
-                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
-                assert ez.count('<h3 id="c56map">') == 1 and h.count('class="fl-c56"') == 1, "地図の段が1つ"
-                assert ("先月（2026年10月）、2MW の蓄電所1基は管区でいくら売り上げたか" if J else "Last month (Oct 2026): revenue of one 2MW battery, by area") in ez
-                fig = ez.split('class="fl-c56"')[1].split("</figure>")[0]
-                assert fig.count("<svg") == 2 and 'class="w"' in fig and 'class="n"' in fig, "広い画面と狭い画面の絵"
-                for a, v in C56_REV.items():
-                    assert fig.count(htmllib.escape(b.c56_money(v, lang), quote=False)) == 2, (lang, a, v)     # 額は 出せるデータ.json の最後の月と同じ
-                lead = htmllib.unescape(ez.split('<h3 id="c56map">')[1].split("</p>")[0])
-                assert (("いちばん多いのは東北（1,578万円）、いちばん少ないのは四国（487万円）です。" if J else "Highest: Tohoku (¥15.78M). Lowest: Shikoku (¥4.87M).") in lead), lead
-                assert ('href="%s"' % b.C56_PATH[lang]) in ez, "COLUMN 56 へのリンク"
-                i = ez.index('<h3 id="c56map">')
-                # 2026-12-15 中島「日本地図の（先月）をTOPに」: 地図は「ひと目で」の頭（市場の切り替え・数字の札・図の前）
-                assert i < ez.index('class="fl-ez-ctl"'), "地図は「ひと目で」の頭"
-                for s_ in ("ez-chart", "ez-tiles"):
-                    assert i < ez.index('id="%s"' % s_), s_
-                assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
-            # 同じ額の管区は全部並べる（2026-10 の本当の数は 東北と九州が 1,578万円で同じ）
-            c56map_fixture(t, rev=dict(C56_REV, 九州=1578), reader_rev=dict(C56_REV, 九州=1578))
-            c56map_use(t)
-            for lang in ("ja", "en"):
-                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                lead = htmllib.unescape(h.split('<h3 id="c56map">')[1].split("</p>")[0])
-                assert (("いちばん多いのは東北と九州（1,578万円）、いちばん少ないのは四国（487万円）です。" if lang == "ja"
-                         else "Highest: Tohoku and Kyushu (¥15.78M). Lowest: Shikoku (¥4.87M).") in lead), lead
-            # 先月でない月（作るのが遅れた月）は月の名前で
-            c56map_fixture(t, month="2026-09", reader_last="2026-09")
-            c56map_use(t)
-            h = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
-            assert '<h3 id="c56map">2026年9月、2MW の蓄電所1基は管区でいくら売り上げたか</h3>' in h
-        # 月を選べる小さな地図（2026-12-15 中島「ここにも月の切り替えボタン入れて」「この日本地図のは小さくするかな？」）
-        with tempfile.TemporaryDirectory() as t:
-            c56mini_fixture(t)
-            c56map_use(t)
-            for lang in ("ja", "en"):
-                J = lang == "ja"
-                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
-                assert ez.count('id="fl-c56m"') == 1 and 'class="fl-c56"' not in ez, "小さな地図が1つ（大きな地図は出さない）"
-                blk = ez.split('id="fl-c56m"')[1].split("</div>\n<details")[0]
-                assert blk.count("<option") == 2 and re.search(r'<option value="1" selected>%s' % re.escape("2026年10月（先月）" if J else "Oct 2026 (last month)"), blk), "最新の月（先月）を選んだ形"
-                assert blk.count('<li data-i=') == 9 and blk.count('class="pg"') >= 9
-                for a, v in C56_REV.items():
-                    assert htmllib.escape(b.c56_money(v, lang), quote=False) in blk, (lang, a)
-                lead = htmllib.unescape(blk.split('<p class="ld">')[1].split("</p>")[0])
-                assert lead == ("2026年10月（先月）は、いちばん多いのが東北（1,578万円）、いちばん少ないのが四国（487万円）でした。" if J else
-                                "Oct 2026 (last month): highest Tohoku (¥15.78M), lowest Shikoku (¥4.87M)."), lead
-                js = ez.split('id="fl-c56m"')[1].split("<script>")[1].split("</script>")[0]
-                assert '"m":[' in js and "2025年4月" in js if J else "Apr 2025" in js
-                assert ez.index('id="fl-c56m"') < ez.index('class="fl-ez-ctl"'), "小さな地図は「ひと目で」の頭"
-                assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
-        for kw in (dict(mrev={"2025-04": dict(C56_REV, 東京=2)}), dict(nomini="en")):        # 月ごとの額が合わない・小さな絵が無い日は大きな地図に戻す
-            with tempfile.TemporaryDirectory() as t:
-                c56mini_fixture(t, **kw)
-                c56map_use(t)
-                h = b.render(x, "en", "2026-11-24", "2026-11", allf)[0]
-                assert 'id="fl-c56m"' not in h and 'class="fl-c56"' in h, ("小さな地図を使えない日は大きな地図", kw)
-        bad = [dict(reader_last="2026-11"), dict(rev=dict(C56_REV, 東京=946)), dict(drop=("en", "narrow"))]
-        for kw in bad:
-            with tempfile.TemporaryDirectory() as t:
-                c56map_fixture(t, **kw)
-                c56map_use(t)
-                for lang in ("ja", "en"):
-                    h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                    assert 'id="c56map"' not in h and 'class="fl-c56"' not in h and 'id="easy"' in h, ("合わない日は段を落とす", kw)
-        with tempfile.TemporaryDirectory() as t:
-            c56map_use(os.path.join(t, "none"))
-            h = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
-            assert 'id="c56map"' not in h and 'id="easy"' in h, "地図が無くても頁は焼ける"
-    finally:
-        b.C56MAP_DIR, b.C56_DATA = keep
-        b._C56.clear()
+        raise SystemExit("検査が見つけられない: " + bad)
+    root = b.ROOT
+    pages = ["research/flash/index.html", "en/research/flash/index.html", "research/index.html", "en/research/index.html", "research/embed.html", "en/research/embed.html"]
+    for base in ("embed/flash", "en/embed/flash"):
+        for dp, _dn, fn in os.walk(os.path.join(root, base)):
+            pages += [os.path.relpath(os.path.join(dp, f), root) for f in sorted(fn) if f.endswith(".html")]
+    assert len(pages) > 10, pages
+    for p in pages:
+        market_only(open(os.path.join(root, p), encoding="utf-8").read(), "en" if p.startswith("en/") else "ja", p)
+    ent = open(os.path.join(root, "research/index.html"), encoding="utf-8").read()                        # 入口でも、板の外の地図と、板の中の額は見つける
+    for bad, where in (('<svg class="c56svg"></svg>', '<section class="md" id="monthly">'), ("<p>北海道 1,410万円</p>", '<section class="md" id="tool">')):
+        assert ent.count(where) == 1, where
+        try:
+            market_only(ent.replace(where, bad + where if "monthly" in where else where + bad), "ja", "research/index.html")
+        except AssertionError:
+            continue
+        raise SystemExit("検査が入口で見つけられない: " + bad)
 
 
 def cmp_same_tests():
@@ -939,7 +912,7 @@ def simple_tests(d):
         if J:
             check_moves(html, moves)
         assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN if lang == "en" else None), (b.safety([core]), lang)
-        o, sc, ac, td = sec(html, "outlook"), sec(html, "schedule"), sec(html, "accuracy"), sec(html, "today")
+        o, sc, ac, td = sec(html, "outlook"), sec(html, "schedule") + sec(html, "inputs"), sec(html, "accuracy"), sec(html, "today")
         vt = visible_text(o + sc + ac)
         for bad in ("目安", "※", "80%の幅", "50%の幅", "80% range", "50% range", "見通しの真ん中", "土台", "翌月", "3か月先", "5週先", "rough guide", "Next month"):
             assert bad not in vt, bad                                              # 当たらない物・専門の語を出さない
@@ -958,10 +931,10 @@ def simple_tests(d):
         assert ('<div class="n">%s</div>' % b.esc(b.PROD_JA["1-1"] if J else b.PROD_EN["1-1"])) not in sk, "出さない商品の札は無い"
         assert "dealroom.scix.co.jp" not in o, "見通しの段（管区ごと）に宣伝を入れない（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）"
         assert html.count("1kW の設備を30分待機させた時に受け取る額" if J else "1 kW of equipment earns for 30 minutes on standby") == 1 and o.count("円（1kW・30分あたり）" if J else "yen per kW, per 30 minutes") <= 4, "単位の説明は1回"
-        assert html.count('<section id="words">') == 1 and html.index('<section id="words">') < html.index('id="today"'), "このページの言葉は、ページの頭のすぐ下に1回（2026-12-01）"
+        assert html.count('<section id="words">') == 1 and html.index('<section id="words">') < html.index('id="columns"'), "このページの言葉は、くわしくの「言葉・コラム・出典」に1回"
         # 2026-12-20 素人の目: 種類の早見7つ（速さは「くわしく」の札と同じ字）・値段の単位・確かさの印の意味・kW と kWh
         kinds = re.findall(r'(?s)<ul class="fl-ez-kinds".*?</ul>', html)
-        n_btn = len(re.findall(r'<button type="button" data-code="', re.search(r'(?s)<div class="fl-ez-row fl-ez-code".*?</div>', html).group(0)))
+        n_btn = len(re.findall(r'<button type="button" data-code="', re.search(r'(?s)<div class="sim-ch fl-ez-code".*?</div>', html).group(0)))
         assert len(kinds) == 1 and kinds[0].count("<li>") == n_btn >= 5, "種類のボタンと同じ数の早見が1つ"
         for c_ in ("1-0", "2-1", "2-2", "3-1", "3-2"):
             if '<button type="button" data-code="%s"' % c_ in html:
@@ -972,7 +945,10 @@ def simple_tests(d):
         assert "コマ" not in re.sub(r"(?s)<script.*?</script>", "", html).replace("「コマ」です", "") and "コマ" not in b.WORDS_NOTE_JA, "文の中に「コマ」を使わない（正式名の対応表の1回だけ）"
         # 2026-12-20 素人の目・第2便: 先頭の図の前の言葉と3つの市場・値段の幅の意味・図の説明の言葉をほどく・同じ注を繰り返さない
         fw = re.search(r'<p class="fl-key fl-first">(.*?)</p>', html)
-        assert fw and ('id="c56map"' not in html or html.index('class="fl-key fl-first"') < html.index('id="c56map"')), "言葉と3つの市場の2行は、先頭の図より前に"
+        assert fw and html.index('id="fl-kinds"') < fw.start() < html.index('id="columns"'), "言葉と3つの市場の2行は、くわしくの「言葉・コラム・出典」に"
+        # 種類の選び直し（くわしくの中・.cd）は、左の列の無いスマホだけ。管区は、くわしくの中では箱で選べる
+        assert html.count('class="sim-panel fl-pn cd"') in (1, 2) and html.count('class="sim-panel fl-pn"') == 3 and "<!--zone" not in html and "<!--pn" not in html and "sim-w sim-page" not in html, "くわしくの中の選ぶ所"
+        assert ('href="%s"' % b.sim_earn.ver("research.css")) in html and ('src="%s"' % b.sim_earn.ver("flash.js")) in html and ('href="%s"' % b.sim_earn.ver("sim.css")) in html and ('src="%s"' % b.sim_earn.ver("sim.js")) in html, "sim.css・sim.js は中身の印つきの住所で読む"
         assert ('href="#words"' in fw.group(1)) and ("待機＝頼まれたらすぐ出力を変えられる状態で待つこと" if J else "standby = being ready to change output") in htmllib.unescape(fw.group(1)), "待機・MW・管区・速報値と、くわしくの行き先"
         assert ("容量市場は4年先の電気の供給力を前もって買う市場" if J else "capacity market buys electricity supply capacity four years ahead") in htmllib.unescape(fw.group(1)), "3つの市場"
         vt_all = htmllib.unescape(visible_text(b.flash_plain(html, "ja" if J else "en")))
@@ -980,10 +956,6 @@ def simple_tests(d):
         if J:
             assert "過去の試し（昔のデータで同じ方法の見通しを出し、あとで実際の値と比べたもの）" in vt_all and "真ん中の値＝日ごとの値段を小さい順に並べた" in vt_all, "過去の試しと真ん中の値を初めて出る所で言う"
         assert not re.search(r"この値段は、[^。<>]{1,10}にある発電所や蓄電池の申し込みのうち、買われた分の平均です。" if J else r" It is the average price of the offers bought from power plants and batteries located there\.", vt_all), "管区の箱ごとに繰り返さない（頭の説明に1回）"
-        ok_note = b.c56note_plain("全部の市場（一次調整力）に出し、待機を売るだけで。容量市場は、どの月も2027年度向け追加の値段で落札した場合の額（月113〜147万円）を足しています。" if J else
-                                   "All markets are used. The capacity market is included at the amount you would receive if won at the price of the additional auction for fiscal 2027 (¥1.13–1.47M a month), the same in every month.", "ja" if J else "en")
-        assert ("月113〜147万円" if J else "¥1.13–1.47M a month") in ok_note and ("落札" if J else "if won") not in ok_note and ("4年先" if J else "four years ahead") in ok_note, "地図の注: 月の額はそのまま・落札を使わない"
-        assert b.c56note_plain("月の額が読めない注", "ja") == "月の額が読めない注", "読めない時は元の注のまま"
         fp = b.flash_plain("北陸の電気が23円を超え、北海道では、余裕（広域予備率）が10%を切る30分が、1日48回のうち5回から42回に増えます。余裕が10%を切る時間は、三次調整力②の必要量に、小さい方の数字を使う決まりです。"
                            "確かめた大きさ: x。差は0.065円で、偶然でも出る大きさでした。中部で、X発電所が、また動ける予定です（発電情報公開システム＝発電所の停止の届け出の公開）。東京で、Y発電所が、また動ける予定です（発電情報公開システム＝発電所の停止の届け出の公開）。"
                            "の足し引き（あす: 2.17円→2.47円）", "ja") if J else None
@@ -1090,7 +1062,7 @@ def why_tests(x, lang, html, o, J_):
     pn = (lambda c: b.PROD_JA[c]) if J else (lambda c: b.PROD_EN[c])
     nat = o.split('<div class="fl-nat">')[1].split('<details class="fl-ad"')[0]
     area = lambda slug: o[o.index('<details class="fl-ad" data-area="%s"' % slug):].split("</details>")[0]  # noqa: E731
-    td, ac, sc = sec(html, "today"), sec(html, "accuracy"), sec(html, "schedule")
+    td, ac, sc = sec(html, "today"), sec(html, "accuracy"), sec(html, "schedule") + sec(html, "inputs")
     assert nat.count('class="fl-why"') == 7 and "fl-leadw" not in o and "fl-spark" not in o, "札ごとに理由（ひとことはきょうの要点に）"
     c10 = card_of(nat, pn("1-0"))
     assert ("直近7日の平均（2.00円）くらいが、これからも続くと見ています。" if J else "We expect prices to stay around the average of the last 7 days (2.00 yen).") in c10, "いまの水準（全国は見通しの計算が出す値）"
@@ -1146,7 +1118,7 @@ def why_tests(x, lang, html, o, J_):
 def material_tests(d):
     """これからの予定と見通しの材料（2026-11-29 中島「発電所の停止とかいろいろ、あれってここでしか取れない。揚水とか、あれ楽しいデータだったのに」）。全部、図で・表は0。"""
     allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
-    sched = lambda h: sec(h, "schedule")  # noqa: E731
+    sched = lambda h: sec(h, "schedule") + sec(h, "inputs")  # noqa: E731
     x = with_simple(d)
     pages = {lang: b.render(x, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
     for lang in ("ja", "en"):
@@ -1160,7 +1132,7 @@ def material_tests(d):
             assert "<h3>%s</h3>" % b.esc(t) in sc, t
         st = "一次調整力のうち、蓄電池向けの枠の大きさ（今月・管区ごと）" if J else "Size of the battery category within primary reserve (this month, by area)"
         assert b.esc(st) in sec(pages[lang], "outlook") and b.esc(st) not in sc, "席の図の見出しは #outlook"
-        assert sc.index('id="drivers"') < sc.index("fl-tlc") < sc.index('class="fl-svg"'), "節の住所 #drivers を残す・年表が先"
+        assert sc.index("fl-tlc") < sc.index('id="drivers"') < sc.index('class="fl-svg"'), "節の住所 #drivers を残す・年表が先"
         assert ("%s/%s" % (b.PATH if J else b.PATH_EN, b.OUTAGE_CSV)) in sc and sc.count('class="fl-ao"') == 9 and sc.count('class="fl-at"') == 3, "CSV・管区ごとの1行・材料の時点（停止・天気・予備率）"
         g = sc.split('class="fl-svg"')[1]
         if J:
@@ -1663,12 +1635,25 @@ def area_why_v2_tests(d):
         assert ("なぜ高い・なぜ安い｜管区ごとの理由（直近7日）" if J else "Why high, why low | reasons by area (last 7 days)") in o and o.count('<h3 id="why">') == 1, lang
         assert o.count('<details class="fl-wu">') == 2 and "欄が欠けた札" not in o and "<script>" not in o.split('id="why"')[1], lang       # 欠けた札は出さない・行き先の印は字を確かめる
         assert '<span class="fl-wun z">' in o and ("こうなると、こう動く" if J else "When this happens, this moves") in o and "<table" not in o.split('id="why"')[1].split("<h3")[0], lang
-        assert o.count('class="fl-wd"') == 1 and o.index("fl-wus") < o.index('fl-wpc') < o.index('class="fl-wd"') < o.index('class="md-note"', o.index('class="fl-wd"')), lang
+        assert o.count('class="fl-wd"') == 1 and o.index("fl-wus") < o.index('class="fl-wc"') < o.index('class="fl-wd"') < o.index('class="md-note"', o.index('class="fl-wd"')), lang
         assert ("揚水が計画停止中" if J else "Contracted pumped storage out") in o and ("安い申し込みから買われる" if J else "Cheapest offers are bought") not in o.split('id="why"')[1].split("<h3")[0], lang
         assert ("関西は、契約の揚水が止まっています。" if J else "In Kansai, contracted pumped storage is out.") in o and "fl-wnum" in o, lang
         assert ("この7日の理由は、まだ分かっていません。" if J else "The reason for these 7 days is not yet understood.") in o, lang
         assert ("「申し込み ÷ 買う量」は結果です。" if J else "Offers ÷ volume sought is a result.") in o and o.index("は結果です" if J else "is a result") < o.index('id="why"'), lang
         assert ('<span class="h">送配電会社が買う量</span>' if J else '<span class="h">Volume sought</span>') in h and ('<span class="h">売り手の申し込み</span>' if J else '<span class="h">Offers</span>') in h and ("取引の結果（数字）" if J else "Auction outcome (figures)") in h, lang
+    # 見通しを出していない商品（四国の枠）も、最新の受渡日に書いた理由（束の story.day）は、閉じた札で出す（2026-12-24。前は1行だけで、書いた理由が頁に出ていなかった）
+    for lang in ("ja", "en"):
+        J = lang == "ja"
+        yh = copy.deepcopy(y2)
+        cell = copy.deepcopy(W2["by_code"]["1-0"]["四国"])
+        cell["story"] = {"day": [{"side": "price", "ja": "四国の枠の、その日の理由です。", "en": "The reason for that day in Shikoku.", "cert": "確か"}, {"side": "bid", "ja": 3}, "こわれた"]}
+        yh["eprx"]["why"]["by_code"]["1-1"] = {"四国": cell}
+        o = sec(b.render(yh, lang, "2026-11-24", "2026-11", allf)[0], "outlook")
+        assert "fl-hw" not in sec(v2[lang], "outlook") and "fl-hw" not in sec(v1[lang], "outlook"), "その日の段が無い束では、札を作らない"
+        hw = o[o.index('<details class="fl-ad" data-area="shikoku"'):].split('<details class="fl-ad"')[1].split('<details class="fl-wu fl-hw">')
+        assert o.count("fl-hw") == 1 and len(hw) == 2 and ("四国の、見通しを出していない待機の種類の「値段の理由」（" if J else "Why prices moved: types without an outlook in Shikoku (") in hw[1], lang
+        body = hw[1].split("</details>")[0]
+        assert body.count('class="fl-cws"') == 1 and ("その日の理由です。" if J else "for that day in Shikoku.") in body and b.esc(b.PROD_JA["1-1"] if J else b.PROD_EN["1-1"]) in body and "fl-card" not in body, lang
     # 行の作り: 訳が先・数字は小さく後ろ。理由の無い管区は「まだ分かっていません」と数字
     hd, nm = b.why_v2_row(W2, "1-0", "関西", "ja")
     assert hd == "関西は、契約の揚水が止まっています。" and nm == "数字: 申し込みは買う量の0.56倍。申し込んだうち、買われたのは84%", (hd, nm)          # 行の数字は、倍と通った割合だけの短い1行
@@ -1714,6 +1699,251 @@ def area_why_v2_tests(d):
         assert not b.why_v2(W4), v
 
 
+def mid_shelf(path, last="2026-12-25", jk={}, short={}, el=None, jl=None, start="2026-11-01"):
+    """小さな棚を作る。jk＝管区→需給実績の最後の日（それより後は無い）・short＝(管区, 日)→その日の届いた個数。値は (日, 時刻) から決まる式（下の want_* と同じ）。"""
+    if os.path.exists(path):
+        os.remove(path)
+    con = sqlite3.connect(path)
+    con.execute("create table jepx_spot (date text, koma int, area text, price real)")
+    con.execute("create table area_jukyu (date text, koma int, area text, demand real, solar real)")
+    con.execute("create table eprx_block (date text, blk int, nblk int, code text, area text, status text, avg_price_res real, won_mw_res real)")
+    J, U, E = [], [], []
+    x = datetime.date.fromisoformat(start)
+    while x.isoformat() <= last:
+        iso = x.isoformat()
+        for i, a in enumerate(["システム"] + fm.AREAS):
+            if iso <= (jl or last):
+                J += [(iso, k, a, mid_price(iso, k, i)) for k in range(1, 49)]
+            if i and iso <= jk.get(a, _day(last, -2)):
+                U += [(iso, k, a, 10000.0 * i, 500.0 * i if 16 <= k <= 32 else 0.0) for k in range(1, short.get((a, iso), 48) + 1)]
+            if iso <= (el or last):
+                for c in ("1-0", "3-2"):                                  # 棚に無い種類が在っても落ちない事も、ここで見る
+                    if c == "3-2" and a == "四国":                     # 1回も買われない組
+                        E += [(iso, k, 48, c, "四国", "prompt", 0.0, 0.0) for k in range(1, 49)]
+                        continue
+                    E += [(iso, k, 48, c, "全国" if not i else a, "prompt", (4.0 if 35 <= k <= 40 else 1.0) + (1.0 if k % 2 else 0.0), 30.0 if k % 2 else 10.0) for k in range(1, 49)]
+        x += datetime.timedelta(days=1)
+    con.executemany("insert into jepx_spot values (?,?,?,?)", J)
+    con.executemany("insert into area_jukyu values (?,?,?,?,?)", U)
+    con.executemany("insert into eprx_block values (?,?,?,?,?,?,?,?)", E)
+    con.commit()
+    con.close()
+
+
+def _day(iso, n):
+    return (datetime.date.fromisoformat(iso) + datetime.timedelta(days=n)).isoformat()
+
+
+def mid_price(iso, k, i):
+    """平日 10円＋管区の番号・休日 6円＋番号。12/23 の 17時30分（36個目）だけ 9円高い。"""
+    return (6.0 if fm.is_off(iso) else 10.0) + i + (9.0 if (iso == "2026-12-23" and k == 36) else 0.0)
+
+
+def mid_data(html):
+    return json.loads(re.search(r'<script type="application/json" id="fl-mid-data">(.*?)</script>', html, re.S).group(1))
+
+
+def mid_tests():
+    """「1日と今月の動きを、図で見る」（flash_mid・2026-12-25）: ふつうの日／管区の実績が遅れた日／届きかけの日／月の初め／棚が無い・古い・壊れた日。"""
+    # 祝日（決まりから計算）: 振替休日・祝日に挟まれた日・年をまたぐ
+    H = {x.isoformat() for y in (2026, 2027, 2032) for x in fm.holidays(y)}
+    assert {"2026-05-06", "2026-09-21", "2026-09-22", "2026-09-23", "2026-11-23", "2027-01-01", "2027-01-11", "2027-03-21", "2027-03-22", "2032-09-21"} <= H and "2026-12-23" not in H and "2026-12-25" not in H
+    dd = make(e_month="2026-12", e_days=25, j_month="2026-12", j_days=25)
+    dd["eprx"]["latest_day"] = dd["jepx"]["latest_day"] = "2026-12-25"
+    with tempfile.TemporaryDirectory() as t:
+        keep, fm.SHELF = fm.SHELF, os.path.join(t, "s.sqlite")
+
+        def go(lang="ja", x=None, **kw):
+            fm._CACHE.clear()
+            if kw is not None and "skip" not in kw:
+                mid_shelf(fm.SHELF, **kw)
+            h = b.render(x or dd, lang, "2026-12-25", "2026-11", figs())[0]
+            if 'id="mid"' in h:                                          # 検査はこの段だけを見る（頁の全部は、ほかの試験と焼く時の検査が見る）
+                m = h[h.index('<h3 id="mid">'):h.index("</script>", h.index("window.flMid="))]
+                assert "None" not in m and not re.search(r"(?i)\bnan\b|undefined", m), "mid"
+                assert not b.safety([m], None if lang == "ja" else b.brp.FORBIDDEN_EN)
+            return h
+        # 1) 北海道の実績だけ遅れ・24日は途中まで届いた日 → 図1は 12/23 のまま（古い方へ落とさない）、北海道と全国は下の段だけ出さない
+        part = {(a, "2026-12-24"): 30 for a in fm.AREAS}
+        jk = dict({a: "2026-12-24" for a in fm.AREAS}, **{"北海道": "2026-12-20"})
+        for lang in ("ja", "en"):
+            J = lang == "ja"
+            h = go(lang, jk=jk, short=part)
+            ez = h.split('id="fl-now"')[1].split('<section class="md" id="national"')[0]
+            assert ez.count('<h3 id="mid">') == 1 and ez.index('id="ez-chart"') < ez.index('id="ez-lg"') < ez.index('id="mid"'), "置き場所は、9つの管区の図のすぐ後"
+            assert ez.count('<figure class="mg ') == 3 and ez.count('class="mt"') == 3 and "<table" not in h and "fl-ez-row" not in ez.split('id="mid"')[1], "図は3枚・ボタンの列を足さない"
+            assert "window.flMid(cur)" in h and h.count("fl-mid{") >= 1 and b.eprx_credit.credit(lang)[:20] in htmllib.unescape(ez.split('id="mid"')[1])
+            assert 'id="more">' in h and '<details class="fl-more" id="more" open' not in h, "くわしくは畳んだまま"
+            M = mid_data(h)
+            F = M["f1"]
+            assert F["iso"] == "2026-12-23" and set(F["a"]) == set(["all"] + fm.SLUGS) and F["un"] == 10 and not F["off"], (F["iso"], F["un"])
+            assert F["a"]["tokyo"]["p"][35] == 22.0 and F["a"]["tokyo"]["u"] == [13.0] * 48 and F["a"]["tokyo"]["i"] == 35, "ふだん＝前の14日の平日の真ん中"
+            assert F["a"]["tokyo"]["m"] == [3000] * 48 and F["a"]["tokyo"]["o"][20] == 150, "MW → 万kW"
+            assert "m" not in F["a"]["hokkaido"] and F["a"]["hokkaido"]["n"]
+            assert F["a"]["all"]["m"] == [sum(F["a"][s_]["m"][k] for s_ in fm.SLUGS if s_ != "hokkaido") for k in range(48)], "遅れた管区がある日の全国は、届いた管区だけの合計"
+            assert ("北海道を除く8つの管区の合計" if J else "total of 8 areas, without Hokkaido") in F["a"]["all"]["n"]
+            assert ("12月20日まで" if J else "up to Dec 20") in F["a"]["hokkaido"]["n"] and ("北海道" if J else "Hokkaido") in F["a"]["all"]["n"]
+            assert F["s"]["1-0"]["tokyo"][3] == 1.75 and F["s"]["1-0"]["tokyo"][18] == 4.75, "1時間の平均は、買われた量で重みを付ける（30MW と 10MW）"
+            tt = F["t"]["1-0"]["tokyo"]
+            assert tt == ("12月23日（水）の東京は、17時30分の電気がふだんより9.0円高く、待機（一次調整力）は17時台がいちばん高くなりました。" if J else
+                          "Dec 23 (Wed), Tokyo: electricity at 17:30 cost 9.0 yen/kWh more than usual, and standby (Primary) was dearest between 17:00 and 18:00."), tt
+            assert ("買われませんでした" if J else "no standby") in F["t"]["3-2"]["shikoku"] and F["s"]["3-2"]["shikoku"] == [None] * 24
+            E = M["e"]
+            assert len(E["x"]) == 25 and E["m0"] == 0 and E["o"][4:6] == "11" and E["r"]["1-0"]["tokyo"] == E["v"]["1-0"]["tokyo"][0]
+            assert ("ほぼ同じ" if J else "about the same") in E["t2"]["1-0"]["tokyo"] and E["v"]["3-2"]["shikoku"] == [None] * 25
+            for F_ in (M["e"], M["j"]):                                       # 日×時間は段の字だけ（値を渡さない）・1日24字・段は7つまで
+                for c, A in F_["c"].items():
+                    assert 1 <= len(F_["g"][c]) <= 6 and F_["g"][c] == sorted(set(F_["g"][c]))
+                    for s_, v in A.items():
+                        assert re.fullmatch(r"[0-6.]{24}(\|[0-6.]{24}){%d}" % (len(F_["x"]) - 1), v), (c, s_)
+            assert E["h"]["1-0"]["tokyo"] == 17 and E["h"]["3-2"]["shikoku"] == -1 and ("25日のうち25日" if J else "25 of 25") in E["t3"]["1-0"]["tokyo"], E["t3"]["1-0"]["tokyo"]
+            w = M["j"]["v"]["j"]["tokyo"]
+            assert w[0] == 13.0 and w[4] == 9.0 and ("電気の値段" if J else "electricity price") in M["j"]["t2"]["j"]["tokyo"]
+            # 重さ（月の終わりの31日でも 200KB まで）と、30分ごとの待機の値段の列を渡していない事
+            sect = ez[ez.index('<h3 id="mid">'):ez.index("</script>", ez.index("window.flMid=")) + 9]
+            assert len(sect.encode("utf-8")) + 24 * 1024 < 200 * 1024, len(sect.encode("utf-8"))
+            assert all(len(v) == 24 for A in F["s"].values() for v in A.values()), "待機は1時間ごとの平均だけ"
+            for k in ("1", "2", "3"):
+                assert re.search(r'id="mid-t%s">[^<]{12,}<' % k, ez) and re.search(r'id="mid-n%s">[^<]*%s' % (k, "12月2" if J else "Dec 2"), ez), ("題と日付が焼いてある", k)
+        # 2) 全部の管区がそろった日: 全国は9つの合計
+        M = mid_data(go())
+        assert M["f1"]["iso"] == "2026-12-23" and M["f1"]["a"]["all"]["m"] == [45000] * 48 and "n" not in M["f1"]["a"]["all"]
+        # 3) 実績が半分より多くの管区で遅れた時だけ、そろう日まで戻る。10日より前にしか無ければ、値段の最新の日で、下の段は出さない
+        M = mid_data(go(jk=dict({a: "2026-12-23" for a in fm.AREAS}, **{a: "2026-12-21" for a in fm.AREAS[:5]})))
+        assert M["f1"]["iso"] == "2026-12-21"
+        M = mid_data(go(jk={a: "2026-12-01" for a in fm.AREAS}))
+        assert M["f1"]["iso"] == "2026-12-25" and all("m" not in v and v["n"] for v in M["f1"]["a"].values())
+        # 4) 月の初め: 前の月の終わりの日を足して14日。題は「ここまで2日の平均」・平均は今月の日だけ・見出しの注が月をまたいだと言う
+        d2 = copy.deepcopy(dd)
+        d2["eprx"]["latest_day"] = d2["jepx"]["latest_day"] = "2027-01-02"
+        for lang in ("ja", "en"):
+            h = go(lang, x=d2, last="2027-01-02")
+            E = mid_data(h)["e"]
+            assert E["x"][0] == "2026-12-20" and len(E["x"]) == 14 and E["m0"] == 12 and E["m"] == ("1月" if lang == "ja" else "Jan"), E["x"]
+            assert ("ここまで2日の平均" if lang == "ja" else "(2 days)") in E["t2"]["1-0"]["tokyo"] and ("12月の終わりの12日" if lang == "ja" else "last 12 days of Dec") in h
+        assert mid_data(go(x=d2, last="2027-01-02"))["f1"]["iso"] == "2026-12-31"
+        # 5) 棚の日付が頁の束と違う: 新しい・少し古い時は棚の日付を書く／4日より古い市場はその図だけ抜く／両方古い・棚が無い・壊れた時は段ごと抜けて頁は焼ける
+        M = mid_data(go(el="2026-12-24"))
+        assert M["e"]["last"] == "12月24日（木）" and M["j"]["last"] == "12月25日（金）"
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            M = mid_data(go(el="2026-12-18"))
+            assert M["e"] is None and M["j"] and M["f1"]["s"] == {} and M["f1"]["t"]["1-0"]["tokyo"].endswith("9.0円高くなりました。"), M["f1"]["t"]["1-0"]["tokyo"]
+            assert "その市場の図を出さない" in out.getvalue()
+            M = mid_data(go(jl="2026-12-18"))
+            assert M["f1"] is None and M["j"] is None and M["e"]
+            for bad in ("old", "none", "broken", "empty"):
+                if bad == "old":
+                    h = go(el="2026-12-10", jl="2026-12-10", last="2026-12-10")
+                else:
+                    if os.path.exists(fm.SHELF):
+                        os.remove(fm.SHELF)
+                    if bad == "broken":
+                        open(fm.SHELF, "wb").write(b"not a database" * 100)
+                    if bad == "empty":
+                        mid_shelf(fm.SHELF, last="2026-10-01")          # 1行も無い棚
+                    n0 = len(out.getvalue())
+                    h = go(skip=1)
+                    assert len(out.getvalue()) > n0, ("黙らない", bad)
+                assert 'id="mid"' not in h and 'id="ez-chart"' in h and ".fl-mid" not in h, bad
+        fm.SHELF = keep
+        fm._CACHE.clear()
+
+
+def make_late(late, last="2026-11-24", to="2026-11-25", outlook=True):
+    """速報値が種類ごとに違う日に届いた束（late の種類だけ last まで・ほかは to まで）。形は bin/market_flash.py の eprx.ahead・outlook.ahead と同じ。"""
+    x = with_simple(make(e_days=24, j_days=25))
+    codes = [c for c, _ in CODES]
+    early = [c for c in codes if c not in late]
+    x["eprx"]["ahead"] = {"latest": {c: (last if c in late else to) for c in codes}, "to": to, "late": list(late), "days": [
+        {"date": to, "rows": [{"code": c, "name": n, "ratio": 120.0, "award": 60.0, "price": 7.77 + i, "komas": 48} for i, (c, n) in enumerate(CODES) if c in early],
+         "by_area": {c: {a: 8.88 for a in b.AREAS9} for c in early}, "hourly": {c: [2.0] * 24 for c in early}}]}
+    if outlook:
+        o2, L2 = make_outlook(to), make_long(to)
+        for i, (c, _) in enumerate(CODES):                               # 実績の列の最後の日は、取引所の分と同じ値
+            o2["daily"][c]["recent"][-1]["price"] = 7.77 + i
+        x["outlook"]["ahead"] = {c: {"last": to, "daily": {k: o2["daily"][c][k] for k in ("recent", "fcst", "method")}, "weeks": L2["weeks"][:4], "national": {"weeks": L2["national"][c]["weeks"][:4]},
+                                     "area": {a: {"days": L2["area"][c][a]["days"], "weeks": L2["area"][c][a]["weeks"][:4]} for a in b.AREAS9}, "show": x["outlook"]["long"]["show"][c], "next_dir": {}} for c in early}
+    return x
+
+
+def late_tests():
+    """取引所の速報値が種類ごとに違う日に届いた日（2026-12-25）: 届いた種類は翌日分まで・遅れた種類はそろう日のまま、その種類を選んだ時だけ1行。そろった日は1字も変わらない。"""
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    R = lambda x, lang: b.render(x, lang, "2026-11-24", "2026-11", allf)[0]  # noqa: E731
+    even = with_simple(make(e_days=24, j_days=25))
+    base = {lang: R(even, lang) for lang in ("ja", "en")}
+    assert all("ez-late" not in h and "まだ取引所から" not in h and "has not yet sent" not in h for h in base.values()), "そろった日に、遅れの字が出ている"
+    names = dict(ja=b.PROD_JA, en=b.PROD_EN)
+    for late in (["4-0"], ["1-0"], ["1-0", "4-0", "3-2"]):
+        x = make_late(late)
+        keep = copy.deepcopy(x)
+        for lang in ("ja", "en"):
+            J, h, w = lang == "ja", R(x, lang), (lang, late)
+            assert x == keep, "束を書き換えない"
+            no_none(h, w)
+            assert "<table" not in h, w
+            # 頭の札: どこまで届いたかを、遅れた種類の名前と日付つきで
+            v = visible_text(h)
+            assert ("11月25日の分まで（%sは11月24日まで）" % "・".join(names["ja"][c] for c in b.SIMPLE_ORDER if c in late) if J else "up to Nov 25 (") in v, w
+            # 1行の注は、初めに出る種類（一次調整力）が遅れた日だけ見える。ほかの種類の注は、選んだ時に台本が出す
+            m = re.search(r'<p class="fl-ez-late" id="ez-late"[^>]*?( hidden)?>([^<]*)</p>', h)
+            assert m and bool(m.group(1)) == ("1-0" not in late) and bool(m.group(2)) == ("1-0" in late), (w, m and m.groups())
+            for c, _ in CODES:
+                n = b.late_note(x, c, lang)
+                assert bool(n) == (c in late) and (not n or ("11月25日の分は、まだ取引所から届いていません" if J else "for Nov 25") in n), (w, c, n)
+                D, L = b.kview(x, x["outlook"]["long"], c)
+                assert (D is x) == (c in late), (w, c)
+                if c not in late:                                       # 先に届いた種類: 値段は 25日・見通しは26日から＝決まった日の見通しを残さない
+                    assert D["eprx"]["latest_day"] == "2026-11-25" and D["eprx"]["day"]["rows"][0]["price"] == 7.77 + [q for q, _ in CODES].index(c), (w, c)
+                    assert D["outlook"]["daily"][c]["fcst"][0]["date"] == "2026-11-26" and L["weeks"][0]["from"] == "2026-11-26", (w, c)
+                    assert D["eprx"]["mtd"] == x["eprx"]["mtd"], "月の集計は、そろう日のまま"
+            if "1-0" not in late:
+                t = h.split('id="ez-tiles"')[1].split("<h3>")[0]
+                assert "7.77" in t and ("11月25日" if J else "Nov 25") in t and ("11月26日" if J else "Nov 26") in t, (w, visible_text(t)[:300])
+            assert not b.safety([h.split("<footer")[0].split("</head>")[1]], None if J else b.brp.FORBIDDEN_EN), w
+        emb = b.embed_pages(x, figs())
+        for n, c in b.EMBED_AREAS:
+            assert ("まだ取引所から届いていません" in emb[b.embed_rel("ja", n)].decode("utf-8")) == (c in late), (late, n)
+    # 値段だけ先に届き、その次の日からの見通しがまだ無い: 決まった日の見通しは出さず、「まだ作り直せていません」
+    x = make_late(["4-0"], outlook=False)
+    for lang in ("ja", "en"):
+        t = R(x, lang).split('id="ez-tiles"')[1].split("<h3>")[0]
+        assert "7.77" in t and ("先の見通しを、まだ作り直せていません" if lang == "ja" else "The outlook has not been rebuilt yet") in t, lang
+    # 足した鍵の形がこわれた束: 鍵の無い時と1字も違わない頁
+    for spoil in ({"latest": None}, {"days": "x"}, {"to": "x"}, {"to": "2026-11-24"}):
+        y = make_late(["4-0"])
+        y["eprx"]["ahead"].update(spoil)
+        z = b.drop_ahead(y)
+        assert "ahead" not in z["eprx"] and "ahead" not in z["outlook"] and R(y, "ja") == R(z, "ja") == base["ja"], spoil
+    # 遅れた種類が届いた後（翌朝）: 鍵が無くなり、注も消える
+    assert "ez-late" not in R(b.drop_ahead(make_late(["4-0"])), "ja")
+    # 「1日と今月の動きを、図で見る」: 棚で種類ごとの最後の日が違う日だけ、組を分ける
+    with tempfile.TemporaryDirectory() as t:
+        keep, fm.SHELF = fm.SHELF, os.path.join(t, "s.sqlite")
+        try:
+            dd = make(e_month="2026-12", e_days=24, j_month="2026-12", j_days=25)
+            for cut in ("3-2", "1-0", None):
+                fm._CACHE.clear()
+                mid_shelf(fm.SHELF)
+                if cut:
+                    con = sqlite3.connect(fm.SHELF)
+                    con.execute("delete from eprx_block where code=? and date='2026-12-25'", (cut,))
+                    con.commit()
+                    con.close()
+                h = b.render(dd, "ja", "2026-12-25", "2026-11", figs())[0]
+                M = mid_data(h)["e"]
+                if not cut:
+                    assert "eg" not in M and "gs" not in M and "M.e.gs" not in h, "そろった日は、組を分けない"
+                    continue
+                own = M["gs"][M["eg"]["3-2"]]
+                assert (M["last"], own["last"]) == (("12月25日（金）", "12月24日（木）") if cut == "3-2" else ("12月24日（木）", "12月25日（金）")), (cut, M["last"], own["last"])
+                assert "M.e.gs" in h and own["n2"] and own["n3"], cut
+        finally:
+            fm.SHELF = keep
+            fm._CACHE.clear()
+
+
 def six_check():
     """足りない時の電気の値段（imbalance）と融通の指示（interchange）の段（作業域の旗 market_flash_six_enabled の後ろ＝入力に鍵が無ければ頁は前と同じ）。"""
     xo = with_simple(make())
@@ -1730,7 +1960,7 @@ def six_check():
     x["interchange"] = {"ok": True, "ym": "2026-11", "events": ev, "fetched_at": "2026-11-25T07:00:00+09:00", "source_url": "https://www.occto.or.jp/institution/shiji/index.html"}
     for lang in ("ja", "en"):
         h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-        sc = h.split('id="schedule"')[1]
+        sc = h.split('id="inputs"')[1]
         assert ("不足インバランス料金" if lang == "ja" else "shortfall imbalance price") in sc and ("融通の指示" if lang == "ja" else "interchange instructions") in sc, lang
         assert 'data-area="hokkaido"' in sc and "230" in sc, lang
         assert ("400MW" in sc and "33.2MW" in sc) if lang == "ja" else ("400 MW" in sc and "33.2 MW" in sc), lang                 # 量と最高値は入力のまま（丸めない）

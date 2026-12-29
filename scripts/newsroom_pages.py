@@ -27,10 +27,12 @@ import re
 import urllib.parse
 from html.parser import HTMLParser
 
+import xdefault
 import eprx_credit  # 取引所（EPRX）の公表データの、決まった出典の字
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "eprx_credit.json"), encoding="utf-8") as _f:
-    EPRX_IDS = frozenset(json.load(_f)["newsroom"])
+    _eprx = json.load(_f)
+EPRX_IDS, EPRX_MEMBER_IDS = frozenset(_eprx["newsroom"]), frozenset(_eprx["newsroom_members"])
 
 BASE = "https://www.scix.co.jp"
 MARKET = "https://dealroom.scix.co.jp"
@@ -70,6 +72,39 @@ def clean_url(url: str) -> str:
     if host in OWN_HOSTS:
         return path + ("?" + query if query else "") + ("#" + u.fragment if u.fragment else "")
     return urllib.parse.urlunsplit(("https" if host == MARKET_HOST else u.scheme, u.netloc, path, query, u.fragment))
+
+
+# 蓄電所マーケットの側で住所が変わった頁（前の道 → 今の道）。配信した本の中の古い住所を、押した時に今の頁へ直に着くようにする
+MARKET_MOVED = {"/start/buy": "/", "/start/sell": "/sell-start"}
+_OWN_MOVED = None
+
+
+def own_moved() -> dict:
+    """会社サイトの中の転送（vercel.json の redirects のうち、決まった住所から自社の頁への物）。"""
+    global _OWN_MOVED
+    if _OWN_MOVED is None:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vercel.json"), encoding="utf-8") as fh:
+            _OWN_MOVED = {r["source"]: r["destination"] for r in json.load(fh).get("redirects") or []
+                          if not re.search(r"[:*(]", r["source"]) and not r.get("has") and not r.get("missing")}
+    return _OWN_MOVED
+
+
+def live_href(href: str) -> str:
+    """配信した本の中のリンクの、今の行き先。頁をまとめて住所が変わっていれば、転送を挟まず今の頁を指す（字と本文のデータは配信のまま）。"""
+    for _ in range(5):
+        u = urllib.parse.urlsplit(href)
+        if href.startswith("/"):
+            to = own_moved().get(u.path.rstrip("/") or "/")
+        elif u.netloc.lower() == MARKET_HOST:
+            to = MARKET_MOVED.get(u.path.rstrip("/"))
+            to = to and MARKET + to
+        else:
+            to = None
+        if not to:
+            return href
+        t = urllib.parse.urlsplit(to)
+        href = clean_url(urllib.parse.urlunsplit((t.scheme or "https", t.netloc or OWN_HOSTS[0], t.path, t.query or u.query, t.fragment or u.fragment)))
+    return href
 
 
 def shown_url(href: str) -> str:
@@ -298,8 +333,8 @@ RULES = [
     ("住所・地番・座標", re.compile(r"地番|番地|丁目|%s\s*番\s*%s|字[一-龥]{1,6}%s|[23]\d\.\d{3,}\s*[,、，]\s*1[234]\d\.\d{3,}" % (NUM, NUM, NUM))),
     ("市区町村（都道府県より細かい所）", re.compile(r"(?:都|道|府|県)[一-龥ァ-ヶー][一-龥ぁ-んァ-ヶー]{0,6}?(?:市|郡|町|村|区)(?![場街況販町])")),
     ("案件の番号", re.compile(r"(?<![A-Za-z])(?:S?HV|UR|GT)[-‐－]?\d{1,4}(?!\d)")),
-    # 「仕様」「同様」は名前ではない（名前の終わりに来ない字＝仕・同 の直後の「様」だけ外す。ほかの字の後の「様」は今までどおり止める）
-    ("人の名前（敬称つき）", re.compile(r"[一-龥ァ-ヶー]{1,6}\s?(?:(?<![仕同])様|さん)(?![々子式ま])|[一-龥]{1,4}\s?[一-龥]{1,4}氏")),
+    # 「仕様」「同様」「皆様」「空模様」は名前ではない（名前の終わりに来ない字＝仕・同・皆・模 の直後の「様」だけ外す。ほかの字の後の「様」は今までどおり止める）
+    ("人の名前（敬称つき）", re.compile(r"[一-龥ァ-ヶー]{1,6}\s?(?:(?<![仕同皆模])様|さん)(?![々子式ま])|[一-龥]{1,4}\s?[一-龥]{1,4}氏")),
     ("社内の語", re.compile(r"社内メモ|内部参考|仕入値|owner限定|売主名|元付")),
 ]
 NG_FILE_ENV = "SCIX_NG_WORDS_FILE"
@@ -371,6 +406,7 @@ PG = {
         cite_p="この発表の数字や図表は、出典を書いていただければ、許諾の連絡なしにお使いいただけます。出典は、次のように書いてください。",
         cite_fmt="出典：サイエンスエックス株式会社『{title}』（{date}）{url}",
         cite_more=("引用・転載ガイド（出典の書き方・図表・埋め込みコード）を見る →", "/press"),
+        file_h="計算の元のデータ", file_label={"xlsx": "計算の元の数と図", "pdf": "印刷して読める資料"}, file_size="（{kind}・{size}）",
         data_h="関係する頁とデータ", data_page="関係する頁: ", csv="（CSV）",
         outlet_h="配信先", outlet_p="この発表は、{date}に {outlet} で配信しました。", outlet_a="{outlet} の頁を見る ↗",
         mk_h="蓄電所マーケット",
@@ -388,6 +424,7 @@ PG = {
         cite_p="You may use the figures and charts in this release without asking permission, as long as you credit the source. Please credit it as follows.",
         cite_fmt="Source: Science X Inc., \"{title}\" ({date}), {url}",
         cite_more=("See the Citation & Press Guide (how to cite, charts, embed code) →", "/en/press"),
+        file_h="Source data for the figures", file_label={"xlsx": "Source figures and charts", "pdf": "Printable document"}, file_size=" ({kind}, {size})",
         data_h="Related page and data", data_page="Related page: ", csv=" (CSV)",
         outlet_h="Distribution", outlet_p="This release was distributed on {date} through {outlet}.", outlet_a="See it on {outlet} ↗",
         mk_h="Chikudensho Market",
@@ -400,6 +437,7 @@ PG = {
     ),
 }
 
+FILE_KIND = {"xlsx": "Excel", "pdf": "PDF"}
 PAGE_CSS = """.pr-hero{padding:56px 0 30px;background:linear-gradient(160deg,var(--white) 0%,var(--off-white) 60%,#EEEEEC 100%)}
 .pr-hero h1{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;color:var(--navy);line-height:1.55;margin-bottom:14px;max-width:860px}
 .pr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.86rem;color:var(--text-2)}
@@ -457,9 +495,10 @@ def market_entry(r: dict, body: dict, lg: str) -> str:
         cand.append(r["page"])
     top = MARKET + ("/en" if lg == "en" else "/")
     pick = ""
-    for c in cand:
+    for c in map(live_href, cand):
         u = urllib.parse.urlsplit(c)
-        if u.path.rstrip("/") not in ("", "/en"):
+        # ボタンの字は「蓄電所マーケットで案件を見る」なので、案件の一覧でない頁（使い方・買主のリクエスト・登録・売る方の入口）は選ばない
+        if u.path.rstrip("/") not in ("", "/en") and "/catalog/" in u.path:
             pick = c
             break
     u = urllib.parse.urlsplit(pick or top)
@@ -475,8 +514,9 @@ def _runs_html(runs: list) -> str:
         if isinstance(x, str):
             out.append(e(x))
         else:
-            ext = "" if x["href"].startswith("/") else ' rel="noopener"'
-            out.append(f'<a href="{e(x["href"])}"{ext}>{e(x["text"])}</a>')
+            href = live_href(x["href"])
+            ext = "" if href.startswith("/") else ' rel="noopener"'
+            out.append(f'<a href="{e(href)}"{ext}>{e(x["text"])}</a>')
     return "".join(out)
 
 
@@ -499,16 +539,29 @@ def body_html(body: dict, image: dict | None, fig_from: str) -> str:
 
 
 def eprx_line(r: dict, lg: str) -> str:
-    """取引所（EPRX）の取引の数を使う発表（scripts/data/eprx_credit.json の newsroom）だけ、本文の下に決まった出典の字を1行。本文の字は配信のまま。"""
+    """取引所（EPRX）の取引の数を使う発表（scripts/data/eprx_credit.json の newsroom）と、取引会員の一覧を数えた発表（同 newsroom_members）だけ、本文の下に決まった出典の字を1行。本文の字は配信のまま。"""
+    if r["id"] in EPRX_MEMBER_IDS:
+        lead, name = ("この発表の取引会員の数: " if lg == "ja" else "Trading member counts in this release: "), "取引会員一覧"
+        return '\n<p class="md-note" style="max-width:820px;margin-top:18px">' + html.escape(lead + eprx_credit.credit(lg, name), quote=True) + "</p>"
     if r["id"] not in EPRX_IDS:
         return ""
     lead = "この発表の需給調整市場の数字: " if lg == "ja" else "Balancing market figures in this release: "
     return '\n<p class="md-note" style="max-width:820px;margin-top:18px">' + html.escape(lead + eprx_credit.credit(lg), quote=True) + "</p>"
 
 
+TITLE_MAX = 70                               # 検索の題（<title>）の字数の目安。これを超える時だけ、後ろの社名を落とす（Bing の Site Scan・2026-12-26）
+
+
+def search_title(title: str, pipe: str, brand: str) -> str:
+    """<title> の字。「題＋社名」が TITLE_MAX を超える時は題だけ（題そのものは切らない。h1・og:title・headline は配信の題のまま）。"""
+    full = f"{title}{pipe}{brand}"
+    return full if len(full) <= TITLE_MAX else title
+
+
 def render_page(r: dict, body: dict, c: dict) -> str:
     """プレスリリース1本の頁。c は build_newsroom.py が渡す部品:
-    L（一覧の頁の言葉）・css・ga・font・footer・org_id・site_id・outlet_name・date(ymd, lg)・related(href, title, csvs)・image・alt_path。"""
+    L（一覧の頁の言葉）・css・ga・font・footer・org_id・site_id・outlet_name・date(ymd, lg)・related(href, title, csvs)・image・alt_path・
+    files（計算の元のファイル [(住所, 種類, 字, 大きさ)]。無い本は段そのものを出さない）。"""
     lg = "en" if r.get("lang") == "en" else "ja"
     g, li = PG[lg], c["L"]
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
@@ -516,7 +569,10 @@ def render_page(r: dict, body: dict, c: dict) -> str:
     url = BASE + path
     list_path = "/en/newsroom" if lg == "en" else "/newsroom"
     title = r["title"]
-    desc = describe(body)
+    # 検索の題と説明を別に決めた本（英語の頁なのに配信の題が日本語から始まる物）。頁の h1 と NewsArticle の headline は配信の題のまま。
+    desc = r.get("head_desc") or describe(body)
+    head_title = r.get("head_title") or search_title(title, g["pipe"], g["brand"])
+    og_title = r.get("head_title") or title
     date = c["date"](r["date"], lg)
     published = body.get("published") or f"{r['date']}T00:00:00{JST}"
     posted = body.get("posted") or r["date"]
@@ -544,7 +600,10 @@ def render_page(r: dict, body: dict, c: dict) -> str:
     alts = f'<link rel="alternate" hreflang="{lg}" href="{url}">'
     if alt:
         alts += f'\n<link rel="alternate" hreflang="{"ja" if lg == "en" else "en"}" href="{BASE}{alt}">'
+        alts = xdefault.head(alts)
     alt_line = f'<p class="pr-back"><a href="{alt}">{e(g["other_lang"])}</a></p>\n' if alt else ""
+    word = {"prev": "Previous: ", "next": "Next: "} if lg == "en" else {"prev": "前の発表: ", "next": "次の発表: "}
+    near = "".join(f'<p class="pr-back">{word[k]}<a href="{e(h)}">{e(t)}</a></p>\n' for k, h, t in c.get("around") or [])
     og_img = BASE + (image["src"] if image else li["og_img"])
     crumb = (f'<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 24px 0;'
              f"font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C\">"
@@ -561,6 +620,8 @@ def render_page(r: dict, body: dict, c: dict) -> str:
     rel_ext = "" if rel_href.startswith("/") else ' rel="noopener"'
     data_rows = f'<li>{e(g["data_page"])}<a href="{e(rel_href)}"{rel_ext}>{e(rel_title)}</a></li>\n' + "".join(
         f'<li><a href="{e(p)}" download>{e(t)}{e(g["csv"])}</a></li>\n' for p, t in csvs)
+    files = "".join(f'<li><a href="{e(p)}" download>{e(t)}</a>{e(g["file_size"].format(kind=FILE_KIND[k], size=size))}</li>\n' for p, k, t, size in c.get("files") or [])
+    file_html = f'<h3 class="md-s" id="files">{e(g["file_h"])}</h3>\n<ul class="nr-dl">\n{files}</ul>\n' if files else ""
     cite = g["cite_fmt"].format(title=title, date=date, url=url)
     mk = market_entry(r, body, lg)
     return f"""<!DOCTYPE html>
@@ -573,13 +634,13 @@ def render_page(r: dict, body: dict, c: dict) -> str:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- scripts/build_newsroom.py が scripts/data/newsroom/ の releases.json と body/{r['id']}.json から作る頁（手で直さない） -->
-<title>{e(title)}{e(g['pipe'])}{e(g['brand'])}</title>
+<title>{e(head_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{url}">
 {alts}
 <meta property="og:type" content="article">
-<meta property="og:title" content="{e(title)}">
+<meta property="og:title" content="{e(og_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{li['og_locale']}">
@@ -588,7 +649,7 @@ def render_page(r: dict, body: dict, c: dict) -> str:
 <meta property="article:published_time" content="{published}">
 <meta property="article:modified_time" content="{modified_dt}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:title" content="{e(og_title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og_img}">
 <link rel="alternate" type="application/rss+xml" title="ScienceX" href="/feed.xml">
@@ -620,7 +681,7 @@ def render_page(r: dict, body: dict, c: dict) -> str:
 <p class="md-lead">{e(g['cite_p'])}</p>
 <p class="pr-cite">{e(cite)}</p>
 <p class="md-more"><a href="{g['cite_more'][1]}">{e(g['cite_more'][0])}</a></p>
-<h3 class="md-s">{e(g['data_h'])}</h3>
+{file_html}<h3 class="md-s">{e(g['data_h'])}</h3>
 <ul class="nr-dl">
 {data_rows}</ul>
 </div></section>
@@ -638,7 +699,7 @@ def render_page(r: dict, body: dict, c: dict) -> str:
 <p>{e(li['ct_who'])}<br>{li['ct_line']}</p>
 <p class="md-more"><a href="{g['ct_more'][1]}">{e(g['ct_more'][0])}</a></p>
 </div>
-{alt_line}<p class="pr-back"><a href="{g['back'][1]}">{e(g['back'][0])}</a></p>
+{alt_line}{near}<p class="pr-back"><a href="{g['back'][1]}">{e(g['back'][0])}</a></p>
 </div></section>
 {c['footer']}
 </body>

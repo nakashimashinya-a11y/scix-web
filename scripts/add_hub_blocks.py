@@ -79,10 +79,10 @@ GLOSS = {
             ],
             "c-1": [
                 ("term-clearing-method", "約定価格の決め方（需給調整市場・容量市場）", "やくじょうかかくのきめかた",
-                 "需給調整市場の ΔkW は、落札した札ごとにその札の価格で精算するマルチプライス（pay-as-bid）で、市場の平均約定単価と個社の精算単価は一致しません。札には上限価格と、ガイドラインの一定額による上限がかかります。容量市場のメインオークションは、同じ管区なら多くの落札者が入札で決まった同じ値段を受け取ります（2030年度分からは、最も高い落札の値段が目安の値段を超えた時、目安より高く申し込んで落札した所は自分の申し込みの値段を受け取ります）。LDA は応札価格がそのまま約定価格になるマルチプライスです。",
+                 "需給調整市場は、落札した札ごとにその札の価格で精算します（マルチプライス）。このため、市場の平均単価と各社が受け取る単価は一致しません。容量市場のメインオークションは、同じ管区ならおおむね同じ値段です。LDA は応札した価格がそのまま約定価格です。",
                  "/column-regional-revenue", "管区で、蓄電所の売上はどれだけ違うか", "/column-regional-revenue /column-capacity-market /column-lda /glossary#term-一定額ガイドラインの"),
                 ("term-adjustment-factor-requirement", "調整係数・リクワイアメント（容量市場）", "ちょうせいけいすう・リクワイアメント",
-                 "容量市場で契約になる容量は、設備容量そのものではなく「設備容量×調整係数」で、4時間の蓄電池は管区と月によって出力の61〜91%で数えます。リクワイアメントは、約定した電源が実需給の年に守る義務で、未達には経済的ペナルティがあり、上限は年間で契約金額の110%です。蓄電池は2027年度向けのメインオークションから、安定電源か発動指令電源として参加します。",
+                 "容量市場で契約になる容量は「設備容量×調整係数」で、4時間の蓄電池は管区と月により出力の61〜91%です。リクワイアメントは実需給の年に守る義務で、守れないと年間の契約金額の110%を上限にペナルティがかかります。",
                  "/column-capacity-market-battery", "蓄電所は容量市場でいくら受け取れるか", "/qa#q3 /column-regional-revenue /column-contracts"),
                 ("term-spread-arbitrage", "スプレッド（価格差）・アービトラージ", "スプレッド・アービトラージ",
                  "卸電力市場（JEPX）で、安い時間帯に充電し、高い時間帯に放電して得る価格差の取引。JEPX は1日を30分ごとの48コマで取引し、1日の最高値と最安値の差は2024年に平均約20円/kWh（2020年頃は約4円/kWh）でした。",
@@ -99,7 +99,7 @@ GLOSS = {
                  "契約申込みへの承諾（連系承諾）と同封か、続けて届く書類の一つ。東京電力パワーグリッドでは「託送供給の承諾のお知らせ」が届きます。同じころに、工事費負担金の請求書と負担金契約書、ノンファーム型接続の同意書の控えもそろいます。",
                  "/column-study-reply-3", "連系承諾とは", "/column-study-reply-3"),
                 ("term-nonfirm-consent", "ノンファーム型接続の同意書", "ノンファームがたせつぞくのどういしょ",
-                 "ノンファーム型接続で連系するときに出す同意書。OCCTO の様式には「容量市場および需給調整市場に参加できない場合は、これを容認すること」という文言がありますが、将来の制限の可能性への留保で、いまの一律の禁止ではありません。九州電力送配電は、発電量調整供給契約の申込みにこの同意書を求めています。",
+                 "ノンファーム型接続で連系するときに出す同意書。九州電力送配電は、発電量調整供給契約の申込みにこの同意書を求めています。",
                  "/column-nonfirm", "ノンファーム型接続とは", "/column-nonfirm /column-low-voltage"),
             ],
             "c-3": [
@@ -107,7 +107,7 @@ GLOSS = {
                  "JC-STAR はジェイシースターと読み、カタカナで「JCスター」、ハイフンを省いて「JCSTAR」とも書かれます。どれも、IPA が運営する IoT 機器のセキュリティのラベリング制度のことです。",
                  "/column-jcstar", "JC-STAR（JCスター）とは", "/column-jcstar /glossary#term-JCSTAR"),
                 ("term-development-permit", "開発許可（都市計画法）", "かいはつきょか",
-                 "都市計画法で、開発行為や、市街化調整区域での第一種特定工作物の新設に要る許可。国土交通省は2025年4月8日の技術的助言（国都計第7号）で、電気事業の用に供する電気工作物に当たらず危険物を含む系統用蓄電池は、第一種特定工作物に当たり得ると整理しました。発電事業に当たるかは、同じ会社が持つ設備の出力の合計（1万kW超）で決まります。2MWの1基だけなら発電事業に当たらないので、正面から開発許可を求めることになる場合が多くなります。",
+                 "都市計画法の許可。建物などのために土地の区画や形を変える工事の前に、都道府県か市から受けます。市街化調整区域では、危険物を含む蓄電池などを、造成をせずに置くだけでも必要なことがあります。発電事業か送配電の事業に使う蓄電所は、必要ありません。発電事業に当たるのは、条件に合う設備を同じ会社の分だけ足し、小売などに使う電力が1万kWを超える時です。2MWの蓄電所を1か所だけ持つ会社は当たりません。",
                  "/column-land-permit", "系統用蓄電池に開発許可は要るか", "/column-land-zoning /qa#q6"),
             ],
             "c-4": [
@@ -184,7 +184,7 @@ GLOSS = {
                  "取得已开始商业运行、拥有市场交易实绩的储能电站。买的与其说是设备，不如说是按月累积、可以核实的现金流；载体可以是资产，也可以是 SPC 的份额。",
                  "/zh-column-buyer-structures-track", "运行中储能电站的“业绩”是哪个时期的数字", "/column-buyer-structures /zh-glossary#term-运行中项目稼働中案件"),
                 ("term-rtb", "RTB（ready to build）", None,
-                 "海外储能并购中的用语，指开发已推进到可以开工建设阶段的项目。本公司在日本的项目一览不使用此词，而以权利转让、竣工后转让、运行中项目三类表示。",
+                 "海外储能并购中的用语，指开发已推进到可以开工建设阶段的项目。本公司在日本的项目一览不使用此词，而以权利转让、完工交付、运行中项目三类表示。",
                  "/zh-column-buyer-structures", "阶段越高价格越高的原因", "/column-buyer-structures /zh-glossary#term-取得形式取得の形"),
             ],
         },
@@ -227,12 +227,6 @@ def apply_glossary(path: str, src: str) -> str:
 # ---------------------------------------------------------------- Q&A（日本語だけ）
 
 QA_NEW = [
-    ("q25", "2MW・8MWhとは、何kW・何kWhですか。",
-     "<p>2MWは2,000kW、8MWhは8,000kWhです。MW（メガワット）は一度に出し入れできる電気の大きさ（出力）、MWh（メガワット時）は貯めておける電気の量（容量）で、別の単位です。</p>"
-     "<p>容量を出力で割った時間を「継続時間」と呼び、2MW・8MWhなら4時間。定格の出力で4時間、放電し続けられる大きさです。</p>"
-     "<p>いま普及の主流の「高圧2MW級」は、この組み合わせの設備1基で、敷地は原則1,000㎡前後です（Q1）。2,000kWの線を越えると特別高圧の設備と手続きになるので、高圧の案件は1,990kW前後で設計されます（Q31）。</p>",
-     [("/glossary#term-出力MWと容量MWh", "用語集：出力（MW）と容量（MWh）"), ("/column-construction-cost", "系統用蓄電池の建設費")],
-     "/qa#q1 /glossary#term-出力MWと容量MWh /glossary#term-継続時間 /glossary#term-高圧特別高圧低圧電圧区分"),
     ("q26", "会社（SPC）の株を買うのと、設備を買うのは、何が違いますか。",
      "<p>買っているものが違います。</p>"
      "<p>SPC持分の取得は、蓄電所を持つSPC（特別目的会社）の株式・社員持分・匿名組合出資持分を買う形です。モノではなく「器ごと」買うので、契約・許認可・系統連系上の地位を、法人ごとまとめて引き受けます。器の中身も一緒に引き受けるので、買う前に確かめる範囲が広がります。</p>"
@@ -249,15 +243,15 @@ QA_NEW = [
     ("q28", "接続検討は、申込みから回答まで、どう進みますか。",
      "<p>事前相談のあと、連系先の一般送配電事業者に接続検討を申し込みます。検討料は各社とも1地点20万円（税別）です。回答書は原則3か月（高圧で500kWに満たない逆変換装置は2か月）で届きます。</p>"
      "<p>回答書は入口の紙で、この時点では系統の席はまだありません。続きは次の順です。</p>"
-     "<ul><li>回答日から1年以内に、発電側と需要側の契約申込みを同時に出す</li><li>保証金を入金して受付になり、席の順番が付く（連系予約）</li><li>原則6か月の技術検討のあと、連系承諾で席が確定する</li><li>承諾の日から、1か月以内に工事費負担金の契約、2か月以内に土地の使用権原の書類（非FIT・非FIPで2026年10月1日以降に受け付けた申込みから）、期日までに入金</li></ul>"
+     "<ul><li>発電側と需要側の契約申込みを同時に出す</li><li>回答日から1年以内に、書類の直しと保証金の入金を済ませて受付になり、席の順番が付く（連系予約）</li><li>原則6か月の技術検討のあと、連系承諾で席が確定する</li><li>承諾の日から、1か月以内に工事費負担金の契約、2か月以内に土地の使用権原の書類（非FIT・非FIPで2026年10月1日以降に受け付けた申込みから）、期日までに入金</li></ul>"
      "<p>回答書に書かれた連系までの工期は、回答日からではなく、工事費負担金を入金した日から数えます。</p>",
      [("/column-study-reply", "接続検討回答書とは ― 3つの紙と、最初に見る6か所"), ("/column-grid-rules", "2026年に変わった申し込みの決まり")],
      "/column-study-reply /column-development /column-grid-rules"),
     ("q29", "工事費負担金は、いつ、どう払いますか。",
-     "<p>額は、契約申込みへの本回答（連系承諾）で示されます。ただし最終額ではありません。机上計算の概算額のまま負担金契約を結ぶことがあり、差額は工事の完了後に追加請求か払戻しで精算します。額は承諾と精算で2回動くので、承諾の額を最終額として買値や計画に置かないでください。</p>"
+     "<p>額は、契約申込みへの本回答（連系承諾）で示されます。机上計算の概算額のまま負担金契約を結ぶことがあり、差額は工事の完了後に追加請求か払戻しで精算するので、承諾の額を最終額として買値や計画に置かないでください。</p>"
      "<p>承諾と同封か続けて、請求書（明細書と振込用紙）と工事費負担金契約書が届きます。</p>"
-     "<p>負担金の契約は承諾の日から1か月以内に結び、入金は請求書の期日までです。期日は電力会社で違い、九州は発行日から1か月、中部は請求後1か月以内が原則です。分割で払う場合は、初回に50%（九州電力送配電の公表のフローでは50%以上）を払います。</p>"
-     "<p>回答書に書かれた連系までの工期は、この入金の日から数えます。会計や税の扱いは、案件ごとに税理士にご確認ください。</p>",
+     "<p>負担金の契約は承諾の日から1か月以内に結び、入金は請求書の期日までです。期日は電力会社で違い、九州は発行日から1か月、中部は請求後1か月以内が原則です。分割で払う場合は、初回に総額の50%以上を払います（系統用蓄電池の決まり。2026年4月1日以降に電力会社が受け取った申込みから）。</p>"
+     "<p>会計や税の扱いは、案件ごとに税理士にご確認ください。</p>",
      [("/column-study-reply-3", "連系承諾とは"), ("/column-grid", "系統につなぐ費用と年数")],
      "/column-study-reply-3 /column-study-reply /column-low-voltage"),
     ("q30", "固定資産税（償却資産）は、かかりますか。",
@@ -271,7 +265,7 @@ QA_NEW = [
      "<div class=\"tw\"><table><thead><tr><th></th><th>低圧</th><th>高圧</th><th>特別高圧</th></tr></thead><tbody>"
      "<tr><td>受電電力</td><td>50kW未満</td><td>50kW以上2,000kW未満</td><td>2,000kW以上</td></tr>"
      "<tr><td>接続検討</td><td>無い（負担金は申し込んだ後に決まる）</td><td>有る</td><td>有る</td></tr>"
-     "<tr><td>JC-STAR★1が必須になる契約申込み</td><td>2027年10月から</td><td>2027年4月から</td><td>2027年4月から</td></tr>"
+     "<tr><td>JC-STAR★1が必須になる契約申込みの受付日（予定）</td><td>2027年10月から</td><td>2027年4月から</td><td>2027年4月から</td></tr>"
      "</tbody></table></div>"
      "<p>高圧の案件が1,990kW前後で設計されるのは、2,000kWの線を越えると特別高圧の設備と手続きになるためです。</p>"
      "<p>どの区分でも、蓄電所は電気事業法で出力にかかわらず事業用電気工作物で、保安規程と電気主任技術者が要ります。「低圧なら簡単」とは言えません。</p>",
@@ -289,11 +283,14 @@ def apply_qa(path: str, src: str) -> str:
         items.append(f'<div class="qa" id="{qid}" data-src="{html.escape(srcs)}"><h3>{html.escape(q)}</h3>'
                      f'<div class="a">{ans}</div><div class="cols">📖 関連コラム: {links}</div></div>')
         toc.append(f'<li><a href="#{qid}">{html.escape(q)}</a></li>')
-    body = f'\n<h2 class="sec" id="sec-more">{sec_title}</h2>' + "".join(items) + "\n"
-    src = insert_before(src, '\n\n<div class="cta-section" style="margin-top:56px', wrap("qa-more", body),
+    # 2026-12-27: 章ごとに畳む（ほかの4章と同じ形。見た目と、#q26 で来た人に開いて見せる台本は頁の側）
+    body = (f'\n<details class="qa-ch"><summary data-o="開く" data-c="閉じる"><h2 class="sec" id="sec-more">{sec_title}<small>{len(items)}の質問</small></h2></summary>'
+            + "".join(items) + '\n<a class="qa-back" href="#chapters">↑ 章の一覧へ戻る</a></details>\n')
+    src = insert_before(src, '\n\n<div class="cta-section">', wrap("qa-more", body),
                         after_from='id="q24"', path=path)
     src = insert_before(src, "</ol></nav>", wrap("qa-toc", "".join(toc)), path=path)
-    return src
+    more = f'\n<h2 class="sec" id="topics">テーマごとに、くわしく読む</h2>{PILLAR_CSS}\n{pillar_cards("ja")}\n'   # 2026-12-26: 前の /grid-storage（系統用蓄電池とは）の案内をここへ
+    return insert_before(src, '\n\n<div class="cta-section">', wrap("pillars", more), after_from='id="q24"', path=path)
 
 
 # ---------------------------------------------------------------- 柱と連載の区画
@@ -374,39 +371,10 @@ def pillar_cards(lang: str) -> str:
     return f'<ul class="g-pillars">{lis}</ul>'
 
 
-def apply_grid_storage(path: str, src: str) -> str:
-    body = ("\n<!-- PILLARS -->\n<section class=\"section\" id=\"pillars\" data-src=\"/knowledge\">" + PILLAR_CSS +
-            "\n  <div class=\"wrap\">\n"
-            "    <h2 class=\"head\">テーマごとに、<em>くわしく読む。</em></h2>\n"
-            "    <p class=\"lead\">このページは「系統用蓄電池とは」の入口です。ここから先は、テーマごとに続けて読めるページに分けています。</p>\n"
-            f"    {pillar_cards('ja')}\n"
-            "    <h3 style=\"margin:34px 0 0;font-size:1.1rem;color:#1F2A48\">連載「蓄電池の、そもそも」</h3>\n"
-            "    <p style=\"margin:6px 0 0\">なぜ日本に蓄電池が要るのかを、電力の仕組みから順に答える連載です。</p>\n"
-            f"    {somo_list('ja')}\n"
-            "  </div>\n</section>\n")
-    return insert_before(src, "\n<!-- FAQ -->", wrap("pillars", body), path=path)
-
-
-def apply_primer(path: str, src: str, lang: str) -> str:
-    if lang == "en":
-        h2, lead, h3, sub = ("Japan BESS by topic",
-                             "This primer is the entry point. The pages below go deeper, one topic at a time.",
-                             "Battery Storage, From First Principles",
-                             "A series that answers, from how the grid works, why Japan needs batteries.")
-    else:
-        h2, lead, h3, sub = ("按主题深入阅读",
-                             "本页是入门。下面的页面按主题逐一深入。",
-                             "系列「储能的根本」",
-                             "从电力系统的运作出发，依次回答日本为什么需要储能。")
-    body = (f'\n<h2 id="topics" data-src="/{"en/knowledge" if lang == "en" else "zh-knowledge"}">{h2}</h2>{PILLAR_CSS}\n'
-            f"<p>{lead}</p>\n{pillar_cards(lang)}\n<h3>{h3}</h3>\n<p>{sub}</p>\n{somo_list(lang)}\n")
-    return insert_before(src, '\n<div class="cta-box">', wrap("pillars", body), path=path)
-
-
 # /knowledge の分類ごとに、柱への1行（並びとナビは変えない）
 KNOW_LINES = {
     "ja": {
-        "basics": [("/grid-storage", "系統用蓄電池とは")],
+        "basics": [("/qa", "系統用蓄電池とは")],
         "market": [("/guide-balancing-market", "需給調整市場"), ("/guide-capacity-lda", "容量市場とLDA・長期契約"), ("/guide-revenue-cost", "収益と費用")],
         "rules": [("/column-investment-tax", "税（即時償却）"), ("/column-subsidies", "補助金"), ("/column-study-reply", "接続検討と系統連系"), ("/column-jcstar", "JC-STAR")],
         "deal": [("/guide-buy-sell", "案件の売買")],
@@ -414,7 +382,7 @@ KNOW_LINES = {
         "tech": [("/guide-siting-risk", "立地と運用のリスク"), ("/column-jcstar", "JC-STAR")],
     },
     "en": {
-        "basics": [("/en/primer", "Japan grid-scale storage: a primer"), ("/en/guide-japan-bess-market", "Japan BESS market overview")],
+        "basics": [("/en/market-entry-guide", "Japan BESS market entry guide"), ("/en/guide-japan-bess-market", "Japan BESS market overview")],
         "land": [("/en/guide-siting-risk", "Siting and operating risks")],
         "market": [("/en/guide-balancing-market", "Balancing market"), ("/en/guide-capacity-lda", "Capacity market, LDA and long-term contracts"), ("/en/guide-revenue-cost", "Revenue and costs")],
         "rules": [("/en/column-jcstar", "JC-STAR")],
@@ -422,7 +390,7 @@ KNOW_LINES = {
         "tech": [("/en/guide-siting-risk", "Siting and operating risks"), ("/en/column-jcstar", "JC-STAR")],
     },
     "zh": {
-        "basics": [("/zh-primer", "日本电网级储能入门"), ("/zh-guide-japan-bess-market", "日本电网侧储能市场概览")],
+        "basics": [("/zh-guide-japan-bess-market", "日本电网侧储能市场概览")],
         "land": [("/zh-guide-siting-risk", "选址与运营风险")],
         "market": [("/zh-guide-balancing-market", "辅助服务市场"), ("/zh-guide-capacity-lda", "容量市场与LDA・长期合同"), ("/zh-guide-revenue-cost", "收益与费用")],
         "rules": [("/zh-column-jcstar", "JC-STAR")],
@@ -490,35 +458,27 @@ def end_btn(lang: str) -> str:
 
 def contact_market(lang: str) -> str:
     if lang == "en":
-        h, p, b = ("Before you write", "The projects themselves are listed on Chikudensho Market, with no registration needed to browse. If you have a question, please use the form below.",
+        h, p, b = ("Before you write", "The projects themselves are listed on Chikudensho Market, with no registration needed to browse. If you tell us what you are looking for, we pick up to three matching projects and reply by email: [[/en/request|Send us your criteria]]. For any other question, please use the form below.",
                    "See projects on Chikudensho Market →")
     else:
-        h, p, b = ("联系之前", "在售的项目本身已刊登在蓄电所市场，浏览无需注册。如有疑问，请使用下方的表单。", "在蓄电所市场查看项目 →")
+        h, p, b = ("联系之前", "在售的项目本身已刊登在蓄电所市场，浏览无需注册。把想找的条件发给我们，我们会挑选最多3个符合的项目，用邮件回复：[[/zh-request|发送您想找的条件]]。其他疑问，请使用下方的表单。", "在蓄电所市场查看项目 →")
+    p = re.sub(r"\[\[(.+?)\|(.+?)\]\]", r'<a target="_top" href="\1" style="color:#1F2A48;font-weight:700">\2</a>', html.escape(p))
     return (f'\n<aside class="scix-hub-cta" data-cta="contact-market" style="box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:28px auto 8px;padding:20px 24px;'
             f'background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(31,42,72,.08);border-left:6px solid #F97316">'
             f'<p style="margin:0 0 4px;font-weight:800;color:#1F2A48">{html.escape(h)}</p>'
-            f'<p style="margin:0;color:#4A5468;font-size:.92rem;line-height:1.8">{html.escape(p)}</p>'
+            f'<p style="margin:0;color:#4A5468;font-size:.92rem;line-height:1.8">{p}</p>'
             f'<a class="btn-primary" target="_top" href="{MARKET_EN}" style="{BTN}">{html.escape(b)}</a></aside>\n')
 
 
 # (頁, 言葉, 途中の目印〔前に置く〕, 末尾の目印〔後に置く〕, 末尾の目印を探し始める所)
 # 2026-12-17: 途中の箱（cta-mid）は全部やめた＝途中の目印は None（中島「ナレッジの価値をなくしてまで広告しない」）。末尾のボタンだけ残す
 CTA_PAGES = [
-    ("en/knowledge.html", "en", None, 'href="/en/contact" class="cb">Contact Us →</a>', '<div class="cta">'),
-    ("zh-knowledge.html", "zh", None, '<a class="cta-btn" href="/zh-contact">申请保密演示文稿 →</a>', None),
+    ("en/knowledge.html", "en", None, 'href="/en/contact" class="cb">Contact us →</a>', '<div class="cta">'),
+    ("zh-knowledge.html", "zh", None, '<a class="cta-btn" href="/zh-contact">联系我们 →</a>', None),
     ("en/qa.html", "en", None, 'en/contact" class="cta-btn">Contact us →</a>', '<div class="cta-section">'),
     ("zh-qa.html", "zh", None, 'zh-contact" class="cta-btn">联系我们 →</a>', '<div class="cta-section">'),
-    ("en/primer.html", "en", None, 'class="cta-btn">Start a confidential conversation →</a>', '<div class="cta-box">'),
-    ("zh-primer.html", "zh", None, 'class="cta-btn">开始保密沟通 →</a>', '<div class="cta-box">'),
     ("en/company.html", "en", None, 'href="/en/contact" class="btn-primary">Contact us →</a>', '<section class="cta" id="contact">'),
     ("en/market-entry-guide.html", "en", None, 'href="/en/contact" class="cta-button">Contact us →</a>', '<div class="cta-box">'),
-]
-# 今ある行き先がマーケットのリンクに、data-cta の印を付ける（無いときだけ・何度回しても同じ）
-ATTR_MARKS = [
-    ("en/faq.html", '<a class="f-sub" target="_top" href="https://dealroom.scix.co.jp/en">',
-     '<a class="f-sub" data-cta="hub-end" target="_top" href="https://dealroom.scix.co.jp/en">'),
-    ("en/faq.html", '<a href="https://dealroom.scix.co.jp/en/register" target="_top">',
-     '<a href="https://dealroom.scix.co.jp/en/register" data-cta="faq-register" target="_top">'),
 ]
 CONTACT_PAGES = [("en/contact.html", "en"), ("zh-contact.html", "zh")]
 
@@ -535,7 +495,7 @@ def apply_cta(path: str, src: str, lang: str, mid: str | None, end: str | None, 
 
 CRUMB_STYLE = ("max-width:1100px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;"
                "font-size:12.5px;line-height:1.6;color:#8C8C8C")
-CRUMB_PAGES = ["en/knowledge.html", "zh-knowledge.html", "en/faq.html"]
+CRUMB_PAGES = ["en/knowledge.html", "zh-knowledge.html"]
 
 
 def breadcrumb_items(src: str):
@@ -568,8 +528,8 @@ def apply_crumb(path: str, src: str) -> str:
 
 # ---------------------------------------------------------------- JSON-LD の @id（指令5）
 
-LD_PAGES = ["glossary.html", "grid-storage.html", "qa.html", "company.html", "en/faq.html", "en/glossary.html", "en/knowledge.html", "en/primer.html", "en/qa.html",
-            "zh-glossary.html", "zh-knowledge.html", "zh-primer.html", "zh-qa.html",
+LD_PAGES = ["glossary.html", "qa.html", "company.html", "en/glossary.html", "en/knowledge.html", "en/qa.html",
+            "zh-glossary.html", "zh-knowledge.html", "zh-qa.html",
             "en/company.html", "en/contact.html", "zh-contact.html", "en/market-entry-guide.html"]
 # en/projects.html は scripts/build_market_data.py が全体を書く（@id と末尾の導線はそちらで出す）
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
@@ -727,10 +687,6 @@ def build(path: str, src: str) -> str:
         src = apply_glossary(path, src)
     if path == "qa.html":
         src = apply_qa(path, src)
-    if path == "grid-storage.html":
-        src = apply_grid_storage(path, src)
-    if path in ("en/primer.html", "zh-primer.html"):
-        src = apply_primer(path, src, "en" if path.startswith("en/") else "zh")
     if path in ("knowledge.html", "en/knowledge.html", "zh-knowledge.html"):
         src = apply_knowledge(path, src, {"knowledge.html": "ja", "en/knowledge.html": "en"}.get(path, "zh"))
     for p, lang, mid, end, end_from in CTA_PAGES:
@@ -739,9 +695,6 @@ def build(path: str, src: str) -> str:
     for p, lang in CONTACT_PAGES:
         if p == path:
             src = insert_before(src, '<!-- ===== MAIN CONTENT ===== -->', wrap("cta-contact", contact_market(lang) + "\n"), path=path)
-    for p, old, new in ATTR_MARKS:
-        if p == path:
-            src = src.replace(old, new)
     if path in CRUMB_PAGES:
         src = apply_crumb(path, src)
     if path in LD_PAGES:
@@ -752,13 +705,14 @@ def build(path: str, src: str) -> str:
 
 
 def targets():
-    t = set(GLOSS) | {"qa.html", "grid-storage.html", "en/primer.html", "zh-primer.html",
-                      "knowledge.html", "en/knowledge.html", "zh-knowledge.html"}
+    t = set(GLOSS) | {"qa.html", "knowledge.html", "en/knowledge.html", "zh-knowledge.html"}
     t |= {p for p, *_ in CTA_PAGES} | {p for p, _ in CONTACT_PAGES} | set(CRUMB_PAGES) | set(LD_PAGES) | set(PERSON_ADD)
     return sorted(t)
 
 
 def main() -> int:
+    if [a for a in sys.argv[1:] if a != "--check"]:   # 知らない引数で書き換えない
+        raise SystemExit("使い方: python3 scripts/add_hub_blocks.py [--check]")
     check = "--check" in sys.argv
     need = []
     for rel in targets():

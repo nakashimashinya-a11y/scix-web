@@ -78,14 +78,11 @@
 e.p=fetch(e.url,{mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
 var c=j&&j.cards&&j.cards[0];if(c&&!c.locked&&(c.img==='cover'||c.img==='sat')&&/^[A-Za-z]{1,6}-\d{1,6}$/.test(String(c.id||''))){var i=e.img=new Image();i.fetchPriority='high';
 i.src=m+'/api/open/photo?id='+encodeURIComponent(c.id)+(c.img==='cover'&&typeof c.pv==='string'&&/^[0-9a-z]{1,8}$/.test(c.pv)?'&v='+c.pv:'');}
-return j;});e.p.catch(function(){});
-/* 字の形（数十本）は、その1枚が届いてから読む（長くても2.5秒。字の表がすぐ届いた時＝速い回線・2回目の来訪は待たない） */
-var t=Date.now();window.SCIX_FONT=function(l){var d=0,go=function(){if(!d){d=1;l.rel='stylesheet';}};if(Date.now()-t<200)return go();setTimeout(go,2500);
-e.p.then(function(){var i=e.img;if(!i||i.complete)go();else i.onload=i.onerror=go;},go);};}catch(x){}})();</script>
+return j;});e.p.catch(function(){});}catch(x){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;window.SCIX_FONT?SCIX_FONT(this):this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root {
   --navy: #1F2A48;
@@ -928,7 +925,7 @@ body {
 .strengths[style*="off-white"] .strength-card h4{color:var(--navy)}
 .strengths[style*="off-white"] .strength-card p{color:var(--text-secondary)}
 </style>
-<meta name="description" content="日本电网侧储能（蓄电所）的在售项目，其项目名称、所在县市、规模、并网预期时间与照片，在本公司运营的蓄电所市场（英文页面）的列表中无需登记即可查看（价格与资料在免费登记后可见）。想出售的一方，由本公司收购或为您介绍买方。估价免费，报酬只在成交时收取。">
+<meta name="description" content="买卖日本电网侧储能（蓄电所）项目。在售项目的名称、所在县市、规模、并网预期时间与照片，在蓄电所市场（英文页面）无需注册即可查看。想出售的一方，由本公司收购或介绍买方，估价免费，报酬只在成交时收取。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/zh">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/">
@@ -937,14 +934,14 @@ body {
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en">
 <meta property="og:type" content="website">
 <meta property="og:title" content="日本电网侧储能项目的买卖｜想卖的一方·想买的一方｜ScienceX">
-<meta property="og:description" content="日本电网侧储能（蓄电所）的在售项目，其项目名称、所在县市、规模、并网预期时间与照片，在本公司运营的蓄电所市场（英文页面）的列表中无需登记即可查看（价格与资料在免费登记后可见）。想出售的一方，由本公司收购或为您介绍买方。估价免费，报酬只在成交时收取。">
+<meta property="og:description" content="买卖日本电网侧储能（蓄电所）项目。在售项目的名称、所在县市、规模、并网预期时间与照片，在蓄电所市场（英文页面）无需注册即可查看。想出售的一方，由本公司收购或介绍买方，估价免费，报酬只在成交时收取。">
 <meta property="og:url" content="https://www.scix.co.jp/zh">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="日本电网侧储能项目的买卖｜想卖的一方·想买的一方｜ScienceX">
-<meta name="twitter:description" content="日本电网侧储能（蓄电所）的在售项目，其项目名称、所在县市、规模、并网预期时间与照片，在本公司运营的蓄电所市场（英文页面）的列表中无需登记即可查看（价格与资料在免费登记后可见）。想出售的一方，由本公司收购或为您介绍买方。估价免费，报酬只在成交时收取。">
+<meta name="twitter:description" content="买卖日本电网侧储能（蓄电所）项目。在售项目的名称、所在县市、规模、并网预期时间与照片，在蓄电所市场（英文页面）无需注册即可查看。想出售的一方，由本公司收购或介绍买方，估价免费，报酬只在成交时收取。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
 <script type="application/ld+json">
 {
@@ -996,7 +993,7 @@ body {
       "name": "ScienceX 是做什么的公司？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "我们是从事电网侧储能（蓄电所）项目买卖的公司。对想出售项目的一方，由本公司收购，或为其介绍买方。对想购买项目的一方，我们销售已取得接入系统研究答复的项目，项目名称、所在县市、规模、电力手续阶段与照片，在蓄电所市场无需登记即可查看。本公司不承包建设，与特定厂商·EPC 无资本关系。"
+        "text": "我们是从事电网侧储能（蓄电所）项目买卖的公司。对想出售的一方，由本公司收购，或为其介绍买方。对想购买的一方，在蓄电所市场销售项目。本公司不承包建设，与特定厂商·EPC 无资本关系。"
       }
     },
     {
@@ -1004,7 +1001,7 @@ body {
       "name": "想出售电网侧储能项目，应从哪里开始？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "请通过出售估价表（日文页面），发送所在县与电力管区、输出功率、出售形式（权利转让·竣工后转让·运行中）、电力公司答复所处的阶段，以及并网工程费分摊的情况。5行就够。如有接入系统研究答复书，可一并附上。估价免费，由代表中岛亲自回复。"
+        "text": "请在联系我们的表单中选择“出售”，填写姓名、公司名称、电子邮件，以及期望价格、交付方式、时间后发送。接入系统研究答复书等资料，可当场上传现有的部分。估价免费，由代表中岛回复。"
       }
     },
     {
@@ -1012,7 +1009,7 @@ body {
       "name": "ScienceX 会自己收购项目吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "会。出路有两种：由本公司收购，或为您介绍买方。由本公司收购的方式不收手续费，条件就是收购价格。会走哪一种，第一次回复时给出初步判断，看过文件后再决定。"
+        "text": "会。由本公司收购，或为您介绍买方，两者之一。会走哪一种，第一次回复时给出初步判断。"
       }
     },
     {
@@ -1020,15 +1017,7 @@ body {
       "name": "什么阶段的项目可以受理？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "从取得接入系统研究答复的项目开始。已取得并网承诺（連系承諾）的权利、竣工后转让的项目、正在运行的储能电站也都受理。事前咨询（事前相談，接入系统研究之前的预备咨询）阶段的项目找不到买方。在长期脱碳电源拍卖（長期脱炭素電源オークション，LDA）中标的项目，由于没有中途转售的商业流程，不予受理。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "只有土地，也可以收购吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "不受理单纯土地的收购或租借。如已取得电力公司的接入系统研究答复、形成了项目，即可受理。"
+        "text": "从取得接入系统研究答复的项目开始。已取得并网承诺（連系承諾）的权利、完工交付的项目、正在运行的储能电站也都受理。单纯土地的收购或租借，以及在长期脱碳电源拍卖（LDA）中标的项目，不予受理。"
       }
     },
     {
@@ -1036,7 +1025,7 @@ body {
       "name": "购买项目之前，需要先签保密协议吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不需要。项目名称、所在县市、电压、转让方式、规模、预计投运时间、电力手续阶段、照片与浏览人数，在蓄电所市场无需登记即可查看。价格、资料与问答在免费登记（在登记页面同意保密承诺，无需签署纸质文件）后可见。"
+        "text": "不需要。项目名称、所在县市、规模、照片等，在蓄电所市场无需注册即可查看。价格、资料与问答在免费注册（在注册页面同意保密承诺，无需签署纸质文件）后可见。"
       }
     },
     {
@@ -1044,7 +1033,7 @@ body {
       "name": "需要支付手续费吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "报酬是只在成交时收取的成功报酬。费率按每个项目的交易结构决定，在第一次介绍时明确告知。洽谈过程中不收取任何费用。由本公司收购的方式不收手续费。"
+        "text": "报酬只在成交时收取。费率在第一次介绍时告知。由本公司收购的方式不收手续费。"
       }
     },
     {
@@ -1060,7 +1049,7 @@ body {
       "name": "卖方名称和项目地点会被买方知道吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "在会谈时间确定之前，卖方名称不会告知买方。在蓄电所市场，项目名称、所在县市、规模与照片无需登记即可查看；详细所在地与地图、价格及资料（已删除名称与账户等信息的版本）在免费登记（同意保密承诺）后可见，双方公司名称在会谈时间确定后互相告知。"
+        "text": "卖方的公司名称，原则上会加在储能电站的名称前（也可以不加）。只有登录后的用户才能看到。无需注册可见的地点只到町名。门牌号和地号只有注册并登录的用户才能看到。资料（已删除名称与账户等信息的版本）在免费注册并登录后即可查看。"
       }
     }
   ]
@@ -1137,6 +1126,7 @@ body {
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/market-promo.css">
 <script src="/site-cards.js" defer></script>
+<script src="/top-tools.js" defer></script>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -1147,7 +1137,7 @@ body {
   <div class="container">
     <div class="hm-head">
       <h1>日本在售的电网侧储能项目</h1>
-      <p class="hm-line"><b><a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="top-name" data-cta-target="market">蓄电所市场（英文页面）</a></b>　<span class="nw"><!--S:count-->300<!--/S:count--> 个项目 · <!--S:date-->2026-12-24<!--/S:date--> 更新</span>　<span class="hm-pr">价格与资料在免费登记后可见</span></p>
+      <p class="hm-line"><b><a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="top-name" data-cta-target="market">蓄电所市场（英文页面）</a></b>　<span class="nw"><!--S:count-->285<!--/S:count--> 个项目 · <!--S:date-->2026-12-29<!--/S:date--> 更新</span>　<span class="hm-pr">价格与资料在免费注册后可见</span></p>
       <p class="hm-op">运营 ScienceX｜<a class="hm-lk" target="_top" href="/zh-company">公司介绍</a>｜<a class="hm-lk" target="_top" href="/zh-contact">联系我们</a></p>
     </div>
     <div class="hm-volts" role="group" aria-label="按电压筛选">
@@ -1156,23 +1146,102 @@ body {
       <a class="hm-volt lv" target="_top" href="https://dealroom.scix.co.jp/en?voltage=low-voltage">低压<span>查看项目 →</span></a>
     </div>
     <div class="sc-grid" id="top-cards" data-lang="zh"><!--S:cards-->
-<article class="sc" data-id="HV-794"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-794" data-placement="card">岐阜县的高压项目</a></h3><div class="sc-loc">岐阜县（中部区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">竣工后转让</span><span class="atag sc-idtag">HV-794</span></div><div class="sc-spec" style="--n:1"><div><small>并网预期</small><b>待确认</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
-<article class="sc" data-id="HV-790"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-790" data-placement="card">三重县的高压项目</a></h3><div class="sc-loc">三重县（中部区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-790</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.9<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约20个月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
-<article class="sc" data-id="HV-788"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-788" data-placement="card">山口县的高压项目</a></h3><div class="sc-loc">山口县（中国区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-788</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约18个月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
-<article class="sc" data-id="HV-787"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-787" data-placement="card">岐阜县的高压项目</a></h3><div class="sc-loc">岐阜县（中部区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">竣工后转让</span><span class="atag sc-idtag">HV-787</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>待确认</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
-<article class="sc" data-id="HV-786"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-786" data-placement="card">茨城县的高压项目</a></h3><div class="sc-loc">茨城县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-786</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2028年7月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
-<article class="sc" data-id="HV-383"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-383" data-placement="card">神奈川县的高压项目</a></h3><div class="sc-loc">神奈川县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-383</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>1.97<i class="u"> MW</i></b></div><div><small>容量</small><b>8.4<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2027年7月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
-<article class="sc" data-id="HV-363"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-363" data-placement="card">东京都的高压项目</a></h3><div class="sc-loc">东京都（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">竣工后转让</span><span class="atag sc-idtag">HV-363</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2027年12月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
-<article class="sc" data-id="HV-361"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-361" data-placement="card">东京都的高压项目</a></h3><div class="sc-loc">东京都（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">竣工后转让</span><span class="atag sc-idtag">HV-361</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2027年8月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
-<article class="sc" data-id="HV-785"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-785" data-placement="card">福冈县的高压项目</a></h3><div class="sc-loc">福冈县（九州区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-785</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>1.99<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>待确认</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
-<article class="sc" data-id="HV-784"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-784" data-placement="card">佐贺县的高压项目</a></h3><div class="sc-loc">佐贺县（九州区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">竣工后转让</span><span class="atag sc-idtag">HV-784</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>已并网运行</b></div></div><div class="sc-gs"><div class="bar"><i style="width:88%"></i></div><span class="now">电力手续: <b>已并网</b></span></div></div></article>
-<article class="sc" data-id="HV-783"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-783" data-placement="card">埼玉县的高压项目</a></h3><div class="sc-loc">埼玉县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">竣工后转让</span><span class="atag sc-idtag">HV-783</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2027年10月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
-<article class="sc" data-id="HV-782"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-782" data-placement="card">新泻县的高压项目</a></h3><div class="sc-loc">新泻县（东北区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-782</span></div><div class="sc-spec" style="--n:2"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>并网预期</small><b>约2028年7月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
+<article class="sc" data-id="HV-825"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-825" data-placement="card">埼玉县的高压项目</a></h3><div class="sc-loc">埼玉县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">完工交付</span><span class="atag sc-idtag">HV-825</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.2<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约6个月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
+<article class="sc" data-id="SHV-789"><div class="sc-img" data-v="ehv"><img class="art" src="/img/market/how.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/SHV-789" data-placement="card">山口县的特别高压项目</a></h3><div class="sc-loc">山口县（中国区域）</div><div class="sc-tags"><span class="vtag ehv">特别高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">SHV-789</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>50.39<i class="u"> MW</i></b></div><div><small>容量</small><b>201.6<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约36个月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
+<article class="sc" data-id="HV-779"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-779" data-placement="card">岛根县的高压项目</a></h3><div class="sc-loc">岛根县（中国区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">完工交付</span><span class="atag sc-idtag">HV-779</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>1.96<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>待确认</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
+<article class="sc" data-id="HV-824"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-824" data-placement="card">宫崎县的高压项目</a></h3><div class="sc-loc">宫崎县（九州区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">完工交付</span><span class="atag sc-idtag">HV-824</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>待确认</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
+<article class="sc" data-id="HV-763"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-763" data-placement="card">岐阜县的高压项目</a></h3><div class="sc-loc">岐阜县（中部区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-763</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约16个月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:13%"></i></div><span class="now">电力手续: <b>已取得接入系统研究答复</b></span></div></div></article>
+<article class="sc" data-id="HV-822"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-822" data-placement="card">埼玉县的高压项目</a></h3><div class="sc-loc">埼玉县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-822</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2032年12月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
+<article class="sc" data-id="HV-821"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-821" data-placement="card">新泻县的高压项目</a></h3><div class="sc-loc">新泻县（东北区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-821</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2031年9月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
+<article class="sc" data-id="HV-820"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-820" data-placement="card">奈良县的高压项目</a></h3><div class="sc-loc">奈良县（关西区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-820</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2031年7月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
+<article class="sc" data-id="HV-819"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-819" data-placement="card">群马县的高压项目</a></h3><div class="sc-loc">群马县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-819</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2030年12月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
+<article class="sc" data-id="HV-818"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-818" data-placement="card">神奈川县的高压项目</a></h3><div class="sc-loc">神奈川县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-818</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2030年6月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
+<article class="sc" data-id="HV-817"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-817" data-placement="card">埼玉县的高压项目</a></h3><div class="sc-loc">埼玉县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-817</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2030年3月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
+<article class="sc" data-id="HV-816"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">新上架</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-816" data-placement="card">埼玉县的高压项目</a></h3><div class="sc-loc">埼玉县（东京区域）</div><div class="sc-tags"><span class="vtag hv">高压</span><span class="atag">权利转让</span><span class="atag sc-idtag">HV-816</span></div><div class="sc-spec" style="--n:3"><div><small>输出功率</small><b>2<i class="u"> MW</i></b></div><div><small>容量</small><b>8.1<i class="u"> MWh</i></b></div><div><small>并网预期</small><b>约2030年2月</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">电力手续: <b>并网工程费已确定</b></span></div></div></article>
 <!--/S:cards--></div>
     <div class="hm-more">
-      <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/en">查看全部项目（<!--S:count-->300<!--/S:count-->个·英文）→</a>
+      <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/en">查看全部项目（<!--S:count-->285<!--/S:count-->个·英文）→</a>
     </div>
-    <p class="hm-sell">想卖的一方｜<a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en/needs">买方的求购需求<span class="n" data-mk="needs"></span>（英文）→</a>｜<a class="hm-lk" target="_top" href="/sell-form" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_top_sell_form'})">向本公司出售的估价（免费·日文页面）→</a></p>
+    <!--RQ:top（scripts/build_request_page.py が焼く・手で直さない）-->
+    <div class="rq" id="request" data-rq="top">
+      <h2 class="rq-h">发送您想找的条件</h2>
+      <p class="rq-p">我们最多挑选3个符合条件的项目，用邮件回复您。无需注册。</p>
+        <div class="rq-area" role="group" aria-label="区域（可多选）"><span class="rq-l">区域（可多选）</span><div class="rq-chips"><button type="button" class="rq-chip" data-v="hokkaido" data-ja="北海道" aria-pressed="false">北海道</button><button type="button" class="rq-chip" data-v="tohoku" data-ja="東北" aria-pressed="false">东北</button><button type="button" class="rq-chip" data-v="tokyo" data-ja="東京" aria-pressed="false">东京</button><button type="button" class="rq-chip" data-v="chubu" data-ja="中部" aria-pressed="false">中部</button><button type="button" class="rq-chip" data-v="hokuriku" data-ja="北陸" aria-pressed="false">北陆</button><button type="button" class="rq-chip" data-v="kansai" data-ja="関西" aria-pressed="false">关西</button><button type="button" class="rq-chip" data-v="chugoku" data-ja="中国" aria-pressed="false">中国地区</button><button type="button" class="rq-chip" data-v="shikoku" data-ja="四国" aria-pressed="false">四国</button><button type="button" class="rq-chip" data-v="kyushu" data-ja="九州" aria-pressed="false">九州</button><button type="button" class="rq-chip" data-v="okinawa" data-ja="沖縄" aria-pressed="false">冲绳</button></div></div>
+        <div class="rq-sels">
+        <label class="rq-sel"><span class="rq-l">电压</span><select data-k="volt" data-ja="電圧"><option value="">不限</option><option value="hv" data-ja="高圧">高压</option><option value="ehv" data-ja="特別高圧">特别高压</option><option value="lv" data-ja="低圧">低压</option></select></label>
+        <label class="rq-sel"><span class="rq-l">取得方式</span><select data-k="sale" data-ja="渡し方"><option value="">不限</option><option value="rights" data-ja="権利渡し（自分で建てる）">权利转让（自行建设）</option><option value="built" data-ja="完成渡し（できた蓄電所を買う）">完工交付（购买建成的电站）</option></select></label>
+        <label class="rq-sel"><span class="rq-l">规模</span><select data-k="size" data-ja="規模"><option value="">不限</option><option value="s" data-ja="2MW まで">2MW 以内</option><option value="m" data-ja="2〜10MW">2–10MW</option><option value="l" data-ja="10〜50MW">10–50MW</option><option value="xl" data-ja="50MW 以上">50MW 以上</option></select></label>
+        <label class="rq-sel"><span class="rq-l">投运时间</span><select data-k="when" data-ja="運転開始の時期"><option value="">不限</option><option value="now" data-ja="すぐ（運転中・完工済み）">立即（运行中或已完工）</option><option value="2027" data-ja="2027年末まで">2027年底前</option><option value="2028" data-ja="2028年末まで">2028年底前</option><option value="later" data-ja="2029年以降でもよい">2029年以后也可</option></select></label>
+        <label class="rq-sel"><span class="rq-l">预算（不含税）</span><select data-k="budget" data-ja="予算の目安（税抜）"><option value="">不限</option><option value="100" data-ja="1億円まで">1亿日元以内</option><option value="300" data-ja="3億円まで">3亿日元以内</option><option value="600" data-ja="6億円まで">6亿日元以内</option><option value="1000" data-ja="10億円まで">10亿日元以内</option><option value="over" data-ja="10億円を超えてもよい">10亿日元以上</option></select></label>
+        <a class="rq-go" target="_top" href="/zh-request" data-cta="top-request" data-cta-target="request">下一步 →</a>
+      </div>
+    </div>
+    <script defer src="/request.js"></script>
+    <!--/RQ:top-->
+<style>
+/* 売りたい方の道（2026-12-27）: 自分で載せる・当社に査定・買主のリクエストの違いを1行ずつ。押せる所と分かるよう、札の全面を押せる */
+.hm-sell2{margin:14px 0 0;padding:14px 16px 16px;border:1px solid #F3D3B4;border-radius:16px;background:#FFF9F2}
+.hm-sell2>b{display:block;margin:0 0 10px;font-size:1rem;color:#1F2A48}
+.hm-sell2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-market .hm-sell2.hm-sell2 ul li a{text-decoration:none!important}
+.hero-market .hm-sell2 a strong{text-decoration:underline;text-underline-offset:3px}
+.hero-market .hm-sell2 a{display:block;height:100%;min-height:44px;padding:11px 14px;border:2px solid #C2560A;border-radius:12px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 3px 8px rgba(194,86,10,.12);box-sizing:border-box}
+.hero-market .hm-sell2 a:hover{background:#FFF3E6}
+.hero-market .hm-sell2 a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.hm-sell2 strong{display:block;font-size:.98rem;line-height:1.5;color:#A8480A}
+.hm-sell2 a>span{display:block;margin-top:3px;font-size:.84rem;line-height:1.6;color:#4A5468}
+@media(max-width:860px){.hm-sell2 ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="hm-sell2">
+      <b>想出售的一方</b>
+      <ul>
+        <li><a target="_top" href="/zh-contact?intent=seller" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_top_sell_form'})"><strong>免费申请出售估价 →</strong><span>提交内容与资料即可。我们会答复由本公司收购，还是为您引荐买方。</span></a></li>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/en/needs" data-cta="top-sell-needs" data-cta-target="market"><strong>查看买方的求购需求<span class="n" data-mk="needs" style="display:inline;margin:0;font-size:inherit;color:inherit"></span>（英文页面） →</strong><span>买方列出了正在寻找的储能电站条件。</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 道具の入口（2026-12-27）: 案件のカードと「探している条件を送る」の下・ナレッジの上。棒は /top-tools.js が /research/earnings/data.json の最新の月から出す（読めない時は棒も注も出さない） ===== -->
+<style>
+/* 道具の入口（売上ラボ・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
+.tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
+.tt-card.is-mkt{border-top-color:#138A62}
+.tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}
+.tt-card.is-mkt .tt-h{font-size:1.05rem}
+.tt-l{margin:0 0 12px;font-size:.95rem;line-height:1.75;color:#3A4663;word-break:auto-phrase}
+.tt-cap{margin:0 0 6px;font-size:.86rem;font-weight:700;color:#1F2A48}
+.tt-bars{list-style:none;margin:0 0 6px;padding:0;max-width:600px}
+.tt-bars li{display:grid;grid-template-columns:4.4em minmax(0,1fr) 6.6em;gap:10px;align-items:center;margin:0;padding:1px 0;font-size:.86rem;line-height:1.5;color:#1F2A48}
+.tt-t{display:block;height:11px;background:#EEF2FA;border-radius:4px;overflow:hidden}
+.tt-t i{display:block;height:100%;background:#8FA9DC;border-radius:4px}
+.tt-bars li.is-max .tt-t i{background:#1E3A8A}
+.tt-bars b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt-note{margin:0 0 14px;font-size:.75rem;line-height:1.65;color:#5B667A}
+.tt-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 24px;border:2px solid #1E3A8A;border-radius:12px;background:#1E3A8A;color:#fff;font-size:1rem;font-weight:800;line-height:1.4;text-decoration:none}
+.tt-go:hover{background:#16306F}
+.is-mkt .tt-go{background:#fff;border-color:#138A62;color:#0F6B4A;font-size:.95rem;padding:8px 18px}
+.is-mkt .tt-go:hover{background:#E9F7F0}
+.tt-go:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+@media (max-width:860px){.tt{padding:24px 0 28px}.tt-in{grid-template-columns:minmax(0,1fr);gap:14px}.tt-card{padding:18px 16px 20px}.tt-go{width:100%}}
+</style>
+<section class="tt" id="top-tools">
+  <div class="container tt-in">
+    <div class="tt-card">
+      <h2 class="tt-h">收益实验室</h2>
+      <p class="tt-l">1座电站能赚多少：试算 2MW 的储能电站在哪里、参加哪些市场、能赚多少。</p>
+      <div data-earn-bars hidden>
+        <p class="tt-note">以上为一座 2MW・8MWh 储能电站参加全部市场时的金额（扣除费用前・不含税）。由本公司依据公布数据计算，并非实际运行记录。辅助服务市场的数字：依据一般社団法人電力需給調整力取引所（EPRX，电力供需调整力交易所）《需給調整市場 取引実績データ》，由 ScienceX（サイエンスエックス株式会社）加工。其他数字来自日本批发电力交易所、电力广域运营推进机关的公布数据。</p>
+      </div>
+      <a class="tt-go" target="_top" data-cta="top-earn" href="/zh-column-bess-earnings">开始试算 →</a>
+    </div>
+    <div class="tt-card is-mkt">
+      <h2 class="tt-h">市场研究</h2>
+      <p class="tt-l">市场的价格与展望：每天更新电力市场的价格在今后一周会怎样变化（英文页面）。</p>
+      <a class="tt-go" target="_top" data-cta="top-research" href="/en/research/flash">查看展望（英文页面） →</a>
+    </div>
   </div>
 </section>
 
@@ -1215,7 +1284,7 @@ body {
           <li><a target="_top" href="/zh-column-foreign-investor"><span class="kt-rank">05</span>外国公司购买日本的储能电站之前<span class="kt-cat">买卖实务</span></a></li>
         </ol>
         <div class="kt-paths" style="margin-top:22px;">
-          <a target="_top" href="/zh-primer">初次了解？先看入门指南 →</a>
+          <a target="_top" href="/zh-guide-japan-bess-market">初次了解？先看入门指南 →</a>
           <a target="_top" href="/zh-qa">入门问答 →</a>
           <a target="_top" href="/zh-glossary">术语表 →</a>
           <a target="_top" href="/en/research">市场笔记（每月·英文版）→</a>
@@ -1224,7 +1293,6 @@ body {
     </div>
     <div class="kt-foot">
       <a target="_top" href="/zh-knowledge" class="k-more">查看全部洞见（按主题）→</a>
-      <a target="_top" href="/zh-column-bess-earnings" class="k-more">2MW 的储能电站，在哪里、能赚多少（各分区地图）→</a>
       <span>执笔者是每天阅读项目文件的工学博士。<a target="_top" href="#about">关于我们 →</a></span>
     </div>
   </div>
@@ -1242,33 +1310,33 @@ body {
       <div class="strength-card">
         <div class="strength-num">01</div>
         <h4>在蓄电所市场挑选项目，或发布求购需求</h4>
-        <p>项目名称、所在县市、规模、电力手续阶段与照片，无需登记即可查看。也可以发布想要的储能电站的条件。</p>
-        <p style="margin-top:8px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="flow" data-cta-target="market" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">查看蓄电所市场的项目一览（无需登记，英文页面）→</a></p>
+        <p>项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看。也可以发布想要的储能电站的条件。</p>
+        <p style="margin-top:8px"><a class="bt-go" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="flow" data-cta-target="market">查看蓄电所市场的项目一览（无需注册，英文页面）→</a></p>
       </div>
       <div class="strength-card">
         <div class="strength-num">02</div>
-        <h4>免费登记（同意保密承诺）后，查看价格与资料</h4>
-        <p>接入系统研究答复书、土地登记簿（登記）、并网工程费分摊（工事費負担金）的凭证、JC-STAR 的登记编号、合同范本。均可在蓄电所市场集中查看。</p>
+        <h4>免费注册后查看价格与资料</h4>
+        <p>在注册页面同意保密承诺后即可查看，无需签署纸质文件。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">03</div>
-        <h4>提交购买意向书</h4>
-        <p>以书面形式先到先得。公司内部审批尚未走完也可以提交。到了这一步，才能排在其他买方之前。</p>
+        <h4>发送提问、期望价格、面谈意愿</h4>
+        <p>不公开贵公司名称，直接送达卖方。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">04</div>
-        <h4>支付定金，锁定项目</h4>
-        <p>支付定金，确保项目。正式答复（本回答）导致条件变化时如何处理，请先写进合同，再支付定金。</p>
+        <h4>与卖方面谈</h4>
+        <p>时间确定后，互相告知双方公司名称与出席者（Zoom，我公司同席）。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">05</div>
-        <h4>签约 → 申请人地位转让 → 尾款</h4>
-        <p>电力公司办理申请人地位转让（名義変更）需要时间。通常在提出申请时与转让完成时分两次付款。</p>
+        <h4>收购意向书与定金</h4>
+        <p>把金额与条件写成书面，支付定金锁定项目。合同范本会提前提供。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">06</div>
-        <h4>内部审批所需的资料，提前提供</h4>
-        <p>合同范本与尽调（DD）核查项目，都会在您做出决定之前提供。为的是缩短贵公司内部审批的时间。</p>
+        <h4>签约 → 申请人地位转让 → 尾款</h4>
+        <p>通常在向电力公司提出转让申请时与完成时分两次付款。</p>
       </div>
     </div>
     <p class="sec-more"><a target="_top" href="/transfer">详细了解购买方式（准备事项·付款顺序，日文页面）→</a></p>
@@ -1281,17 +1349,17 @@ body {
     <div class="sellflow-header">
       <div class="section-label">卖</div>
       <h2 class="section-title">出售流程</h2>
-      <p class="section-subtitle">所需时间因项目与电力公司而异，因此不写天数。委托阶段不收取任何费用。</p>
+      <p class="section-subtitle">成交之前不收取任何费用。</p>
     </div>
     <div class="sellflow-grid">
-      <div class="sellflow-card"><div class="sellflow-num">01</div><h4>用5行申请出售估价</h4><p>所在县与电力管区、输出功率、出售形式、电力公司答复所处的阶段、并网工程费分摊的情况。如有接入系统研究答复书，可一并附上。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">02</div><h4>签署保密协议，一次性提供文件</h4><p>使用本公司的范本或贵公司的范本均可。在与买方的会谈时间确定之前，不会透露公司名称。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">03</div><h4>由工学博士核查文件</h4><p>答复书、接入合同申请的状态与并网工程费分摊、用地权属（権原）、区域与许可、设备计划。找出影响价格的地方。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">04</div><h4>由本公司收购，或为您介绍买方</h4><p>由本公司收购时，会向您提出条件。介绍买方时，先确认能否发布，再制作删除名称与账户等信息的版本，在蓄电所市场向买方展示。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">05</div><h4>与买方会谈，签订基本协议</h4><p>如买方候选人希望，会尽早安排线上（Zoom，本公司陪同）直接会谈。把金额与条件写成书面文件。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">06</div><h4>签约、申请人地位转让、尾款</h4><p>先把正式答复导致条件变化时的处理写进合同，再收取定金。通常在提出申请人地位转让时与转让完成时分两次付款。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">01</div><h4>申请估价</h4><p>必填的只有联系方式，以及期望价格、交付方式、时间。资料有多少提供多少即可。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">02</div><h4>决定由本公司收购，还是介绍买方</h4><p>由工学博士核查文件，向您提出收购条件或对买方的展示方式。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">03</div><h4>向买方展示</h4><p>由我公司制作删除名称与账户等信息的版本，刊登在蓄电所市场。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">04</div><h4>与买方面谈</h4><p>线上（Zoom）进行，我公司同席。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">05</div><h4>合同与定金</h4><p>把金额与条件写成书面，签订买卖合同。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">06</div><h4>申请人地位转让与尾款</h4><p>电力公司的转让手续完成后，收取尾款。</p></div>
     </div>
-    <p class="sellflow-more"><a target="_top" href="/sourcing">详细了解出售流程（准备事项·常见卡点，日文页面）→</a></p>
+    <p class="sellflow-more"><a target="_top" href="/zh-contact?intent=seller">免费申请出售估价 →</a></p>
   </div>
 </section>
 
@@ -1306,7 +1374,7 @@ body {
       <div class="strength-card">
         <div class="strength-num">01</div>
         <h4>卖方的信用</h4>
-        <p>竣工后转让的情况下，常在电站建成之前支付一部分价款。视对方的规模，这种方式可能行不通。可以改为购买权利、把工程分开发包、或购买已在运行的项目，重新组合交易。</p>
+        <p>完工交付的情况下，常在电站建成之前支付一部分价款。视对方的规模，这种方式可能行不通。可以改为购买权利、把工程分开发包、或购买已在运行的项目，重新组合交易。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">02</div>
@@ -1316,12 +1384,12 @@ body {
       <div class="strength-card">
         <div class="strength-num">03</div>
         <h4>银行融资</h4>
-        <p>由于没有 FIT 那样的固定收入，储能难以作为担保，日本的大型商业银行（都市銀行）的融资不易获得，这是实际情况。我们把项目交给能以自有资金购买的公司。以融资为前提的客户，我们会在一开始就如实告知。</p>
+        <p>由于没有 FIT 那样的固定收入，储能难以作为担保，日本的大型商业银行（都市銀行）的融资不易获得，这是实际情况。可用自有资金，或与政策性银行、地方银行的融资组合推进。提交给银行的资料也可提供。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">04</div>
         <h4>与住宅的距离</h4>
-        <p>设备的风扇24小时运转。与有人居住的建筑物之间的距离，以及用地边界处的噪声预估，会按项目写成书面资料交给您。</p>
+        <p>设备的风扇24小时运转。与有人居住的建筑物之间的距离，会按项目告知您。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">05</div>
@@ -1343,7 +1411,7 @@ body {
     <div class="strengths-header">
       <div class="section-label">价格</div>
       <h2 class="section-title">决定价格的三个因素</h2>
-      <p class="section-subtitle">各项目的价格，可在<a target="_top" href="https://dealroom.scix.co.jp/en/register" rel="nofollow" data-cta="pricing" data-cta-target="register" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">蓄电所市场免费登记后查看 →</a></p>
+      <p class="section-subtitle">各项目的价格，可在<a target="_top" href="https://dealroom.scix.co.jp/en/register" rel="nofollow" data-cta="pricing" data-cta-target="register" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">蓄电所市场免费注册后查看 →</a></p>
     </div>
     <div class="strengths-grid">
       <div class="strength-card">
@@ -1366,60 +1434,6 @@ body {
   </div>
 </section>
 
-<!-- ===== 参考收益模型（前の版の表の区画。数字と文は前の版のまま） ===== -->
-<section class="strengths" id="models" style="background:var(--off-white);">
-  <div class="container">
-    <div class="strengths-header">
-      <div class="section-label">收益结构</div>
-      <h2 class="section-title">参考收益模型</h2>
-    </div>
-  <div class="table-wrap">
-    <table class="region-table">
-      <caption>四大电力区域 · 参考收益模型一览（2MW / 8MWh 标准单元）</caption>
-      <thead>
-        <tr>
-          <th>电力区域</th>
-          <th>模型运转开始</th>
-          <th>容量市场（制度层）²</th>
-          <th>首年事业收益³</th>
-          <th>20 年累计事业收益³</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>东京</td><td>2027 年 5 月</td>
-          <td>约 3,000 万日元/年<span class="sub">第 4 年起</span></td>
-          <td class="num">约 1.50 亿日元</td>
-          <td class="num">约 30.4 亿日元</td>
-        </tr>
-        <tr>
-          <td>九州</td><td>2028 年 3 月</td>
-          <td>约 3,690 万日元/年<span class="sub">第 4 年起 · 四区域最厚</span></td>
-          <td class="num">约 0.79 亿日元</td>
-          <td class="num">约 20.6 亿日元</td>
-        </tr>
-        <tr>
-          <td>中部</td><td>2027 年 5 月</td>
-          <td>约 2,500 万日元/年<span class="sub">运转首年起</span></td>
-          <td class="num">约 0.64 亿日元</td>
-          <td class="num">约 14.3 亿日元</td>
-        </tr>
-        <tr>
-          <td>东北</td><td>2027 年 5 月</td>
-          <td>约 1,740 万日元/年<span class="sub">第 4 年起</span></td>
-          <td class="num">约 0.95 亿日元</td>
-          <td class="num">约 13.0 亿日元</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="model-disclaimer">
-    ² ³ 上表数字摘自合作方提供的参考收益模型。"事业收益"为扣除聚合商分成（15%）、运维、保险、偿却资产税等费用后的模型值（电池效率 86.5%、年衰减 2% 等前提）。该模型为基于一定前提假设的桌面测算，实际收益将因市场环境、聚合商运营策略、电力制度变更等因素大幅波动，<strong style="color:var(--navy);">不构成收益保证、投资建议或要约</strong>。最终决策请您在充分理解风险后自行作出。
-  </div>
-  </div>
-</section>
-
 <!-- ===== 咨询方式（日本語の「ご相談の進め方」と同じ事実だけ） ===== -->
 <section class="hello" id="hello">
   <div class="container">
@@ -1436,15 +1450,14 @@ body {
     </div>
     <div class="hello-grid">
       <div class="hello-card"><img src="/img/site/talk.svg" alt="" width="260" height="170" loading="lazy"><b>咨询与估价均免费</b><span>报酬只在成交时收取。洽谈过程中不收取任何费用。</span></div>
-      <div class="hello-card"><img src="/img/site/hello.svg" alt="" width="260" height="170" loading="lazy"><b>第一次联系，写5行即可</b><span>原则上1个工作日内回复。</span></div>
-      <div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>可以先不透露公司名称</b><span>在会谈时间确定之前，不会向对方透露公司名称。</span></div>
+      <div class="hello-card"><img src="/img/site/hello.svg" alt="" width="260" height="170" loading="lazy"><b>1个工作日内回复</b><span>文件尚未齐备，也可以咨询。</span></div>
+      <div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>买方可以先不透露公司名称</b><span>在会谈时间确定之前，不会向卖方透露贵公司的名称。</span></div>
       <div class="hello-card"><img src="/img/site/hand.svg" alt="" width="260" height="170" loading="lazy"><b>合同由卖方与买方直接签订</b><span>本公司不以合同当事人的名义介入。本公司不承包建设。</span></div>
     </div>
     <div class="hello-go">
       <a class="btn-primary" target="_top" href="/zh-contact" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_hello_contact'})">咨询（免费）→</a>
       <a class="btn-secondary" target="_top" href="#wechat">微信咨询 →</a>
-      <a class="btn-secondary" target="_top" href="/zh-company">公司介绍 →</a>
-      <a class="btn-secondary" target="_top" href="/sell-form" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_hello_sell'})">向本公司出售的估价（免费·日文页面）→</a>
+      <a class="btn-secondary" target="_top" href="/zh-contact?intent=seller" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_hello_sell'})">免费申请出售估价→</a>
     </div>
   </div>
 </section>
@@ -1499,15 +1512,14 @@ body {
       <h2 class="section-title">常见问题</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item"><h3>ScienceX 是做什么的公司？</h3><p>我们是从事电网侧储能（蓄电所）项目买卖的公司。对想出售项目的一方，由本公司收购，或为其介绍买方。对想购买项目的一方，我们销售已取得接入系统研究答复的项目，项目名称、所在县市、规模、电力手续阶段与照片，在蓄电所市场无需登记即可查看。本公司不承包建设，与特定厂商·EPC 无资本关系。</p></div>
-      <div class="faq-item"><h3>想出售电网侧储能项目，应从哪里开始？</h3><p>请通过出售估价表（日文页面），发送所在县与电力管区、输出功率、出售形式（权利转让·竣工后转让·运行中）、电力公司答复所处的阶段，以及并网工程费分摊的情况。5行就够。如有接入系统研究答复书，可一并附上。估价免费，由代表中岛亲自回复。</p></div>
-      <div class="faq-item"><h3>ScienceX 会自己收购项目吗？</h3><p>会。出路有两种：由本公司收购，或为您介绍买方。由本公司收购的方式不收手续费，条件就是收购价格。会走哪一种，第一次回复时给出初步判断，看过文件后再决定。</p></div>
-      <div class="faq-item"><h3>什么阶段的项目可以受理？</h3><p>从取得接入系统研究答复的项目开始。已取得并网承诺（連系承諾）的权利、竣工后转让的项目、正在运行的储能电站也都受理。事前咨询（事前相談，接入系统研究之前的预备咨询）阶段的项目找不到买方。在长期脱碳电源拍卖（長期脱炭素電源オークション，LDA）中标的项目，由于没有中途转售的商业流程，不予受理。</p></div>
-      <div class="faq-item"><h3>只有土地，也可以收购吗？</h3><p>不受理单纯土地的收购或租借。如已取得电力公司的接入系统研究答复、形成了项目，即可受理。</p></div>
-      <div class="faq-item"><h3>购买项目之前，需要先签保密协议吗？</h3><p>不需要。项目名称、所在县市、电压、转让方式、规模、预计投运时间、电力手续阶段、照片与浏览人数，在蓄电所市场无需登记即可查看。价格、资料与问答在免费登记（在登记页面同意保密承诺，无需签署纸质文件）后可见。</p></div>
-      <div class="faq-item"><h3>需要支付手续费吗？</h3><p>报酬是只在成交时收取的成功报酬。费率按每个项目的交易结构决定，在第一次介绍时明确告知。洽谈过程中不收取任何费用。由本公司收购的方式不收手续费。</p></div>
+      <div class="faq-item"><h3>ScienceX 是做什么的公司？</h3><p>我们是从事电网侧储能（蓄电所）项目买卖的公司。对想出售的一方，由本公司收购，或为其介绍买方。对想购买的一方，在蓄电所市场销售项目。本公司不承包建设，与特定厂商·EPC 无资本关系。</p></div>
+      <div class="faq-item"><h3>想出售电网侧储能项目，应从哪里开始？</h3><p>请在联系我们的表单中选择“出售”，填写姓名、公司名称、电子邮件，以及期望价格、交付方式、时间后发送。接入系统研究答复书等资料，可当场上传现有的部分。估价免费，由代表中岛回复。</p></div>
+      <div class="faq-item"><h3>ScienceX 会自己收购项目吗？</h3><p>会。由本公司收购，或为您介绍买方，两者之一。会走哪一种，第一次回复时给出初步判断。</p></div>
+      <div class="faq-item"><h3>什么阶段的项目可以受理？</h3><p>从取得接入系统研究答复的项目开始。已取得并网承诺（連系承諾）的权利、完工交付的项目、正在运行的储能电站也都受理。单纯土地的收购或租借，以及在长期脱碳电源拍卖（LDA）中标的项目，不予受理。</p></div>
+      <div class="faq-item"><h3>购买项目之前，需要先签保密协议吗？</h3><p>不需要。项目名称、所在县市、规模、照片等，在蓄电所市场无需注册即可查看。价格、资料与问答在免费注册（在注册页面同意保密承诺，无需签署纸质文件）后可见。</p></div>
+      <div class="faq-item"><h3>需要支付手续费吗？</h3><p>报酬只在成交时收取。费率在第一次介绍时告知。由本公司收购的方式不收手续费。</p></div>
       <div class="faq-item"><h3>海外的企业也能购买吗？</h3><p>可以。持有架构按个案商议。另外，日本《外汇及外国贸易法》将电气业列为指定行业，海外资本的收购很可能成为事前申报的对象；这道手续须在交割前走通。详见<a href="/zh-column-foreign-investor">《外国公司购买日本的储能电站之前》</a>。</p></div>
-      <div class="faq-item"><h3>卖方名称和项目地点会被买方知道吗？</h3><p>在会谈时间确定之前，卖方名称不会告知买方。在蓄电所市场，项目名称、所在县市、规模与照片无需登记即可查看；详细所在地与地图、价格及资料（已删除名称与账户等信息的版本）在免费登记（同意保密承诺）后可见，双方公司名称在会谈时间确定后互相告知。</p></div>
+      <div class="faq-item"><h3>卖方名称和项目地点会被买方知道吗？</h3><p>卖方的公司名称，原则上会加在储能电站的名称前（也可以不加）。只有登录后的用户才能看到。无需注册可见的地点只到町名。门牌号和地号只有注册并登录的用户才能看到。资料（已删除名称与账户等信息的版本）在免费注册并登录后即可查看。</p></div>
     </div>
   </div>
 </section>
@@ -1519,7 +1531,7 @@ body {
       <div class="section-label">微信咨询</div>
       <h2 class="wechat-band-title">用微信直接联系我们</h2>
       <p>扫描或长按识别右侧二维码添加，告诉我们您的预算规模与意向区域，我们将于工作日（JST 9:00–18:00）回复，并按需提供完整收益模型与《风险说明书》。</p>
-      <a target="_top" href="/zh-contact" class="btn-secondary">或填写保密咨询表 →</a>
+      <a target="_top" href="/zh-contact" class="btn-secondary">用表单联系我们 →</a>
     </div>
     <div class="wechat-band-qr">
       <img src="/img/wechat-qr.png" alt="ScienceX 中岛晋也 微信二维码" width="180" height="180" loading="lazy">
@@ -1532,10 +1544,10 @@ body {
 <section class="cta" id="contact">
   <div class="container">
     <h2>联系我们</h2>
-    <p>想卖的一方，请用5行写明项目所处的阶段与规模。想买的一方，请在蓄电所市场浏览项目，或发布求购需求。<br>价格与资料在免费登记（同意保密承诺）后可见。回复由代表中岛亲自撰写。</p>
+    <p>想出售的一方请从出售估价开始，想购买的一方请前往蓄电所市场。<br>原则上1个工作日内，由代表中岛回复。</p>
     <div class="cta-actions">
       <a target="_top" href="/zh-contact" class="btn-primary">联系我们 →</a>
-      <a target="_top" href="/sell-form" class="btn-primary">免费申请出售估价（日文页面）→</a>
+      <a target="_top" href="/zh-contact?intent=seller" class="btn-primary">免费申请出售估价 →</a>
     </div>
     <p style="margin-top:20px;font-size:0.75rem;color:rgba(255,255,255,0.35);">s@scix.co.jp ｜ +81 3 6691 3484 ｜ 日本·东京</p>
   </div>
@@ -1567,7 +1579,7 @@ body {
   .scix-footer {
     background-color: #1F2A48;
     color: rgba(255,255,255, 0.85);
-    font-family: 'Noto Sans JP', sans-serif;
+    font-family: 'Noto Sans SC','Noto Sans JP', sans-serif;
     font-weight: 300;
     font-size: 12.5px;
     line-height: 1.9;
@@ -1637,6 +1649,9 @@ body {
   }
 </style>
 
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>电力供需调整力交易所（EPRX）的免责事项（全文）。使用本页者，视为已同意本免责事项</summary><div class="eprx-terms-b"><p>本页载有本公司根据该交易所在其网站上公布的数据加工而成的数字。以下是该交易所免责事项的日文全文，其后附有供参考的译文，以日文为准。免责事项中的“本法人”指该交易所，“本网站”指该交易所的网站。</p><div lang="ja"><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div><p>参考译文（以日文为准）</p><p>一般社团法人 电力供需调整力交易所（以下称“本法人”）努力使本网站所刊载的内容准确无误。但是，本法人对本网站的信息完整或准确，不作任何表示或保证。此外，对于各位使用这些信息、未能使用这些信息，以及使用本网站所产生的任何损害，本法人均不承担责任。</p><p>本法人可能不经预告而变更或中止本网站的构成、使用条件、URL及内容等。此外，也可能不经预告而中断或中止本网站的运营。</p><p>注意　将本网站的公开数据用于商业目的（个人使用、组织内部使用除外）时，须事先与本法人签订合同。此外，对该数据进行自动大量获取（抓取等）时，必须事先取得本法人的同意。希望进行上述使用时，请通过咨询表单联系。</p><p>使用本页者，视为已同意本免责事项。</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
 
@@ -1657,7 +1672,7 @@ body {
         BIZMARKS 日本桥茅场町 801<br>
         TEL: <a href="tel:+81366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表董事　中岛晋也（工学博士）</div>
+        <div class="representative"><a href="/zh-nakashima">代表董事　中岛晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>

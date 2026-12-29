@@ -91,7 +91,7 @@
   - マニフェストの各変更に pages・hypothesis（仮説）・kpi（何が増えれば成功か）・measure（いつ何で測るか）が要る。
     rationale には根拠の数字が要る。class は hub-order / top-order / cta-route / funnel-block / nav
   - **収益ページ・フォームへの導線を減らさない**: 変更したファイルごとに、href が FUNNEL_TARGETS（/contact・/projects・
-    /transfer・/investors・/fund・/sourcing・/sell-form と EN/ZH のフォーム）か蓄電所マーケット（MARKET_HOSTS の頁と、
+    /transfer・/investors・/fund・/sourcing と EN/ZH のフォーム）か蓄電所マーケット（MARKET_HOSTS の頁と、
     vercel.json でマーケットへ 308 する /projects・/projects-<管内>・/en/projects＝1つの行き先 MARKET に数える）を指す <a> の本数が、変更前より
     減っていたら止める（行き先の付け替えは可＝/projects → https://dealroom.scix.co.jp/ は同じ行き先）。人の目が入らない分、「流れを良くする変更が導線を消す」事故を機械で止める
   - マニフェストの changes が 0 件なのに差分がある（焼き直しだけが残っている）なら止める＝中身のない公開をしない
@@ -119,11 +119,12 @@ from common import BASE, file_to_url, path_of  # noqa: E402
 
 REPO = Path(os.environ.get("SCIX_WEB_REPO", Path.cwd()))
 ALLOWED_HTML = re.compile(r"^(en/)?[a-z0-9-]+\.html$|^zh-[a-z0-9-]+\.html$")
-FORBIDDEN = {"docs/seo-change-log.md", "fund.html", "contact.html", "sell-form.html", "thanks.html", "privacy.html", "404.html",
+FORBIDDEN = {"docs/seo-change-log.md", "fund.html", "contact.html", "request.html", "en/request.html", "zh-request.html", "sourcing.html", "thanks.html", "privacy.html", "404.html",
              "en/contact.html", "en/thanks.html", "en/projects.html", "zh-contact.html", "zh-thanks.html",
+             "en/privacy.html", "zh-privacy.html",   # O16-29 の privacy の英中（2026-12-26 まで日本語だけが入っていた）
              "projects.json", "feed.xml", "projects-feed.xml", "vercel.json", "robots.txt", "README.md", "CLAUDE.md"}
 FORBIDDEN_PREFIX = ("scripts/", ".github/", "img/", "files/", "notes/", ".claude/", "docs/new-mac-setup.md",
-                    "market-data.html", "zh-market-data.html", "projects-")   # 2026-10-29 市場データと管内別の一覧は毎朝の同期が焼き直す生成物
+                    "market-data.html", "en/market-data.html", "zh-market-data.html", "projects-")   # 2026-10-29 市場データと管内別の一覧は毎朝の同期が焼き直す生成物
 HUBS = {"knowledge.html", "en/knowledge.html", "zh-knowledge.html", "index.html", "en/index.html", "zh.html"}
 MAX_EXISTING = 12
 MAX_NEW = 0                      # 新規ファイルは週次・構成レビューとも 0（サイトの決まり。コラムを書くのは代表）
@@ -148,7 +149,7 @@ STRUCT_NET_RATIO = 0.25          # 並べ替えを除いた正味の書き換え
 STRUCT_NET_DELETE = 0.15         # 正味の削除
 HERO_TOPS = {"index.html", "en/index.html", "zh.html"}
 # 収益ページとフォームへの導線（構成レビューでは、変更したファイルごとにこの本数を減らさない）
-FUNNEL_TARGETS = {"/contact", "/projects", "/transfer", "/investors", "/fund", "/sourcing", "/sell-form",
+FUNNEL_TARGETS = {"/contact", "/projects", "/transfer", "/investors", "/fund", "/sourcing",
                   "/en/contact", "/zh-contact"}
 # 買い手の入口は蓄電所マーケットの一覧（CLAUDE.md の O16-6）。会社サイトの /projects は 2026-11-25 からマーケットへ 308（vercel.json）で、
 # site_path がリダイレクトをたどると自サイトの外の URL になり、マーケットの住所への直のリンクは自サイトの外＝どちらも 0 本に数えていた。
@@ -180,7 +181,7 @@ def lead_number(s) -> bool:
 
 
 ICHIJI_RE = re.compile(r"一次情報|一次ソース|[1１]次情報|[1１]次ソース")
-ICHIJI_WHY = "「一次情報」「一次ソース」は書かない（T06-12: 公表資料・原文・原典・出典と書く）"
+ICHIJI_WHY = "「一次情報」「一次ソース」は書かない（公表資料・原文・原典・出典と書く）"
 # サイトの決まり: 自称の「中立」「neutral」を止める。外すのは自称でない決まった書き方だけ: シナリオ名（強気・中立・弱気／「中立：約…」
 # 「中立＝…」・表の見出し <th>中立</th>・「中立」シナリオ／"neutral" scenario）、技術中立、carbon-／climate-／net-／technology-neutral、
 # アンカーの id（#neutral・id="neutral"）。引用符でくくっただけの自称（当社は「中立」の立場・“neutral” party）と
@@ -330,7 +331,7 @@ def public_text_problems(label: str, v) -> list:
 # 一覧が読めないときは止める（公開しない側に倒す）。SCIX_WEB_PRIVATE_BANNED は selftest が合成の一覧を指すためだけのもの
 PRIVATE_BANNED_ENV = "SCIX_WEB_PRIVATE_BANNED"
 PRIVATE_BANNED_DEFAULT = Path.home() / ".config" / "scix-web" / "private_banned.tsv"
-PRIVATE_BANNED_UNREADABLE = "非公開の禁止語一覧が読めないので止める（O16-7・O16-12）"
+PRIVATE_BANNED_UNREADABLE = "非公開の禁止語一覧が読めないので止める（O16-7）"
 PRIVATE_HIDDEN = "（非公開の禁止語に当たるので抜粋は出さない）"
 
 
@@ -725,20 +726,21 @@ def sh(*args):
 
 
 # 週次のシェルが検査の前に回す焼き直し（scripts/gen_knowledge_jsonld.py --write）が書くファイルと、そのファイルで書く所。
-# ld＝ナレッジのハブの ItemList（<!-- scix-knowledge-jsonld --> の JSON-LD 2 つ）・s＝<!--S:kcount／kdate／knew／kall--> の中身・
+# ld＝ナレッジのハブの ItemList（<!-- scix-knowledge-jsonld --> の JSON-LD 2 つ）・s＝<!--S:kcount／kdate／knew／kall／krel／kreln／ktab--> の中身・
+# krel／kreln＝ハブのプレスリリースの段の行と本数（2026-12-26）・
 # new＝カードの NEW バッジ（.is-new と <span class="new">）・count＝<head> の「全N記事」
 BAKE_PARTS = {"knowledge.html": {"ld", "s", "new", "count", "kpic"}, "en/knowledge.html": {"ld", "s", "kpic"},
               "zh-knowledge.html": {"ld", "s", "kpic"},
               "index.html": {"s"}}
 _BAKE_LD_RE = re.compile(r"<!-- scix-knowledge-jsonld -->.*?</script>\s*<script type=\"application/ld\+json\">.*?</script>", re.S)
-_BAKE_S_RE = re.compile(r"<!--S:(kcount|kdate|knew|kall)-->.*?<!--/S:\1-->", re.S)   # kall＝新しい順の一覧（2026-12-11・日英中）
+_BAKE_S_RE = re.compile(r"<!--S:(kcount|kdate|knew|kall|krel|kreln|ktab)-->.*?<!--/S:\1-->", re.S)   # kall＝新しい順の一覧（2026-12-11・日英中）
 # kpic＝ハブの札の絵（2026-12-18 #544・gen_knowledge_jsonld.py の kpic() が札ごとに書く）。道具が書く3つの形（記事の図・大事な数・テーマの名前）
 # だけを焼き直しとみなす＝印の間にリンクや文を入れた物はそろえない（普通の書き換えとして凍結に当てる）。
 _BAKE_KPIC_RE = re.compile(
-    r'<!--kpic--><span class="kpic(?:" data-cat="[a-z0-9-]*"><img src="/img/kn/(?:ja|en|zh)/[a-z0-9-]+\.webp(?:\?v=[0-9a-f]{8})?" alt="" loading="lazy" '
+    r'<!--kpic--><span class="kpic(?:" data-cat="[a-z0-9-]*"><img src="/img/kn/(?:ja|en|zh)/[a-z0-9-]+\.webp(?:\?v=[0-9a-f]{8})?"(?: srcset="/img/kn/[a-z0-9/-]+\.webp\?v=[0-9a-f]{8} 480w, /img/kn/[a-z0-9/-]+\.webp\?v=[0-9a-f]{8} 960w" sizes="[^"<>]*")? alt=""(?: loading="lazy"| fetchpriority="high")? '
     r'decoding="async" width="960" height="600">| kpic-k" data-cat="[a-z0-9-]*" aria-hidden="true"><span class="kpic-ic"></span>'
     r'<b>[^<>]*</b>(?:<i>[^<>]*</i>)?)</span><!--/kpic-->')
-BAKE_WHAT = "焼き直しの所（ハブの ItemList・<!--S:kcount／kdate／knew／kall-->・NEW バッジ・全N記事・札の絵 <!--kpic-->）"
+BAKE_WHAT = "焼き直しの所（ハブの ItemList・<!--S:kcount／kdate／knew／kall／krel／kreln／ktab-->・NEW バッジ・全N記事・札の絵 <!--kpic-->）"
 
 
 def _bake_norm_lines(text: str, path: str) -> list:
@@ -927,6 +929,33 @@ def unlisted_hub_edits(changed: list, listed: set) -> list:
     return out
 
 
+def forbidden_file(path: str) -> bool:
+    return path in FORBIDDEN or path.startswith(FORBIDDEN_PREFIX)
+
+
+def frozen_pages(structure: bool = False) -> dict:
+    """14 日の凍結中の頁（ブリーフ 9 節と同じ build_brief.cooldown_pages）。確かめられなければ例外（黙って凍結ゼロにしない）。"""
+    import build_brief as bb  # noqa: PLC0415 — 読み込みは定数の定義だけ（API も台帳の書き込みも無い）
+    bb.REPO = REPO            # 検査と同じリポジトリの履歴を読む（common.REPO は SCIX_WEB_REPO が無いと ~/projects/scix-web を指す）
+    if not sh("git", "rev-parse", "--verify", "HEAD").strip():
+        raise RuntimeError(f"git の HEAD を読めない（{REPO}）")
+    if not (bb.LEDGER / "ledger").is_dir():
+        raise FileNotFoundError(f"変更台帳の置き場が無い（{bb.LEDGER / 'ledger'}）")
+    return bb.cooldown_pages(structure=structure, strict=True)   # git log の失敗も例外にする
+
+
+def editable_pages() -> dict:
+    """この検査が通す形の頁 {頁: ファイル}: 今ある HTML のうち、ALLOWED_HTML に合い、触ってはいけないファイルでないもの。"""
+    out = {}
+    for f in sh("git", "ls-files", "--", "*.html").splitlines():
+        u = file_to_url(f)
+        if u and ALLOWED_HTML.match(f) and not forbidden_file(f):
+            out[path_of(u)] = f
+    if not out:
+        raise RuntimeError(f"頁の一覧を読めない（{REPO}）")
+    return out
+
+
 def cooldown_problems(entries: list, changed: list, structure: bool, rollback_why: dict, unlisted=()) -> list:
     """サイトの決まり: 14 日以内に変えたページ（ブリーフ 9 節「今週触らないページ」）は変えない。
     数え方は build_brief.cooldown_pages() と同じ（REPO の HEAD までのコミット＋変更台帳）。いま検査している未コミットの差分は、
@@ -966,13 +995,7 @@ def cooldown_problems(entries: list, changed: list, structure: bool, rollback_wh
     if not (targets or hub_cards):
         return []
     try:
-        import build_brief as bb  # noqa: PLC0415 — 読み込みは定数の定義だけ（API も台帳の書き込みも無い）
-        bb.REPO = REPO            # 検査と同じリポジトリの履歴を読む（common.REPO は SCIX_WEB_REPO が無いと ~/projects/scix-web を指す）
-        if not sh("git", "rev-parse", "--verify", "HEAD").strip():
-            raise RuntimeError(f"git の HEAD を読めない（{REPO}）")
-        if not (bb.LEDGER / "ledger").is_dir():
-            raise FileNotFoundError(f"変更台帳の置き場が無い（{bb.LEDGER / 'ledger'}）")
-        cd = bb.cooldown_pages(structure=structure, strict=True)   # git log の失敗も例外にする（黙って凍結ゼロにしない）
+        cd = frozen_pages(structure)
     except Exception as ex:  # noqa: BLE001
         return [f"凍結ページを確かめられないので止める（O16-37）: {str(ex)[:160]}"]
     out = []
@@ -1213,7 +1236,7 @@ def main() -> int:
         problems.append(VERCEL_UNREADABLE)
         routes = ({}, {})
     for path in changed + added:
-        if path in FORBIDDEN or path.startswith(FORBIDDEN_PREFIX):
+        if forbidden_file(path):
             problems.append(f"触ってはいけないファイル: {path}"); continue
         if path in added:
             continue   # 新規ファイルは上で止めてある（中身は見ない）

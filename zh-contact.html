@@ -36,8 +36,8 @@
 <title>联系我们 ｜ ScienceX — 日本电网级储能（BESS）咨询</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -191,7 +191,11 @@
     background: var(--gold-pale); font-weight: 500;
   }
 
-  .chip input { display: none; }
+  .chip input { position: absolute; left: 50%; bottom: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+  .chip { position: relative; }
+  .chip:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .inquiry-types.is-missing .chip { border-color: #C0392B; }
+  .inquiry-error { width: 100%; margin: 2px 0 0; font-size: 12.5px; color: #C0392B; }
 
   .submit-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -272,7 +276,7 @@
 
   @media (max-width: 900px) {
     .contact-grid { grid-template-columns: 1fr; }
-    .sidebar { order: -1; }
+    .sidebar { order: 1; }
     .form-card { padding: 36px 28px; }
     .form-row { grid-template-columns: 1fr; }
     .hero-title { font-size: 28px; }
@@ -294,14 +298,14 @@
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/contact">
 <meta property="og:type" content="website">
 <meta property="og:title" content="联系我们 ｜ ScienceX — 日本电网级储能（BESS）咨询">
-<meta property="og:description" content="Science X Inc.的咨询窗口。关于电网级储能项目的买卖、投资与协作，可通过表单咨询。原则上1个工作日内回复。">
+<meta property="og:description" content="Science X Inc.的咨询窗口。关于电网级储能项目的买卖、投资与协作，可通过表单咨询。原则上1个工作日内回复，并依需求提供详细资料。也可经电邮、电话或微信直接联系。Science X Inc.（东京·日本桥）">
 <meta property="og:url" content="https://www.scix.co.jp/zh-contact">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="联系我们 ｜ ScienceX — 日本电网级储能（BESS）咨询">
-<meta name="twitter:description" content="Science X Inc.的咨询窗口。关于电网级储能项目的买卖、投资与协作，可通过表单咨询。原则上1个工作日内回复。">
+<meta name="twitter:description" content="Science X Inc.的咨询窗口。关于电网级储能项目的买卖、投资与协作，可通过表单咨询。原则上1个工作日内回复，并依需求提供详细资料。也可经电邮、电话或微信直接联系。Science X Inc.（东京·日本桥）">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
 <style>body,input,textarea,button,select{font-family:'Noto Sans SC','Noto Sans JP',sans-serif!important}h1,h2,h3,.hero-title{font-family:'Noto Sans SC','Noto Sans JP',sans-serif!important}</style>
 <script type="application/ld+json">
@@ -370,13 +374,13 @@
     <div class="hero-inner">
       <div class="hero-label">联系我们</div>
       <h1 class="hero-title">联系我们</h1>
-      <p class="hero-subtitle">关于电网级储能项目的取得、出售与投资的提问、资料索取等，欢迎咨询。<br>原则上 1 个工作日内回复。<br><span style="opacity:0.75;">东京（JST, UTC+9）· 工作日内回复</span></p>
+      <p class="hero-subtitle">关于电网侧储能项目的买卖与投资，欢迎咨询。<br>原则上 1 个工作日内回复。<br><span style="opacity:0.75;">东京（JST, UTC+9）· 工作日内回复</span></p>
     </div>
   </div>
 </section>
 
 <!-- scix-g:cta-contact:begin -->
-<aside class="scix-hub-cta" data-cta="contact-market" style="box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:28px auto 8px;padding:20px 24px;background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(31,42,72,.08);border-left:6px solid #F97316"><p style="margin:0 0 4px;font-weight:800;color:#1F2A48">联系之前</p><p style="margin:0;color:#4A5468;font-size:.92rem;line-height:1.8">在售的项目本身已刊登在蓄电所市场，浏览无需注册。如有疑问，请使用下方的表单。</p><a class="btn-primary" target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;padding:12px 22px;margin:8px 10px 0 0;font-size:.95rem;text-decoration:none">在蓄电所市场查看项目 →</a></aside>
+<aside class="scix-hub-cta" data-cta="contact-market" style="box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:28px auto 8px;padding:20px 24px;background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(31,42,72,.08);border-left:6px solid #F97316"><p style="margin:0 0 4px;font-weight:800;color:#1F2A48">联系之前</p><p style="margin:0;color:#4A5468;font-size:.92rem;line-height:1.8">在售的项目本身已刊登在蓄电所市场，浏览无需注册。把想找的条件发给我们，我们会挑选最多3个符合的项目，用邮件回复：<a target="_top" href="/zh-request" style="color:#1F2A48;font-weight:700">发送您想找的条件</a>。其他疑问，请使用下方的表单。</p><a class="btn-primary" target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;padding:12px 22px;margin:8px 10px 0 0;font-size:.95rem;text-decoration:none">在蓄电所市场查看项目 →</a></aside>
 
 <!-- scix-g:cta-contact:end --><!-- ===== MAIN CONTENT ===== -->
 <section class="contact-main">
@@ -386,18 +390,15 @@
       <!-- FORM -->
       <div class="form-card">
         <h2>询问表单</h2>
-        <p class="form-lead">请填写以下表单。我们确认内容后，将由专人与您联系。</p>
 
         <form id="contactForm" action="/api/contact" method="POST">
           <!-- Inquiry Type -->
           <div class="inquiry-types">
             <label>询问类型<span class="required">*</span></label>
-            <span class="chip active" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="购买项目（买方）" data-intent="buyer" checked>买方</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="卖方（出售项目·权利）" data-intent="seller">卖方（出售项目·权利）</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="服务企业（EPC·施工·运维）" data-intent="vendor">服务企业（EPC·施工·运维）</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="媒体·采访" data-intent="media">媒体·采访</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="介绍（项目·投资人）" data-intent="partner">介绍项目</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="合作·其他" data-intent="other">其他</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="出售（项目·权利）" data-intent="seller" required>出售（项目·权利）</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="购买" data-intent="buyer">购买</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="其他（投资·采访·服务商·合作·介绍）" data-intent="other">其他（投资·采访·服务商·合作·介绍）</span>
+            <p class="inquiry-error" id="inquiryError" role="alert" hidden>请选择一项询问类型。</p>
           </div>
 
           <!-- Name & Company -->
@@ -408,12 +409,12 @@
             </div>
             <div class="form-group">
               <label>公司<span class="required">*</span></label>
-              <input type="text" name="company" placeholder="公司名称" required>
+              <input type="text" name="company" placeholder="公司名称（个人请填“个人”）" required>
             </div>
           </div>
 
           <!-- Department & Title -->
-          <div class="form-row">
+          <div class="form-row" data-not-seller>
             <div class="form-group">
               <label>部门</label>
               <input type="text" name="department" placeholder="能源事业部">
@@ -436,14 +437,50 @@
             </div>
           </div>
 
+          <!-- What sellers fill in (see /intake.js) -->
+          <div id="sellerFields" hidden></div>
+
+          <!-- 买方可以填写的栏目（均为选填，与日文页面的三个栏目相同） -->
+          <div id="buyerNewFields" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label>电压</label>
+                <select name="want_voltage">
+                  <option value="">请选择</option>
+                  <option>高压</option>
+                  <option>特别高压</option>
+                  <option>均可</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>规模（MW）</label>
+                <input type="text" name="want_mw" placeholder="例：2～10">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>时间（日本财年：4月至次年3月）</label>
+              <select name="want_when">
+                <option value="">请选择</option>
+                <option>本财年内</option>
+                <option>下一财年</option>
+                <option>再下一财年或更晚</option>
+                <option>不限</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- File box (every inquiry type) -->
+          <div id="fileBox"></div>
+
           <!-- Message -->
           <div class="form-group">
-            <label>消息</label>
+            <label id="messageLabel">留言</label>
             <textarea name="message" placeholder="请描述您的问题或兴趣。&#10;（例如：希望取得 50MW 储能项目的详细资料）"></textarea>
           </div>
 
-          <!-- web-contact (scix-dealroom2 / Resend) -->
+          <!-- web-contact (Resend) -->
           <input type="hidden" name="_form" value="contact">
+          <input type="hidden" name="persona" id="personaField" value="">
           <input type="text" name="_honey" style="display:none">
 
           <!-- Submit -->
@@ -471,9 +508,17 @@
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span>我们团队将于 <strong style="color:var(--navy);">1 个工作日内</strong>回复</span>
             </li>
-            <li>
+            <li data-only="other" hidden>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>可依需求提供<strong style="color:var(--navy);">详细资料与收支模拟</strong></span>
+              <span>推销与提案类的联系，仅在需要时回复</span>
+            </li>
+            <li data-only="seller" hidden>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>我们会阅读您提供的内容与资料，并告知<strong style="color:var(--navy);">由本公司收购，还是为您引荐买方</strong></span>
+            </li>
+            <li data-not-seller>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>可依需求提供<strong style="color:var(--navy);">资料</strong></span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -538,26 +583,75 @@
   </div>
 </section>
 
+<script src="/form-keep.js"></script>
+<script src="/intake.js"></script>
 <script>
-// ?intent=dealroom（来自 /zh）时，默认选中“申请 DealRoom”
-(function () {
+var intake = window.ScixIntake.mount({ lang: 'zh', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
+intake.labels.want_voltage = '电压'; intake.labels.want_mw = '规模（MW）'; intake.labels.want_when = '时间（日本财年：4月至次年3月）';   // メールで送る道と、お礼の頁の写しに出す名前
+
+// 上の箱は買う方向けの案内なので、「売りたい」を選んだ時は売る方向けの文に替える（別の用件を選び直したら戻す）
+var boxHtml = null;
+function topBox(selling) {
+  var box = document.querySelector('.scix-hub-cta[data-cta="contact-market"]');
+  if (!box) return;
+  if (boxHtml === null) boxHtml = box.innerHTML;
+  if (!selling) { box.innerHTML = boxHtml; return; }
+  var p = box.querySelectorAll('p'), a = box.querySelector('a.btn-primary');
+  if (p[0]) p[0].textContent = '想出售项目';
+  if (p[1]) p[1].textContent = '请在下方选择“出售”，填写期望价格，以及交付方式与时间。如有接入系统研究答复书，请一并附上。由本公司收购，或为您引荐买家。';
+  if (a) a.remove();
+}
+
+function toggleChip(el) {
+  var chips = document.querySelectorAll('.chip');
+  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+  el.classList.add('active');
+  var input = el.querySelector('input');
+  input.checked = true;
+  intake.choose(input.getAttribute('data-intent') || 'other');
+  topBox(input.getAttribute('data-intent') === 'seller');
+  document.getElementById('buyerNewFields').style.display = input.getAttribute('data-intent') === 'buyer' ? 'block' : 'none';
+  setInquiryMissing(false);
+}
+
+// 用件が未選択のまま送信したときは、選択肢の所に理由を出す
+function setInquiryMissing(on) {
+  var box = document.querySelector('.inquiry-types');
+  var msg = document.getElementById('inquiryError');
+  if (box) { if (on) box.classList.add('is-missing'); else box.classList.remove('is-missing'); }
+  if (msg) msg.hidden = !on;
+}
+
+(function watchInquiry() {
+  var radios = document.querySelectorAll('input[name="inquiry"]');
+  for (var i = 0; i < radios.length; i++) {
+    radios[i].addEventListener('invalid', function () {
+      setInquiryMissing(true);
+      var box = document.querySelector('.inquiry-types');
+      if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center' });
+    });
+    radios[i].addEventListener('change', function () { if (this.checked) toggleChip(this.parentNode); });
+  }
+})();
+
+// ?type=sell・#sell（売る方に渡す住所）と ?intent= を、3つの用件に寄せる
+(function presetFromQuery() {
   try {
-    var q = new URLSearchParams(window.location.search);
-    if ((q.get('intent') || '').toLowerCase() === 'dealroom') {
-      var inp = document.querySelector('.chip input[data-intent="dealroom"]');
-      if (inp) toggleChip(inp.closest('.chip'));
+    var key = (new URLSearchParams(window.location.search).get('intent') || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (window.ScixIntake.wantsSell()) key = 'sell';
+    if (!key) return;
+    var alias = { sell: 'seller', seller: 'seller', buy: 'buyer', buyer: 'buyer', owner: 'buyer', dealroom: 'buyer' };
+    var inp = document.querySelector('.chip input[data-intent="' + (alias[key] || 'other') + '"]');
+    if (inp) toggleChip(inp.closest('.chip'));
+    if (key === 'dealroom') {
       var msg = document.querySelector('textarea[name="message"]');
       if (msg && !msg.value) msg.value = '我想登记蓄电所市场（Chikudensho Market）。';
     }
   } catch (e) {}
 })();
 
-function toggleChip(el) {
-  var chips = document.querySelectorAll('.chip');
-  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
-  el.classList.add('active');
-  el.querySelector('input').checked = true;
-}
+// 入力の控え（/form-keep.js）を戻す。住所に用件の印がある時は、その用件のまま
+intake.keep(document.querySelector('input[name="inquiry"]:checked') ? ['inquiry'] : []);
 
 // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
 function formToObject(form) {
@@ -573,8 +667,28 @@ function formToObject(form) {
   return out;
 }
 
+// 送れなかった時: 入れた物を消さずに、同じ中身をメールで送れるようにする（日本語の頁の showMailFallback と同じ役）
+function showMailFallback(form) {
+  var data = intake.collect(formToObject(form)), lines = [];
+  for (var k in data) {
+    if (k.charAt(0) === '_' || /^(persona|intent|pid|source_page|upload_batch)$/.test(k) || !data[k]) continue;
+    lines.push((intake.labels[k] || k) + ': ' + data[k]);
+  }
+  var box = document.getElementById('formFallback');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'formFallback';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'margin-top:20px;padding:18px 20px;border:1px solid #E6E6E6;border-left:4px solid #C2560A;border-radius:8px;background:#FFFBF3;color:#1F2A48;font-size:15px;line-height:1.8';
+    form.appendChild(box);
+  }
+  box.innerHTML = '<p style="margin:0 0 10px">服务器没有响应，您的咨询尚未发送。您填写的内容仍保留在表单中。</p><a class="submit-btn" style="display:inline-flex;width:auto;text-decoration:none">用邮件发送相同内容 →</a><p style="margin:10px 0 0">或直接发邮件至 <a href="mailto:s@scix.co.jp" style="color:#1F2A48;font-weight:700">s@scix.co.jp</a></p>';
+  box.querySelector('a').href = 'mailto:s@scix.co.jp?subject=' + encodeURIComponent('咨询 (' + (data.company || data.name || '') + ')') + '&body=' + encodeURIComponent(lines.join('\n'));
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 // 送信は同じドメインの /api/contact へ（vercel.json の rewrite で DR2 の受け口へ中継）。
-// 失敗・例外・25秒の無応答は知らせてメールを案内する（「提交中…」のまま止めない）。
+// 失敗・例外・25秒の無応答は、メールで送る道に切り替える（「提交中…」のまま止めない）。
 document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
   var form = this;
@@ -588,7 +702,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     if (settled) return;
     settled = true;
     try { if (window.gtag) gtag('event', 'form_error', { form_type: 'contact', reason: reason }); } catch (_) {}
-    alert('提交失败。请重试，或发送邮件至 s@scix.co.jp。\n(' + reason + ')');
+    showMailFallback(form);
     btn.innerHTML = origHTML;
     btn.style.opacity = '1';
     btn.disabled = false;
@@ -598,11 +712,13 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   btn.style.opacity = '0.7';
   btn.disabled = true;
 
+  intake.whenUploaded(function (text) { btn.innerHTML = text; }, function () {
+  btn.innerHTML = '提交中…';
   try {
     timer = setTimeout(function () { fail('timeout'); }, 25000);
     fetch(form.action, {
       method: 'POST',
-      body: JSON.stringify(formToObject(form)),
+      body: JSON.stringify(intake.collect(formToObject(form))),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
@@ -616,16 +732,13 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
       if (data && data.success) {
         if (timer) clearTimeout(timer);
         settled = true;
+        var _il = document.querySelector('input[name="inquiry"]:checked');
+        var _intent = (_il && _il.getAttribute('data-intent')) || 'other';
         try {
-          var _il = document.querySelector('input[name="inquiry"]:checked');
-          var _v = (_il && _il.value) || '';
-          var _intent = (_il && _il.getAttribute('data-intent')) || (/DealRoom|Chikudensho Market|蓄电所市场/i.test(_v) ? 'dealroom' : /投资|投資家|Investor/i.test(_v) ? 'investor' :
-             /案件取得|買い手|Buyer/i.test(_v) ? 'buyer' :
-             /售|売却|査定|Seller/i.test(_v) ? 'seller' :
-             /用地|Land/i.test(_v) ? 'land' : 'other');
           if (window.gtag) gtag('event', 'generate_lead', { form_type: 'contact', intent: _intent, page_lang: (document.documentElement.lang || 'zh-CN'), transport_type: 'beacon' });
         } catch (e) {}
-        window.location.href = '/zh-thanks';
+        intake.sent(data);   // お礼の頁へ、番号・写し・お返事の宛先・控えのメールが出たかを渡す（/intake.js）
+        window.location.href = '/zh-thanks?intent=' + encodeURIComponent(_intent);
       } else {
         throw new Error('response');
       }
@@ -637,6 +750,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   } catch (err) {
     fail('exception');
   }
+  }, function () { btn.innerHTML = origHTML; btn.style.opacity = '1'; btn.disabled = false; });
 });
 </script>
 
@@ -670,7 +784,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
         BIZMARKS 日本桥茅场町 801<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+        <div class="representative"><a href="/zh-nakashima">代表董事 中岛晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>

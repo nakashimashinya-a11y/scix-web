@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 を持つ（英語で配信した本は lang: en・同じ発表の別の言葉の本は alt・1本の頁にしない本は nopage に訳）。本文は body/<id>.json に持ち、1本ごとの頁（/newsroom/<slug>）になる（配信先の公開の頁から取り出した、配信した本の字のまま）。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない（本文に入っていた本は頁にしない）。",
   "published": "2026-11-24",
-  "modified": "2026-12-23",
+  "modified": "2026-12-29",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -204,7 +204,9 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000033.000195288.html",
       "title": "蓄電所（系統用蓄電池）の売り案件253件・合計2,341MWを英語で公開｜Japan BESS listings open in English",
       "page": "https://dealroom.scix.co.jp/",
-      "lang": "en"
+      "lang": "en",
+      "head_title": "Japan BESS listings open in English: 253 projects, 2,341 MW",
+      "head_desc": "Chikudensho Market now shows its Japan grid-scale battery storage projects in English: 253 for sale in 40 prefectures, open without registration."
     },
     {
       "id": "2026-12-08-prtimes-000000025-000195288",
@@ -268,7 +270,7 @@
       "outlet": "valuepress",
       "url": "https://www.value-press.com/pressrelease/386378",
       "title": "系統用蓄電池（蓄電所）を買う人・売る人は何から読めばよいか　コラムを問いごとに読む順で並べた「読む順のガイド」を公開",
-      "page": "/guide-reading-buyers"
+      "page": "/guide-buy-sell"
     },
     {
       "id": "2026-12-10-prtimes-000000034-000195288",
@@ -326,7 +328,9 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000041.000195288.html",
       "title": "蓄電所の蓄電池向け「待機」枠が埋まっていた時間、東京81%・関西0%｜Japan BESS: Tokyo full 81% of time, Kansai 0%",
       "page": "/column-balancing-stats-quantity",
-      "lang": "en"
+      "lang": "en",
+      "head_title": "Japan BESS: Tokyo battery category full 81% of time, Kansai 0%",
+      "head_desc": "How often the battery category of Japan's balancing market was full in November 2026 (to the 27th): Chubu 96%, Tokyo 81%, Kyushu 56%, Kansai 0%."
     },
     {
       "id": "2026-12-15-prtimes-000000032-000195288",
@@ -438,7 +442,7 @@
       "date": "2026-12-23",
       "outlet": "prtimes",
       "url": "https://prtimes.com/main/html/rd/p/000000045.000195288.html",
-      "title": "蓄電所（系統用蓄電池）2MW・1基の2026年11月の売上は、北海道で月1,641万円、東京で月588万円と、管区で約3倍の差でした（当社の計算・料金を引く前）",
+      "title": "蓄電所（系統用蓄電池）2MW・1基の2026年11月の売上は、北海道で月1,638万円、東京で月583万円と、管区で約3倍の差でした（当社の計算・料金を引く前）",
       "page": "/column-bess-earnings"
     },
     {
@@ -472,7 +476,9 @@
       "url": "https://prtimes.com/main/html/rd/p/000000055.000195288.html",
       "title": "蓄電所（系統用蓄電池）の売り案件296件を、管区ごとの件数と出力で英語に｜Japan BESS for sale by grid area",
       "page": "https://dealroom.scix.co.jp/",
-      "lang": "en"
+      "lang": "en",
+      "head_title": "Japan BESS for sale by grid area: 296 projects, 2,519 MW",
+      "head_desc": "Battery storage projects for sale in Japan on Chikudensho Market, by grid area, as of 22 December 2026. Kyushu holds more than half of the total MW."
     },
     {
       "id": "2026-12-23-prtimes-000000056-000195288",
@@ -481,6 +487,142 @@
       "url": "https://prtimes.com/main/html/rd/p/000000056.000195288.html",
       "title": "大きな蓄電所（系統用蓄電池）の売り物はどこに　特別高圧の売り案件52件のうち34件が九州エリア、その34件はすべて権利渡し",
       "page": "https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage"
+    },
+    {
+      "id": "2026-12-24-prtimes-000000047-000195288",
+      "date": "2026-12-24",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000047.000195288.html",
+      "title": "蓄電所（系統用蓄電池）に20年の収入が決まる国の入札、落札した蓄電池は場所が読める分で東北775MW・北海道457MW、東京は0MW　当社が集計",
+      "page": "/column-balancing-saturation-supply"
+    },
+    {
+      "id": "2026-12-24-prtimes-000000074-000195288",
+      "date": "2026-12-24",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000074.000195288.html",
+      "title": "蓄電所（系統用蓄電池）も入る容量市場、2030年度分の結果は1月中の予定に延期　2027年度分の値段なら2MWで四国が月147万円、東京が月113万円",
+      "page": "/column-capacity-market-battery"
+    },
+    {
+      "id": "2026-12-24-prtimes-000000058-000195288",
+      "date": "2026-12-24",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000058.000195288.html",
+      "title": "蓄電所（系統用蓄電池）でお金を借りた国内の例、当社が確かめた公表は12件　市場の売上だけを元にした例も　公表された額は1か所で約50億〜100億円",
+      "page": "/column-financing-cases"
+    },
+    {
+      "id": "2026-12-24-prtimes-000000048-000195288",
+      "date": "2026-12-24",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000048.000195288.html",
+      "title": "蓄電所（系統用蓄電池）を電力網につなぐ申し込み、契約まで進んだ量は九州が接続検討の約9割、東北は約8%　国の資料の数を当社が管区ごとに計算",
+      "page": "/column-somosomo-19"
+    },
+    {
+      "id": "2026-12-25-prtimes-000000049-000195288",
+      "date": "2026-12-25",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000049.000195288.html",
+      "title": "蓄電所（系統用蓄電池）への国の補助金、5回・94件の置き場所を当社が集計　北海道19件・福岡県13件、東京都など14の都府県は0件",
+      "page": "/column-subsidies"
+    },
+    {
+      "id": "2026-12-25-prtimes-000000075-000195288",
+      "date": "2026-12-25",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000075.000195288.html",
+      "title": "蓄電所（系統用蓄電池）や発電所に払う「容量市場」のお金、電気の会社への仮の請求は2027年度分が約1兆4,606億円　前の年度の約1.6倍",
+      "page": "/column-capacity-market"
+    },
+    {
+      "id": "2026-12-25-prtimes-000000059-000195288",
+      "date": "2026-12-25",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000059.000195288.html",
+      "title": "蓄電所（系統用蓄電池）に2027年4月から順に要る予定のJC-STAR、太陽光・蓄電池まわりの製品は197件　うち24件は2027年10月に期限が来ます",
+      "page": "/column-jcstar-2027-list"
+    },
+    {
+      "id": "2026-12-25-prtimes-000000076-000195288",
+      "date": "2026-12-25",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000076.000195288.html",
+      "title": "系統用蓄電池（蓄電所）を計画している会社へ、送電線の計画に使う調べが始まりました　50kW以上なら構想の段階でも対象、2027年2月15日まで",
+      "page": "/column-balancing-saturation-supply"
+    },
+    {
+      "id": "2026-12-25-prtimes-000000060-000195288",
+      "date": "2026-12-25",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000060.000195288.html",
+      "title": "蓄電所（系統用蓄電池）が安く充電できる、電気の値段が0.01円の時間　2026年4月〜12月23日は四国で528.5時間、東京で57時間と管区で大きな差",
+      "page": "/column-somosomo-11"
+    },
+    {
+      "id": "2026-12-25-prtimes-000000071-000195288",
+      "date": "2026-12-25",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000071.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の2027年カレンダー　1月に20年の入札、4月に機械のラベルの要件、11月に東北と東京をつなぐ送電線の増強が予定",
+      "page": "/column-balancing-market-future"
+    },
+    {
+      "id": "2026-12-28-prtimes-000000126-000195288",
+      "date": "2026-12-28",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000126.000195288.html",
+      "title": "蓄電所（系統用蓄電池）を市街化調整区域に置く許可、桐生市と神戸市は条例に明記　「基準が無い」「置けない」と書く自治体は34　当社が調査",
+      "page": "/column-land-zoning"
+    },
+    {
+      "id": "2026-12-28-prtimes-000000120-000195288",
+      "date": "2026-12-28",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000120.000195288.html",
+      "title": "蓄電所の充電を事故の時などに止め、空いた電線をデータセンターなどに使う国の見直し　最大6GWの可能性　特別高圧の売り案件48件も数えました",
+      "page": "/market-data"
+    },
+    {
+      "id": "2026-12-28-prtimes-000000119-000195288",
+      "date": "2026-12-28",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000119.000195288.html",
+      "title": "売り出し中の蓄電所、動き出す予定は2027年4〜9月がいちばん多い　予定の決まった系統用蓄電池の売り案件152件のうち43件　当社が集計",
+      "page": "https://dealroom.scix.co.jp/"
+    },
+    {
+      "id": "2026-12-28-prtimes-000000123-000195288",
+      "date": "2026-12-28",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000123.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の売り案件288件の2026年のまとめ　電線につなぐ工事のお金を払い終えたと分かる案件は、東北で63%・東京で22%",
+      "page": "/research/survey/2026-annual"
+    },
+    {
+      "id": "2026-12-28-prtimes-000000122-000195288",
+      "date": "2026-12-28",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000122.000195288.html",
+      "title": "蓄電所（系統用蓄電池）も売る「待機」の値段、東京は1年で7.56円から2.05円に　北海道なども下がり、関西など3つの地域は上昇",
+      "page": "/column-area-data"
+    },
+    {
+      "id": "2026-12-28-prtimes-000000125-000195288",
+      "date": "2026-12-28",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000125.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の場所選びに　北海道・東北・東京を海底でつなぐ送電線、動き出すのは早くても10年近く先　公表の工期を当社が足した見通し",
+      "page": "/column-balancing-saturation-grid"
+    },
+    {
+      "id": "2026-12-28-prtimes-000000124-000195288",
+      "date": "2026-12-28",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000124.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の売り案件、東京エリアが85件に増えていちばん多い地域に　全体は293件、埼玉県が44件　蓄電所マーケットに載っている分の集計",
+      "page": "https://dealroom.scix.co.jp/"
     }
   ]
 }

@@ -65,27 +65,28 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>蓄電所の市場データ｜卸電気・容量市場の月ごとの推移（エリア別・前月差・CSV）｜サイエンスエックス</title>
-<meta name="description" content="卸電気（JEPX）のエリア別の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスと長期脱炭素電源オークションの約定容量も。出典つき・CSV あり。">
+<title>JEPXの価格推移を月別・エリア別に｜蓄電所の市場データ（CSV）｜サイエンスエックス</title>
+<meta name="description" content="JEPX（卸電力市場）の価格推移を、2026年4月〜2026年11月の月別・エリア別に表とグラフで。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスも。出典つき、CSV あり。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/research/data">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/research/data">
 <link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/research/data">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/research/data">
 <meta property="og:type" content="website">
-<meta property="og:title" content="蓄電所の市場データ｜卸電気・容量市場の月ごとの推移（エリア別・前月差・CSV）｜サイエンスエックス">
-<meta property="og:description" content="卸電気（JEPX）のエリア別の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスと長期脱炭素電源オークションの約定容量も。出典つき・CSV あり。">
+<meta property="og:title" content="JEPXの価格推移を月別・エリア別に｜蓄電所の市場データ（CSV）｜サイエンスエックス">
+<meta property="og:description" content="JEPX（卸電力市場）の価格推移を、2026年4月〜2026年11月の月別・エリア別に表とグラフで。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスも。出典つき、CSV あり。">
 <meta property="og:url" content="https://www.scix.co.jp/research/data">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="蓄電所の市場データ｜卸電気・容量市場の月ごとの推移（エリア別・前月差・CSV）｜サイエンスエックス">
-<meta name="twitter:description" content="卸電気（JEPX）のエリア別の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスと長期脱炭素電源オークションの約定容量も。出典つき・CSV あり。">
+<meta name="twitter:title" content="JEPXの価格推移を月別・エリア別に｜蓄電所の市場データ（CSV）｜サイエンスエックス">
+<meta name="twitter:description" content="JEPX（卸電力市場）の価格推移を、2026年4月〜2026年11月の月別・エリア別に表とグラフで。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスも。出典つき、CSV あり。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--gold:#C49A3C;--green:#1A7A4C;--white:#fff;--off-white:#F5F5F3;--text:#1F2A48;--text-2:#555555;--text-3:#8C8C8C;--border:#E6E6E6;--sans:'Noto Sans JP',sans-serif;--serif:'Noto Sans JP',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}
@@ -103,8 +104,8 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);line-heig
 section.md{padding:40px 0;border-top:1px solid var(--border)}
 h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:10px}
 .md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
-.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:9.5em 1fr 8.5em;align-items:center;gap:10px;font-size:.88rem;padding:4px 0}
-.md-bar-l{color:var(--text)}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
+.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:1fr 8.5em;align-items:center;gap:2px 10px;font-size:.88rem;padding:4px 0}
+.md-bar-l{color:var(--text);grid-column:1/-1}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
 .md-bar-v{color:var(--text-2);text-align:right}.md-bar-v small{color:var(--text-3);font-size:.8em;margin-left:2px}
 .md-note{font-size:.84rem;color:var(--text-3);margin-top:8px}
 .md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
@@ -131,7 +132,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .md-t tbody th{background:none;color:var(--text);font-weight:500}.md-t caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--text-3);padding:0 0 6px}
 .cite p{margin:4px 0}.cite .cite-line{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.cite .cite-meta{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere}
 .md-dl{list-style:none;padding:0;margin:0 0 6px;max-width:760px}.md-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.md-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}.md-dl small{display:block;color:var(--text-3);font-size:.8rem}
-@media(max-width:640px){.md-bar{grid-template-columns:7em 1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
+@media(max-width:640px){.md-bar{grid-template-columns:1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
 
 .rp-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--border);max-width:900px}
 .rp-list li{padding:18px 0;border-bottom:1px solid var(--border)}
@@ -152,7 +153,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .rp-table td{border-bottom:1px solid var(--border);padding:6px 9px;color:var(--text-2);white-space:nowrap}
 .rp-table td.rp-n{text-align:right;font-variant-numeric:tabular-nums}
 .rp-table tbody tr:nth-child(even){background:var(--off-white)}
-.rp-nav{margin-top:14px;font-size:.86rem}.rp-nav a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}.rp-nav-sep{margin:0 10px;color:var(--text-3)}
+.rp-msw{padding-top:14px}
 
 .rd-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0 6px;max-width:980px}
 .rd-kpi div{background:#fff;border-radius:var(--m-r,18px);box-shadow:var(--m-shadow,0 8px 22px rgba(31,42,72,.08));padding:14px 16px 14px;border-top:6px solid var(--cc,#7C4DDB)}
@@ -211,7 +212,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
  "@id": "https://www.scix.co.jp/research/data#dataset",
  "url": "https://www.scix.co.jp/research/data",
  "name": "蓄電所の市場データ（卸電気・容量市場）",
- "description": "卸電気（JEPX）のエリア別の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスと長期脱炭素電源オークションの約定容量も。出典つき・CSV あり。",
+ "description": "JEPX（卸電力市場）の価格推移を、2026年4月〜2026年11月の月別・エリア別に表とグラフで。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスも。出典つき、CSV あり。",
  "inLanguage": "ja",
  "creator": {
   "@type": "Organization",
@@ -311,7 +312,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/yoryokakuhokeiyaku/longauction_keiyakukekka_2025.pdf",
   "https://www.occto.or.jp/market-board/market/jitsujukyukanren/files/longauction_keiyakukekka_2024.pdf"
  ],
- "dateModified": "2026-12-20",
+ "dateModified": "2026-12-27",
  "distribution": [
   {
    "@type": "DataDownload",
@@ -331,7 +332,8 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
    "contentUrl": "https://www.scix.co.jp/research/data/long-term-decarbonization-auction.csv",
    "name": "OCCTO long-term"
   }
- ]
+ ],
+ "license": "https://www.scix.co.jp/press#scope"
 }
 </script>
 <script type="application/ld+json">
@@ -370,10 +372,10 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   <h1>蓄電所の市場データ</h1>
   <p>蓄電所（系統用蓄電池）の収入は、3つの市場から入ります。</p>
   <p class="md-note">2026年4月〜2026年11月・9号から・最新は2026年12月号（発行 2026年12月1日）</p>
-  <div class="rd-toc"><a href="#jepx">②卸電気</a><a href="#capacity">③容量市場</a><a href="#eprx">①需給調整市場</a></div>
+  <div class="rd-toc"><a href="#jepx">卸電気</a><a href="#capacity">容量市場</a><a href="#eprx">需給調整市場</a></div>
 </div></section>
 <section class="md" id="jepx"><div class="container rp-body">
-  <h2 class="md-h">②卸電気（JEPX）｜エリア別の月平均と値差</h2>
+  <h2 class="md-h">卸電気（JEPX）｜エリア別の月平均と値差</h2>
   <p class="rd-latest" data-latest="jepx">2026年11月のシステム（全国）の卸電気（JEPX）の月平均は28.88円/kWh、4時間の値差は22.59円/kWhでした（出典: JEPX スポット市場）。</p>
   <p>卸電力市場は、電気そのものを売り買いする市場です。電力会社や小売会社が、電気を売り買いします。値段は、日本卸電力取引所（JEPX）の「スポット市場」で決まります。スポット市場は、前の日に、次の日の電気を売り買いする市場です。「システム（全国）」は、日本全体を1つの市場とみなしたときの値段です（システムプライス）。管区の間の送電線が混み合うと、北海道から九州までの管区ごとの値段が分かれます（エリアプライス）。この節から、卸電力市場の値段を「電気の値段」と書きます。</p>
   <div class="rd-kpi"><div><b>28.88<small>円/kWh</small></b><span>システム（全国） 月平均（2026年11月）</span><i class="up">前月から +6.37円</i></div><div><b>22.59<small>円/kWh</small></b><span>システム（全国） 4時間の値差</span><i class="up">前月から +2.17円</i></div><div><b>17.83<small>円/kWh</small></b><span>東京 4時間の値差</span><i class="up">前月から +0.69円</i></div><div><b>25.38<small>円/kWh</small></b><span>九州 4時間の値差</span><i class="up">前月から +6.08円</i></div></div>
@@ -395,7 +397,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   <a class="rd-dl" href="/research/data/jepx-spot-monthly.csv" download>CSV をダウンロード（月×エリア・全指標）</a>
 </div></section>
 <section class="md" id="capacity"><div class="container rp-body">
-  <h2 class="md-h">③容量市場（OCCTO）｜メインオークションと長期脱炭素電源オークション</h2>
+  <h2 class="md-h">容量市場（OCCTO）｜メインオークションと長期脱炭素電源オークション</h2>
   <p class="rd-latest" data-latest="capacity">2029年度の容量市場メインオークションのエリアプライスは、いちばん高い九州が15,112円/kW・年、いちばん低い中部が12,388円/kW・年でした（出典: OCCTO）。</p>
   <p>容量市場は、4年先の電気の供給力を、年に1回の入札で買う市場です。</p>
   <div class="rd-card"><h3>2029年度のエリアプライス（円/kW・年）</h3><svg class="rd-bar" viewBox="0 0 420 326" role="img" aria-label="2029年度の容量市場メインオークションのエリアプライス（円/kW・年）" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, sans-serif" font-size="16"><title>2029年度の容量市場メインオークションのエリアプライス（円/kW・年）</title><text x="62.0" y="26.6" text-anchor="end" fill="#24304A">北海道</text><rect x="70.0" y="11.8" width="277.0" height="21.1" rx="10.6" fill="#5B32B5"/><text x="353.0" y="29.2" fill="#0B1530" font-weight="700">14,972</text><text x="62.0" y="61.8" text-anchor="end" fill="#24304A">東北</text><rect x="70.0" y="47.0" width="279.6" height="21.1" rx="10.6" fill="#5B32B5"/><text x="355.6" y="64.4" fill="#0B1530" font-weight="700">15,111</text><text x="62.0" y="97.0" text-anchor="end" fill="#24304A">東京</text><rect x="70.0" y="82.2" width="279.6" height="21.1" rx="10.6" fill="#5B32B5"/><text x="355.6" y="99.6" fill="#0B1530" font-weight="700">15,111</text><text x="62.0" y="132.2" text-anchor="end" fill="#24304A">中部</text><rect x="70.0" y="117.4" width="229.2" height="21.1" rx="10.6" fill="#5B32B5"/><text x="305.2" y="134.8" fill="#0B1530" font-weight="700">12,388</text><text x="62.0" y="167.4" text-anchor="end" fill="#24304A">北陸</text><rect x="70.0" y="152.6" width="229.2" height="21.1" rx="10.6" fill="#5B32B5"/><text x="305.2" y="170.0" fill="#0B1530" font-weight="700">12,388</text><text x="62.0" y="202.6" text-anchor="end" fill="#24304A">関西</text><rect x="70.0" y="187.8" width="229.2" height="21.1" rx="10.6" fill="#5B32B5"/><text x="305.2" y="205.2" fill="#0B1530" font-weight="700">12,388</text><text x="62.0" y="237.8" text-anchor="end" fill="#24304A">中国</text><rect x="70.0" y="223.0" width="229.2" height="21.1" rx="10.6" fill="#5B32B5"/><text x="305.2" y="240.4" fill="#0B1530" font-weight="700">12,388</text><text x="62.0" y="273.0" text-anchor="end" fill="#24304A">四国</text><rect x="70.0" y="258.2" width="229.2" height="21.1" rx="10.6" fill="#5B32B5"/><text x="305.2" y="275.6" fill="#0B1530" font-weight="700">12,388</text><text x="62.0" y="308.2" text-anchor="end" fill="#24304A">九州</text><rect x="70.0" y="293.4" width="279.6" height="21.1" rx="10.6" fill="#5B32B5"/><text x="355.6" y="310.8" fill="#0B1530" font-weight="700">15,112</text></svg></div>
@@ -412,19 +414,19 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   <div class="rd-links"><a href="/research/area/tokyo">東京エリアの頁 →</a><a href="/research/area/kyushu">九州エリアの頁 →</a></div>
 </div></section>
 <section class="md" id="eprx"><div class="container rp-body">
-  <h2 class="md-h">①需給調整市場（EPRX）</h2>
+  <h2 class="md-h">需給調整市場（EPRX）</h2>
   <p>需給調整市場は、送配電会社が、発電所や蓄電池の「待機」を30分ごとに買う市場です。</p>
   <p>商品ごとの応札倍率・約定率・平均落札価格は、各号の「市場の数字」の節に:</p>
   <div class="rd-links"><a href="/research/2026-12#s20">2026年12月号</a><a href="/research/2026-11#s19">2026年11月号</a><a href="/research/2026-10#s17">2026年10月号</a><a href="/research/2026-09#s17">2026年9月号</a><a href="/research/2026-08#s17">2026年8月号</a><a href="/research/2026-07#s17">2026年7月号</a><a href="/research/2026-06#s17">2026年6月号</a><a href="/research/2026-05#s17">2026年5月号</a><a href="/research/2026-04#s17">2026年4月号</a></div>
 </div></section>
 <section class="md"><div class="container rp-body">
-  <div class="cite" id="cite"><div class="cite-h">引用のしかた</div><p>この頁の数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p><p class="cite-line">出典: サイエンスエックス株式会社『蓄電所の市場データ』（2026-12-20 更新） https://www.scix.co.jp/research/data</p><p class="cite-meta">頁の住所: <a href="https://www.scix.co.jp/research/data">https://www.scix.co.jp/research/data</a>　更新日: <time datetime="2026-12-20">2026-12-20</time></p><p>数字は公表データと当社の記録の集計です。値差は1kWh あたりの価格の差で、実際の収益を示すものではありません。CSV は各節の下から取れます。転載の決まりは <a href="/press">引用・転載ガイド</a> に。</p></div>
+  <div class="cite" id="cite"><div class="cite-h">引用のしかた</div><p>この頁の数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p><p class="cite-line">出典: サイエンスエックス株式会社『蓄電所の市場データ』（2026-12-27 更新） https://www.scix.co.jp/research/data</p><p class="cite-meta">頁の住所: <a href="https://www.scix.co.jp/research/data">https://www.scix.co.jp/research/data</a>　更新日: <time datetime="2026-12-27">2026-12-27</time></p><p>数字は公表データと当社の記録の集計です。値差は1kWh あたりの価格の差で、実際の収益を示すものではありません。CSV は各節の下から取れます。転載の決まりは <a href="/press">引用・転載ガイド</a> に。</p></div>
 </div></section>
 <section class="cta"><div class="container">
   <h2>案件そのものは、蓄電所マーケットでご覧いただけます</h2>
-  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、最初の連絡は5行で足ります。</p>
+  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、必須は連絡先と、希望の価格・渡し方・時期だけです。</p>
   <a class="btn-primary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る →</a>
-  <a class="btn-secondary" href="/sell-form">案件・権利の売却査定（無料）</a>
+  <a class="btn-secondary" href="/sourcing">無料で売却査定を依頼する</a>
 </div></section>
 <footer class="scix-footer">
   <div class="scix-footer-inner">
@@ -439,15 +441,13 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">売り案件の市場データ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
@@ -456,7 +456,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>

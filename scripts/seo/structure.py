@@ -21,7 +21,7 @@ import newpages as npg
 NAV_FREEZE_DAYS = 90     # ナビの組み替えは四半期に1回まで
 PROPOSALS = LEDGER / "ledger" / "proposals.jsonl"
 CHANGES = LEDGER / "ledger" / "changes.jsonl"
-# 構成レビューで「収益ページ」と呼ぶ6本（表の列）。COMMERCIAL のそれ以外（/sell-form・EN/ZH の contact）は「ほか」に足す
+# 構成レビューで「収益ページ」と呼ぶ6本（表の列）。COMMERCIAL のそれ以外（/sourcing・EN/ZH の contact）は「ほか」に足す
 # （/land は 2026-10-18 に /sourcing へ 301＝土地だけの買取・賃借はしない）
 REVENUE = ["/projects", "/transfer", "/sourcing", "/investors", "/fund", "/contact"]
 TOPS = {"/", "/en", "/zh"}
@@ -379,7 +379,7 @@ def data(ga_cur, ga_prev, pages28, landing, health, cwd=None) -> dict:
             "into_revenue": {r: sorted(((f, n) for (f, t), n in trans.items() if t == r), key=lambda kv: -kv[1])[:6]
                              for r in REVENUE},
             "revenue_to_form": sorted(((f + " → " + t, n) for (f, t), n in trans.items()
-                                       if t in ("/contact", "/sell-form") and f in COMMERCIAL), key=lambda kv: -kv[1]),
+                                       if t in ("/contact", "/sourcing") and f in COMMERCIAL), key=lambda kv: -kv[1]),
             "top_feed": top_feed, "zero_feed": zero_feed, "n_columns": len(columns),
             "zero_sessions": zero_sessions, "orphans": orphans, "categories": cats, "top_sections": secs,
             "nav_rule": nav_rule(cwd=cwd), "proposals": proposals(),

@@ -68,8 +68,8 @@
 <!-- scripts/build_guides.py が scripts/data/guides/guide-revenue-cost.ja.md から作る頁（手で直さない） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"></noscript>
 <style>
 :root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -110,6 +110,7 @@ li{margin-bottom:8px}
 .guide-cols ul{list-style:none;margin:0;padding:0}
 .guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
 .guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-rest{margin:16px 0 0}.guide-rest summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}.guide-rest h3{font-size:1em;margin:18px 0 4px}
 .guide-cols .note{font-size:.85em;color:var(--text-light)}
 .faq-item{border-bottom:1px solid var(--border);padding:20px 0}
 .faq-item:last-child{border-bottom:none}
@@ -177,7 +178,7 @@ li{margin-bottom:8px}
     "@id": "https://www.scix.co.jp/#organization"
   },
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-27",
   "image": {
     "@type": "ImageObject",
     "url": "https://www.scix.co.jp/img/ogp-m.png",
@@ -231,7 +232,7 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 1,
       "url": "https://www.scix.co.jp/column-bess-earnings",
-      "name": "2MW の蓄電所は、どこで、いくら稼げるか"
+      "name": "売上ラボ｜2MWの蓄電所は、どこで、いくら稼げるか"
     },
     {
       "@type": "ListItem",
@@ -243,7 +244,7 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 3,
       "url": "https://www.scix.co.jp/column-revenue",
-      "name": "蓄電所の収益はいくらか ― 3つの市場の稼ぎを重ねる（レベニュースタッキング）"
+      "name": "蓄電池の収益はいくらか｜アービトラージとレベニュースタッキング"
     },
     {
       "@type": "ListItem",
@@ -255,19 +256,19 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 5,
       "url": "https://www.scix.co.jp/column-construction-cost",
-      "name": "系統用蓄電池の建設費は、1kWhいくらか ― 国の平均6.7万円と4つの中身"
+      "name": "系統用蓄電池の価格・建設費は1kWhいくらか｜平均6.7万円の内訳"
     },
     {
       "@type": "ListItem",
       "position": 6,
       "url": "https://www.scix.co.jp/column-biz",
-      "name": "2MW と 30MW で、蓄電所の稼ぎ方はどう違うか"
+      "name": "蓄電所のビジネスモデル｜2MWと30MWで稼ぎ方はどう違うか"
     },
     {
       "@type": "ListItem",
       "position": 7,
       "url": "https://www.scix.co.jp/column-cashflow",
-      "name": "蓄電所の20年のお金の流れ ― IRR と DSCR の読み方"
+      "name": "DSCRとIRRの読み方｜系統用蓄電池の20年のお金の流れ"
     }
   ]
 }
@@ -282,7 +283,7 @@ li{margin-bottom:8px}
     <div class="header-meta">
       <span class="header-tag">ガイド</span>
       <time class="header-date" datetime="2026-11-22">作成 2026.11.22</time>
-      <time class="header-date" datetime="2026-12-23">更新 2026.12.23</time>
+      <time class="header-date" datetime="2026-12-27">更新 2026.12.27</time>
     </div>
     <h1>系統用蓄電池の収益と価格 — 3つの収益源・置く管区・建設費・20年の収支</h1>
     <p class="header-desc">系統用蓄電池の収益と価格の全体ガイドです。JEPXのアービトラージ・需給調整市場・容量市場を重ねるレベニュースタッキング、管区ごとの1か月の売上（2026年11月・2MW/8MWh）、1kWhあたりの建設費と規模の違い、IRR・DSCRの読み方まで、当社のコラムの要点を並べて各コラムへ案内します。</p>
@@ -293,7 +294,7 @@ li{margin-bottom:8px}
 
 <div class="highlight-box" data-scix-guide-tldr>
 <div class="box-label">3行で言うと</div>
-<ul><li>系統用蓄電池は、需給調整市場・JEPX（卸電力の値差）・容量市場の3つを重ねて稼ぎます。当社が2026年11月の公表データで計算した、2MW/8MWhの蓄電所1基の1か月の売上（全部の市場＋容量市場・料金を引く前）は、東京588万円から北海道1,641万円まで、管区ごとに違います。1年前の2025年11月より大きく下がっています。</li><li>建設費は1kWhあたりで見ます。国の補助事業の2025年度の平均は6.7万円/kWh（2MW・8MWhに近い10MWh未満は7.2万円）で、土地代と系統連系の工事費負担金は入っていません。</li><li>待機（需給調整市場）の値段の上限は、2026年に2回下がりました。どの規模・どの戦略でも共通する成功要因は、系統連系の費用が安い用地を確保することです。</li></ul>
+<ul><li>系統用蓄電池は、需給調整市場・JEPX（卸電力の値差）・容量市場の3つを重ねて稼ぎます。当社が2026年11月の公表データで計算した、2MW/8MWhの蓄電所1基の1か月の売上（全部の市場＋容量市場・料金を引く前）は、東京の561万円から、1,400万円前後（北陸・九州・北海道・関西）まで、管区ごとに違います。北海道を除く8つの管区では、1年前の2025年11月より大きく下がっています。</li><li>建設費は1kWhあたりで見ます。国の補助事業の2025年度の平均は6.7万円/kWh（2MW・8MWhに近い10MWh未満は7.2万円）で、土地代と系統連系の工事費負担金は入っていません。</li><li>待機（需給調整市場）の値段の上限は、2026年に2回下がりました。どの規模・どの戦略でも共通する成功要因は、系統連系の費用が安い用地を確保することです。</li></ul>
 </div>
 
 <nav class="guide-toc" aria-label="この頁の目次">
@@ -316,15 +317,15 @@ li{margin-bottom:8px}
 <p>3つの市場の配分をどう設計するかが、IRR（内部収益率）を左右する最大の変数です。3つの市場に同時に参加するには高度な運用のノウハウが要るため、多くの事業者はアグリゲーター（市場取引の代行事業者）を使っています。</p>
 <p class="guide-more">くわしくは: <a href="/column-revenue" target="_top">蓄電所の収益はいくらか ― 3つの市場の稼ぎを重ねる（レベニュースタッキング）</a></p>
 <h2 id="g2">2. いくら稼ぐか — 置く管区で変わる</h2>
-<p>2MW・8MWhの蓄電所1基が、2026年11月に、全部の市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場）と容量市場に出した時の、1か月の売上を、当社が公表データから計算しました（「2MWの蓄電所は、いくら稼げるか」）。</p>
-<ul><li>売上は、北海道1,641万円・東北1,295万円・東京588万円・中部947万円・北陸1,127万円・関西1,344万円・中国926万円・四国763万円・九州1,507万円でした（税抜・料金を引く前）。12倍した年の目安は、東京で約0.7億円、北海道で約2.0億円です。毎月動くので、年の数は目安として読んでください。</li><li>送電の料金・再エネ賦課金・取引所の手数料・止まる日を引いたあとに手元に残る額は、北海道1,460万円・東北1,129万円・東京475万円・中部834万円・北陸996万円・関西1,186万円・中国801万円・四国643万円・九州1,350万円です。アグリゲーターへの手数料は引いていません。</li><li>このうち容量市場の分は、月113万〜147万円です。</li><li>1年前の2025年11月の売上は、同じ数え方で、北海道2,113万円・東北5,640万円・東京4,845万円・中部5,700万円・北陸5,225万円・関西4,446万円・中国5,668万円・四国5,235万円・九州5,480万円でした。この1年で、どの管区も大きく下がっています。その間に、待機の値段の上限が2026年に2回下がり、待機は前の日に30分ごとに買う形に変わりました。</li><li>一番の稼ぎ口は管区で違います。関西は売上の75%が一次調整力、北海道は48%が三次調整力②で、東北と九州は二次調整力②と複合商品で6〜7割です。</li><li>容量市場は名目のkWではなく、設備容量×調整係数で決まる期待容量で受け取ります。4時間の蓄電池は、管区と月によって出力の61〜91%（東京は61〜81%）で数えます（28-2）。</li></ul>
-<p>くわしくは、「2MWの蓄電所は、いくら稼げるか」で管区ごとの売上と内訳を、その中の「あなたの蓄電所はいくら稼ぐか」で月を動かして管区を比べられます。</p>
+<p>2MW・8MWhの蓄電所1基が、2026年11月に、全部の市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場。専用の通信線が要る二次調整力①は入れていません）と容量市場に出した時の、1か月の売上を、当社が公表データから計算しました（「2MW の蓄電所は、どこで、いくら稼げるか」）。</p>
+<ul><li>売上は、北海道1,414万円・東北1,232万円・東京561万円・中部864万円・北陸1,449万円・関西1,399万円・中国902万円・四国739万円・九州1,445万円でした（税抜・料金を引く前）。12倍した年の目安は、いちばん少ない東京で約0.7億円、多い管区で約1.7億円です。毎月動くので、年の数は目安として読んでください。</li><li>送電の料金・再エネ賦課金・取引所の手数料・止まる日を引いたあとに手元に残る額は、北海道1,301万円・東北1,128万円・東京495万円・中部790万円・北陸1,346万円・関西1,292万円・中国817万円・四国656万円・九州1,338万円です。アグリゲーターへの手数料は引いていません。</li><li>このうち容量市場の分は、月96万〜126万円です。</li><li>1年前の2025年11月の売上は、同じ数え方で、北海道1,405万円・東北5,537万円・東京4,734万円・中部5,608万円・北陸5,170万円・関西4,417万円・中国5,585万円・四国5,175万円・九州5,407万円でした。この1年で、北海道を除く8つの管区は大きく下がっています。その間に、待機の値段の上限が2026年に2回下がり、待機は前の日に30分ごとに買う形に変わりました。</li><li>一番の稼ぎ口は管区で違います。北陸は87%、関西は92%が複合商品です。北海道は複合商品が55%で、三次調整力②が34%です。東北と九州は二次調整力②がいちばん多く、東北で63%、九州で63%です。</li><li>容量市場は名目のkWではなく、設備容量×調整係数で決まる期待容量で受け取ります。4時間の蓄電池は、管区と月によって出力の61〜91%（東京は61〜81%）で数えます（<a href="/column-capacity-market-battery" target="_top">蓄電所は容量市場でいくら受け取れるか</a>）。</li></ul>
+<p>くわしくは、「2MW の蓄電所は、どこで、いくら稼げるか」で管区ごとの売上と内訳を、その中の「あなたの蓄電所はいくら稼ぐか」で月を動かして管区を比べられます。</p>
 <div class="source">出典: 一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工。</div>
 <p class="guide-more">くわしくは: <a href="/column-bess-earnings" target="_top">2MW の蓄電所は、どこで、いくら稼げるか</a></p>
 <p class="guide-more">月ごとに管区を比べる: <a href="/column-bess-earnings-areas" target="_top">あなたの管区の売上と、手元に残る額</a></p>
 <p class="guide-more">上限10円の後の3か月を管区ごとに比べ、差を作った出来事を書いたコラム: <a href="/column-regional-revenue" target="_top">管区で、蓄電所の売上はどれだけ違うか</a></p>
 <h2 id="g3">3. いくらで建つか — 建設費は1kWhあたりで見る</h2>
-<ul><li>建設費は「1MWあたり」ではなく「1kWhあたり」で比べます。費用の大半を占める電池セルの値段が、出力（kW）ではなく容量（kWh）で決まるからです。同じ2MWでも、4MWhと8MWhでは電池の量が倍違います。</li><li>資源エネルギー庁の頼みで三菱総合研究所がまとめた調査報告書（2026年3月）では、2025年度の補助事業37件の平均は6.7万円/kWh（税等除く・案件ごとの平均）。内訳は電池4.8万円・PCS0.4万円・その他0.5万円・工事1.0万円/kWhです。電池だけで合計の約7割を占めます。</li><li>同じ報告書の大きさの区分では、10MWh未満が7.2万円（8MWhで約5.8億円）、10〜50MWhが7.5万円、50MWh以上が5.0万円/kWhです。国の検討会の資料（2024年8月29日）には、補助金事業以外で海外製の蓄電システムを採る案件で、2〜4万円/kWhのコスト水準もみられると書かれています。</li><li>6.7万円/kWhには、土地代も、系統連系の工事費負担金も、受変電の設備も入っていません。工事費負担金は案件ごとに接続検討回答書で決まります。電線や変圧器の標準的な単価の幅は、広域機関が公表しています（<a href="/column-land-distance" target="_top">電線まで遠い土地は、いくら不利か</a>）。</li></ul>
+<ul><li>建設費は「1MWあたり」ではなく「1kWhあたり」で比べます。費用の大半を占める電池セルの値段が、出力（kW）ではなく容量（kWh）で決まるからです。同じ2MWでも、4MWhと8MWhでは電池の量が倍違います。</li><li>資源エネルギー庁の頼みで三菱総合研究所がまとめた調査報告書（2026年3月）では、2025年度の補助事業37件の平均は6.7万円/kWh（案件ごとの平均・報告書に税の断りなし）。内訳は電池4.8万円・PCS0.4万円・その他0.5万円・工事1.0万円/kWhです。電池だけで合計の約7割を占めます。</li><li>同じ報告書の大きさの区分では、10MWh未満が7.2万円（8MWhで約5.8億円）、10〜50MWhが7.5万円、50MWh以上が5.0万円/kWhです。国の検討会の資料（2024年8月29日）には、補助金事業以外で海外製の蓄電システムを採る案件で、2〜4万円/kWhのコスト水準もみられると書かれています。</li><li>6.7万円/kWhには、土地代も、系統連系の工事費負担金も、受変電の設備も入っていません。工事費負担金は案件ごとに接続検討回答書で決まります。電線や変圧器の標準的な単価の幅は、広域機関が公表しています（<a href="/column-land-distance" target="_top">電線まで遠い土地は、いくら不利か</a>）。</li></ul>
 <p>見積を並べるときは、まず全部をkWh建てにそろえ、電池・PCS・その他・工事の4つに割ってもらいます。</p>
 <p class="guide-more">くわしくは: <a href="/column-construction-cost" target="_top">系統用蓄電池の建設費は、1kWhいくらか</a></p>
 <h2 id="g4">4. 規模で入れる市場が変わる — 2MW と 30MW</h2>
@@ -332,10 +333,10 @@ li{margin-bottom:8px}
 <p class="guide-more">くわしくは: <a href="/column-biz" target="_top">2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</a></p>
 <h2 id="g5">5. 20年の収支の読み方 — IRRとDSCR</h2>
 <p>仮の数で、2つの数の読み方を確かめます。</p>
-<ul><li>元が取れる年数は、買う値段÷1年に残る額です。4億円で買い、1年に8,000万円残るなら5年です。</li><li><strong>IRR（内部収益率）</strong> は、20年を通して、払ったお金が1年に何%ずつ増えて戻るかの数です。4億円で買い、20年のあいだ毎年同じ額が残るとすると、年8,000万円なら約19%、4,000万円なら約8%、2,000万円なら約0%です。</li><li><strong>DSCR（元利返済カバー率）</strong> は、1年に残るお金÷その年に返す元金と利息です。1を割ると、手元のお金を足さないと返せません。3億円を10年・年2.5% で借りると、返す額は年に約3,430万円で、1年に4,000万円残れば DSCR は約1.2です。</li><li>1年に残る額は、基にする月で大きく変わります。九州の2MW・8MWh の1基の手元に残る額は、2025年12月〜2026年11月の12か月で約2億8,700万円、上限10円の後の9〜11月の平均を12倍すると約1億4,800万円でした。</li><li>IRR や DSCR に入れるのは、手元に残る額から、運用会社の手数料・保守・保険・土地代・税を引いた額です。</li></ul>
+<ul><li>元が取れる年数は、買う値段÷1年に残る額です。4億円で買い、1年に8,000万円残るなら5年です。</li><li><strong>IRR（内部収益率）</strong> は、20年を通して、払ったお金が1年に何%ずつ増えて戻るかの数です。4億円で買い、20年のあいだ毎年同じ額が残るとすると、年8,000万円なら約19%、4,000万円なら約8%、2,000万円なら約0%です。</li><li><strong>DSCR（元利返済カバー率）</strong> は、1年に残るお金÷その年に返す元金と利息です。1を割ると、手元のお金を足さないと返せません。3億円を10年・年2.5% で借りると、返す額は年に約3,430万円で、1年に4,000万円残れば DSCR は約1.2です。</li><li>1年に残る額は、基にする月で大きく変わります。九州の2MW・8MWh の1基の手元に残る額は、2025年12月〜2026年11月の12か月で約2億8,800万円、上限10円の後の9〜11月の平均を12倍すると約1億4,800万円でした。</li><li>IRR や DSCR に入れるのは、手元に残る額から、運用会社の手数料・保守・保険・土地代・税を引いた額です。</li></ul>
 <p class="guide-more">くわしくは: <a href="/column-cashflow" target="_top">蓄電所の20年のお金の流れ ― IRR と DSCR の読み方</a></p>
 <h2 id="g6">6. 気をつけること — 収益の前提を動かす制度の変更</h2>
-<ul><li>需給調整市場の上限価格は、2026年3月14日受渡分から、一次・二次①・複合商品で19.51円→15.00円に下がりました（二次②・三次①は7.21円で据置、三次②は上限なし）。同じ2026年3月14日受渡分から、一次・二次①の募集量も3σ→1σ相当（約13%減）に減っています。</li><li>さらに2026年9月1日実需給分から、一次調整力・二次調整力①・複合商品の上限は10.00円/ΔkW・30分になりました。</li><li>待機の値段は、売りたい量と送配電会社が買う量の比べ合いで決まります。2026年11月は、北海道・東北・北陸・関西・中国・四国で売りたい蓄電池がまだ買う量に届かず、東京・中部・九州では買う量を超えていました。これから動く蓄電池が増えれば、今は値段の高い管区でも下がりえます。一次調整力だけに頼らず、複合商品・ほかの商品・容量市場を組み合わせておくことが、これからも稼ぐ形です。</li><li>容量市場の容量確保契約は、リクワイアメントを満たせないと経済的なペナルティがあります。「もらえる収入」ではなく「義務と引き換えの収入」です。</li></ul>
+<ul><li>需給調整市場の上限価格は、2026年3月14日受渡分から、一次・二次①・複合商品で19.51円→15.00円に下がりました（二次②・三次①は7.21円で据置、三次②は上限なし）。同じ2026年3月14日受渡分から、一次・二次①の募集量も3σ→1σ相当（約13%減）に減っています。</li><li>さらに2026年9月1日実需給分から、一次調整力・二次調整力①・複合商品の上限は10.00円/ΔkW・30分になりました。</li><li>待機の値段は、売りたい量と送配電会社が買う量の比べ合いで決まります。2026年11月は、北海道・東北・北陸・関西・中国・四国で売りたい蓄電池がまだ買う量に届かず、東京・中部・九州では買う量を超えていました。これから動く蓄電池が増えれば、今は値段の高い管区でも下がることがあります。一次調整力だけに頼らず、複合商品・ほかの商品・容量市場を組み合わせておくことが、これからも稼ぐ形です。</li><li>容量市場の容量確保契約は、リクワイアメントを満たせないと経済的なペナルティがあります。「もらえる収入」ではなく「義務と引き換えの収入」です。</li></ul>
 <p class="guide-more">くわしくは: <a href="/column-revenue" target="_top">蓄電所の収益はいくらか</a></p>
 <p class="guide-more">関連: <a href="/column-price-cap-after" target="_top">上限10円の後、値段とお金はどう動いたか</a></p>
 
@@ -343,13 +344,13 @@ li{margin-bottom:8px}
 <h2>このテーマのコラム（7本）</h2>
 <p class="note">各コラムに、数字の集計の窓と出典があります。</p>
 <ul>
-<li><a href="/column-bess-earnings" target="_top">2MW の蓄電所は、どこで、いくら稼げるか</a></li>
+<li><a href="/column-bess-earnings" target="_top">売上ラボ｜2MWの蓄電所は、どこで、いくら稼げるか</a></li>
 <li><a href="/column-bess-earnings-areas" target="_top">あなたの蓄電所はいくら稼ぐか</a></li>
-<li><a href="/column-revenue" target="_top">蓄電所の収益はいくらか ― 3つの市場の稼ぎを重ねる（レベニュースタッキング）</a></li>
+<li><a href="/column-revenue" target="_top">蓄電池の収益はいくらか｜アービトラージとレベニュースタッキング</a></li>
 <li><a href="/column-regional-revenue" target="_top">管区で、蓄電所の売上はどれだけ違うか ― 上限10円の後の3か月</a></li>
-<li><a href="/column-construction-cost" target="_top">系統用蓄電池の建設費は、1kWhいくらか ― 国の平均6.7万円と4つの中身</a></li>
-<li><a href="/column-biz" target="_top">2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</a></li>
-<li><a href="/column-cashflow" target="_top">蓄電所の20年のお金の流れ ― IRR と DSCR の読み方</a></li>
+<li><a href="/column-construction-cost" target="_top">系統用蓄電池の価格・建設費は1kWhいくらか｜平均6.7万円の内訳</a></li>
+<li><a href="/column-biz" target="_top">蓄電所のビジネスモデル｜2MWと30MWで稼ぎ方はどう違うか</a></li>
+<li><a href="/column-cashflow" target="_top">DSCRとIRRの読み方｜系統用蓄電池の20年のお金の流れ</a></li>
 </ul>
 </section>
 
@@ -357,34 +358,34 @@ li{margin-bottom:8px}
 <h2>よくある質問</h2>
 <div class="faq-item">
   <div class="faq-q">系統用蓄電池の収益はいくらですか？</div>
-  <div class="faq-a"><p>2MW・8MWhの蓄電所1基を全部の市場と容量市場に出した、2026年11月の当社の計算では、1か月の売上（料金を引く前）は東京588万円から北海道1,641万円まで、管区ごとに違います。手元に残る額（送電の料金・再エネ賦課金・取引所の手数料・止まる日を引いたあと）は、東京475万円から北海道1,460万円です。12倍した年の目安は、約0.7億〜2.0億円です。1年前の2025年11月は同じ数え方で2,113万〜5,700万円でした。アグリゲーターへの手数料は引いていません。</p>
-<p class="guide-more">くわしくは: <a href="/column-bess-earnings" target="_top">2MW の蓄電所は、どこで、いくら稼げるか — 2025年4月〜2026年11月の公表データで、9つの管区の売上を当社が計算しました</a></p></div>
+  <div class="faq-a"><p>2MW・8MWhの蓄電所1基を全部の市場と容量市場に出した、2026年11月の当社の計算では、1か月の売上（料金を引く前）は561万円（東京）〜1,400万円前後（北陸・九州・北海道・関西）、手元に残る額は495万円（東京）〜1,300万円前後（北陸・九州・北海道・関西）です（アグリゲーターの手数料は引いていません）。1年前の2025年11月の売上は同じ数え方で1,405万〜5,608万円で、管区と月で大きく変わります。</p>
+<p class="guide-more">くわしくは: <a href="/column-bess-earnings" target="_top">売上ラボ｜2MWの蓄電所は、どこで、いくら稼げるか</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">レベニュースタッキングとは何ですか？</div>
   <div class="faq-a"><p>1つの市場ではなく、JEPXのアービトラージ・需給調整市場・容量市場の3つを重ねて売上を組む考え方です。同じ時間に同じ電気を二重には売れないので、運用会社が30分ごとに、電気を売るか待機を売るかを決めます。</p>
-<p class="guide-more">くわしくは: <a href="/column-revenue" target="_top">蓄電所の収益はいくらか ― 3つの市場の稼ぎを重ねる（レベニュースタッキング）</a></p></div>
+<p class="guide-more">くわしくは: <a href="/column-revenue" target="_top">蓄電池の収益はいくらか｜アービトラージとレベニュースタッキング</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">蓄電池のアービトラージ（電力市場の値差）とは？</div>
   <div class="faq-a"><p>JEPXが30分刻みで取引する48コマのうち、安いコマで充電し、高いコマで放電して値差を取ることです。1日の最高値と最安値の差は2024年に平均約20円/kWhで、2020年頃の約4円/kWhから5倍に広がりました。</p>
-<p class="guide-more">くわしくは: <a href="/column-revenue" target="_top">蓄電所の収益はいくらか ― 3つの市場の稼ぎを重ねる（レベニュースタッキング）</a></p></div>
+<p class="guide-more">くわしくは: <a href="/column-revenue" target="_top">蓄電池の収益はいくらか｜アービトラージとレベニュースタッキング</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">系統用蓄電池の価格（建設費）は1kWhあたりいくらですか？</div>
-  <div class="faq-a"><p>2025年度の補助事業の平均は6.7万円/kWh（税等除く）で、2MW・8MWhに近い10MWh未満の平均は7.2万円/kWh（8MWhで約5.8億円）です。補助金事業以外で海外製の蓄電システムを採る案件では、2〜4万円/kWhのコスト水準もみられるとされています。6.7万円/kWhには、土地代と系統連系の工事費負担金は入っていません。</p>
-<p class="guide-more">くわしくは: <a href="/column-construction-cost" target="_top">系統用蓄電池の建設費は、1kWhいくらか ― 国の平均6.7万円と4つの中身</a></p></div>
+  <div class="faq-a"><p>2025年度の補助事業の平均は6.7万円/kWh（報告書に税の断りなし）で、2MW・8MWhに近い10MWh未満の平均は7.2万円/kWh（8MWhで約5.8億円）です。補助金事業以外で海外製の蓄電システムを採る案件では、2〜4万円/kWhのコスト水準もみられるとされています。6.7万円/kWhには、土地代と系統連系の工事費負担金は入っていません。</p>
+<p class="guide-more">くわしくは: <a href="/column-construction-cost" target="_top">系統用蓄電池の価格・建設費は1kWhいくらか｜平均6.7万円の内訳</a></p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">DSCRとは何ですか？</div>
   <div class="faq-a"><p>1年に残るお金を、その年に返す元金と利息の合計で割った数（元利返済カバー率）です。1を割ると、その年は手元のお金を足さないと返せません。貸す側は、悪い年でもこの数が1を割らないかを見ます。どの値を求めるかは貸す側と案件ごとに決まり、公表された決まった値はありません。</p>
-<p class="guide-more">くわしくは: <a href="/column-cashflow" target="_top">蓄電所の20年のお金の流れ ― IRR と DSCR の読み方</a></p></div>
+<p class="guide-more">くわしくは: <a href="/column-cashflow" target="_top">DSCRとIRRの読み方｜系統用蓄電池の20年のお金の流れ</a></p></div>
 </div>
 </section>
 
 <div class="cta-section" data-scix-guide-cta="end">
 <h2>次にすること</h2>
-<ul><li><strong>案件を買いたい方</strong>: 販売中の案件は、蓄電所マーケットで登録なしに見られます。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せています。価格と資料は無料登録のあとです。 → <a href="https://dealroom.scix.co.jp/" target="_top" data-cta="end" data-cta-target="market">蓄電所マーケット</a></li><li><strong>案件を売りたい方</strong>: 接続検討の回答が出た案件をお持ちなら、当社が買い取るか、買い手におつなぎします。 → <a href="/sell-form" target="_top" data-cta="end" data-cta-target="sell_form">案件・権利の売却査定（無料）</a></li><li><strong>入門から読む</strong>: <a href="/grid-storage" target="_top" data-cta="end">系統用蓄電池とは</a>・<a href="/glossary" target="_top" data-cta="end">用語集</a></li></ul>
+<ul><li><strong>案件を買いたい方</strong>: 販売中の案件は、蓄電所マーケットで登録なしに見られます。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せています。価格と資料は無料登録のあとです。 → <a href="https://dealroom.scix.co.jp/" target="_top" data-cta="end" data-cta-target="market">蓄電所マーケット</a></li><li><strong>案件を売りたい方</strong>: 接続検討の回答が出た案件をお持ちなら、当社が買い取るか、買い手におつなぎします。 → <a href="/sourcing" target="_top" data-cta="end" data-cta-target="sell_form">無料で売却査定を依頼する</a></li><li><strong>入門から読む</strong>: <a href="/qa" target="_top" data-cta="end">系統用蓄電池とは</a>・<a href="/glossary" target="_top" data-cta="end">用語集</a></li></ul>
 <p>ご質問・個別のご相談は <a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a>から。</p>
 </div>
 
@@ -405,6 +406,9 @@ li{margin-bottom:8px}
   .scix-footer-company a:hover { color: #C49A3C; }
   .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
 </style>
+<!-- scix-eprx-terms:begin -->
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>電力需給調整力取引所の免責事項（全文）。ご利用の方は、これに同意いただいたものとします</summary><div class="eprx-terms-b"><p>この頁には、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。</p><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div></details></div>
+<!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
     <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
@@ -418,14 +422,12 @@ li{margin-bottom:8px}
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
@@ -435,7 +437,7 @@ li{margin-bottom:8px}
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>

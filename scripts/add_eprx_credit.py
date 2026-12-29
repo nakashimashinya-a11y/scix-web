@@ -106,7 +106,7 @@ def main():
                 bad.append("出典の一覧が1つでない（%d）: %s" % (n, rel))
                 continue
             want[rel][1] = t
-    for rel in list(want) + ["grid-storage.html", "en/market-entry-guide.html"]:
+    for rel in list(want) + ["en/market-entry-guide.html"]:
         t = text(rel)
         for a, b in FIGS:
             t = t.replace(a, b)

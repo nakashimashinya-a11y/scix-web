@@ -3,8 +3,14 @@
      ScienceX — Shared Navigation Header (JP + EN + 简中)
      Single source of truth for all pages.
 
+     2026-12-27: 「売上ラボ」（/column-bess-earnings・英 /en/column-bess-earnings・中 /zh-column-bess-earnings）を独立の札にし、ナレッジと市場リサーチの間に置いた
+       （中島「２MWの蓄電所は市場リサーチともコラムとも違う。この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）。
+       ・市場リサーチの引き出しは「見通し（毎日更新）」「月号（毎月1日）」の2つ。役割: 市場リサーチ＝市場の値段／売上ラボ＝その値段で 2MW・8MWh の蓄電所がいくら稼ぐか。
+       ・売上の頁（/column-bess-earnings とその下）では「売上ラボ」が光る。
+       ・幅: 札が1つ増えた分、1439px 以下は「会社案内・お問い合わせ」を「会社・問合せ」と短く書き、1200〜1279px は買いたい・売りたいの絵を外した（畳む幅 1100px は変えない）。
+
      2026-11-23: 上の帯を「ロゴ固定＋蓄電所マーケットのまとまり」に組み替えた（中島「サブメニューを押さないと展開しないのが動きが嫌だ」「サイエンスエックスのロゴは左上固定で変えずに…」「買いたい売りたいが他のメニューとならびすぎ…会社の主体は蓄電所マーケット」）。
-       ・左上は ScienceX のロゴ（/img/logo-navy.png・高さ38px）で固定。蓄電所マーケット側の帯も同じ画像・同じ位置・同じ大きさにする（行き先は会社サイトのトップ・英語は /en）。
+       ・左上は ScienceX のロゴ（/img/logo-navy.webp・高さ38px）で固定。蓄電所マーケット側の帯も同じ画像・同じ位置・同じ大きさにする（行き先は会社サイトのトップ・英語は /en）。
        ・ロゴのすぐ右に、角丸の1つの枠（.scix-mg）で「蓄電所マーケット」のまとまり: 印と名前（マーケットのトップへ）→ 買いたい → 売りたい。ほかの札より一段強い。
        ・細い区切りのあと、ナレッジ・市場リサーチ・会社案内・お問い合わせを一段軽く（普通の太さ・地色なし・絵なし）。
        ・引き出しのある札（買いたい・売りたい・ナレッジ・市場リサーチ）は、札そのものが頁へのリンク。マウス（hover あり・広い帯）は合わせると開き押すと頁へ、
@@ -24,7 +30,7 @@
      2026-10-18: 案件を売る・買うを中心にする方針に合わせた。
        売る ▾ から「土地を売る・貸す」(/land) を外し、売却査定のフォーム
        (/sell-form) を入れた。/land と /sourcing-criteria は /sourcing へ 301。
-       スマホの追従ボタンは、売主向けのページだけ /sell-form（売却査定）。
+       スマホの追従ボタンは、売主向けのページだけ /sourcing（売却査定）。
      2026-09-17 (2): ナレッジ moved to the first slot as its own two-column
        menu (テーマで読む / はじめての方). GA4 shows /knowledge is the #1
        next click from the top page and from column pages, and the #2 most
@@ -47,6 +53,28 @@
   var isZh = path === '/zh' || path.indexOf('/zh/') === 0 || path.indexOf('/zh-') === 0;
   var isJa = !isEn && !isZh;
   var prefix = isEn ? '/en' : '';
+
+  // 2026-12-24: 資料を頼む売る方へメールで渡す住所（売却査定の頁・問い合わせ頁の ?type=sell／#sell・売る方の送信後の頁）は、上の帯と下の帯から市場の行き先を外す
+  // （当社の市場への掲載をまだ知らない相手に渡すため）。頁の側は <html data-scix-seller> を見る（intake.js）。
+  var SELLER_VIEW = path === '/sell-form' ||
+    (/^\/(en\/)?contact$|^\/zh-contact$/.test(path) && (/[?&]type=sell(&|$)/.test(window.location.search) || window.location.hash === '#sell')) ||
+    (/^\/(en\/)?thanks$|^\/zh-thanks$/.test(path) && /[?&]intent=seller(&|$)/.test(window.location.search));
+  if (SELLER_VIEW) document.documentElement.setAttribute('data-scix-seller', '1');
+  // 2026-12-27: 契約書のひな形の類の頁（<html data-quiet>・scripts/build_templates.py が付ける）は、上の帯・足もとの帯の市場・売買・登録の行き先と、スマホの固定のボタンを出さない（無料のひな形から有償のサービスへ誘わない）
+  var QUIET = document.documentElement.hasAttribute('data-quiet');
+  function sellerScrub(root) {
+    if (!root || !(SELLER_VIEW || QUIET)) return;
+    var drop = function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); };
+    var els = root.querySelectorAll('.scix-mg, .scix-nav-sep, .scix-auth, .scix-auth-m, .scix-ft-mg, .scix-ft-auth');
+    for (var i = 0; i < els.length; i++) drop(els[i]);
+    var as = root.querySelectorAll('a[href*="dealroom.scix.co.jp"]');
+    for (var j = 0; j < as.length; j++) drop(as[j].parentNode && as[j].parentNode.nodeName === 'LI' ? as[j].parentNode : as[j]);
+    if (QUIET) { var side = root.querySelectorAll('.scix-ft-col.is-buy, .scix-ft-col.is-sell'); for (var q = 0; q < side.length; q++) drop(side[q]); }
+    var cols = root.querySelectorAll('.scix-ft-col');   // 中身が無くなった列は出さない
+    for (var k = 0; k < cols.length; k++) if (!cols[k].querySelector('a')) drop(cols[k]);
+    var grid = root.querySelector('.scix-ft-cols');
+    if (QUIET && grid) grid.className = 'scix-ft-cols n' + Math.max(grid.children.length, 2);
+  }
   // trailingSlash is false, so '/en/' would cost a 308 on every EN page.
   var logoHref = isZh ? '/zh' : (isEn ? '/en' : '/');
 
@@ -62,12 +90,11 @@
     else if (path === '/zh-qa') loc = '/qa';
     else if (path === '/zh-glossary') loc = '/glossary';
     else if (path === '/zh-contact') loc = '/contact';
+    else if (path === '/zh-request') loc = '/request';   // 探している条件を送る（scripts/build_request_page.py）
     else if (path === '/zh-thanks') loc = '/thanks';
-    else if (path === '/zh-primer') loc = '/primer';
     else if (path === '/zh-company') loc = '/company';
     else if (path === '/zh-nakashima') loc = '/nakashima';   // 代表の頁（scripts/build_person.py）
     else if (path === '/zh-privacy') loc = '/privacy';
-    else if (path === '/zh-faq') loc = '/faq';
     else if (path === '/zh-market-data') loc = '/market-data';
     else if (path.indexOf('/zh-column-') === 0) loc = '/column-' + path.slice('/zh-column-'.length);
     else if (path.indexOf('/zh-guide-') === 0) loc = '/guide-' + path.slice('/zh-guide-'.length);   // 柱の頁（scripts/build_guides.py）
@@ -76,16 +103,17 @@
     loc = path;
   }
   var isCol = loc.indexOf('/column-') === 0;
-  // 2026-12-20: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）は市場リサーチの柱。メニューはナレッジでなく市場リサーチを光らせる
+  // 2026-12-27: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）は「売上ラボ」。メニューはナレッジでも市場リサーチでもなく、この札を光らせる
   var isC56 = /^\/column-bess-earnings(?:-[a-z]+)?$/.test(loc);
-  var isEarn = isC56 || loc === '/research/earnings';   // 柱の中の1枚（管区と市場を選ぶ棒の図）
+  var isEarn = isC56;   // /research/earnings は 2026-12-27 に「試算する」（/column-bess-earnings）へ送った
 
   // ページの側（色と絵）を <html data-side> に付ける。theme.css が帯の色・札の色・冒頭の絵を側ごとに替える
   // （2026-11-15: 蓄電所マーケットと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
   var side = loc === '/' ? 'home'
-    : /^\/(transfer|projects|investors|market-data|fund|grid-storage|for\/)/.test(loc) ? 'buy'
+    : /^\/(transfer|projects|investors|market-data|fund|request$)/.test(loc) ? 'buy'
     : /^\/(sourcing|sell-form|partners)/.test(loc) ? 'sell'
-    : /^\/(knowledge|column-|guide-|report|research|glossary|qa|faq|primer|market-entry|citation)/.test(loc) ? 'read'
+    : /^\/template/.test(loc) ? 'form'   // 書式・手引き（/templates と /template-…・2026-12-25）
+    : /^\/(knowledge|column-|guide-|report|research|glossary|qa|market-entry|citation)/.test(loc) ? 'read'
     : 'co';
   if (/^\/(projects|market-data)/.test(loc)) side = 'deal';
   document.documentElement.setAttribute('data-side', side);
@@ -96,21 +124,19 @@
   var JA_ONLY_COLUMNS = [];
   // Columns with an English page but no Chinese page yet: the 简中 link goes to the Chinese knowledge hub.
   var NO_ZH_COLUMNS = [];
-  // Pages with no Japanese counterpart. /grid-storage is the closest JA page
-  // (it is the "what is grid-scale storage" explainer these two translate).
-  var NO_JA_PAGE = { '/primer': '/grid-storage', '/market-entry-guide': '/grid-storage' };
+  // Pages with no Japanese counterpart. /qa is the closest JA page (what grid-scale storage is).
+  var NO_JA_PAGE = { '/market-entry-guide': '/qa' };
   // Pages that exist in all three languages under language-specific slugs.
   var TRILINGUAL = {
     '/': { en: '/en', zh: '/zh' },
     '/knowledge': { en: '/en/knowledge', zh: '/zh-knowledge' },
     '/qa': { en: '/en/qa', zh: '/zh-qa' },
-    '/faq': { en: '/en/faq', zh: '/zh-faq' },
     '/market-data': { en: '/en/market-data', zh: '/zh-market-data' },
     '/glossary': { en: '/en/glossary', zh: '/zh-glossary' },
     '/contact': { en: '/en/contact', zh: '/zh-contact' },
+    '/request': { en: '/en/request', zh: '/zh-request' },
     '/thanks': { en: '/en/thanks', zh: '/zh-thanks' },
-    '/primer': { en: '/en/primer', zh: '/zh-primer' },
-    '/market-entry-guide': { en: '/en/market-entry-guide', zh: '/zh' },
+    '/market-entry-guide': { en: '/en/market-entry-guide', zh: '/zh-guide-japan-bess-market' },
     '/press': { en: '/en/press', zh: '/zh' },
     '/newsroom': { en: '/en/newsroom', zh: '/zh' },   // 報道資料室（scripts/build_newsroom.py・中国語の頁は無いので中国語のトップへ）
     '/company': { en: '/en/company', zh: '/zh-company' },
@@ -127,6 +153,10 @@
     '/* === ScienceX Header Reset === */',
     '.scix-header,.scix-header *,.scix-header *::before,.scix-header *::after{margin:0;padding:0;box-sizing:border-box}',
 
+    // 英字の代わりの字（端末の物・2026-12-27）: Google の字が届くまでの間・届かない所では、英字が次の Hiragino Sans に落ちて1割広くなり、英語の頁の 1200〜1360px で「Contact」がログインの印の下に潜った。幅の近い字を先に当てる。
+    '@font-face{font-family:"scix-latin";font-weight:400 600;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");unicode-range:U+0000-024F,U+2000-206F}',
+    '@font-face{font-family:"scix-latin";font-weight:700 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");unicode-range:U+0000-024F,U+2000-206F}',
+
     '/* === Body offset for fixed header === */',
     'body{padding-top:52px!important}',
 
@@ -137,7 +167,7 @@
     '  background:#fff;',
     '  z-index:9999;',
     '  border-bottom:2px solid #1F2A48;',
-    '  font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;',
+    '  font-family:"Noto Sans JP","scix-latin","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;',
     '  font-feature-settings:"palt" 1;',
     '}',
 
@@ -165,6 +195,11 @@
     '.scix-nav-dd[data-group=buy],.scix-mg a.scix-top-buy{--pc:#2563EB}',
     '.scix-nav-dd[data-group=sell],.scix-mg a.scix-top-sell{--pc:#C2560A}',
     '.scix-nav-dd[data-group=research],.scix-header-nav > a[data-page="/research"]{--pc:#138A62}',
+    '.scix-header-nav > a[data-page="/templates"]{--pc:#0B7285}',
+    '.scix-header-nav > a[data-page="/column-bess-earnings"]{--pc:#1E3A8A}',
+    '/* 会社案内・お問い合わせ: 1439px 以下の広い帯だけ短い言い方（.scix-w-s）。畳んだメニューと 1440px 以上は長い言い方（.scix-w-l） */',
+    '.scix-w-s{display:none}',
+    '@media(min-width:1101px) and (max-width:1439px){.scix-w-l{display:none}.scix-w-s{display:inline}}',
     '.scix-header-nav > a:hover,.scix-header-nav > .scix-nav-dd > .scix-nav-main:hover,.scix-header-nav > .scix-nav-dd.open > .scix-nav-main{background:#F3F5FA;box-shadow:inset 0 -4px 0 var(--pc)}',
     '.scix-header-nav > a.active,.scix-header-nav > .scix-nav-dd > .scix-nav-main.active{color:var(--pc);font-weight:700;background:none;box-shadow:inset 0 -4px 0 var(--pc)}',
     '.scix-nav-sep{align-self:center;flex:0 0 auto;width:1px;height:28px;margin:0 6px 0 8px;background:#D5DCEA}',
@@ -192,13 +227,16 @@
     '.scix-en-tag{font-size:.66em;font-weight:800;color:#5B667A;border:1px solid #C9D2E3;border-radius:999px;padding:0 6px;margin-left:5px;line-height:1.6;white-space:nowrap}',
     '/* 外の札（ナレッジ・市場リサーチ・会社案内・お問い合わせ）は絵を付けない＝まとまりの中の札だけが絵つきで一段強い（畳んだメニューの中は絵を戻す） */',
     '.scix-header-nav > a .scix-ic,.scix-header-nav > .scix-nav-dd > .scix-nav-main .scix-ic{display:none}',
-    '/* 幅ごとの値（広い→狭い）。基本は 1360px 前後の値／≥1600 は一回り大きく／≥1440 は外の札の余白を広げ／≤1359 はログインを人の印だけに／≤1299 は外の札の余白を詰め／≤1279 は買いたい・売りたいを詰め（1101〜1199 だけ名前を枠の上の縁の見出しにする） */',
+    '/* 幅ごとの値（広い→狭い）。基本は 1360px 前後の値／≥1600 は一回り大きく／≥1440 は外の札の余白を広げ／≤1359 はログインを人の印だけに／≤1299 は外の札の余白を詰め／≤1279 は買いたい・売りたいを詰め（1200〜1279 は絵を外す・1101〜1199 だけ名前を枠の上の縁の見出しにする） */',
     '@media(min-width:1101px){.scix-header-inner .scix-lang .scix-flag{width:23px;height:15px}.scix-header-inner .scix-lang{margin-left:10px}}',
     '@media(min-width:1440px){.scix-header-nav{--px:10px}.scix-mg-name{font-size:14.5px}.scix-mg .scix-nav-main{font-size:16px;padding:0 9px 0 8px}.scix-mg .scix-ic{width:22px;height:22px}.scix-header-inner .scix-lang .scix-flag{width:26px;height:17px}.scix-header-inner .scix-lang{margin-left:14px}}',
+    // 開く印を「∨」にして8.5px広がった分、ログイン中の人の 1440px で右の組に当たる。この幅だけ札の余白を1px詰める（2026-12-27）
+    '@media(min-width:1440px) and (max-width:1519px){.scix-header-nav{--px:9px}}',
     '@media(min-width:1600px){.scix-header-nav{--fs:15px;--px:12px;margin-left:18px}.scix-nav-sep{margin:0 8px 0 10px}.scix-mg-name{font-size:14.5px;gap:8px;padding:0 13px 0 7px}.scix-mg-mark{width:27px;height:27px}.scix-mg .scix-nav-main{font-size:16.5px;gap:7px;padding:0 11px 0 10px}.scix-mg .scix-ic{width:23px;height:23px}}',
     '@media(min-width:1101px) and (max-width:1359px){.scix-auth a.scix-login{padding:8px 10px}.scix-auth a.scix-login span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.scix-auth{gap:8px;margin-left:10px}.scix-auth a.scix-mk{padding:9px 15px;font-size:14px}}',
     '@media(min-width:1101px) and (max-width:1299px){.scix-header-nav{--px:8px}}',
-    '@media(min-width:1101px) and (max-width:1279px){.scix-header-nav{--fs:13.5px;--px:6px;margin-left:8px}.scix-nav-sep{margin:0 4px 0 6px}.scix-header.is-ja .scix-mg .scix-nav-main{font-size:15.5px;gap:6px;padding:0 8px 0 7px}.scix-header.is-ja .scix-mg .scix-ic{width:20px;height:20px}}',
+    '@media(min-width:1101px) and (max-width:1359px){.scix-header-nav{--fs:13.5px;--px:6px;margin-left:8px}.scix-nav-sep{margin:0 4px 0 6px}}',
+    '@media(min-width:1101px) and (max-width:1159px){.scix-header-nav{--px:4px}}',
     '/* 全言語とも 1200px から名前を枠の中に置き、1101〜1199 だけ枠の上の縁の見出し（12px・帯の中に収める）にする */',
     '@media(min-width:1101px) and (max-width:1199px){.scix-header .scix-mg-name{position:absolute;left:13px;top:-7px;height:auto;gap:5px;padding:0 6px;background:#fff;font-size:12px;font-weight:800;color:#3A4663}.scix-header .scix-mg-name::after{display:none}.scix-header .scix-mg-mark{width:15px;height:15px}.scix-header .scix-mg .scix-nav-main{font-size:15.5px;gap:6px;padding:0 8px 0 7px}.scix-header .scix-mg .scix-ic{width:20px;height:20px}}',
     '/* 高さ 52px の帯に合わせたまとまりの大きさ（蓄電所マーケットの dr2.css の「ノートの画面に合わせた上の帯」と同じ値）。ロゴの大きさと位置は変えない */',
@@ -212,10 +250,11 @@
     '/* === Dropdown groups (買いたい / 売りたい / ナレッジ / 市場リサーチ) === */',
     '/* 2026-11-23: 引き出しのある札は全部「札そのものが頁へのリンク」＋合わせると開く（マウス）／1回目で開き2回目で頁へ（指・畳んだメニュー）。割りボタン（▾ だけが開く形）は作らない */',
     '.scix-nav-dd-toggle{display:inline-flex;align-items:center}',
-    '.scix-dd-caret{font-size:.7em;transition:transform .25s;opacity:.85;margin-left:1px}',
+    /* 開く印は「∨」（線2px・蓄電所マーケットの dr2.css と同じ形）。字の ▾ は点にしか見えなかった（2026-12-27）。自分の札にくっつけ、隣の札との間を空ける */
+    '.scix-dd-caret{flex:none;box-sizing:border-box;width:8px;height:8px;margin:-4px 3px 0 -3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;font-size:0;transform:rotate(45deg);transition:transform .25s}',
     '.scix-nav-dd-menu{position:absolute;top:100%;left:0;min-width:224px;width:max-content;max-width:calc(100vw - 24px);background:#fff;border:0;border-radius:18px;padding:8px;display:none;flex-direction:column;gap:2px;box-shadow:0 18px 40px rgba(31,42,72,.18);z-index:10003}',
     '.scix-nav-dd.open > .scix-nav-dd-menu{display:flex}',
-    '.scix-nav-dd.open .scix-dd-caret{transform:rotate(180deg)}',
+    '.scix-nav-dd.open .scix-dd-caret{margin-top:4px;transform:rotate(225deg)}',
     '.scix-mg .scix-nav-dd-menu{top:calc(100% + 14px)}',
     '/* 札と引き出しの間のすき間は、引き出しの一部の透明な橋でふさぐ（マウスを下ろす途中で閉じない） */',
     '.scix-nav-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}',
@@ -224,12 +263,10 @@
     '/* two-column menu (ナレッジ): テーマで読む | はじめての方 */',
     '.scix-nav-dd-menu.scix-dd-wide{min-width:560px;flex-direction:row;gap:12px;padding:10px 12px 12px}',
     '.scix-nav-dd-menu.scix-dd-wide.scix-dd-3{min-width:720px;max-width:calc(100vw - 240px)}',
-    '/* 市場リサーチの引き出し: 3つ目「2MW の蓄電所は、どこで、いくら稼げるか」（英語は長い）は2行に折る＝引き出しが右の「ログイン」の手前まで広がらない（2026-12-20） */',
-    '@media(min-width:1101px){.scix-nav-dd[data-group=research] > .scix-nav-dd-menu{max-width:min(340px,calc(100vw - 24px))}}',
-    '.scix-nav-dd[data-group=research] .scix-nav-dd-menu a{word-break:auto-phrase;text-wrap:balance}',
     '.scix-dd-col{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}',
     '.scix-dd-col+.scix-dd-col{border-left:1px solid #E3E8F2;padding-left:12px}',
     '.scix-dd-head{font-family:"Inter Tight","Noto Sans JP",sans-serif;font-size:.72rem;font-weight:900;letter-spacing:.04em;color:#C2560A;padding:6px 12px 4px;white-space:nowrap}',
+    '.scix-nav-dd[data-group="research"] .scix-nav-dd-menu .scix-dd-head{font-size:.75rem;color:#0F7A52}',
     '.scix-nav-dd-menu a.scix-dd-all{font-weight:900;color:#1F2A48}',
 
     '/* === Language switcher (next to the nav; flags + names) === */',
@@ -266,6 +303,8 @@
     '  width:28px;height:20px;position:relative;z-index:10002;',
     '  flex-shrink:0;',
     '}',
+    '/* 押せる所は、見た目（28×20）より広い 44×44。右へ多めに広げ、左どなり（国旗・「売り案件」）には重ねない（2026-12-27） */',
+    '.scix-header-burger::after{content:"";position:absolute;left:-4px;right:-12px;top:-12px;bottom:-12px}',
     '.scix-header-burger span{',
     '  display:block;position:absolute;left:0;width:100%;height:2px;',
     '  background:#1F2A48;border-radius:2px;',
@@ -312,7 +351,7 @@
     '  .scix-auth-m a.scix-login{justify-content:center;padding:12px 20px;font-size:.95rem}',
     '  .scix-auth-m a.scix-mk{padding:13px 20px;font-size:.95rem}',
     '  .scix-nav-dd{flex-direction:column;align-items:stretch}',
-    '  .scix-nav-dd-toggle .scix-dd-caret{margin-left:auto;font-size:.8em}',
+    '  .scix-nav-dd-toggle .scix-dd-caret{width:10px;height:10px;margin-left:auto;margin-right:6px}',
     '  .scix-nav-dd-menu{position:static;display:none;border:none;box-shadow:none;background:#FFF1E3;padding:2px 0;min-width:0;width:auto;max-width:none;border-radius:14px;margin-top:4px}',
     '  .scix-mg .scix-nav-dd-menu{top:auto}',
     '  .scix-nav-dd-menu::before{display:none}',
@@ -327,7 +366,9 @@
     '  .scix-nav-dd-menu.scix-dd-wide{min-width:0;flex-direction:column;gap:0;padding:2px 0}',
     '  .scix-nav-dd-menu.scix-dd-wide.scix-dd-3{min-width:0;max-width:none}',
     '  .scix-dd-col+.scix-dd-col{border-left:none;padding-left:0;margin-top:2px}',
-    '  .scix-dd-head{padding:10px 12px 2px 28px;font-size:.66rem}',
+    '  .scix-dd-head{padding:10px 12px 2px 28px;font-size:.75rem}',
+    '  .scix-header-nav > a[data-sub]{flex-wrap:wrap;row-gap:0}',
+    '  .scix-header-nav > a[data-sub]::after{content:attr(data-sub);flex:1 0 100%;margin:0;padding:0 0 0 28px;box-sizing:border-box;color:#4A5568;font-size:.75rem;font-weight:600;line-height:1.4}',
     '  .scix-header-burger{display:block}',
     '}',
     '/* 2026-12-13: パソコンの上の帯を 52px→44px にし、中の部品（ロゴ・蓄電所マーケットの枠・札・登録・言語）も一回り小さくする（ノートの画面で帯が大きすぎた） */',
@@ -353,7 +394,17 @@
     '  .scix-header .scix-lang a{padding:3px 6px}',
     '  .scix-header-inner .scix-lang .scix-flag{width:21px;height:14px}',
     '}',
-    '@media(min-width:' + (BP + 1) + 'px) and (max-width:1199px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}}'
+    '@media(min-width:' + (BP + 1) + 'px) and (max-width:1199px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}.scix-header .scix-mg .scix-nav-main{padding-top:7px}}',
+    '/* 1200〜1279: 名前は枠の中のまま、買いたい・売りたいの絵だけ外す（札「売上ラボ」を足した分・2026-12-27） */',
+    '@media(min-width:1200px) and (max-width:1279px){.scix-header .scix-mg .scix-ic{display:none}.scix-header-nav{--px:5px}}',
+    // 2026-12-27: 英語の「Sell」にも引き出しの印が付いた分、1200〜1239px は帯が詰まって右の組に重なる。この幅の英語だけ印を外す（引き出しは同じに開く）
+    '@media(min-width:1200px) and (max-width:1239px){html[lang="en"] .scix-header .scix-mg .scix-dd-caret{display:none}}',
+    // 日本語の 1200px は「∨」にして8.5px広がった分、右の組に当たる。この幅だけ印の前後を詰める（2026-12-27）
+    '@media(min-width:1200px) and (max-width:1239px){.scix-header .scix-dd-caret{margin-left:-5px;margin-right:1px}}',
+    // ログイン中（名前が出る）の 1360〜1439px も右の組に当たる分だけ、札の余白を1px詰める
+    '@media(min-width:1360px) and (max-width:1439px){.scix-header .scix-header-nav{--px:5px}}',
+    // 英語の 1101〜1199px は、枠の上の縁に乗る「Chikudensho Market」が枠より長く、右へはみ出していた。この幅だけ名前の前の小さな絵を外し、枠を名前の長さ（162px）まで広げる（それより広げると 1101px で右の組に当たる）
+    '@media(min-width:1101px) and (max-width:1199px){html[lang="en"] .scix-header .scix-mg-name .scix-mg-mark{display:none}html[lang="en"] .scix-header .scix-mg{min-width:162px}}'
   ].join('\n');
 
   // --------------- 1b. 下の帯（footer.scix-footer を組み替えた形・2026-11-23） ---------------
@@ -406,6 +457,9 @@
     // 見出しと同じ言葉の1本目（英語の Knowledge など）は見出しそのものをリンクにして、同じ言葉を2つ並べない
     'footer.scix-ft .scix-ft-col .scix-ft-h a{display:inline;margin:0;padding:0;color:inherit;font:inherit;text-decoration:none;border:0;background:none}',
     'footer.scix-ft .scix-ft-col .scix-ft-h a:hover{color:var(--tc);text-decoration:underline;text-underline-offset:3px}',
+    'footer.scix-ft .scix-ft-h.is-2{margin-top:16px}',
+    'footer.scix-ft .scix-ft-col.is-research .scix-ft-h:not(.is-2)::before{background:#1E3A8A}',
+    'footer.scix-ft .scix-ft-n{margin:-2px 0 2px 12px;padding:0;color:#4A5568;font-size:12px;font-weight:500;line-height:1.5}',
     'footer.scix-ft .scix-ft-col ul{list-style:none;margin:0;padding:0}',
     'footer.scix-ft .scix-ft-col li{list-style:none;margin:0;padding:0;background:none;border:0}',
     'footer.scix-ft .scix-ft-col li::before{content:none}',
@@ -430,7 +484,7 @@
     'footer.scix-ft .scix-ft-flag{display:block;flex-shrink:0;width:26px;height:17px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}',
     'footer.scix-ft .scix-ft-lang a.active .scix-ft-flag{box-shadow:0 0 0 2px #fff}',
     'footer.scix-ft .scix-ft-copy{margin:14px 0 0;padding:0;color:#6B7280;font-size:12px;line-height:1.6}',
-    // 免責の段（/fund・/grid-storage の頁の下の帯にあった物）: 下の帯の上に、本文と同じ幅で置く
+    // 免責の段（/fund の頁の下の帯にあった物）: 下の帯の上に、本文と同じ幅で置く
     '.scix-ft-disc{box-sizing:border-box;max-width:1240px;margin:56px auto 0;padding:0 24px;color:#4A5568;font-family:' + FT_FONT + ';font-size:12px;line-height:1.8;text-align:left}',
     '.scix-ft-disc-in{padding:16px 18px;background:#fff;border:1px solid #E3E8F2;border-left:3px solid #D2DCF2;border-radius:0 10px 10px 0}',
     '.scix-ft-disc .scix-ft-disc-h{margin:0 0 6px;padding:0;color:#1F2A48;font-size:12.5px;font-weight:900}',
@@ -472,7 +526,7 @@
 
   // Floating mobile contact CTA — on mobile the nav collapses into the hamburger,
   // so keep a persistent, always-visible conversion path. white-on-black = WCAG AAA.
-  css += "\n.scix-float-cta{position:fixed;right:16px;bottom:16px;z-index:9000;display:none;align-items:center;gap:7px;padding:13px 20px;background:linear-gradient(135deg,#C2560A,#B45309);color:#fff;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:900;text-decoration:none;border-radius:999px;box-shadow:0 8px 22px rgba(234,88,12,.38)}.scix-float-cta:active{transform:translateY(1px)}.scix-float-cta svg{width:16px;height:16px}@media(max-width:768px){.scix-float-cta{display:inline-flex;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s}.scix-float-cta.on{opacity:1;transform:none;pointer-events:auto}}";
+  css += "\n.scix-float-cta{position:fixed;right:16px;bottom:16px;z-index:9000;display:none;align-items:center;gap:7px;padding:13px 20px;background:linear-gradient(135deg,#C2560A,#B45309);color:#fff;font-family:var(--m-cjk,'Noto Sans JP',sans-serif);font-size:14px;font-weight:900;text-decoration:none;border-radius:999px;box-shadow:0 8px 22px rgba(234,88,12,.38)}.scix-float-cta:active{transform:translateY(1px)}.scix-float-cta svg{width:16px;height:16px}@media(max-width:768px){.scix-float-cta{display:inline-flex;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s}.scix-float-cta.on{opacity:1;transform:none;pointer-events:auto}}";
 
   // 中国語の頁の上の帯・下の帯は簡体字の書体を先頭に（前は Noto Sans JP が先頭で、JP に無い簡体字だけ別の書体に落ち、「购买」は細く「出售」は太く混ざった・2026-11-23）
   var ZH_FONT = '"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans JP",sans-serif';
@@ -480,14 +534,26 @@
     'html[lang^=zh] .scix-dd-head{font-family:"Inter Tight",' + ZH_FONT + '}';
   // 〜1100px の言葉の切り替え（国旗だけ・見た目は高さ 26px のまま）: 押せる所を上下に広げて 38px に（2026-11-23）
   css += '\n@media(max-width:' + BP + 'px){.scix-lang a{position:relative}.scix-lang a::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}}';
-  // 中国語の頁で Noto Sans SC を読んでいない頁（zh-faq・zh-glossary・zh-qa）には、帯の字のためにここで読む
-  if (isZh && !document.querySelector('link[href*="Noto+Sans+SC"]')) {
-    var scLink = document.createElement('link');
-    scLink.rel = 'stylesheet';
-    scLink.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800;900&display=swap';
-    document.head.appendChild(scLink);
-  }
 
+  // 読み物の頁の、幅 1000px 未満の帯だけに出す小さな入口「売り案件」（2026-12-24・data-placement="headerlink"）。
+  // 読み物の宣伝は中身を全部読み終えた後ろにだけ置く（O16-72）ので、本文・題・要約・図の近くには足さない。帯の中＝言葉の切り替えと三本線の間に1つだけ。帯の高さ（52px）は変えない。
+  // 出す頁: コラム・柱の頁・ナレッジ・用語集・よくある質問・市場リサーチ（日英中）。トップ・/lp・/contact・/sell-form・会社の頁などには出さない（HTML にも書かない）。
+  // 狭い幅では、この頁だけ（.has-hl）国旗と左右の余白を少し詰める＝320px でも ロゴ → 国旗 → 入口 → 三本線 が1段に並ぶ（ロゴの大きさは変えない）。規則の頭に .scix-header を付けるのは、英語の国旗の規則（html[lang="en"] .scix-lang a）に負けないため。
+  // 段の境目は、字の読み込みが遅れて太い代わりの字（英語は 9px 広い）で出ている間も、ロゴと国旗が触れない所に置いてある（試験 selftest_header.mjs の 2b が両方の字で見る）。
+  // 行き先はマーケットの公開の一覧（/・英語と中国語は /en）。押した数は GA4 の market_click・placement=headerlink（どの頁かは from_path）、マーケットの来訪の印は src=site-headerlink（-en・-zh）。
+  var READ_RX = /^\/(?:knowledge|glossary|qa|faq|research)$|^\/(?:column-|guide-|research\/)/;
+  var showHl = READ_RX.test(loc);
+  css += '\n.scix-hl{display:none}' +
+    '\n@media(max-width:999px){' +
+    '.scix-header.has-hl .scix-lang{margin-right:8px}' +
+    '.scix-header.has-hl a.scix-hl{display:inline-flex;align-items:center;position:relative;flex:0 0 auto;height:30px;margin:0 12px 0 0;padding:0 10px;border:1.5px solid #C9D2E3;border-radius:999px;background:#fff;color:#1F2A48;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;text-decoration:none}' +
+    '.scix-header.has-hl a.scix-hl::after{content:"";position:absolute;left:-3px;right:-5px;top:-9px;bottom:-9px}' +   // 押せる所は、見た目より上下に広い（45px ほど）
+    '.scix-header.has-hl a.scix-hl:focus-visible{outline:3px solid #C2560A;outline-offset:2px}' +
+    '}' +
+    '\n@media(max-width:479px){.scix-header.has-hl .scix-lang a{padding:4px 5px}.scix-header.has-hl .scix-flag{width:24px;height:16px}.scix-header.has-hl a.scix-hl{height:28px;margin-right:10px;padding:0 8px;font-size:12px}}' +
+    '\n@media(max-width:389px){.scix-header.has-hl .scix-lang a{padding:4px}.scix-header.has-hl .scix-flag{width:22px;height:15px}}' +
+    '\n@media(max-width:374px){.scix-header.has-hl .scix-header-inner{padding:0 16px}}' +
+    '\n@media(max-width:359px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 5px;font-size:11px}.scix-header.has-hl a.scix-hl::after{right:-3px}}';
   // 2026-11-23 ログインの持ち越し（中島「サイエンスのTOPに行くとログアウトする仕様はおかしい。ログインしたままにして。」・中身は下の 2b）:
   // 蓄電所マーケットにログイン中の人は、上の帯・畳んだメニュー・下の帯の「ログイン」「無料で登録」を、人の印（頭文字）と名前・ログアウトに替える。
   // 印（localStorage）がある間（data-mkt-signed="guess"）は「ログイン」「無料で登録」を見えなくし（幅は保つ）、答えで決め直す。登録を促す一行（.hm-pr）と一覧の帯（tr.pj-band）はログイン中は出さない。
@@ -534,7 +600,7 @@
   //   マウス（hover のできる端末・広い帯）＝合わせると開き、押すと頁へ行く／指・畳んだメニュー＝1回目の押下で開き（頁は移らない）、開いている札をもう一度押すと頁へ行く。
   //   キーボード＝Enter は頁へ・↓ で開いて最初のリンクへ・Esc で閉じる（動きは下の 3b）。
   //   買いたい・売りたい・ナレッジ・市場リサーチの全部が同じ形（割りボタン〔▾ だけが開く形〕は作らない）。
-  function ddNav(key, label, href, items, icon) {
+  function ddNav(key, label, href, items, icon, note) {   // note＝引き出しの頭に置く、何の頁かの小さい字（リンクではない）
     var wide = !!(items.length && items[0] && items[0].items);
     var out = '<div class="scix-nav-dd" data-group="' + key + '">' +
       '<a class="scix-nav-main scix-nav-dd-toggle" href="' + href + '" aria-haspopup="true" aria-expanded="false" aria-controls="scix-dd-' + key + '">' +
@@ -548,6 +614,7 @@
         out += '</div>';
       }
     } else {
+      if (note) out += '<div class="scix-dd-head">' + note + '</div>';
       for (var i = 0; i < items.length; i++) out += ddLink(items[i]);
     }
     return out + '</div></div>';
@@ -558,20 +625,23 @@
     book: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
     buy: '<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
     sell: '<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
+    sim: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M9 12v.1M12 12v.1M15 12v.1M9 16v.1M12 16v.1M15 16v.1"/>',   // 計算機（売上ラボ）
     chart: '<path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8"/>',
     co: '<path d="M5 21V4h10v17M15 9h4v12M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>',
     mail: '<rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/>',
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
     q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6V14"/><path d="M12 17.2v.1"/>',
-    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 10.5v6M9.4 14l2.6 2.6 2.6-2.6"/>'
   };
   function ic(k) { return '<svg class="scix-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">' + ICON[k] + '</svg>'; }
 
   // Pages that light up each group (beyond the links listed inside it).
   var GROUP_PAGES = {
-    knowledge: ['/knowledge', '/qa', '/grid-storage', '/glossary', '/column-somosomo', '/primer', '/market-entry-guide'],
-    buy:   ['/transfer', '/fund', '/investors', '/for/sme', '/for/major', '/market-data'],
-    sell:  ['/sourcing', '/sell-form', '/partners', '/for/dealers'],
+    knowledge: ['/knowledge', '/qa', '/glossary', '/column-somosomo', '/market-entry-guide'],
+    buy:   ['/transfer', '/fund', '/investors', '/market-data'],
+    sell:  ['/sourcing', '/sell-form', '/partners'],
+    co: ['/company', '/contact', '/nakashima', '/newsroom', '/privacy'],   // 日本語の「会社案内・お問い合わせ」の引き出し（2026-12-25）
     research: ['/research']   // 2026-11-25: 市場の頁は /research の下へ（入口＝月号の一覧）。2026-11-23: 市場の頁は速報（/research/flash）と月号（/research/<月>）の2本だけ。売り案件の市場データは「買いたい」へ戻した
   };
 
@@ -580,9 +650,11 @@
   // 買う・売るの中は当社の窓口（流れ・査定・ファンド・紹介）だけにする。市場ノートは上の段だけ（ナレッジの中に重ねない）。
   // 地域別の案件一覧（/projects・/projects-<管内>・/en/projects）は 2026-11-25 にやめ、蓄電所マーケットの写真つきの一覧へ 308（vercel.json）。
   // 2026-11-22: 上の帯は蓄電所マーケット（platform-nav.js）と同じ並び: 買いたい・売りたい・ナレッジ・市場リサーチ・会社案内・お問い合わせ＋右端のログイン・無料で登録。
-  // 「買いたい」「売りたい」はマーケットへ直接（日本語の売りたいは買主のリクエストの一覧 /needs・英語と中国語は /en/needs）。中国語の画面はマーケットに無いので英語の画面へ。
+  // 「買いたい」はマーケットへ直接・日本語の「売りたい」の札そのものは買主のリクエストの一覧 /needs へ（英語・中国語の札は下の SELL_FORM へ）。中国語の画面はマーケットに無いので英語の画面へ。
   // 札の言葉と行き先は、2つのリポジトリで同じ表を手で写す（片方の実行時にもう片方を読む形は、落ちたとき帯が欠けるので採らない）。
   var MKT = 'https://dealroom.scix.co.jp';
+  // 2026-12-27: 英語・中国語の「Sell」「出售」は、売る方の欄を開いた問い合わせのフォームへ（前は買主のリクエストの一覧に着き、売る人のフォームを自分で探すしかなかった）。買主のリクエストは下の帯の列に残す
+  var SELL_FORM = isZh ? '/zh-contact?intent=seller' : '/en/contact?intent=seller';
   var EN_TAG = '<span class="scix-en-tag">英文</span>';
   // 2026-11-23 中島「左上がサイエンスエックスのロゴのときと蓄電所マーケットのロゴの時がある。…サイエンスエックスのロゴは左上固定で変えずに、蓄電所マーケットのロゴは位置が違うんじゃないの？」
   //   「この買いたい売りたいってなんか他のメニューとならびすぎだよね。ここって蓄電所マーケットだよね。ただ、わけないほうがいいか。会社の主体は蓄電所マーケットなんだから」
@@ -601,7 +673,10 @@
   var nav = isZh ? [
     mgroup(
       '<a href="' + MKT + '/en" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>购买</span></a>' +
-      '<a href="' + MKT + '/en/needs" class="scix-nav-main scix-top-sell" data-k="sell">' + ic('sell') + '<span>出售</span></a>'
+      ddNav('sell', '出售', SELL_FORM, [
+        [MKT + '/en/needs', '买方需求' + EN_TAG],
+        [SELL_FORM,         '免费出售估价']
+      ], 'sell')
     ),
     SEP,
     ddNav('knowledge', '洞见', '/zh-knowledge', [
@@ -609,19 +684,21 @@
       ['/zh-qa',        '问答', '', '/qa'],
       [MKT + '/en/partners', '储能相关企业与机构' + EN_TAG]
     ], 'book'),
-    // 2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」:
-    // 中国語の市场研究も引き出しにして、市場ノート（英語の頁）2つと、中国語の頁のある「2MW 的储能电站，在哪里、能赚多少」を置く（札そのものは今のまま英語の見通しへ）
+    // 売上ラボ（2026-12-27）: 独立の札。市场研究は市場ノート（英語の頁）の2つ（札そのものは英語の見通しへ）
+    '<a href="/zh-column-bess-earnings" data-page="/column-bess-earnings" data-sub="1座电站能赚多少">' + ic('sim') + '<span>收益实验室</span></a>',
     ddNav('research', '市场研究', '/en/research/flash', [
       ['/en/research/flash', '市场笔记 每日展望' + EN_TAG, '', '/research/flash'],
-      ['/en/research',       '市场笔记 月刊（每月1日）' + EN_TAG, '', '/research'],
-      ['/zh-column-bess-earnings', '2MW 的储能电站，在哪里、能赚多少', '', '/column-bess-earnings']
-    ], 'chart'),
+      ['/en/research',       '市场笔记 月刊（每月1日）' + EN_TAG, '', '/research']
+    ], 'chart', '市场的价格与展望'),
     '<a href="/zh-company" data-page="/company">' + ic('co') + '<span>公司介绍</span></a>',
     '<a href="/zh-contact" data-page="/contact">' + ic('mail') + '<span>联系我们</span></a>'
   ] : isEn ? [
     mgroup(
       '<a href="' + MKT + '/en" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>Buy</span></a>' +
-      '<a href="' + MKT + '/en/needs" class="scix-nav-main scix-top-sell" data-k="sell">' + ic('sell') + '<span>Sell</span></a>'
+      ddNav('sell', 'Sell', SELL_FORM, [
+        [MKT + '/en/needs', 'Buyer requests'],
+        [SELL_FORM,         'Free valuation']
+      ], 'sell')
     ),
     SEP,
     ddNav('knowledge', 'Knowledge', '/en/knowledge', [
@@ -630,21 +707,22 @@
       ['/en/market-entry-guide', 'Entry Guide', '', '/market-entry-guide'],
       [MKT + '/en/partners',     'Battery storage companies']
     ], 'book'),
+    '<a href="/en/column-bess-earnings" data-page="/column-bess-earnings" data-sub="What one battery plant earns">' + ic('sim') + '<span>Revenue Lab</span></a>',
     ddNav('research', 'Market Research', '/en/research/flash', [
       ['/en/research/flash', 'Market Notes: Daily Outlook', '', '/research/flash'],
-      ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research'],
-      ['/en/column-bess-earnings', 'Where, and how much, can a 2MW battery storage plant earn?', '', '/column-bess-earnings']
-    ], 'chart'),
+      ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research']
+    ], 'chart', 'Market prices and the outlook'),
     '<a href="/en/company" data-page="/company">' + ic('co') + '<span>Company</span></a>',
     '<a href="/en/contact" data-page="/contact">' + ic('mail') + '<span>Contact</span></a>'
   ] : [
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。」（共通ルール O16-72）: 買いたいは引き出し無しでマーケットの一覧へ直行。
-    // 売りたいの引き出しは2つ（マーケットに自分で出す・当社に査定）。外した行き先（/transfer・/fund・/investors・/sourcing・/partners・/market-data ほか）は下の帯の列に。
+    // 売りたいの引き出しは3つ（買主のリクエスト・マーケットに自分で出す・当社に査定＝蓄電所マーケットの帯と同じ並び・2026-12-27）。英語・中国語は2つ（買主のリクエスト・当社に査定）。外した行き先（/transfer・/fund・/investors・/sourcing・/partners・/market-data ほか）は下の帯の列に。
     mgroup(
       '<a href="' + MKT + '/" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>買いたい</span></a>' +
       ddNav('sell', '売りたい', MKT + '/needs', [
-      [MKT + '/start/sell', '蓄電所を出す（無料）'],
-      ['/sell-form',        '当社に無料で売却査定']
+      [MKT + '/needs',      '買主のリクエスト'],
+      [MKT + '/sell-start', '蓄電所を出す（無料）'],
+      ['/sourcing',         '当社に無料で売却査定']
     ], 'sell')
     ),
     SEP,
@@ -652,22 +730,26 @@
     // 2026-12-06 中島「役立つサイトを掲載したら…上のメニューにだしてもいいよね」→「この形で作る」: 4つ目に蓄電所マーケットの「蓄電池関連の会社・団体」（上段の札は足さない＝O16-27）
     ddNav('knowledge', 'ナレッジ', '/knowledge', [
       ['/knowledge', 'すべての記事（毎週更新）', 'scix-dd-all'],
-      ['/qa',        '入門Q&amp;A（24問）'],
+      ['/qa',        '系統用蓄電池とは（入門Q&amp;A）'],
       ['/glossary',  '用語集'],
       [MKT + '/partners', '蓄電池関連の会社・団体']
     ], 'book'),
+    // 売上ラボ（2026-12-27 中島「この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）: 独立の札。引き出しは付けない（頁の中の札で①試算する〜⑤これからへ）
+    '<a href="/column-bess-earnings" data-page="/column-bess-earnings" data-sub="1基がいくら稼ぐか">' + ic('sim') + '<span>売上ラボ</span></a>',
     // 市場リサーチ: 札そのものは速報の頁 /research/flash へ（2026-11-29・それまでは月号の入口 /research）。引き出しの中の札は、行き先の h1 と同じ言葉（O16-27）。
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。速報で毎日の最新データ。毎月１日の前月最新データがいい。」＝引き出しは速報と月号の2つだけ。
     // 号をまたいだ推移（/research/data）は速報・月号の頁の中から、売り案件の市場データ（/market-data）は「買いたい」の引き出しへ。
     ddNav('research', '市場リサーチ', '/research/flash', [
       ['/research/flash', '市場ノート 見通し（毎日更新）'],
-      ['/research',       '市場ノート 月号（毎月1日）'],
-      // 2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」:
-      // 「2MW の蓄電所は、どこで、いくら稼げるか」（8頁・住所は /column-bess-earnings のまま）をナレッジのコラムから市場リサーチの柱へ。字は頁の h1（O16-27）。引き出しはこの3つまで（O16-72）
-      ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか']
-    ], 'chart'),
-    '<a href="/company"  data-page="/company">' + ic('co') + '<span>会社案内</span></a>',
-    '<a href="/contact"  data-page="/contact">' + ic('mail') + '<span>お問い合わせ</span></a>'
+      ['/research',       '市場ノート 月号（毎月1日）']
+    ], 'chart', '市場の値段と見通し'),
+    // 2026-12-25 中島「このテンプレート集は多分実務で使うからコラムとは別だよね。どうホームページにする？」→「作って」: 実務で使う物の棚 /templates（scripts/build_templates.py）。
+    // 札の数は増やさない（O16-72）: 会社案内とお問い合わせを1つの引き出しにまとめて、空いた所へ。引き出しは付けない（書式を足しても、この帯は変えなくてよい）。書式は日本語だけなので、英語・中国語の帯は今のまま
+    '<a href="/templates" data-page="/templates">' + ic('doc') + '<span>書式・手引き</span></a>',
+    ddNav('co', '<span class="scix-w-l">会社案内・お問い合わせ</span><span class="scix-w-s">会社・問合せ</span>', '/company', [
+      ['/company', '会社案内'],
+      ['/contact', 'お問い合わせ']
+    ], 'co')
   ];
 
   // 2026-11-22: ログイン・無料で登録は頁の案内ではなく利用者の操作なので、メニューの並びから外し、右端（言語の切り替えの手前）に隣り合わせで置く。
@@ -692,7 +774,7 @@
   // ・名前は textContent だけで入れる（innerHTML に入れない）。人の印はリンクにしない（マーケットの帯の印と同じ・マーケットへの入口は左の「蓄電所マーケット」のまとまり＝行き先を帯の中で重ねない）＝GA4 の nav_click に名前は乗らない。
   // ・www と apex 以外（invest.scix.co.jp・プレビューの住所）はマーケットが許していないので聞かない（手元の試しの localhost・127.0.0.1 だけ聞く＝許されず失敗→ログインなしの形）。
   var MKT_IN_KEY = 'scix.mkt.signed';
-  var MKT_CARRY = /^(?:www\.scix\.co\.jp|scix\.co\.jp|localhost|127\.0\.0\.1)$/.test(location.hostname) && typeof fetch === 'function' && typeof Promise === 'function';
+  var MKT_CARRY = !SELLER_VIEW && /^(?:www\.scix\.co\.jp|scix\.co\.jp|localhost|127\.0\.0\.1)$/.test(location.hostname) && typeof fetch === 'function' && typeof Promise === 'function';
   var AUTH_IN = isZh ? { out: '退出登录', you: '已登录蓄电所市场' }
               : isEn ? { out: 'Log out', you: 'Signed in to Chikudensho Market' }
               : { out: 'ログアウト', you: '蓄電所マーケットにログイン中' };
@@ -737,7 +819,8 @@
     [/Register free to see prices and documents?/g, 'See prices and documents'],
     [/Register (?:on|for) Chikudensho Market/g, 'Open Chikudensho Market'],
     [/Sign up free/g, 'Go to Chikudensho Market'],
-    [/免费注册蓄电所市场/g, '打开蓄电所市场']
+    [/免费注册蓄电所市场/g, '打开蓄电所市场'],
+    [/蓄电所市场免费注册后查看/g, '蓄电所市场查看']
   ];
   function mktCtaText() {
     if (!MKT_ME || !document.body) return;
@@ -883,16 +966,20 @@
     '</div>'
   ].join('\n');
 
+  // 読み物の頁の帯の入口（幅 1000px 未満だけ・見た目と決まりは上の .scix-hl）
+  var headLink = showHl ? '  <a class="scix-hl" target="_top" data-placement="headerlink" href="https://dealroom.scix.co.jp/' + (isJa ? '' : 'en') + '" aria-label="' +
+    (isEn ? 'For sale: battery storage projects on Chikudensho Market' : (isZh ? '出售项目（蓄电所市场的列表・英文）' : '売り案件（蓄電所マーケットの一覧）')) + '">' + (isEn ? 'For sale' : (isZh ? '出售项目' : '売り案件')) + '</a>' : '';
+
   var burgerLabel = isEn ? 'Open menu' : (isZh ? '开启菜单' : 'メニューを開く');
   var navLabel = isEn ? 'Main navigation' : (isZh ? '主导航' : 'メインナビゲーション');
 
   var header = document.createElement('header');
-  header.className = 'scix-header' + (isJa ? ' is-ja' : '');   // 日本語は名前が長いので、狭い幅（1101〜1279）で名前を枠の上の縁の見出しにする（CSS の .is-ja）
+  header.className = 'scix-header' + (isJa ? ' is-ja' : '') + (showHl ? ' has-hl' : '');   // 日本語は名前が長いので、狭い幅（1101〜1279）で名前を枠の上の縁の見出しにする（CSS の .is-ja）
   header.id = 'scix-header';
   header.innerHTML = [
     '<div class="scix-header-overlay" id="scix-header-overlay"></div>',
     '<div class="scix-header-inner">',
-    '  <a href="' + logoHref + '" class="scix-header-logo"><img src="/img/logo-navy.png" alt="ScienceX" width="91" height="36" decoding="async"></a>',
+    '  <a href="' + logoHref + '" class="scix-header-logo"><img src="/img/logo-navy.webp" alt="ScienceX" width="91" height="36" decoding="async"></a>',
     '  <nav class="scix-header-nav" id="scix-header-nav" aria-label="' + navLabel + '">',
          nav[0],   // 蓄電所マーケットのまとまり（畳んだメニューでは一番上）
          authHtml('scix-auth-m'),   // 畳んだメニューだけ（広い帯では右端の .scix-auth）
@@ -900,21 +987,54 @@
     '  </nav>',
        authHtml('scix-auth'),
        langSwitch,
+       headLink,
     '  <button class="scix-header-burger" id="scix-header-burger" aria-label="' + burgerLabel + '" aria-expanded="false" aria-controls="scix-header-nav">',
     '    <span></span><span></span><span></span>',
     '  </button>',
     '</div>'
   ].join('\n');
 
+  sellerScrub(header);
   document.body.insertBefore(header, document.body.firstChild);
+
+  // 2026-12-24: 「出售」「Selling a project」のように売る話を書いた問い合わせ頁へのリンクは、「売りたい」を選んだ形（?intent=seller）で開く
+  function sellLinks() {
+    var as = document.querySelectorAll('a[href$="/contact"], a[href$="/zh-contact"]');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href');
+      if (/^(https:\/\/www\.scix\.co\.jp)?\/(en\/contact|zh-contact|contact)$/.test(h) && /売りた|売却|[Ss]elling|出售|估价/.test(as[i].textContent)) as[i].setAttribute('href', h + '?intent=seller');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sellLinks); else sellLinks();
+
+  // 2026-12-26: 売る方の1枚（/sourcing・/sell-form は同じ頁を開く別の入口＝vercel.json の rewrites）。/sourcing で開いた時だけ「自分で出す」の入口を足す
+  // （資料を頼む売る方へメールで渡す /sell-form には、頁の HTML にも画面にも市場の名前と行き先を出さない＝SELLER_VIEW）。
+  function selfSell() {
+    var p = SELLER_VIEW ? null : document.getElementById('selfSell');
+    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所を出す（無料・約5分）→</a><br>ご自身で蓄電所の頁を作り、蓄電所マーケットに載せる形です。下のフォームは、当社が資料を読んでお返事する査定です。';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selfSell); else selfSell();
+
+  // 2026-12-27: 押す所の終わりの矢印（→・↗）だけが次の行に落ちないように、前の字とくっつける（書式の頁は別の作りなので触らない）
+  function arrowKeep() {
+    if (/^\/(templates|template-)/.test(location.pathname)) return;
+    var as = document.querySelectorAll('a,summary');
+    for (var i = 0; i < as.length; i++) {
+      var n = as[i].lastChild;
+      while (n && n.nodeType === 1) n = n.lastChild;
+      if (!n || n.nodeType !== 3 || !/\S\s*[→↗]\s*$/.test(n.data)) continue;
+      n.data = n.data.replace(/(\S)(\s*)([→↗]\s*)$/, function (m, c, sp, ar) { return c + (sp ? '\u00a0' : '\u2060') + ar; });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrowKeep); else arrowKeep();
 
   // Floating contact CTA (mobile only; hidden on the contact/sell-form/thanks pages themselves)
   // 売主向けのページ（案件・権利を売る話）だけ、売却査定のフォームへ直行させる。
-  if (!/contact|sell-form|thanks/.test(path)) {
-    var isSellPage = ['/sourcing', '/partners', '/column-transfer', '/column-options', '/column-pricing'].indexOf(path) !== -1;
+  if (!QUIET && !/contact|sell-form|thanks|request$|^\/sourcing$/.test(path)) {
+    var isSellPage = ['/partners', '/column-transfer', '/column-options', '/column-pricing'].indexOf(path) !== -1;
     var fcta = document.createElement('a');
     fcta.className = 'scix-float-cta';
-    fcta.href = isSellPage ? '/sell-form' : (isZh ? '/zh-contact' : (isEn ? '/en/contact' : '/contact'));
+    fcta.href = isSellPage ? '/sourcing' : (isZh ? '/zh-contact' : (isEn ? '/en/contact' : '/contact'));
     fcta.setAttribute('target', '_top');
     fcta.setAttribute('aria-label', isSellPage ? '無料で売却査定' : (isEn ? 'Contact us' : (isZh ? '咨询' : 'ご相談・お問い合わせ')));
     fcta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' + (isSellPage ? '無料で売却査定' : (isEn ? 'Contact' : (isZh ? '咨询' : '相談する')));
@@ -929,13 +1049,13 @@
   // blastmail_sync.py がブラストメールへ登録）。置き場所: <div data-scix-newsletter> があればそこ、
   // 無ければ JA コラムの末尾（関連記事の下・フッターの上）。コラムの1記事1CTA（案件/フォーム）とは別物＝更新通知。
   var NL_API = 'https://dealroom.scix.co.jp/api/newsletter';
-  var NL_SKIP = /^\/(contact|sell-form|thanks|privacy)$/;
+  var NL_SKIP = /^\/(contact|request|sell-form|sourcing|thanks|privacy)$/;
   if (isJa && !NL_SKIP.test(loc)) {
     var nlCss = [
-      '.scix-nl{max-width:760px;margin:40px auto 0;padding:26px 26px 22px;background:linear-gradient(118deg,#D4C6FF 0%,#EFE8FF 52%,#FFDDF0 100%);color:#0B1530;border-radius:24px;box-shadow:0 14px 32px rgba(31,42,72,.12);font-family:"Noto Sans JP",sans-serif;box-sizing:border-box}',
+      '.scix-nl{max-width:760px;margin:40px auto 0;padding:26px 26px 22px;background:linear-gradient(118deg,#D4C6FF 0%,#EFE8FF 52%,#FFDDF0 100%);color:#0B1530;border-radius:24px;box-shadow:0 14px 32px rgba(31,42,72,.12);font-family:var(--m-cjk,"Noto Sans JP",sans-serif);box-sizing:border-box}',
       '.scix-nl *{box-sizing:border-box}',
-      '.scix-nl-label{display:inline-flex;font-family:"Inter Tight","Noto Sans JP",sans-serif;font-size:.76rem;letter-spacing:.02em;color:#5B32B5;background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;margin-bottom:10px;box-shadow:0 2px 8px rgba(31,42,72,.08)}',
-      '.scix-nl h3{font-family:"Noto Sans JP",sans-serif;font-size:1.15rem;font-weight:900;line-height:1.55;margin:0 0 6px;color:#0B1530}',
+      '.scix-nl-label{display:inline-flex;font-family:"Inter Tight",var(--m-cjk,"Noto Sans JP",sans-serif);font-size:.76rem;letter-spacing:.02em;color:#5B32B5;background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;margin-bottom:10px;box-shadow:0 2px 8px rgba(31,42,72,.08)}',
+      '.scix-nl h3{font-family:var(--m-cjk,"Noto Sans JP",sans-serif);font-size:1.15rem;font-weight:900;line-height:1.55;margin:0 0 6px;color:#0B1530}',
       '.scix-nl p{font-size:.86rem;line-height:1.8;color:#24304A;margin:0 0 16px}',
       '.scix-nl form{display:flex;flex-wrap:wrap;gap:8px}',
       '.scix-nl input{flex:1 1 200px;min-width:0;font:inherit;font-size:.95rem;padding:12px 14px;border:2px solid #fff;border-radius:999px;background:#fff;color:#1F2A48;outline:none}',
@@ -947,6 +1067,7 @@
       '.scix-nl-note{font-size:.74rem;color:#4A5568;line-height:1.7;margin:10px 0 0}',
       '.scix-nl-note a{color:#5B32B5}',
       '.scix-nl-done{font-size:.95rem;font-weight:800;color:#0F7A52;line-height:1.7}',
+      '.scix-nl-done p{margin:0 0 10px;font-size:.92rem;font-weight:500;color:#24304A}.scix-nl-again{display:inline-flex;align-items:center;min-height:44px;margin:0 0 10px;padding:8px 22px;border-radius:999px;background:#5B32B5;color:#fff!important;font-weight:800;text-decoration:none}',
       '.scix-nl-err{font-size:.82rem;color:#B42318;margin-top:8px}',
       '.scix-nl .scix-nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}',
       '.scix-nl.scix-nl-rp{background:linear-gradient(118deg,#BDEBD6 0%,#E8F8F0 52%,#FFF0D6 100%)}',
@@ -975,7 +1096,7 @@
       var hp = '  <input type="text" name="_honey" class="scix-nl-hp" tabindex="-1" autocomplete="off">';
       if (slim) {
         return [
-          '<div class="scix-nl-st"><b>月の市場ノートを、メールで受け取る</b><span>毎月1日の月号の要点と、新しい記事の案内をお送りします。</span></div>',
+          '<div class="scix-nl-st"><b>月の市場ノートを、メールで受け取る</b><span>月号の要点と、新しい記事の案内を、まとめてお送りします（不定期）。</span></div>',
           '<form novalidate>', mail, hp, '  <button type="submit">受け取る</button>', '</form>',
           '<p class="scix-nl-note">メールアドレスだけで登録できます。配信は各メールの末尾からいつでも解除できます（<a href="/privacy" target="_top">プライバシーポリシー</a>）。</p>'
         ].join('\n');
@@ -984,8 +1105,8 @@
         '<div class="scix-nl-label">メールのお知らせ</div>',
         '<h3>' + (isRp ? '月の市場ノートを、メールで受け取る' : '新しい記事と月の市場ノートを、メールで受け取る') + '</h3>',
         '<p>' + (isRp
-          ? '毎月1日に出す月号（需給調整市場・卸電気・容量市場の前月の数字）の要点とリンクをお送りします。新しい記事の案内も届きます。メールアドレスだけで登録できます。'
-          : '新しい記事の要点とリンクと、毎月1日に出す市場ノート（需給調整市場・卸電気・容量市場の数字）の案内をお送りします。メールアドレスだけで登録できます。') + '</p>',
+          ? '月号（需給調整市場・卸電気・容量市場の前月の数字）の要点と、新しい記事の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。'
+          : '新しい記事の要点と、月の市場ノート（需給調整市場・卸電気・容量市場の数字）の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。') + '</p>',
         '<form novalidate>',
         mail,
         '  <input type="text" name="name" class="scix-nl-name" placeholder="お名前（任意）" autocomplete="name" aria-label="お名前（任意）">',
@@ -1040,11 +1161,13 @@
             done.className = 'scix-nl-done';
             done.setAttribute('role', 'status');
             done.setAttribute('tabindex', '-1');
-            done.textContent = res.j.unsubscribed
-              ? 'このアドレスは以前に配信を停止されています。再開をご希望の場合は s@scix.co.jp へ「更新メール再開希望」とお送りください。'
-              : (res.j.already
-                ? 'このアドレスは登録済みです。次の便からお届けします。'
-                : '登録しました。次の便からお届けします。');
+            // 2026-12-27: 登録の後に「いつ・何が届くか」を言う。前に止めた人は、ボタンを押すと宛先と文の入ったメールが開く
+            var what = '新しい記事と月の市場ノートの案内を、まとめてお送りします。送る日は決めていません（不定期）。登録の確認メールは出ません。';
+            if (res.j.unsubscribed) {
+              done.innerHTML = '<p>このアドレスは、前に配信を止めています。まだ登録していません。もう一度受け取るには、下のボタンを押し、開いたメールをそのまま送ってください。</p>' +
+                '<a class="scix-nl-again" href="mailto:s@scix.co.jp?subject=' + encodeURIComponent('更新メール再開希望') + '&body=' + encodeURIComponent('更新メールをもう一度受け取りたいです。\n届け先: ' + email) + '">再開のメールを開く →</a>' +
+                '<p>メールが開かない時は、<b>s@scix.co.jp</b> へ「更新メール再開希望」とお送りください。</p>';
+            } else done.textContent = (res.j.already ? 'このアドレスは、もう登録されています。' : '登録しました。') + what;
             form.parentNode.replaceChild(done, form);
             try { done.focus(); } catch (err) { /* ignore */ }
             try {
@@ -1134,6 +1257,9 @@
     if (page === '/column-bess-earnings' && isEarn) {
       links[i].classList.add('active');
     }
+    if (page === '/templates' && loc.indexOf('/template-') === 0) {
+      links[i].classList.add('active');
+    }
   }
 
   // 2026-11-23: 日本語の「買いたい」は引き出しの無い札になった。買う側の頁（GROUP_PAGES.buy）にいる間は、引き出しのあった時と同じに札を光らせる
@@ -1207,7 +1333,7 @@
       var menu = dd.querySelector('.scix-nav-dd-menu');
       var pages = GROUP_PAGES[key] || [];
       var holdsCurrent = pages.indexOf(loc) !== -1 || (key === 'knowledge' && isCol && !isC56) ||
-        (key === 'research' && (loc === '/research' || loc.indexOf('/research/') === 0 || isC56));   // 市場ノートの号は「市場リサーチ」が光る（2026-11-22）
+        (key === 'research' && (loc === '/research' || (loc.indexOf('/research/') === 0 && !isEarn)));   // 市場ノートの号は「市場リサーチ」が光る（2026-11-22）
       if (holdsCurrent) {
         toggle.classList.add('active');
         dd.classList.add('is-current');
@@ -1409,7 +1535,7 @@
     if (a.classList.contains('scix-header-logo')) group = 'logo';
     else if (a.classList.contains('scix-mg-name')) group = 'market';   // まとまりの名前（蓄電所マーケットのトップへ・2026-11-23）
     else if (a.classList.contains('scix-cta') || a.classList.contains('scix-mk') || a.classList.contains('scix-login')) group = 'cta';   // 蓄電所マーケットのボタン（無料で登録・ログイン）も cta に数える（2026-11-15）
-    else if (a.classList.contains('scix-top-buy') || a.classList.contains('scix-top-sell')) group = a.getAttribute('data-k') || 'top';   // 英語・中国語の買う・売る（引き出しなし）
+    else if (a.classList.contains('scix-top-buy') || a.classList.contains('scix-top-sell')) group = a.getAttribute('data-k') || 'top';   // 英語・中国語の買う（引き出しなし・売るは引き出し）
     else if (a.closest('.scix-lang')) group = 'lang';
     else if (a.closest('.scix-nav-dd')) group = a.closest('.scix-nav-dd').getAttribute('data-group') || 'group';
     else group = 'top';
@@ -1432,7 +1558,7 @@
   //      コラム col-<slug>／市場ノート report・report-<YYYY-MM>／ナレッジの一覧 knowledge／トップ top／ほかは site-<頁>。英語は末尾に -en、中国語は -zh。
   //      頁を読み込んだ時点では href を変えない（検索エンジンが読むリンクは今のまま）。
   //  7b. GA4: マーケットへのリンクが押されたら market_click を1回（from_path・src_mark・placement＝header/card/hero/body/end/footer・link_path。
-  //      画面が差し込む置き場は strip（案件の帯＝7g）と area-row（その帯の中の管区の1行）。
+  //      画面が差し込む置き場は strip（案件の帯＝7g）と area-row（その帯の中の管区の1行）。読み物の頁のスマホの帯の入口「売り案件」は headerlink（.scix-hl・2026-12-24）。
   //      COLUMN 56 の8頁と毎朝の頁の、中身を読み終えた所の管区ごとの売り案件の帯は earn-area（/earn-road.js＝7i・2026-12-16）。
   //      コラムの頁の HTML に焼いた売り案件への1行の入口は col-end（scripts/add_column_market_entry.py・2026-12-02）。
   //      前からの dr2_promo_click・dr2_register_click（各頁の onclick）は内訳として残し、legacy_event・legacy_target に写す＝マーケットへの送客は market_click だけで数える（足さない）。
@@ -1481,13 +1607,16 @@
     // col-end＝コラムの本文の終わりの、話に合う売り案件の頁への1行の入口（HTML に焼いてある・scripts/add_column_market_entry.py・2026-12-02。
     // リンクには焼いた時に ?src=<頁の印>&pos=end が付いている＝7a は替えない）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
     // earn-area＝稼ぎの頁を読み終えた所の、管区ごとの売り案件の帯（/earn-road.js・7i・2026-12-16）。topic-band＝同じ部品の話題の帯（7i の TOPIC_COL・2026-12-17）。
-    var OWN_PLACEMENT = { 'strip': 1, 'area-row': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1 };
+    // headerlink＝読み物の頁の、幅 1000px 未満の帯の入口「売り案件」（.scix-hl・2026-12-24）。これだけは出所の印も入口の名（site-headerlink）＝マーケットの来訪の表で、この入口から来た人が分かる
+    var OWN_PLACEMENT = { 'strip': 1, 'area-row': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1, 'headerlink': 1 };
+    var HL_MARK = 'site-headerlink' + langSfx;
     function ownPlacement(a) {
       var h = a && a.closest ? a.closest('[data-placement]') : null, v = h ? h.getAttribute('data-placement') : '';
       return OWN_PLACEMENT[v] === 1 ? v : '';
     }
     function markOf(a) {
       if (!a || !a.closest) return MARK;
+      if (a.closest('[data-placement="headerlink"]')) return HL_MARK;
       if (ownPlacement(a)) return STRIP_MARK;
       return a.closest('[data-placement="card"]') ? CARD_MARK : MARK;
     }
@@ -1568,7 +1697,7 @@
       if (u.hostname !== window.location.hostname) return 'external';
       var p = u.pathname.replace(/\.html$/, '');
       if (/^\/(?:en\/|zh-)?contact$/.test(p)) return 'contact';
-      if (/^\/(?:en\/)?sell-form$/.test(p)) return 'sell_form';
+      if (/^\/(?:sell-form|sourcing)$/.test(p)) return 'sell_form';   // 2026-12-26: 査定のフォームは売る方の1枚（/sourcing）の中
       return (cleanMark('site-' + p.replace(/^\/+/, '')) || 'site').slice(0, 64);
     }
     function onCta(e) {
@@ -1622,7 +1751,7 @@
         try {
           var tst = document.createElement('div');
           tst.setAttribute('role', 'status');
-          tst.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:10050;max-width:calc(100vw - 32px);background:#1F2A48;color:#fff;font:700 13px/1.6 "Noto Sans JP",sans-serif;padding:10px 16px;border-radius:14px;box-shadow:0 8px 22px rgba(31,42,72,.3)';
+          tst.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:10050;max-width:calc(100vw - 32px);background:#1F2A48;color:#fff;font:700 13px/1.6 var(--m-cjk,"Noto Sans JP",sans-serif);padding:10px 16px;border-radius:14px;box-shadow:0 8px 22px rgba(31,42,72,.3)';
           tst.textContent = qi === '1' ? 'この端末の閲覧に社内の印を付けました（外すときは ?internal=0）' : 'この端末の社内の印を外しました';
           document.body.appendChild(tst);
           setTimeout(function () { if (tst.parentNode) tst.parentNode.removeChild(tst); }, 5000);
@@ -1699,7 +1828,7 @@
     var RP_JA_ONLY = [];   // 英語版の無い記事（容量市場・前日取引化は英語版ができたので外した）
     var wantCard = isCol && ((isJa && RP_COLS.indexOf(loc) !== -1) || (isEn && RP_COLS.indexOf(loc) !== -1 && RP_JA_ONLY.indexOf(loc) === -1));
     var cardCss = [
-      '.scix-rp-card{max-width:760px;margin:36px 0;padding:18px 22px 16px;background:#fff;border:1px solid #D6E9E0;border-left:6px solid #138A62;border-radius:18px;box-shadow:0 8px 22px rgba(31,42,72,.08);font-family:"Noto Sans JP",sans-serif;box-sizing:border-box;color:#0B1530}',
+      '.scix-rp-card{max-width:760px;margin:36px 0;padding:18px 22px 16px;background:#fff;border:1px solid #D6E9E0;border-left:6px solid #138A62;border-radius:18px;box-shadow:0 8px 22px rgba(31,42,72,.08);font-family:var(--m-cjk,"Noto Sans JP",sans-serif);box-sizing:border-box;color:#0B1530}',
       '.scix-rp-card *{box-sizing:border-box}',
       '.scix-rp-label{display:inline-flex;font-size:.74rem;font-weight:900;color:#0F7A52;background:#E6F7EF;border-radius:999px;padding:3px 12px;margin:0 0 8px}',
       '.scix-rp-h{font-weight:900;font-size:1.02rem;line-height:1.5;margin:0 0 4px;color:#0B1530}',
@@ -1793,33 +1922,35 @@
     //   毎朝の頁 /research/flash には出さない（頁の終わりに 7i の帯がある＝同じ案件の帯を2つ並べない）。
     // 2026-11-25（2）: GA4（日本・直近7日）で、表示が多いのにマーケットへ送れていない帯の無い頁へ広げた（コラムの半分の比べは変えない）。
     //   ・会社案内 /company（表示はトップの次・読み終わりまで送る人が6割）… 「3つの入口」のすぐ後に案件の帯
-    //   ・買い手向けの頁 /transfer・/investors・/for/major・/for/sme と、読み物の残り /qa・/faq・/glossary・柱の頁 /guide-<slug> … 終わりに案件の帯
-    //   ・売りたい方の頁 /sourcing … 「売り方は2つ」のすぐ後に、買主のリクエストの帯（kind=needs・マーケットのログイン前の口 /api/open/needs の決まった選択肢の行だけ）
-    //   出さない頁: /grid-storage（案件の一覧を置かない＝O16-16）・/fund（O16-14）・入力のフォームの頁と送信後の頁・/market-data・/partners・報道の頁・方針の頁・広告の着地の頁・英語・中国語・トップ。
+    //   ・買い手向けの頁 /transfer・/investors と、読み物の残り /qa・/glossary・柱の頁 /guide-<slug> … 終わりに案件の帯
+    //   ・売りたい方の頁 /sourcing … 頁の終わりに、買主のリクエストの帯（kind=needs・マーケットのログイン前の口 /api/open/needs の決まった選択肢の行だけ）
+    //   出さない頁: /fund（O16-14）・入力のフォームの頁（/sourcing の買主のリクエストの帯は別）と送信後の頁・/market-data・/partners・報道の頁・方針の頁・英語・中国語・トップ。
     //   2026-11-25（2b）: 売り案件の市場データ /market-data にも案件の帯（置き場は 2026-12-17 から中身の終わり）。
     //   （上の「出さない頁」の /market-data はこの行で改めた。）
-    var STRIP_DEAL_PAGES = ['/company', '/transfer', '/investors', '/for/major', '/for/sme', '/qa', '/faq', '/glossary', '/market-data'];
+    var STRIP_DEAL_PAGES = ['/company', '/transfer', '/investors', '/qa', '/glossary', '/market-data'];
     // 2026-11-25（3）: 英語の頁と、送信後の頁にも出す。
-    //   ・英語の頁（stripKindEn）: 日本語で帯を出した頁に当たる英語の頁（/en/knowledge・/en/research とその下・英語のコラム全部・/en/company・/en/qa・/en/faq・/en/glossary・/en/market-data・
-    //     柱の頁 /en/guide-<slug>）と、海外の買い手向けの読み物 /en/market-entry-guide・/en/primer に、英語の案件の帯（カードの口 ?lang=en が英語の名前と場所を返す）。
+    //   ・英語の頁（stripKindEn）: 日本語で帯を出した頁に当たる英語の頁（/en/knowledge・/en/research とその下・英語のコラム全部・/en/company・/en/qa・/en/glossary・/en/market-data・
+    //     柱の頁 /en/guide-<slug>）と、海外の買い手向けの読み物 /en/market-entry-guide に、英語の案件の帯（カードの口 ?lang=en が英語の名前と場所を返す）。
     //     英語のコラムは全部に出す（半分の比べは日本語のコラムだけ）。土地の持ち主向けの記事には出さない。英語のトップ /en（もうカードがある）・報道の頁・方針の頁・
-    //     広告の着地の頁（頁の中の台本が utm を足す作りで、主ボタンと副のリンクの数を決めてある）・入力のフォームの頁には出さない。
+    //     入力のフォームの頁には出さない。
     //     買主のリクエストの口は英語を返さないので、英語の頁に買主のリクエストの帯は出さない。中国語の頁は、カードの口に中国語が無いので出さない。
-    //   ・送信後の頁 /thanks: 案件の帯。売却の相談の送信後（?intent=seller）は買主のリクエストの帯。ファンドの申込の送信後（直前の頁が /fund）と、古い ?type=land には出さない。
+    //   ・送信後の頁 /thanks: 案件の帯。売却の相談の送信後（?intent=seller）には出さない（2026-12-24・資料を頼んだ売る方には市場の行き先を見せない＝SELLER_VIEW）。ファンドの申込の送信後（直前の頁が /fund）と、古い ?type=land には出さない。
     //     /en/thanks は英語の案件の帯。/zh-thanks には出さない。送信後の頁に新しい計測の札やイベントは足していない（帯のリンクは、ほかの頁と同じ market_click だけ）。
-    var STRIP_DEAL_PAGES_EN = ['/company', '/qa', '/faq', '/glossary', '/market-data', '/market-entry-guide', '/primer', '/thanks'];
+    var STRIP_DEAL_PAGES_EN = ['/company', '/qa', '/glossary', '/market-data', '/market-entry-guide', '/thanks'];
     // 2026-12-02: コラム（日・英）からは帯を外した。日本語のコラムの半分で比べた結果、帯のある側 594→10（1.7%）・無い側 664→14（2.1%）で差が無かった。
     //   代わりに、コラムの本文の終わりに、話に合う売り案件の頁への1行の入口を HTML に焼く（scripts/add_column_market_entry.py・placement col-end。読み始めの1行は 2026-12-17 にやめた）。
     function thanksKind() {                                                       // 送信後の頁（日本語）: 用件と直前の頁で決める
       var q = null;
+      if (SELLER_VIEW) return '';                                                 // 売る方の送信後は帯なし
       try { q = new URLSearchParams(window.location.search); } catch (err) { q = null; }
       if (q && q.get('type') === 'land') return '';
       var ref = '';
       try { ref = document.referrer ? new URL(document.referrer).pathname.replace(/\.html$/, '') : ''; } catch (err) { ref = ''; }
       if (prev === '/fund' || ref === '/fund') return '';
-      return q && String(q.get('intent') || '').toLowerCase() === 'seller' ? 'needs' : 'deals';
+      return 'deals';
     }
     function stripKindEn(p) {                                                     // 英語の頁（p＝/en を外した道）。'' か 'deals'
+      if (SELLER_VIEW && p === '/thanks') return '';
       if (/^\/research(?:\/(?:data|\d{4}-\d{2}))?$/.test(p) || p === '/knowledge') return 'deals';
       if (STRIP_DEAL_PAGES_EN.indexOf(p) !== -1 || /^\/guide-[a-z0-9-]+$/.test(p)) return 'deals';
       return '';                                                                  // 英語のコラムには出さない（2026-12-02・上の説明）
@@ -1852,11 +1983,21 @@
       '/column-bess-tax-basics': 'tax', '/column-bess-tax-basics-timing': 'tax', '/column-bess-tax-basics-threshold': 'tax', '/column-bess-tax-basics-entity': 'tax', '/column-bess-tax-basics-holding': 'tax',
       '/column-bess-tax-basics-choice': 'tax', '/column-bess-tax-basics-subsidy': 'tax', '/column-bess-tax-basics-prefecture': 'tax', '/column-bess-tax-basics-town': 'tax', '/column-bess-tax-basics-company': 'tax'
     };
+    //   ・管区を選ぶ帯を、制度・税・工事のコラム10本（2026-12-24）と、管区ごとの電気の値段の COLUMN 60（2026-12-25）・管区ごとの需給調整市場の値段の /column-area-data（2026-12-29）にも（AREA_COL の12本・日・英・中）: 稼ぎのコラムと同じ帯を、本文の箱が全部終わった後ろに出す。印は data-placement="earn-area"。
+    //     土地の持ち主向けの4本には入れない（O16-5）。低圧のコラムは、並ぶのがほとんど高圧の案件なので入れない（終わりの1行が低圧の一覧へ）。
+    //     true＝もう動いている蓄電所をカードに出さない（/column-tax: 動いている蓄電所を買う時は即時償却の対象外）
+    var AREA_COL = {
+      '/column-noise': false, '/column-tax': true, '/column-cubicle-transformer': false, '/column-construction-cost': false, '/column-capacity-market': false,
+      '/column-eprx': false, '/column-cubicle-transformer-cubicle': false, '/column-contract-flow': false, '/column-om': false, '/column-study-reply': false,
+      '/column-price-by-area': false,  // 2026-12-25: 管区ごとの電気の値段（COLUMN 60）＝読み終わりに、気になる管区の売り案件へ
+      '/column-area-data': false       // 2026-12-29: 管区ごとの需給調整市場の値段＝同じ理由（終わりの案内は、管区を選べない1本のボタンだけだった）
+    };
+    function areaCol(p) { return Object.prototype.hasOwnProperty.call(AREA_COL, p); }
     function topicOf(p) { p = String(p || ''); return Object.prototype.hasOwnProperty.call(TOPIC_COL, p) ? TOPIC_COL[p] : ''; }
     function earnPage(p, zh) {                                                    // p＝言葉の違いを外した道（loc）。'' ＝出さない・'col'・'flash'・'topic'
       p = String(p || '').replace(/\/index$/, '');
       if (topicOf(p)) return 'topic';
-      if (EARN_COL_RX.test(p)) return 'col';
+      if (EARN_COL_RX.test(p) || areaCol(p)) return 'col';
       if (p === '/research/flash' && !zh) return 'flash';
       return '';
     }
@@ -1864,6 +2005,7 @@
     var earnNow = earnPage(loc, isZh);
     if (earnNow) {
       window.SCIX_EARN = { lang: isEn ? 'en' : (isZh ? 'zh' : 'ja'), page: earnNow, topic: topicOf(loc) };
+      if (areaCol(loc) && AREA_COL[loc]) window.SCIX_EARN.ahead = true;
       var loadEarn = function () {
         try { var se = document.createElement('script'); se.src = '/earn-road.js'; se.async = true; document.body.appendChild(se); } catch (err) { /* 帯が無くても頁はそのまま */ }
       };
@@ -1907,22 +2049,26 @@
     // 英語・中国語の「買う」の列は1段目と同じ1本しか無いので、中身は空（前の下の帯から足す物があれば出す・空なら列ごと出さない）。会社の列の Home・首页 はロゴと同じなので外した。
     var COLS = isZh ? [
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
-      { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-faq', '常见问题'], ['/zh-glossary', '术语表']] },
-      { k: 'research', h: '市场研究', items: [['/en/research/flash', '市场研究' + TAG], ['/zh-column-bess-earnings', '2MW 的储能电站，在哪里、能赚多少'], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]] },
+      { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-glossary', '术语表']] },
+      { k: 'research', h: '收益实验室', n: '1座电站能赚多少', items: [['/zh-column-bess-earnings', '收益实验室'], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]],
+        h2: '市场研究', n2: '市场的价格与展望', items2: [['/en/research/flash', '市场笔记 每日展望' + TAG], ['/en/research', '市场笔记 月刊（每月1日）' + TAG]] },
       { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '储能相关企业与机构' + TAG], ['@privacy', '隐私政策']] }
     ] : isEn ? [
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
       { k: 'knowledge', h: 'Knowledge', items: [['/en/knowledge', 'Knowledge'], ['/en/qa', 'Q&amp;A'], ['/en/glossary', 'Glossary'], ['/en/market-entry-guide', 'Market Entry Guide']] },
       // 2026-11-23: 市場リサーチは速報と月号の2本だけ（上の帯と同じ）。/en/market-data は行き先の title の言葉で「Buy」の列へ（O16-27）
-      { k: 'research', h: 'Market Research', items: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)'], ['/en/column-bess-earnings', 'Where, and how much, can a 2MW battery storage plant earn?'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']] },
+      { k: 'research', h: 'Revenue Lab', n: 'What one battery plant earns', items: [['/en/column-bess-earnings', 'Revenue Lab'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']],
+        h2: 'Market Research', n2: 'Market prices and the outlook', items2: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)']] },
       { k: 'co', h: 'Company', items: [['/en/company', 'Company'], ['/en/contact', 'Contact'], [MKT + '/en/partners', 'Battery storage companies'], ['@privacy', 'Privacy Policy']] }
     ] : [
       // 2026-11-23（O16-72）: 列ごとに4つまで。上の帯から外した行き先の受け皿。売りたいの列の先頭は「蓄電所を出す（無料）」
       { k: 'buy', h: '買いたい', items: [['/transfer', '買うまでの流れ・買い方3つ'], ['/fund', 'ファンドで持つ'], ['/investors', '系統用蓄電池への投資'], ['/market-data', '系統用蓄電池の売り案件 市場データ']] },
-      { k: 'sell', h: '売りたい', items: [[MKT + '/start/sell', '蓄電所を出す（無料）'], ['/sell-form', '当社に無料で売却査定'], ['/sourcing', '売るまでの流れ'], ['/partners', '案件・投資家を紹介する']] },
-      { k: 'knowledge', h: 'ナレッジ', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/qa', '入門Q&amp;A'], ['/grid-storage', '蓄電池事業のしくみ'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
-      // 2026-12-20: 上の帯と同じ3つ（見通し・月号・2MW の蓄電所）＋マーケットの管区ごとの稼ぎ。列は4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
-      { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']] },
+      { k: 'sell', h: '売りたい', items: [[MKT + '/sell-start', '蓄電所を出す（無料）'], ['/sourcing', '当社に無料で売却査定'], ['/partners', '案件・投資家を紹介する']] },
+      // 2026-12-25: 書式・手引き（/templates）を入れ、上の帯の引き出しにある入門Q&A を外した（列は4つまで＝O16-72）
+      { k: 'knowledge', h: 'ナレッジ・書式', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/templates', '書式・手引き'], ['/qa', '系統用蓄電池とは（入門Q&A）'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
+      // 2026-12-27: 1つの列に小見出しを2つ（h・h2）。売上ラボ＝1基がいくら稼ぐか（マーケットの管区ごとの稼ぎもこちら）／市場リサーチ＝市場の値段と見通し。混ぜて1つの見出しにしない。行き先は2つ合わせて4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
+      { k: 'research', h: '売上ラボ', n: '1基がいくら稼ぐか', items: [['/column-bess-earnings', '売上ラボ'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']],
+        h2: '市場リサーチ', n2: '市場の値段と見通し', items2: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）']] },
       // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
       { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], [MKT + '/partners', '蓄電池関連の会社・団体'], ['@privacy', 'プライバシーポリシー']] }
     ];
@@ -1932,8 +2078,8 @@
       var n = normHref(href);
       if (/needs$|\/(en\/)?(sourcing|sell-form|partners)$/.test(n)) return 'sell';
       if (/^dealroom\.scix\.co\.jp|\/(en\/)?(transfer|investors|fund|projects)$|^\/for\/|market-data$/.test(n)) return 'buy';
-      if (/research/.test(n)) return 'research';
-      if (/knowledge|qa$|faq$|glossary|grid-storage|primer|market-entry|guide-|column-/.test(n)) return 'knowledge';
+      if (/research|column-bess-earnings/.test(n)) return 'research';
+      if (/templates?|knowledge|qa$|glossary|market-entry|guide-|column-/.test(n)) return 'knowledge';
       return 'co';
     }
     function flagSvg(code) {   // 上の帯の国旗と同じ絵。英国旗の clipPath の id は上の帯（scix-flag-uk）と重ならない名前にする
@@ -1941,7 +2087,7 @@
     }
     function ftIc(k) { return ic(k).replace('class="scix-ic"', 'class="scix-ft-ic"'); }
 
-    // 形の違う下の帯（/fund・/grid-storage・契約の流れの記事 日英＝class の無い <footer>）: 頁の言葉から、ほかの頁と同じ形の会社の行・著作権を作る。
+    // 形の違う下の帯（/fund・契約の流れの記事 日英＝class の無い <footer>）: 頁の言葉から、ほかの頁と同じ形の会社の行・著作権を作る。
     // 中身は頁の静的 HTML の言葉そのまま（社名・住所・TEL・MAIL・代表者・著作権・免責）。TEL・MAIL が文字だけの頁はリンクにする（ほかの頁と同じ）。
     function esc(t) { return t.replace(/[&<>]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]; }); }
     function linkContact(line) {
@@ -2014,10 +2160,11 @@
 
       // 列を組む（無い列は出さない）。1段目にある行き先は列に重ねない
       var cols = [], have = {};
-      var TOP = [logoHref, MG.href, isJa ? MKT + '/' : MKT + '/en', isJa ? MKT + '/needs' : MKT + '/en/needs', AUTH.login, AUTH.reg];
+      var TOP = [logoHref, MG.href, isJa ? MKT + '/' : MKT + '/en', isJa ? MKT + '/needs' : SELL_FORM, AUTH.login, AUTH.reg];
       for (var tp = 0; tp < TOP.length; tp++) have[normHref(TOP[tp])] = 1;
       for (var c = 0; c < COLS.length; c++) {
-        var col = { k: COLS[c].k, h: COLS[c].h, items: [] };
+        var col = { k: COLS[c].k, h: COLS[c].h, n: COLS[c].n || '', items: [], h2: COLS[c].h2 || '', n2: COLS[c].n2 || '', items2: COLS[c].items2 || [] };
+        for (var j2 = 0; j2 < col.items2.length; j2++) have[normHref(col.items2[j2][0])] = 1;
         for (var j = 0; j < COLS[c].items.length; j++) {
           var href = COLS[c].items[j][0] === '@privacy' ? privacy : COLS[c].items[j][0];
           col.items.push([href, COLS[c].items[j][1]]);
@@ -2032,7 +2179,7 @@
         for (var q = 0; q < cols.length; q++) if (cols[q].k === want) put = cols[q];
         if (!put) put = cols[cols.length - 1];
         have[nh] = 1;
-        if (put.items.length >= 4) continue;   // 2026-11-23（O16-72）: 列ごとに4つまで。前の下の帯の行き先でも、列が埋まっていれば足さない
+        if (put.items.length + put.items2.length >= 4) continue;   // 2026-11-23（O16-72）: 列ごとに4つまで。前の下の帯の行き先でも、列が埋まっていれば足さない
         put.items.push([olds[o][0], olds[o][1]]);
       }
 
@@ -2072,7 +2219,7 @@
           ? '<a class="scix-ft-side is-buy" href="' + MKT + '/">' + ftIc('buy') + '<span>買いたい</span></a>' +
             '<a class="scix-ft-side is-sell" href="' + MKT + '/needs">' + ftIc('sell') + '<span>売りたい</span></a>'
           : '<a class="scix-ft-side is-buy" href="' + MKT + '/en">' + ftIc('buy') + '<span>' + (isZh ? '购买' : 'Buy') + '</span></a>' +
-            '<a class="scix-ft-side is-sell" href="' + MKT + '/en/needs">' + ftIc('sell') + '<span>' + (isZh ? '出售' : 'Sell') + '</span></a>') +
+            '<a class="scix-ft-side is-sell" href="' + SELL_FORM + '">' + ftIc('sell') + '<span>' + (isZh ? '出售' : 'Sell') + '</span></a>') +
         '</div>';
       var auth = '<div class="scix-ft-auth">' +
         '<a href="' + AUTH.login + '" class="scix-ft-login">' + AUTH_ICON + '<span>' + AUTH.lt + '</span></a>' +
@@ -2081,6 +2228,13 @@
       // 2段目
       var colsHtml = '', ncol = 0;
       function plain(h) { return h.replace(/<span class="scix-en-tag">[^<]*<\/span>/g, '').replace(/<[^>]*>/g, '').replace(/^\s+|\s+$/g, ''); }
+      function ftGroup(hid, head, note, its, cls) {   // 小見出し（＋何の頁かの小さい字）と行き先の並び
+        var h = '<h2 class="scix-ft-h' + (cls || '') + '" id="' + hid + '">' + head + '</h2>' + (note ? '<p class="scix-ft-n">' + note + '</p>' : '');
+        if (!its.length) return h;
+        h += '<ul aria-labelledby="' + hid + '">';
+        for (var ci = 0; ci < its.length; ci++) h += '<li><a href="' + its[ci][0] + '">' + its[ci][1] + '</a></li>';
+        return h + '</ul>';
+      }
       for (var cc = 0; cc < cols.length; cc++) {
         var its = cols[cc].items.slice();
         if (!its.length) continue;
@@ -2088,13 +2242,8 @@
         // 1本目が見出しと同じ言葉なら、見出しそのものをその頁へのリンクにして1本目を外す（同じ言葉を2つ並べない）
         if (plain(its[0][1]) === plain(head)) { head = '<a href="' + its[0][0] + '">' + its[0][1] + '</a>'; its.shift(); }
         ncol++;
-        colsHtml += '<div class="scix-ft-col is-' + cols[cc].k + '"><h2 class="scix-ft-h" id="' + hid + '">' + head + '</h2>';
-        if (its.length) {
-          colsHtml += '<ul aria-labelledby="' + hid + '">';
-          for (var ci = 0; ci < its.length; ci++) colsHtml += '<li><a href="' + its[ci][0] + '">' + its[ci][1] + '</a></li>';
-          colsHtml += '</ul>';
-        }
-        colsHtml += '</div>';
+        colsHtml += '<div class="scix-ft-col is-' + cols[cc].k + '">' + ftGroup(hid, head, cols[cc].n, its) +
+          (cols[cc].h2 ? ftGroup(hid + '2', cols[cc].h2, cols[cc].n2, cols[cc].items2, ' is-2') : '') + '</div>';
       }
 
       // 3段目の言葉の切り替え（行き先は上の帯と同じ）
@@ -2120,13 +2269,14 @@
       ft.classList.add('scix-ft');
       ft.innerHTML = '<div class="scix-ft-in">' +
         '<div class="scix-ft-top">' +
-          '<a href="' + logoHref + '" class="scix-ft-logo"><img src="/img/logo-navy.png" alt="ScienceX" width="97" height="38" loading="lazy" decoding="async"></a>' +
+          '<a href="' + logoHref + '" class="scix-ft-logo"><img src="/img/logo-navy.webp" alt="ScienceX" width="97" height="38" loading="lazy" decoding="async"></a>' +
           mg + auth +
         '</div>' +
         '<nav class="scix-ft-cols n' + Math.min(Math.max(ncol, 2), 5) + '" aria-label="' + (isEn ? 'Site map' : (isZh ? '网站导航' : 'サイトの案内')) + '">' + colsHtml + '</nav>' +
         '<div class="scix-ft-co"><p class="scix-ft-info"><span class="scix-ft-info-in">' + info + '</span></p>' + lang + '</div>' +
         '<p class="scix-ft-copy">' + copyHtml + '</p>' +
       '</div>';
+      sellerScrub(ft);
       mktPaint(ft);   // ログイン中と分かっていれば、下の帯の「ログイン」「無料で登録」もログイン中の形に（2026-11-23）
     }
     function buildAll() {
@@ -2357,5 +2507,20 @@
   // 「こちらが主催する会議は必ず Zoom」（2026-08-23 決定）に反する。
   // 面談は問い合わせへの返信で候補日時を出して決める。各ページの予約ボタンも同時に削除した。
   // 復活させるときは Zoom 側の予約ページを用意してからにする。
+
+  // --------------- 7. Microsoft Clarity（画面のどこを押し、どこで帰ったかの記録・2026-12-27） ---------------
+  // LinkedIn のタグ（各頁の頭・入力のフォームの無い公開の頁・本番・自動操作と社内を除く）が読まれた頁でだけ読む＝同じ関所。CLARITY_ID が空の間は何も読まない。
+  // 名前・メールアドレスは渡さない（identify・set を呼ばない）。隠す設定は管理画面で Strict から始める。蓄電所マーケットの側は同じ番号を li-insight.js に置く。
+  var CLARITY_ID = 'zzndbub8cr';
+  function clarityTag() {
+    if (!/^[a-z0-9]{6,20}$/.test(CLARITY_ID) || window.clarity || !window._linkedin_partner_id) return;
+    document.documentElement.setAttribute('data-clarity-mask', 'true');   // 頁の字を全部伏せる（管理画面の設定に頼らない）
+    window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement('script');
+    c.async = true; c.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    document.head.appendChild(c);
+  }
+  // 頁の字が出た時に読む（絵まで待つと、すぐ帰った人が抜ける）。LinkedIn の側は先に登録した同じ合図で動くので、印はもう付いている。load は念のための2回目（2度は読まない）
+  if (document.readyState !== 'complete') { document.addEventListener('DOMContentLoaded', clarityTag); window.addEventListener('load', clarityTag); } else clarityTag();
 
 })();

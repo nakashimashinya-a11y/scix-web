@@ -6,14 +6,14 @@ h1: Buying and selling a battery storage plant in Japan — ways to buy, price, 
 description: Battery storage plants in Japan: four sale stages, four ways to buy, what sets price, transfer steps and checks.
 columns: en/column-trading, en/column-transfer, en/column-pricing, en/column-buyer-structures, en/column-project-price, en/column-buyer-check, en/column-financing, en/column-foreign-investor, en/column-options
 published: 2026-11-22
-modified: 2026-11-23
+modified: 2026-12-26
 ---
 
 ## @tldr
 
 - A battery storage plant in Japan is sold at one of four stages — land, rights with a connection study response, interconnection approved, or operating — and there are four ways to buy it: completed asset, rights transfer, SPC equity, or an operating asset.
 - What moves the price is connection and the grid cost contribution, not the service area; the gap between rights and a completed plant is mostly construction cost.
-- Before you buy, check "approved" against paper, and do not pay a deposit while even one Red is visible. A seller decides before the connection study response turns one year old.
+- Before you buy, check "approved" against paper, and do not pay a deposit while even one stop sign is showing. A seller decides before the connection study response turns one year old.
 
 ## What is for sale comes in four stages
 
@@ -66,7 +66,7 @@ more: Read more → [What does it cost to buy a battery storage plant?](/en/colu
 ## The sequence — from listing to transfer of applicant status
 
 1. The project is listed on Chikudensho Market — project name, prefecture and city, size, grid procedure stage and photos, viewable without registering.
-2. Free registration — the confidentiality undertaking is agreed on screen; prices and documents become visible.
+2. Free registration (you agree to the confidentiality undertaking on screen) — prices, the detailed location and documents become visible. Without giving your company name, you can send questions, a price you have in mind and a request for a meeting (Zoom) with the seller.
 3. Full disclosure of the due diligence package — connection study response, registry, cost contribution receipts, system configuration, JC-STAR, draft agreement.
 4. Letter of intent with price and terms — the first point at which you stand ahead of other buyers.
 5. Deposit — paid once the agreement spells out what happens if the contract application response changes the terms.
@@ -75,15 +75,44 @@ more: Read more → [What does it cost to buy a battery storage plant?](/en/colu
 
 A buyer in a hurry should submit the letter of intent early; a seller in a hurry should have the step 3 package ready from the start. We could not find any rule in the utilities' terms on how many days the change of the holder's name takes, so split the payment between the application and its completion. Whether you buy assets, SPC equity or the whole business changes tax treatment, how the Construction Business Act applies and how contracts carry over.
 
+### In what order do the letter of intent, deposit and balance come?
+
+First the letter of intent, then the deposit, then the contract and the name change, then the balance. Money starts to move at the deposit.
+
+@fig: deal
+
+- **Letter of intent (LOI)** — a paper that states your price and conditions and says you want to buy. On its own it is not a contract. In one court case over land, a letter of intent to buy and a letter of consent to sell had been exchanged, and the court held that no sale had been made (Osaka High Court, April 26, 1990).
+- **Deposit** — write the refund terms and the refund date into the contract before you pay. Under Article 557 of the Civil Code, until the other side has started to perform, the buyer can withdraw by giving up the deposit, and the seller can withdraw by paying double the amount.
+- **Financing clause** — an agreement that, if the loan is refused, the buyer gets the deposit back and can leave the contract. It does not apply automatically, so write it into the contract.
+- **Balance** — for rights, hold it until the name has moved. For a completed handover, hold it until the plant is connected or has passed its performance test.
+
+Sources: Civil Code, Article 557 (earnest money) ([e-Gov, Japanese](https://laws.e-gov.go.jp/law/129AC0000000089))
+
+more: Read more → [](/en/column-buyer-check-contract) · [](/en/column-buyer-structures-payment)
+
 more: Read more → [How does a battery storage plant change hands?](/en/column-trading) · [How to transfer development rights](/en/column-transfer)
 
 ## Checks before you buy — is that "approved" for real?
 
 At the end of September 2026, 1.69 GW of grid-scale storage (high voltage and above) was connected in Japan, against about 222 GW accepted for connection studies. Most projects offered to buyers are not yet power plants: they are land, grid paperwork and a business plan.
 
-Two rules carry the whole check. Treat what the seller says ("agreed with the TSO", "already paid") as a claim until a third-party document — a TSO letter, a bank record, a registry — backs it. And if even one stop sign shows (only a study response, no bank record, the two-month deadline after approval running out), stop before the deposit.
+Two rules carry the whole check. Treat what the seller says ("agreed with the TSO", "already paid") as a claim until a third-party document — a TSO letter, a bank record, a registry — backs it. And if even one stop sign shows (no bank record, the two-month deadline after approval running out), stop before the deposit.
 
 The rights stage has three steps: connection study answered → contract application filed (receipt notice) → interconnection approved (approval notice). A project described as "approved" that can only show a study response stops there. The columns split the checks into four: the grid papers, the land and the site, the batteries and power contracts, and the deposit, cancellation and removal. They run in two passes: desk screening before the deposit, and a full investigation before closing.
+
+### What records should you see before buying an operating plant?
+
+Look at the monthly records, not the total sales for a year. Ask the seller for these 5.
+
+- Awarded trades in each market, and the monthly settlement statements from the aggregator
+- The days the plant stopped, and why
+- The date of the last battery capacity test, how it was measured, and the energy that came out (kWh)
+- The years left on the battery warranty, and the usage it assumes
+- The operating contract with the aggregator
+
+"Annual sales" changes with the months it is taken from. Ask whether it is 3 winter months multiplied by 4, or the total of 12 months.
+
+more: Read more → [](/en/column-buyer-structures-track) · [](/en/column-buyer-check-equipment)
 
 more: Read more → [Is that “accepted” status real? — check the grid rights on paper before you buy](/en/column-buyer-check) · [Earnest money, cancellation and removal — does the contract give your money back if things stop?](/en/column-buyer-check-contract)
 
@@ -91,17 +120,17 @@ more: Read more → [Is that “accepted” status real? — check the grid righ
 
 Sellers frequently want settlement within about a month, while a corporate loan takes one and a half to two months and project finance six months to a year (our field observation). Cash dominates not because debt is unavailable, but because it does not arrive in time.
 
-Battery equipment can be taken as collateral — for example through a security assignment over aggregate movables. What decides whether debt is available is not the collateral but the contract: how much of the revenue is fixed, and for how long. Five archetypes of domestic debt were disclosed between 2023 and 2026. Project finance on a single site is structurally disadvantaged: its fixed costs — due diligence, documentation, agency work — cannot be absorbed into the interest rate on a project of a few hundred million yen. The practical designs are cash first and refinancing once operating, locking in a long-term contract before raising debt, or leasing.
+A battery plant can be pledged as collateral. What decides whether debt is available is how much of the revenue is fixed by contract, and for how long. Five archetypes of domestic debt were disclosed between 2023 and 2026. Project finance on a single site is structurally disadvantaged: its fixed costs — due diligence, documentation, agency work — cannot be absorbed into the interest rate on a project of a few hundred million yen. The practical designs are cash first and refinancing once operating, locking in a long-term contract before raising debt, or leasing.
 
 more: Read more → [Why are battery storage plants bought with cash? — What full equity means](/en/column-financing)
 
 ## For overseas investors — the gates to clear before you buy
 
-"If we order from a Japanese EPC, will the plant get built?" The equipment, yes. But to run as a business a plant also needs four things beyond the hardware: the grid capacity to connect, the land to host that capacity, the regulation governing foreign capital entering Japan's electricity sector, and a route to move capital out of the home country. Grid capacity sits with the developers who already hold it; it is not something an EPC can sell.
+If you order from a Japanese EPC, the equipment gets built. Grid capacity, however, sits with the developers who already hold it; it is not something an EPC can sell.
 
-The column walks through six gates in order: whether the funds can leave the source country; FEFTA (the electricity business is a designated sector, so plan on prior notification; from 4 January 2027 the takeover of a foreign parent is covered too; in electricity the core sectors are grid companies and companies of 50 MW or more, which a 2 MW-class asset does not reach); scarce grid capacity and land; buying rights or a completed asset; how equipment marks the exit (JC-STAR and the U.S. lists); and land and tax, including the Important Land Survey Act. If the first gate does not open, nothing downstream can move.
+A foreign company checks six things in order: getting the funds out of the home country, the FEFTA notification, grid capacity and land, how to buy, equipment (JC-STAR and the U.S. lists), and land and tax. If the funding route does not open, nothing downstream can move.
 
-more: Read more → [Before a foreign company buys a battery storage plant in Japan — 6 gates](/en/column-foreign-investor) · [Notification under FEFTA — notify in advance, and from January 2027 parent company takeovers too](/en/column-foreign-investor-fefta)
+more: Read more → [Before a foreign company buys a battery storage plant in Japan — 6 gates](/en/column-foreign-investor) · [Notification under FEFTA — notify in advance, and from February 2027 parent company takeovers too](/en/column-foreign-investor-fefta)
 
 ## If you hold a connection study response and will not build
 
@@ -117,6 +146,7 @@ more: Read more → [You got a connection study reply but will not build — 3 p
 
 **If you are buying** — battery storage projects for sale are listed on Chikudensho Market (English screens). For each project you can see the project name, prefecture and city, size, expected connection timing, grid procedure stage and photos without registering; prices and documents are available after free registration.
 → [See projects for sale on Chikudensho Market](https://dealroom.scix.co.jp/en)
+→ [Send us your criteria](/en/request) — we pick up to three matching projects and reply by email. No registration needed.
 
 **If you are selling** — send us five things: the location (prefecture and service area), the output, how you want to sell, the stage of the connection study response and the status of the cost contribution. Our first reply tells you whether we are likely to buy it ourselves or would introduce you to a buyer, and which documents are missing. There are no fees until a deal closes.
 → [Contact us](/en/contact)

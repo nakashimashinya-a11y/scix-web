@@ -18,7 +18,7 @@ Article・FAQPage・HowTo は付けない（FAQPage は 2026-05-07 に Google �
     ## @next   末尾の導線
     ## @faq    「### 問い」＋答え
 本文の書式: 段落・「- 」の並び（字下げの行は続き）・「1. 」の番号の並び・| の表・### の小見出し・**太字**・[字](住所)・裸の URL・
-「→ [字](住所)」の行（ボタン風のリンク）・「出典:」「Sources:」「出处：」で始まる行（出典の行）。
+「→ [字](住所)」の行（ボタン風のリンク）・「@fig: 名」の行（_parts/fig-<名>.<言葉>.part の絵）・「出典:」「Sources:」「出处：」で始まる行（出典の行）。
 
     python3 scripts/build_guides.py          # 頁を書く
     python3 scripts/build_guides.py --check  # 書かずに、頁がデータとずれていないか・決まりに触れていないかを見る（あれば 1）
@@ -37,15 +37,18 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
+import eprx_credit  # noqa: E402  取引所（EPRX）の出典の字と免責事項
+from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 
 DATA = os.path.join(ROOT, "scripts", "data", "guides")
+READING = json.load(open(os.path.join(DATA, "_reading.json"), encoding="utf-8"))   # 題ごとのガイドの終わりに畳んで出す、読む順の並び
 BASE = "https://www.scix.co.jp"
 MARKET = "dealroom.scix.co.jp"
 ORG_ID = BASE + "/#organization"
 SITE_ID = BASE + "/#website"
 
-FONT_JA = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
-FONT_ZH = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+FONT_JA = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
+FONT_ZH = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
 
 L = {
     "ja": dict(
@@ -54,7 +57,7 @@ L = {
         back="← ナレッジ一覧に戻る", tag="ガイド", date_label="作成", upd_label="更新", tldr="3行で言うと", toc="この頁の目次",
         faq="よくある質問", cols="このテーマのコラム（{n}本）", next="次にすること", logo_alt="ScienceX",
         contact=("ご質問・個別のご相談は", "お問い合わせ", "/contact", "から。"),
-        cols_note="各コラムに、数字の集計の窓と出典があります。",
+        cols_note="各コラムに、数字の集計の窓と出典があります。", more="もっと読む（読む順・{n}本）",
     ),
     "en": dict(
         html_lang="en", in_lang="en", hreflang="en", og_locale="en_US", og_img="/img/ogp-m-en.png", font=FONT_JA,
@@ -62,7 +65,7 @@ L = {
         back="← Back to Knowledge", tag="Guide", date_label="Published", upd_label="Updated", tldr="In three lines", toc="On this page",
         faq="Frequently asked questions", cols="Columns in this guide ({n})", next="What to do next", logo_alt="ScienceX",
         contact=("Questions are welcome through the", "contact form", "/en/contact", "."),
-        cols_note="Each column gives the data window and sources for its figures.",
+        cols_note="Each column gives the data window and sources for its figures.", more="More, in reading order ({n})",
     ),
     "zh": dict(
         html_lang="zh-CN", in_lang="zh-CN", hreflang="zh-CN", og_locale="zh_CN", og_img="/img/ogp-m-zh.png", font=FONT_ZH,
@@ -142,7 +145,7 @@ def page_title(p: str, generated: dict) -> str:
         if f:
             s = open(os.path.join(ROOT, f), encoding="utf-8").read()
             m = re.search(r"<title>(.*?)</title>", s, re.S)
-            t = SUFFIX_RX.sub("", html.unescape(m.group(1)).strip()) if m else ""
+            t = link_name(SUFFIX_RX.sub("", html.unescape(m.group(1)).strip())) if m else ""
         _TITLES[key] = t
     return _TITLES[key]
 
@@ -152,11 +155,21 @@ def cta_target(href: str) -> str:
     if MARKET in href:
         return "market"
     h = href.split("#")[0].split("?")[0]
-    if h == "/sell-form":
+    if h == "/sourcing":
         return "sell_form"
     if h in ("/contact", "/en/contact", "/zh-contact"):
         return "contact"
     return ""
+
+
+def go_line(x: str) -> str:
+    """「→ [行き先]（ひとこと）」の1行: 行き先（・で並べた分も）を押すボタンに、ひとことは後ろの字のまま。"""
+    x = re.sub(r"^→\s*", "", x)
+    m = re.match(r"((?:<a [^>]*>.*?</a>(?:\s*·\s*)?)+)(.*)$", x, re.S)
+    if not m:
+        return '<p class="guide-go">→ ' + x + "</p>"
+    btns = [re.sub(r"\s*→?</a>$", " →</a>", b.replace("<a ", '<a class="bt-go" ', 1)) for b in re.findall(r"<a [^>]*>.*?</a>", m.group(1), re.S)]
+    return '<p class="guide-go">' + " ".join(btns) + (" " + m.group(2).lstrip() if m.group(2).strip() else "") + "</p>"
 
 
 def a_tag(text: str, href: str, cta: str | None, cls: str = "") -> str:
@@ -222,13 +235,17 @@ def blocks(lines: list, ctx: dict) -> str:
         s = ln.strip()
         if not s:
             flush(); i += 1; continue
+        if s.startswith("@fig: "):   # 絵の部品（_parts/fig-<名>.<言葉>.part）をそのまま入れる
+            flush()
+            out.append(open(os.path.join(DATA, "_parts", f"fig-{s[6:].strip()}.{ctx['lang']}.part"), encoding="utf-8").read().strip())
+            i += 1; continue
         if s.startswith("more: "):
             flush()
             out.append('<p class="guide-more">' + inline(s[6:], ctx) + "</p>")
             i += 1; continue
         if s.startswith("→ "):
             flush()
-            out.append('<p class="guide-go">' + inline(s, ctx) + "</p>")
+            out.append(go_line(inline(s, ctx)))
             i += 1; continue
         if re.match(r"^(出典|Sources|出处)\s*[:：]", s):
             flush()
@@ -326,6 +343,7 @@ li{margin-bottom:8px}
 .guide-cols ul{list-style:none;margin:0;padding:0}
 .guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
 .guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-rest{margin:16px 0 0}.guide-rest summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}.guide-rest h3{font-size:1em;margin:18px 0 4px}
 .guide-cols .note{font-size:.85em;color:var(--text-light)}
 .faq-item{border-bottom:1px solid var(--border);padding:20px 0}
 .faq-item:last-child{border-bottom:none}
@@ -351,7 +369,7 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
     slug = d["slug"]
     me = path_of(slug, lg)
     url = BASE + me
-    ctx = {"generated": generated, "errors": [], "links": [], "where": f"{slug}.{lg}", "cta": None}
+    ctx = {"generated": generated, "lang": lg, "errors": [], "links": [], "where": f"{slug}.{lg}", "cta": None}
     secs = d["sections"]
     sec = {k: v for k, v in secs if k.startswith("@")}
     chapters = [(k, v) for k, v in secs if not k.startswith("@")]
@@ -360,6 +378,8 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
     # 冒頭
     lead = sec.get("@lead")
     head_desc = " ".join(x.strip() for x in lead if x.strip()) if lead else desc
+    # 冒頭の段の [字](住所) もリンクにする（字のまま出ていた・2026-12-27）。濃い地なので色は周りの字に合わせる
+    head_html = inline(head_desc, ctx).replace("<a ", '<a style="color:inherit;text-decoration:underline" ')
     h1_html = html.escape(h1) + (f'<br><em>{html.escape(d["h1_sub"])}</em>' if d.get("h1_sub") else "")
     tldr = blocks(sec.get("@tldr", []), ctx)
 
@@ -384,6 +404,21 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
         items.append((p, t))
     cols_html = "\n".join(f'<li>{a_tag(html.escape(t), p, None)}</li>' for p, t in items)
     ctx["links"] += [p for p, _ in items]
+    # 読む順の並び（2026-12-26 に /guide-reading-<名> をここへまとめた・上の一覧に無い本だけを畳んで出す）
+    more_html, n_more, had = "", 0, {p for p, _ in items}
+    for head, cols in READING.get(slug, {}).get(lg, []):
+        lis = []
+        for cs in cols:
+            p = path_of(cs, lg)
+            t = short_title(page_title(p, generated)) if file_of(p) else ""
+            if t and p not in had:
+                had.add(p)
+                lis.append(f"<li>{a_tag(html.escape(t), p, None)}</li>")
+                ctx["links"].append(p)
+        n_more += len(lis)
+        more_html += f"<h3>{html.escape(head)}</h3>\n<ul>\n" + "\n".join(lis) + "\n</ul>\n" if lis else ""
+    if more_html:
+        more_html = f'<details class="guide-rest"><summary>{html.escape(c["more"].format(n=n_more))}</summary>\n{more_html}</details>\n'
 
     # よくある質問（画面に出す。FAQPage は付けない）
     ctx["where"] = f"{slug}.{lg} faq"
@@ -485,7 +520,7 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
       <time class="header-date" datetime="{d['published']}">{e(c['date_label'])} {date_disp}</time>{upd_html}
     </div>
     <h1>{h1_html}</h1>
-    <p class="header-desc">{e(head_desc)}</p>
+    <p class="header-desc">{head_html}</p>
   </div>
 </div>
 <div class="article-body">
@@ -511,7 +546,7 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
 <ul>
 {cols_html}
 </ul>
-</section>
+{more_html}</section>
 
 <section id="faq">
 <h2>{e(c['faq'])}</h2>
@@ -599,7 +634,7 @@ def build() -> tuple[dict, list]:
         page, e, links = render(d, langs[d["slug"]], generated)
         rel = path_of(d["slug"], d["lang"]).lstrip("/") + ".html"
         errs += e + check_page(rel, page, links, d)
-        out[rel] = page
+        out[rel] = eprx_credit.with_terms_file(rel, page)   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
     order = {"ja": 0, "en": 1, "zh": 2}
     out["sitemap.xml"] = sitemap_text(sorted(datas, key=lambda d: (order[d["lang"]], d["slug"])), langs)
     return out, errs

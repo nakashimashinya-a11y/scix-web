@@ -48,20 +48,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from inject_stats import BAND_EVERY, NEW_DAYS, _esc, cod_bucket, cod_sort_key, cod_text, is_new  # noqa: E402
 import market_data_more as more  # noqa: E402  2026-11-25 足した集計の段（カードの段・土地・見た人の数・管内×規模・管内×運転開始・リクエストと売り物）
+import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 from build_ga_tag import TAGS as GA_BLOCK  # noqa: E402  全頁と同じ GA の区画（本番以外・自動操作は送らない・社内の印）と LinkedIn のタグ（入力のフォームの無い頁）
 
 BASE = "https://www.scix.co.jp"
 MIN_INDEX = 5   # 管内の件数がこれ未満なら noindex
+# 管区の並びは、どの表・図も 北海道→九州（沖縄は要る所だけ最後）
 AREAS = [
+    ("北海道", "hokkaido", "北海道電力ネットワーク"),
+    ("東北", "tohoku", "東北電力ネットワーク"),
     ("東京", "tokyo", "東京電力パワーグリッド"),
     ("中部", "chubu", "中部電力パワーグリッド"),
-    ("九州", "kyushu", "九州電力送配電"),
+    ("北陸", "hokuriku", "北陸電力送配電"),
     ("関西", "kansai", "関西電力送配電"),
     ("中国", "chugoku", "中国電力ネットワーク"),
-    ("東北", "tohoku", "東北電力ネットワーク"),
-    ("北海道", "hokkaido", "北海道電力ネットワーク"),
-    ("北陸", "hokuriku", "北陸電力送配電"),
     ("四国", "shikoku", "四国電力送配電"),
+    ("九州", "kyushu", "九州電力送配電"),
 ]
 OUTPUTS = ["market-data.html", "en/market-data.html", "zh-market-data.html"]   # 2026-11-25 管内別の一覧 projects-<slug>.html と en/projects.html はやめた（蓄電所マーケットへ 308・vercel.json）
 
@@ -267,7 +269,7 @@ def _mw_chart_ja(rows):
     svg = weekly_svg(ok, "a", "b", "合計MW", "", "販売中の合計出力（MW）の週ごとの推移", "MW")
     gone = len(rows) - len(ok)
     if gone:
-        svg += f'<p class="md-note">値の欠けた{gone}週は図に出していません（表は「—」）。</p>'
+        svg += f'<p class="md-note">出力の値が空の案件が多い{gone}週は、図に出していません（表は「—」）。</p>'
     return svg
 
 
@@ -284,10 +286,6 @@ def weekly_section_ja(rows, generated):
         f'<tr><th scope="row"><time datetime="{r["week"]}">{_esc(_short(r["week"]))}</time>{"（途中）" if i == len(rows) - 1 else ""}</th><td class="n">{r["n"]}</td><td class="n">{_mwcell(r)}</td>'
         f'<td class="n">{r["hv"]}</td><td class="n">{r["ehv"]}</td><td class="n">{r["rights"]}</td><td class="n">{r["built"]}</td>'
         f'<td class="n">{r["new"]}</td></tr>' for i, r in enumerate(rows))
-    nmw = sum(1 for r in rows if not r["mw_ok"])
-    mw_note = (f"合計MWは、出力の値が空の案件が多い週（{nmw}週）を表で「—」にし、図からも外しています。"
-               "値の欠けで増減して見える週を、規模の推移として出さないためです。") if nmw else ""
-    last_mw = f"・{last['mw']:,}MW" if last["mw_ok"] else ""
     return f"""<section class="md"><div class="container">
   <div class="section-label">週ごとの推移</div>
   <h2 class="md-h">販売中の件数と規模の、週ごとの推移</h2>
@@ -297,7 +295,7 @@ def weekly_section_ja(rows, generated):
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">合計出力（MW）</h3>{_mw_chart_ja(rows)}</div>
   </div>
   <div class="md-scroll"><table class="md-t"><caption>販売中の件数と合計出力の週ごとの推移（直近{len(rows)}週・高圧と特別高圧・権利譲渡と完成渡しの内訳）</caption><thead><tr>{_ths(["週（月曜）", "件数", "合計MW", "高圧", "特別高圧", "権利譲渡", "完成渡し", "新しく載った件"])}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">図の件数は高圧と特別高圧の積み上げです。電圧が未設定の案件（直近は{last["other_v"]}件）は図に入らず、表の件数には入ります。{mw_note}「新しく載った件」は、その週に一覧へ載った案件の数です。{GROWTH_NOTE}取得の形が確認中の案件は、権利譲渡・完成渡しの列に入りません。当社の観測で、日本の市場全体の数ではありません。価格・案件名・所在地は載せていません。毎朝この表を作り直しています（直近は{last["n"]}件{last_mw}）。</p>
+  <p class="md-note">図は高圧と特別高圧の件数です（電圧が未設定の{last["other_v"]}件は、表の件数にだけ入ります）。取得の形が確認中の案件は、権利譲渡・完成渡しの列に入りません。当社の観測で、市場全体の数ではありません。</p>
 </div></section>
 """
 
@@ -316,7 +314,7 @@ def weekly_section_en(rows, generated):
   <p class="md-lead">Number and total capacity of the projects visible to buyers at the end of each week (Monday-start weeks, last {len(rows)}). The latest week is partial, as of {_esc(generated)}.</p>
   {weekly_svg(rows, "hv", "ehv", "High voltage", "Extra-high voltage", "Listed projects per week (high voltage and extra-high voltage)", "projects")}
   <div class="md-scroll"><table class="md-t"><caption>Listed projects and total capacity by week (last {len(rows)} weeks, by voltage class and structure)</caption><thead><tr>{_ths(["Week of", "Projects", "Total MW", "High voltage", "Extra-high", "Transfer of rights", "Completed-build", "New listings"])}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">The chart stacks high voltage and extra-high voltage; projects without a voltage ({last["other_v"]} in the latest week) are not in the chart but are in the table counts. {"Total MW is shown as &ldquo;&mdash;&rdquo; for weeks when many projects had no capacity value, so that gaps in the data are not read as a change in market size. " if any(not r["mw_ok"] for r in rows) else ""}{GROWTH_NOTE_EN} ScienceX&rsquo;s own listings, not statistics for the whole Japanese market. Projects whose structure is under review are not in the last two structure columns. No prices, sites or names are published here.</p>
+  <p class="md-note">The chart shows high voltage and extra-high voltage; projects without a voltage ({last["other_v"]} in the latest week) are counted in the table only. {"Total MW is shown as &ldquo;&mdash;&rdquo; for weeks when many projects had no capacity value. " if any(not r["mw_ok"] for r in rows) else ""}Projects whose structure is under review are not in the last two columns. These are ScienceX&rsquo;s own listings, not the whole Japanese market.</p>
 </div></section>
 """
 
@@ -383,8 +381,8 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);line-heig
 section.md{padding:40px 0;border-top:1px solid var(--border)}
 h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:10px}
 .md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
-.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:9.5em 1fr 8.5em;align-items:center;gap:10px;font-size:.88rem;padding:4px 0}
-.md-bar-l{color:var(--text)}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
+.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:1fr 8.5em;align-items:center;gap:2px 10px;font-size:.88rem;padding:4px 0}
+.md-bar-l{color:var(--text);grid-column:1/-1}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
 .md-bar-v{color:var(--text-2);text-align:right}.md-bar-v small{color:var(--text-3);font-size:.8em;margin-left:2px}
 .md-note{font-size:.84rem;color:var(--text-3);margin-top:8px}
 .md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
@@ -411,7 +409,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .md-t tbody th{background:none;color:var(--text);font-weight:500}.md-t caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--text-3);padding:0 0 6px}
 .cite p{margin:4px 0}.cite .cite-line{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.cite .cite-meta{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere}
 .md-dl{list-style:none;padding:0;margin:0 0 6px;max-width:760px}.md-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.md-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}.md-dl small{display:block;color:var(--text-3);font-size:.8rem}
-@media(max-width:640px){.md-bar{grid-template-columns:7em 1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
+@media(max-width:640px){.md-bar{grid-template-columns:1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
 """
 
 FOOTER = """<footer class="scix-footer">
@@ -427,15 +425,13 @@ FOOTER = """<footer class="scix-footer">
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">売り案件の市場データ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
@@ -444,7 +440,7 @@ FOOTER = """<footer class="scix-footer">
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
         <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
         <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
@@ -459,7 +455,7 @@ FOOTER = """<footer class="scix-footer">
   </div>
 </footer>"""
 
-FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
 
 
 def head(title, desc, path, jsonld, robots="index,follow,max-image-preview:large"):
@@ -502,7 +498,14 @@ def head(title, desc, path, jsonld, robots="index,follow,max-image-preview:large
 """
 
 
+def usage_url(lang):
+    """利用の決まり（出典を書けば使える範囲と、控えてほしい事）が書いてある頁の住所。中国語の頁は無いので英語の頁。"""
+    return BASE + ("/press#scope" if lang == "ja" else "/en/press#scope")
+
+
 def ld(obj):
+    if obj.get("@type") == "Dataset" and "license" not in obj:
+        obj = {**obj, "license": usage_url(obj.get("inLanguage"))}
     return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=1) + '\n</script>'
 
 
@@ -525,9 +528,9 @@ EN_ORG = {"@type": "Organization", "@id": BASE + "/#organization", "name": "Scie
 
 CTA = """<section class="cta"><div class="container">
   <h2>案件そのものは、蓄電所マーケットでご覧いただけます</h2>
-  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、最初の連絡は5行で足ります。</p>
+  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、必須は連絡先と、希望の価格・渡し方・時期だけです。</p>
   <a class="btn-primary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る →</a>
-  <a class="btn-secondary" href="/sell-form">案件・権利の売却査定（無料）</a>
+  <a class="btn-secondary" href="/sourcing">無料で売却査定を依頼する</a>
 </div></section>
 """
 
@@ -629,6 +632,12 @@ def merge_small(counter, keep_min, other_label=OTHER):
 NEEDS_FIELDS = [("sale_type", "買い方", "Purchase structure"), ("voltage", "電圧", "Voltage"),
                 ("grid_area", "求めるエリア（複数選べる・延べ）", "Grid areas wanted (several allowed)"),
                 ("cod", "運転開始の希望", "Wanted commercial operation"), ("grid_stage", "電力の手続き", "Grid-process stage wanted")]
+# 土地の条件: 選択肢でなく「その条件を書いたリクエストの数」だけを出す（深さや距離の細かい値は1件ずつの札＝蓄電所マーケットの頁で読む）
+NEEDS_SITE = [("landslide", "土砂災害警戒区域", "Landslide warning zone", "泥石流、滑坡警戒区"), ("house_m", "住宅からの距離", "Distance from houses", "与住宅的距离"),
+              ("flood_m", "浸水の深さ", "Flood depth", "淹水深度"), ("road_m", "搬入路", "Access road", "进场道路"),
+              ("liquefaction", "液状化のおそれ", "Liquefaction risk", "液化风险")]
+NEEDS_SITE_ANY = ("landslide", "house_m", "flood_m")    # 「このどれかを書いた条件」の数に使う3つ
+NEEDS_SITE_MIN = 5    # 土地の条件は、書いたリクエストがこれ未満なら出さない（頁にも公開の控えにも）
 NEEDS_ORDER = {"sale_type": ["権利渡し", "完成渡し"], "voltage": ["高圧", "特別高圧", "高圧・特別高圧", "低圧"],
                "grid_area": ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州", "沖縄"],
                "grid_stage": ["本回答あり（またはその先）", "保証金支払済（またはその先）", "工事負担金支払済（またはその先）"]}
@@ -652,6 +661,10 @@ def needs_counts(items):
             for part in (v.split("・") if k == "grid_area" else [v]):
                 vals[part.strip()] += 1
         out["fields"][k] = {"set": n_set, "values": dict(sorted(vals.items()))}
+    wrote = [{r.get("k") for r in it.get("rows", []) if r.get("value")} for it in items]
+    cnt = {k: sum(k in w for w in wrote) for k, *_ in NEEDS_SITE}
+    shown = {k: c for k, c in cnt.items() if c >= NEEDS_SITE_MIN}
+    out["site"] = {"any": sum(any(k in w for k in NEEDS_SITE_ANY) for w in wrote) if all(k in shown for k in NEEDS_SITE_ANY) else 0, "values": shown}
     return merge_small_needs(out)
 
 
@@ -691,8 +704,8 @@ def fetch_needs(today):
         print(f"注意: 買主のリクエストの口が読めない（前の控えのまま）: {e}", file=sys.stderr)
         return old
     c = needs_counts(items)
-    if old and old.get("n") == c["n"] and old.get("fields") == c["fields"]:
-        return old
+    if old and old.get("n") == c["n"] and old.get("fields") == c["fields"] and old.get("site", c["site"]) == c["site"]:
+        return {**old, "site": c["site"]}      # 土地の条件の欄が無い前の控えには足すだけ（件数が変わった日は動かさない）
     return {"source": NEEDS_PAGE, "asOf": today.isoformat(), **c}
 
 
@@ -721,6 +734,26 @@ def needs_pairs(nd, k):
     if small:
         pairs.append(("その他の選択肢", small))
     return pairs, nd["n"] - f["set"], f["set"]
+
+
+def needs_site(nd, lang):
+    """土地の条件の [(名前, 書いた件数)]（NEEDS_SITE_MIN 未満は出さない）。前の控えに無ければ空。"""
+    vals = (nd.get("site") or {}).get("values", {})
+    i = {"ja": 1, "en": 2, "zh": 3}[lang]
+    return [(f[i], vals[f[0]]) for f in NEEDS_SITE if vals.get(f[0], 0) >= NEEDS_SITE_MIN]
+
+
+def needs_site_note(nd, lang):
+    """土地の条件の注の1文。3つとも出ている時だけ「どれか」の数も書く。"""
+    site = nd.get("site") or {}
+    if not needs_site(nd, lang):
+        return ""
+    k = site.get("any", 0)
+    if lang == "ja":
+        return f"土地の条件は、その条件を書いたリクエストの数です（1件で幾つも書けるので延べ）。{NEEDS_SITE_MIN}件未満の条件は出していません。" + (f"土砂災害警戒区域・住宅からの距離・浸水の深さのどれかを書いたものは{k}件です。" if k else "")
+    if lang == "zh":
+        return f"场地条件按写明该条件的需求条数统计（一条需求可写多项，因此为累计数），不足{NEEDS_SITE_MIN}条的条件不列出。" + (f"写明泥石流、滑坡警戒区、与住宅的距离、淹水深度中任意一项的有{k}条。" if k else "")
+    return f"Site conditions show how many requests state each condition (a request may state several); conditions stated in fewer than {NEEDS_SITE_MIN} are not shown. " + (f"{k} requests state at least one of landslide warning zone, distance from houses and flood depth. " if k else "")
 
 
 def needs_en(v):
@@ -895,6 +928,9 @@ def needs_csv(nd, lang):
             out.append([nd["asOf"], ja if lang == "ja" else en, lab, c, nd["n"], note, src])
         if unset:
             out.append([nd["asOf"], ja if lang == "ja" else en, "指定なし" if lang == "ja" else "Not specified", unset, nd["n"], "", src])
+    for lab, c in needs_site(nd, lang if lang == "ja" else "en"):
+        out.append([nd["asOf"], "土地の条件" if lang == "ja" else "Site conditions stated", lab, c, nd["n"],
+                    "その条件を書いたリクエストの数（延べ）" if lang == "ja" else "Requests stating this condition; several per request allowed", src])
     return csv_text(out)
 
 
@@ -1010,6 +1046,70 @@ def section_size(x, lang):
 """
 
 
+def coming_year(today):
+    """「何年に動き出す」の年。10月からは次の年を出す（1〜9月は今の年）。"""
+    return today.year + 1 if today.month >= 10 else today.year
+
+
+def year_stats(ps, today):
+    """その年（1月〜12月）のうちに運転開始の予定の案件の数。もう運転している案件と、予定の月が過ぎた案件は入れない。"""
+    y, ym0 = coming_year(today), today.strftime("%Y-%m")
+    w = [p for p in ps if (p.get("codYm") or "")[:4] == str(y) and p["codYm"] >= ym0 and not p.get("live")]
+    return {"y": y, "n": len(w), "q": Counter((int(p["codYm"][5:7]) - 1) // 3 for p in w),
+            "area": Counter(p.get("area") for p in w if p.get("area")), "pref": Counter(p.get("pref") for p in w if p.get("pref")),
+            "scheme": Counter(p.get("scheme") or "確認中" for p in w)}
+
+
+YEAR_MIN = 20       # 1年の件数がこれ未満なら段を出さない
+AREA_SEQ = ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州", "沖縄"]   # 管内を並べる順（中島さん 2026-11-30「北海道が最初で最後が九州の並びで固定して。全部」）
+YEAR_KEEP = 5       # 5件より少ない管内は「その他」にまとめる（管内×年度の表と同じ）
+YEAR_ENTRY = {2027: "by-2028-03"}   # その年の案件が並ぶ、蓄電所マーケットの入口の頁（在る年だけ。無い年はつながない）
+
+
+def section_year(ps, s, today, lang):
+    """「◯年に動き出す予定の売り案件」の段（3か月ごと・管内ごと・取得の形の棒。日・英）。数は公開の一覧だけ・価格や案件名は出さない。"""
+    t = year_stats(ps, today)
+    if t["n"] < YEAR_MIN:
+        return ""
+    y, n, ja = t["y"], t["n"], lang == "ja"
+    H = '<h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">'
+    qn = ["1〜3月", "4〜6月", "7〜9月", "10〜12月"] if ja else ["Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec"]
+    q = [(qn[i], t["q"][i]) for i in range(4) if t["q"][i]]
+    area, _small = merge_small(t["area"], YEAR_KEEP)
+    area.sort(key=lambda x: AREA_SEQ.index(x[0]) if x[0] in AREA_SEQ else 99)   # 管内は 北海道 → 九州 の順（件数の順にしない）・「その他」は最後
+    top = t["pref"].most_common(2)
+    lead = top and top[0][1] >= YEAR_KEEP and (len(top) < 2 or top[0][1] > top[1][1])
+    L = lambda kind, pairs: pairs if ja else [(_en_label(kind, k), v) for k, v in pairs]
+    if ja:
+        head_, h2 = "動き出す年", f"{y}年に動き出す予定の売り案件は{n}件"
+        txt = (f"運転開始の予定の月が決まっている{s['ym_known']}件のうち、{y}年の1月から12月までに動き出す予定の案件です。"
+               + (f"県では、{_esc(top[0][0])}が{top[0][1]}件でいちばん多くなっています。" if lead else "") + "予定の月は、売りに出している会社の資料にある日付です。")
+        names = ("3か月ごと", "管内ごと", "取得の形")
+        note = f"上の図の「年度」は4月はじまりですが、ここは1月から12月までの1年で数えています。{YEAR_KEEP}件より少ない管内は「その他」にまとめました。当社の観測で、市場全体の数ではありません。"
+    else:
+        head_, h2 = "Start year", f"{n} listed projects plan to start operating in {y}"
+        txt = (f"Of the {s['ym_known']} projects with a planned operation month, these plan to start between January and December {y}. "
+               + (f"By prefecture, {_esc(_en_label('pref', top[0][0]))} has the most, with {top[0][1]}. " if lead else "") + "The planned months come from the sellers&rsquo; documents.")
+        names = ("By quarter", "By grid area", "By structure")
+        note = f"The chart above uses Japanese fiscal years, which start in April; this one uses the calendar year. Grid areas with fewer than {YEAR_KEEP} projects are grouped as &ldquo;Other&rdquo;. These are ScienceX&rsquo;s own listings, not the whole Japanese market."
+    ent = YEAR_ENTRY.get(y)
+    link = ("" if not ent else
+            f'  <p style="margin-top:12px;font-weight:700"><a class="bt-go" href="https://dealroom.scix.co.jp/catalog/cod/{ent}" target="_top">{y + 1}年3月までに動き出す見込みの案件を、1件ずつ見る →</a></p>\n' if ja else
+            f'  <p style="margin-top:12px;font-weight:700"><a class="bt-go" href="https://dealroom.scix.co.jp/en/catalog/cod/{ent}" target="_top">See the projects expected to start by March {y + 1} &rarr;</a></p>\n')
+    return f"""<section class="md" id="start-{y}"><div class="container">
+  <div class="section-label">{head_}</div>
+  <h2 class="md-h">{h2}</h2>
+  <p class="md-lead">{txt}</p>
+  <div class="md-grid">
+    <div>{H}{names[0]}</h3>{bar_rows(q, n, lang=lang)}
+      {H.replace("margin-bottom:6px", "margin:14px 0 6px")}{names[2]}</h3>{bar_rows(L("scheme", t["scheme"].most_common()), n, lang=lang)}</div>
+    <div>{H}{names[1]}</h3>{bar_rows(L("area", area), n, lang=lang)}</div>
+  </div>
+  <p class="md-note">{note}</p>
+{link}</div></section>
+"""
+
+
 def section_lead_by_scheme(x, s, lang):
     J = lang == "ja"
     n, k = x["n"], x["n_lead"]
@@ -1030,7 +1130,7 @@ def section_lead_by_scheme(x, s, lang):
   <h2 class="md-h">連系までの月数を、取得の形ごとに</h2>
   <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」がある{k}件を、取得の形ごとに数えました（全{n}件のうち{n - k}件は月数が無く、数えていません）。{f"電圧で分けると、中央値は{vmed}です。" if vmed else ""}</p>
   <div class="md-scroll"><table class="md-t"><caption>取得の形ごとの、回答書の連系までの月数（中央値と区分ごとの件数・月数のある{k}件）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">月数は回答書の記載のままで、起点（工事費負担金の入金からなど）が書かれているのは{k - s['basis'].get('unspecified', 0)}件です（内訳は上の「月数の起点」）。運転開始の予定日から数えた月数ではありません。{other}</p>
+  <p class="md-note">運転開始の予定日から数えた月数ではありません。{other}</p>
 </div></section>
 """
     if lang == "zh":
@@ -1041,7 +1141,7 @@ def section_lead_by_scheme(x, s, lang):
   <h2 class="md-h">按取得方式看并网所需月数</h2>
   <p class="md-lead">将接入系统研究答复书中写明“并网所需月数”的{k}个项目，按取得方式统计（全部{n}个项目中有{n - k}个没有月数，未计入）。{f"按电压区分，中位数为：{vmed}。" if vmed else ""}</p>
   <div class="md-scroll"><table class="md-t"><caption>答复书所载并网所需月数，按取得方式统计（中位数与各区间项目数，有月数的{k}个项目）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">月数以答复书的记载为准，其中写明起点（如自并网工程费分摊款支付起算）的有{k - s['basis'].get('unspecified', 0)}个（明细见上方“月数的起点”）。这不是自预计投运日起算的月数。{other}</p>
+  <p class="md-note">这不是自预计投运日起算的月数。{other}</p>
 </div></section>
 """
     vmed = "; ".join(f"{_vl(r['k'], lang).lower()} {_g(r['med'])} months ({r['n']} projects)" for r in x["lead_v"])
@@ -1052,7 +1152,7 @@ def section_lead_by_scheme(x, s, lang):
   <h2 class="md-h">Months to grid connection, by structure</h2>
   <p class="md-lead">The {k} projects whose grid connection study answer states the months needed to connect, counted by structure ({n - k} of the {n} projects have no figure and are not counted).{f" By voltage class, the median is {vmed}." if vmed else ""}</p>
   <div class="md-scroll"><table class="md-t"><caption>Months to grid connection stated in the utility&rsquo;s answer, by structure (median and counts per band, {k} projects with a figure)</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">The months are as written in the utility&rsquo;s answer; {k - s['basis'].get('unspecified', 0)} of them state a start point (such as payment of the grid construction cost). These are not months from the planned commercial operation date.{other}</p>
+  <p class="md-note">These are not months from the planned commercial operation date.{other}</p>
 </div></section>
 """
 
@@ -1080,6 +1180,9 @@ def section_needs(nd, lang):
         if unset:
             pairs = pairs + [({"ja": "指定なし", "en": "Not specified", "zh": "未指定"}[lang], unset)]
         blocks.append(f'<div>{H3}{_esc(ja if J else (NEEDS_ZH_FIELD[k] if lang == "zh" else en))}</h3>{bar_rows(pairs, n, lang=lang)}</div>')
+    site = needs_site(nd, lang)
+    if site:
+        blocks.append(f'<div>{H3}{ {"ja": "土地の条件（書いたリクエストの数・延べ）", "en": "Site conditions stated (several allowed)", "zh": "场地条件（写明的条数，累计）"}[lang] }</h3>{bar_rows(site, n, lang=lang)}</div>')
     asof = nd.get("asOf", "")
     if lang == "zh":
         return f"""<section class="md" id="buyer-requests"><div class="container">
@@ -1087,7 +1190,7 @@ def section_needs(nd, lang):
   <h2 class="md-h">买方目前的需求条件（{n}条）</h2>
   <p class="md-lead">蓄电所市场上，买方发布的<a href="{NEEDS_PAGE_EN}" target="_top">买方需求</a>（买方自行发布的想买项目的条件，英文页面）目前有{n}条，下面按选项统计各条件的数量。可用来大致判断您想出售的项目是否符合买方的条件。</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">由于仅有{n}条，不列出随时间的变化（走势）；也不公布买方公司的属性与发布日期。希望的区域可多选，因此按累计数统计，占比为占{n}条需求的比例。选择次数不足{NEEDS_MIN}次的选项合并为“其他选项”，未填写条件的需求计入“未指定”。每天早上根据蓄电所市场的公开一览重新统计（条数最后变动的日期：<time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
+  <p class="md-note">由于仅有{n}条，不列出随时间的变化（走势）；也不公布买方公司的属性与发布日期。希望的区域可多选，因此按累计数统计，占比为占{n}条需求的比例。选择次数不足{NEEDS_MIN}次的选项合并为“其他选项”，未填写条件的需求计入“未指定”。{needs_site_note(nd, lang)}每天早上根据蓄电所市场的公开一览重新统计（条数最后变动的日期：<time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
 </div></section>
 """
     if J:
@@ -1096,7 +1199,7 @@ def section_needs(nd, lang):
   <h2 class="md-h">いま載っている買主のリクエストの条件（{n}件）</h2>
   <p class="md-lead">蓄電所マーケットの<a href="{NEEDS_PAGE}" target="_top">買主のリクエスト</a>（買いたい案件の条件を、買主が載せたもの）に、いま載っている{n}件の条件を、選択肢ごとに数えました。売りたい案件が条件に合うかの見当付けにお使いください。</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">{n}件と少ないため、増え方（推移）は出していません。買主の会社の属性と、載った日も出していません。求めるエリアは1件で複数を選べるので延べの数で、割合は{n}件に対する割合です。{NEEDS_MIN}件未満の選択肢は「その他の選択肢」にまとめ、条件を書いていないリクエストは「指定なし」にしました。毎朝、蓄電所マーケットの公開の一覧から数え直しています（件数が最後に変わった日: <time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
+  <p class="md-note">{n}件と少ないため、増え方（推移）は出していません。買主の会社の属性と、載った日も出していません。求めるエリアは1件で複数を選べるので延べの数で、割合は{n}件に対する割合です。{NEEDS_MIN}件未満の選択肢は「その他の選択肢」にまとめ、条件を書いていないリクエストは「指定なし」にしました。{needs_site_note(nd, lang)}毎朝、蓄電所マーケットの公開の一覧から数え直しています（件数が最後に変わった日: <time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
 </div></section>
 """
     return f"""<section class="md" id="buyer-requests"><div class="container">
@@ -1104,7 +1207,7 @@ def section_needs(nd, lang):
   <h2 class="md-h">What buyers are asking for now ({n} requests)</h2>
   <p class="md-lead">The conditions in the {n} <a href="{NEEDS_PAGE_EN}" target="_top">buyer requests</a> now listed on Chikudensho Market (conditions that buyers post for projects they want to buy), counted by option.</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">With only {n} requests, no trend over time is shown, and neither the buyers&rsquo; company profiles nor the dates posted are published. A request may name several grid areas, so area counts can add up to more than {n}; shares are of the {n} requests. Options chosen fewer than {NEEDS_MIN} times are combined as &ldquo;Other options&rdquo;; requests that leave a field blank are &ldquo;Not specified&rdquo;. Recounted every morning from the public list on Chikudensho Market (counts last changed: <time datetime="{_esc(asof)}">{_esc(asof)}</time>).</p>
+  <p class="md-note">With only {n} requests, no trend over time is shown, and neither the buyers&rsquo; company profiles nor the dates posted are published. A request may name several grid areas, so area counts can add up to more than {n}; shares are of the {n} requests. Options chosen fewer than {NEEDS_MIN} times are combined as &ldquo;Other options&rdquo;; requests that leave a field blank are &ldquo;Not specified&rdquo;. {needs_site_note(nd, lang)}Recounted every morning from the public list on Chikudensho Market (counts last changed: <time datetime="{_esc(asof)}">{_esc(asof)}</time>).</p>
 </div></section>
 """
 
@@ -1164,7 +1267,7 @@ def section_download(lang, generated, has_weekly, has_needs, name, url, extra=""
 def variables_ja():
     P = lambda n, u=None: {"@type": "PropertyValue", "name": n, **({"unitText": u} if u else {})}  # noqa: E731
     return [P("販売中の案件の件数", "件"), P("合計出力", "MW"), P("合計容量", "MWh"), P("管内（一般送配電事業者の供給区域）"), P("都道府県"),
-            P("電圧区分（高圧・特別高圧・低圧）"), P("取得の形（権利譲渡・完成渡し）"), P("進み具合（接続検討回答済・負担金確定・連系済）"),
+            P("電圧区分（高圧・特別高圧・低圧）"), P("取得の形（権利譲渡・完成渡し）"), P("進み具合（接続検討回答済・負担金確定・連系済。低圧は接続検討なし）"),
             P("規模の区分", "MW"), P("連系までの月数（接続検討回答書の記載・中央値と区分）", "か月"), P("運転開始の予定（年度・半期）"),
             P("掲載月"), P("週ごとの件数と合計出力", "件・MW")]
 
@@ -1230,7 +1333,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
     half_pairs = sorted(s["half"].items())
     band_order = ["6か月以内", "7〜12か月", "13〜24か月", "25か月以上"]
     band_pairs = [(b, s["bands"][b]) for b in band_order if s["bands"].get(b)]
-    basis_label = {"payment": "工事費負担金の入金から", "apply": "接続契約の申込みから", "contract": "ご契約から", "unspecified": "起点の記載なし（回答書の記載のまま）"}
+    basis_label = {"payment": "工事費負担金の入金から", "apply": "接続契約の申込みから", "contract": "ご契約から", "unspecified": "数え始めが当社のデータに無い"}
     basis_pairs = [(basis_label.get(k, k), v) for k, v in s["basis"].most_common()]
     month_rows = "".join(f'<tr><th scope="row"><time datetime="{_esc(m)}">{_esc(m)}</time></th><td class="n">{n}</td></tr>' for m, n in s["first_seen"])
     pref_rows = "".join(f'<tr><th scope="row">{_esc(p)}</th><td class="n">{n}</td></tr>' for p, n in s["pref"].most_common(10))
@@ -1278,7 +1381,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 
 <section class="md"><div class="container">
   <div class="section-label">エリア別</div>
-  <h2 class="md-h">管内別の件数と規模</h2>
+  <h2 class="md-h">管内別の件数と規模（東京電力管内・関西電力管内など）</h2>
   <p class="md-lead">一般送配電事業者の管内ごとの件数です。管内名を押すと、その管内の案件一覧に移ります。</p>
   <div class="md-grid">
     <div>{bar_rows(area_pairs, s['n'])}</div>
@@ -1307,14 +1410,14 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">連系の時期</div>
   <h2 class="md-h">連系の見込み</h2>
-  <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないが月数が分かるのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。回答書に月数が書かれているのは、予定の決まっている件も合わせて{len(s['lead'])}件で、「回答書の工期」の図はこの{len(s['lead'])}件を数えています。月数は回答書の記載のままで、起点（工事費負担金の入金からなど）が書かれているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。</p>
+  <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないが月数が分かるのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。回答書に月数が書かれているのは、予定の決まっている件も合わせて{len(s['lead'])}件で、「回答書の工期」の図はこの{len(s['lead'])}件を数えています。月数は回答書の記載のままです。数え始め（工事費負担金の入金からなど）まで当社のデータに入っているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。残りは当社のデータに数え始めが無いだけで、回答書に書かれていないという意味ではありません。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">運転開始の予定（年度・半期）</h3>{bar_rows(half_pairs, s['ym_known'])}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">回答書の工期（連系までの月数）{f'　中央値 {_g(s["lead_median"])}か月' if s['lead_median'] else ''}</h3>{bar_rows(band_pairs, len(s['lead']))}
       <h3 style="font-size:.95rem;color:var(--navy);margin:14px 0 6px">月数の起点</h3>{bar_rows(basis_pairs, len(s['lead']))}</div>
   </div>
 </div></section>
-{section_lead_by_scheme(x, s, "ja")}
+{section_year(ps, s, today, "ja")}{section_lead_by_scheme(x, s, "ja")}
 {weekly_section_ja(weekly, generated)}
 <section class="md"><div class="container">
   <div class="section-label">新着</div>
@@ -1333,7 +1436,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
     ja_alt = f'<link rel="alternate" hreflang="ja" href="{BASE}{path}">'
     h = h.replace(ja_alt, ja_alt + f'\n<link rel="alternate" hreflang="en" href="{BASE}/en/market-data">'
                   f'\n<link rel="alternate" hreflang="zh-CN" href="{BASE}/zh-market-data">', 1)
-    return h + body
+    return xdefault.head(h) + body
 
 
 def render_area(ps_all, area, slug, operator, today, generated):
@@ -1421,7 +1524,7 @@ EN_PREF = {
     "沖縄県": "Okinawa",
 }
 EN_VOLT = {"高圧": "High voltage", "特別高圧": "Extra-high voltage", "低圧": "Low voltage"}
-EN_STATUS = {"接続検討回答済": "Grid connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}
+EN_STATUS = {"接続検討なし（低圧）": "No grid study needed (low voltage)", "接続検討回答済": "Grid connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}
 EN_SCHEME = {"完成渡し": "Completed-build handover", "権利譲渡": "Transfer of rights"}
 EN_LEAD = {"payment": "about {n} months after grid cost payment", "apply": "about {n} months after connection application",
            "contract": "about {n} months after contract", "unspecified": "about {n} months of grid work"}
@@ -1492,7 +1595,7 @@ EN_FOOTER = """<footer class="scix-footer">
         BIZMARKS Nihonbashi Kayabacho<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+        <div class="representative"><a href="/en/nakashima">Shinya Nakashima, Ph.D. (Eng.), Representative Director</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
@@ -1704,7 +1807,7 @@ def render_en_projects(ps, today, generated, weekly=()):
 
 
 EN_BASIS = {"payment": "From payment of the grid construction cost", "apply": "From the connection application",
-            "contract": "From the contract", "unspecified": "Start point not stated (as written in the answer)"}
+            "contract": "From the contract", "unspecified": "Start point not in our data"}
 EN_CTA_MD = """<section class="cta"><div class="container">
   <h2>See the projects themselves on Chikudensho Market</h2>
   <p>Current listings can be browsed on Chikudensho Market without registering. Prices and documents are shown after free registration, where you agree to a confidentiality undertaking on the registration screen (no signed paper is needed).</p>
@@ -1830,7 +1933,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
       {H3B}Start point of the months</h3>{bar_rows(basis_pairs, len(s['lead']), lang="en")}</div>
   </div>
 </div></section>
-{section_lead_by_scheme(x, s, "en")}
+{section_year(ps, s, today, "en")}{section_lead_by_scheme(x, s, "en")}
 {weekly_section_en(weekly, generated)}
 <section class="md"><div class="container">
   <div class="section-label">New listings</div>
@@ -1845,7 +1948,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
 </body>
 </html>
 """
-    return en_head(title, desc, path, jsonld, "/market-data") + body
+    return xdefault.head(en_head(title, desc, path, jsonld, "/market-data")) + body
 
 
 # ---------------------------------------------------------------- 中国語（簡体字）の市場データ（zh-market-data.html）
@@ -1867,10 +1970,10 @@ ZH_PREF = {
 }
 ZH_VOLT = {"高圧": "高压", "特別高圧": "特别高压", "低圧": "低压"}
 ZH_SCHEME = {"権利譲渡": "权利转让", "完成渡し": "完工交付"}
-ZH_STATUS = {"接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
+ZH_STATUS = {"接続検討なし（低圧）": "低压无需接入系统研究", "接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
 ZH_SIZE = {"2MW未満": "不足2MW", "2〜10MW未満": "2MW以上、不足10MW", "10〜30MW未満": "10MW以上、不足30MW", "30MW以上": "30MW以上"}
 ZH_BAND = {"6か月以内": "6个月以内", "7〜12か月": "7–12个月", "13〜24か月": "13–24个月", "25か月以上": "25个月以上"}
-ZH_BASIS = {"payment": "自并网工程费分摊款支付起", "apply": "自提出并网申请起", "contract": "自签约起", "unspecified": "未注明起点（以答复书记载为准）"}
+ZH_BASIS = {"payment": "自并网工程费分摊款支付起", "apply": "自提出并网申请起", "contract": "自签约起", "unspecified": "本公司数据中没有起算点"}
 NEEDS_ZH = {"権利渡し": "权利转让", "完成渡し": "完工交付", "高圧": "高压", "特別高圧": "特别高压", "高圧・特別高圧": "高压或特别高压", "低圧": "低压",
             "本回答あり（またはその先）": "已收到并网申请的答复（或更后阶段）",
             "保証金支払済（またはその先）": "已支付并网保证金（或更后阶段）",
@@ -1878,7 +1981,7 @@ NEEDS_ZH = {"権利渡し": "权利转让", "完成渡し": "完工交付", "高
 NEEDS_ZH_FIELD = {"sale_type": "购买方式", "voltage": "电压", "grid_area": "希望的区域（可多选，累计）",
                   "cod": "希望的投运时间", "grid_stage": "电力手续阶段"}
 GROWTH_NOTE_ZH = "上线项目数量的增加，反映的是我们将项目录入一览的工作节奏（有些日子是集中录入），并不代表市场的增长。"
-FONTS_ZH = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+FONTS_ZH = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
 
 
 def _zh_label(kind, v, table=False):
@@ -1926,7 +2029,7 @@ def weekly_section_zh(rows, generated):
         f'<tr><th scope="row"><time datetime="{r["week"]}">{_esc(_short(r["week"]))}</time>{"（统计中）" if i == len(rows) - 1 else ""}</th><td class="n">{r["n"]}</td><td class="n">{_mwcell(r)}</td>'
         f'<td class="n">{r["hv"]}</td><td class="n">{r["ehv"]}</td><td class="n">{r["rights"]}</td><td class="n">{r["built"]}</td>'
         f'<td class="n">{r["new"]}</td></tr>' for i, r in enumerate(rows))
-    mw_note = ("合计MW在输出功率数值缺失较多的周显示为“—”，以免把数据缺失误读为市场规模的变化。"
+    mw_note = ("输出功率数值缺失较多的周，合计MW显示为“—”。"
                if any(not r["mw_ok"] for r in rows) else "")
     return f"""<section class="md" id="weekly"><div class="container">
   <div class="section-label">每周变化</div>
@@ -1934,7 +2037,7 @@ def weekly_section_zh(rows, generated):
   <p class="md-lead">每周末买方可见的项目数与合计输出功率（以周一为起点的周，最近{len(rows)}周）。最新一周为截至{_esc(generated)}的统计中数字。</p>
   {weekly_svg(rows, "hv", "ehv", "高压", "特别高压", "每周在售项目数（高压与特别高压）", "个")}
   <div class="md-scroll"><table class="md-t"><caption>每周在售项目数与合计输出功率（最近{len(rows)}周，按电压类别与取得方式）</caption><thead><tr>{_ths(["周（周一）", "项目数", "合计MW", "高压", "特别高压", "权利转让", "完工交付", "新增项目"])}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">图中为高压与特别高压的叠加；未设定电压的项目（最新一周为{last["other_v"]}个）不在图中，但计入表中的项目数。{mw_note}{GROWTH_NOTE_ZH}这是 ScienceX 自身挂牌的项目，并非日本全市场的统计。取得方式待确认的项目不计入最后两列。此处不公布价格、所在地与名称。</p>
+  <p class="md-note">图中为高压与特别高压的项目数（最新一周未设定电压的{last["other_v"]}个项目只计入表中）。{mw_note}取得方式待确认的项目不计入最后两列。这是 ScienceX 自身挂牌的项目，并非日本全市场的统计。</p>
 </div></section>
 """
 
@@ -1960,7 +2063,7 @@ ZH_FOOTER = """<footer class="scix-footer">
         BIZMARKS日本桥茅场町<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+        <div class="representative"><a href="/zh-nakashima">代表董事 中岛晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
@@ -1968,7 +2071,7 @@ ZH_FOOTER = """<footer class="scix-footer">
         <a href="/zh-market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市场数据</a>
         <a href="/zh-knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">洞见</a>
         <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">问答</a>
-        <a href="/zh-faq" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">常见问题</a>
+        <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">常见问题</a>
         <a href="/zh-glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">术语表</a>
         <a href="/zh-company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">公司介绍</a>
         <a href="/zh-contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">联系我们</a>
@@ -2095,7 +2198,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 <section class="md"><div class="container">
   <div class="section-label">并网时间</div>
   <h2 class="md-h">预计并网</h2>
-  <p class="md-lead">已定预计投运日的项目按财年（日本的财年自4月起）上、下半期统计；其余项目按接入系统研究答复书中写明的“并网所需月数”统计。已定预计日期的有{s['ym_known']}个，没有预计日期但写明月数的有{s['lead_only']}个，时间待确认的有{undated}个。答复书中写明月数的项目（含已定预计日期的）共{len(s['lead'])}个，“答复书所载并网所需月数”的图统计的就是这{len(s['lead'])}个。月数以答复书的记载为准，其中写明起点（如自并网工程费分摊款支付起算）的有{len(s['lead']) - s['basis'].get('unspecified', 0)}个。</p>
+  <p class="md-lead">已定预计投运日的项目按财年（日本的财年自4月起）上、下半期统计；其余项目按接入系统研究答复书中写明的“并网所需月数”统计。已定预计日期的有{s['ym_known']}个，没有预计日期但写明月数的有{s['lead_only']}个，时间待确认的有{undated}个。答复书中写明月数的项目（含已定预计日期的）共{len(s['lead'])}个，“答复书所载并网所需月数”的图统计的就是这{len(s['lead'])}个。月数以答复书的记载为准。连起算点（如自并网工程费分摊款支付起算）也录入本公司数据的有{len(s['lead']) - s['basis'].get('unspecified', 0)}个。其余只是本公司数据中没有起算点，并不表示答复书没有写明。</p>
   <div class="md-grid">
     <div>{H3}预计投运（财年上、下半期）</h3>{bar_rows(half_pairs, s['ym_known'], lang="zh")}</div>
     <div>{H3}答复书所载并网所需月数{median}</h3>{bar_rows(band_pairs, len(s['lead']), lang="zh")}
@@ -2118,7 +2221,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 </html>
 """
     body = body.replace("'Noto Sans JP',sans-serif", "'Noto Sans SC','Noto Sans JP',sans-serif")
-    return zh_head(title, desc, path, jsonld) + body
+    return xdefault.head(zh_head(title, desc, path, jsonld)) + body
 
 
 def drop_projects_sitemap():
@@ -2169,8 +2272,8 @@ def sync_md_sitemap(text, generated):
     else:
         text = text.replace(line["ja"], line["ja"] + line["en"], 1)
     if pat["zh-CN"].search(text):
-        return pat["zh-CN"].sub(lambda _m: line["zh-CN"], text, count=1)
-    return text.replace(line["en"], line["en"] + line["zh-CN"], 1)
+        return xdefault.sitemap(pat["zh-CN"].sub(lambda _m: line["zh-CN"], text, count=1))
+    return xdefault.sitemap(text.replace(line["en"], line["en"] + line["zh-CN"], 1))
 
 
 def main():
