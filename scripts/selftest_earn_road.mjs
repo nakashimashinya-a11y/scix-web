@@ -544,6 +544,40 @@ for (const [url, lang] of [['/column-bess-earnings-areas', 'ja'], ['/zh-column-b
   await p.close();
 }
 
+// ---- 3g. 携帯の右下に浮く「相談する」（header.js の .scix-float-cta）: 帯が画面の下の端に掛かっている間は引っ込み、帯の前と後ろでは出る（2026-12-29・帯の「無料で登録」の上に乗って押せなかった） ----
+for (const [url, cards] of [['/column-bess-earnings'], ['/en/column-bess-earnings'], ['/zh-column-bess-earnings'], ['/research/flash'], ['/column-tax'], ['/column-jcstar-2027-list', 'topic']]) {
+  if (!mine()) continue;
+  const p = await page({ w: 390, h: 844, mobile: true, cards: cards || 'normal' }); await p.go(BASE + url); const at = `[浮くボタン ${url}] `;
+  const r = await p.eval(`(async () => {
+    const f = document.querySelector('.scix-float-cta'), b = document.querySelector('section.ear'); if (!f || !b) return null;
+    const H = innerHeight, wait = () => new Promise((r) => setTimeout(r, 330)), on = () => f.classList.contains('on') && getComputedStyle(f).pointerEvents === 'auto';
+    const to = async (y) => { scrollTo({ top: y, behavior: 'instant' }); await wait(); };
+    const top = () => b.getBoundingClientRect().top + scrollY, bot = () => b.getBoundingClientRect().bottom + scrollY, o = {};
+    await to(0); o.first = on();
+    await to(top() - H - 40); o.before = on() === scrollY > H * 0.9;   // 短い頁では、帯の手前がまだ1画面目（出ない）の事がある
+    await to(top() - H + 200); o.enter = on();
+    // 帯の中のリンクを1つずつ画面の下の端（浮くボタンの高さ）へ持ってきて、本当に押せるか
+    o.bad = [];
+    for (const a of b.querySelectorAll('a,button')) {
+      const c = a.getBoundingClientRect(); if (!c.width) continue;
+      await to(c.top + scrollY - H + 40);
+      const q = a.getBoundingClientRect(), hit = document.elementFromPoint(Math.min(q.right - 4, 370), q.top + Math.min(q.height, 30) / 2);
+      if (on() || (hit && hit.closest('.scix-float-cta'))) o.bad.push(a.textContent.slice(0, 20));
+    }
+    await to(bot() - H + 120); o.after = on(); o.room = document.documentElement.scrollHeight - bot();
+    return o; })()`);
+  ok(at + '最初の画面では出ない・帯の前では（1画面ぶん下なら）出る・帯が下の端に掛かると引っ込む・帯を過ぎるとまた出る', !!r && !r.first && r.before && !r.enter && r.after, JSON.stringify(r));
+  ok(at + '帯の中の押す所の上に、浮くボタンが乗らない', !!r && r.bad.length === 0, JSON.stringify(r && r.bad));
+  await p.close();
+}
+{
+  if (mine()) {
+    const p = await page({ w: 1280, h: 900 }); await p.go(BASE + '/column-bess-earnings');
+    ok('[浮くボタン PC] 広い幅では今までどおり出さない', await p.eval(`(() => { scrollTo(0, 3000); return getComputedStyle(document.querySelector('.scix-float-cta')).display === 'none'; })()`));
+    await p.close();
+  }
+}
+
 // ---- 4. 件数の無い管区 ----
 for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-earnings', 'en'], ['/zh-column-bess-earnings', 'zh']]) {
   if (!mine()) continue;

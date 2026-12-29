@@ -1040,7 +1040,14 @@
     fcta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' + (isSellPage ? '無料で売却査定' : (isEn ? 'Contact' : (isZh ? '咨询' : '相談する')));
     document.body.appendChild(fcta);
     // 最初の画面では出さない（冒頭の主ボタンに重なって読めなかった＝2026-11-15 訪問者の目で歩いた点検）。1画面ぶん下へ進んだら出す
-    var fctaTick = function () { fcta.classList.toggle('on', (window.scrollY || 0) > window.innerHeight * 0.9); };
+    // 読み終わりの売り案件の帯（earn-road.js の .ear・market-strip.js の .mks）が、ボタンの在る画面の下の端に掛かっている間は引っ込める
+    // （帯の「無料で登録」とカードの上に乗って押せなかった・2026-12-29）。帯を過ぎたらまた出る
+    var fctaTick = function () {
+      var H = window.innerHeight, on = (window.scrollY || 0) > H * 0.9;
+      var bs = on && window.innerWidth <= 768 ? document.querySelectorAll('section.ear,section.mks') : [];
+      for (var i = 0; on && i < bs.length; i++) { var r = bs[i].getBoundingClientRect(); if (r.height && r.top < H - 12 && r.bottom > H - 66) on = false; }
+      fcta.classList.toggle('on', on);
+    };
     window.addEventListener('scroll', fctaTick, { passive: true }); fctaTick();
   }
 
