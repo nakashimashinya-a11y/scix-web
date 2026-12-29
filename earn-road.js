@@ -102,7 +102,11 @@
       topic: {
         jcstar: { head: function (n) { return '保証金まで支払済みの蓄電所、いま' + n + '件が売りに出ています'; },
           lead: '★1が要るかは、契約申込みを受け付けた日（書類がそろい、保証金の入金を確かめた日）で決まります。高圧・特別高圧の線は2027年4月1日です（改定案）。',
-          go: function (n) { return ['保証金まで支払済みの', '案件を見る（' + n + '件）→']; } },
+          go: function (n) { return ['保証金まで支払済みの', '案件を見る（' + n + '件）→']; },
+          // 建てる側の人への1つ（2026-12-29・日本語だけ）: JC-STAR を調べに来るのは、機器を選ぶ会社＝蓄電所を建てる・開発する側が多い（買う側に向けた案件のカードはほとんど押されなかった）。
+          //   言葉はマーケットの /sell-start の頁と同じ（利用料の額は書かない）
+          sell: { h: ['蓄電所を建てる方へ。', 'つなぐ権利のままでも、', '完成してからでも、', '売りに出せます'],
+            p: ['出すのは無料、', '利用料は売れたときだけ。', '必須の欄は4つだけで、', '公開の前に直せます。'], go: '売りに出す流れを見る →' } },
         balancing: { head: function (n) { return '需給調整市場に参加済みの蓄電所、いま' + n + '件が売りに出ています'; },
           lead: 'この記事の市場で、もう動いている蓄電所です（売主の資料による）。', go: function (n) { return '参加済みの案件を見る（' + n + '件）→'; } },
         tax: { head: function (n) { return ['完成してから受け取る蓄電所、', 'いま' + n + '件が売りに出ています']; },
@@ -405,6 +409,13 @@
     '.ear-none{margin:6px 0 0!important;padding:14px 16px;border-radius:12px;background:#F4F7FB;font-size:15px;line-height:1.8;color:#1F2A48}' +
     '.ear-none b{font-weight:800}' +
     '.ear-none .ear-chips{margin:8px 0 0}' +
+    '.ear-sell{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:0 0 20px;padding:15px 18px;border-radius:14px;background:#FFF7E8;border:1px solid #FFD58A}' +   // 建てる側の人への1つ（jcstar の日本語だけ）
+    '.ear-sell-t{flex:1 1 340px;min-width:0}' +
+    '.ear-sell-h{margin:0 0 4px;font-size:1.05rem;font-weight:900;line-height:1.5;color:var(--m-ink,#1F2A48)}' +
+    '.ear-sell-p{margin:0!important;font-size:14px;line-height:1.7;color:#4A5568}' +
+    '.ear a.ear-sell-go{flex:0 0 auto;display:inline-block;background:#fff!important;color:var(--m-ink,#1F2A48)!important;font-weight:900;font-size:15px;line-height:1.4;padding:11px 20px;border-radius:999px;border:2px solid #F59E0B!important;text-decoration:none!important}' +
+    '.ear a.ear-sell-go:hover{background:#FFF1D6!important}' +
+    '.ear a.ear-sell-go:focus-visible{outline:3px solid #1F2A48;outline-offset:2px}' +
     '.ear-ft{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 0}' +
     '.ear a.ear-go{display:inline-block;background:var(--m-go,#F97316)!important;color:#fff!important;font-weight:900;font-size:15.5px;line-height:1.4;padding:12px 22px;border-radius:999px;text-decoration:none!important;border:0!important}' +
     '.ear a.ear-go:hover{filter:brightness(.95)}' +
@@ -422,6 +433,7 @@
       '.ear .sc{flex:0 0 80%;flex-direction:column;scroll-snap-align:start;border-radius:16px}' +
       '.ear .sc-img{flex:none;aspect-ratio:16/9;min-height:0;border-radius:16px 16px 0 0}' +
       '.ear .sc-name{white-space:nowrap;display:block}' +
+      '.ear-sell{flex-direction:column;align-items:stretch;padding:14px}.ear-sell-t{flex:0 0 auto}.ear-sell-h{font-size:1rem}.ear a.ear-sell-go{text-align:center}' +
       '.ear-ft{flex-direction:column;align-items:stretch;gap:8px}' +
       '.ear a.ear-go{display:block;text-align:center}' +
     '}';
@@ -565,7 +577,9 @@
     var enp = DATA_LANG === 'en' ? '/en' : '';
     var href = MARKET + (TOPIC === 'balancing' ? enp + '/catalog/stage/market' : TOPIC === 'tax' ? enp + '/catalog/type/completed' : (enp || '/') + '?stage=deposit');
     var go = '<a class="ear-go" target="_top" href="' + esc(href) + '">' + chunks(tx.go(d.topic.n)) + '</a>';
-    box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + chunks(tx.head(d.topic.n)) + '</div><p class="ear-lead">' + esc(tx.lead) + '</p>' +
+    var sell = tx.sell ? '<div class="ear-sell"><div class="ear-sell-t"><div class="ear-sell-h" role="heading" aria-level="2">' + chunks(tx.sell.h) + '</div><p class="ear-sell-p">' + chunks(tx.sell.p) + '</p></div>' +
+      '<a class="ear-sell-go" target="_top" href="' + esc(MARKET + '/sell-start') + '">' + esc(tx.sell.go) + '</a></div>' : '';
+    box.innerHTML = sell + '<div class="ear-h" role="heading" aria-level="2">' + chunks(tx.head(d.topic.n)) + '</div><p class="ear-lead">' + esc(tx.lead) + '</p>' +
       '<div class="sc-grid ear-grid">' + mid + '</div>' +
       '<div class="ear-ft">' + go + '<p class="ear-reg">' + esc(L.reg) + ' <a target="_top" href="' + esc(REG_HREF) + '">' + esc(L.regLink) + '</a></p></div>';
     box.setAttribute('data-topic', TOPIC);
