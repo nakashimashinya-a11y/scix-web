@@ -6,7 +6,7 @@ description: 蓄電所の権利や完成品を売る時に使う書式6点です
 who: 事業者
 card: まずは資料の一覧・期限の表・概要書の3点。運転の実績と、地主への説明も
 published: 2026-12-25
-modified: 2026-12-28
+modified: 2026-12-29
 order: 18
 zip: files/forms/baikyaku-all.zip | 蓄電所_売る時に渡す書類の1式.zip
 ---

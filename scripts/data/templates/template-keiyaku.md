@@ -7,7 +7,7 @@ who: 事業者、購入者
 card: 土地と蓄電所の売り買いの契約書。場面ごとに分けた、解説つきの見本
 order: 28
 published: 2026-12-27
-modified: 2026-12-28
+modified: 2026-12-29
 zip: files/forms/keiyaku-all.zip | 蓄電所_売買契約書のひな形の1式.zip
 ---
 

@@ -184,7 +184,7 @@ Excel の表は、「はじめに」の質問に答えると、要らない行�
 - [施工体制台帳等のチェックリスト・Word（国土交通省）](https://www.mlit.go.jp/totikensangyo/const/content/001389105.docx)
 - [再下請負通知書の作成例・Excel（国土交通省）](https://www.mlit.go.jp/totikensangyo/const/content/001389108.xlsx)
 - [適合ラベル取得製品リスト（JC-STAR）（情報処理推進機構・2026-12-25の版。機器が★1を取っているかを引く）](https://www.ipa.go.jp/security/jc-star/list/jc-star-product-list/index.html)
-- [「系統連系技術要件ガイドライン」改定案の意見公募と結果（e-Gov・2026-10-06公示・2026-12-28結果。JC-STARの中身はほぼ案のまま固まった）](https://public-comment.e-gov.go.jp/pcm/1040?CLASSNAME=PCM1040&id=620340012&Mode=1)
+- [「系統連系技術要件ガイドライン」改定案の意見公募と結果（e-Gov・2026-10-06公示・2026-12-28結果。JC-STARが始まる日は、案のまま）](https://public-comment.e-gov.go.jp/pcm/1040?CLASSNAME=PCM1040&id=620340012&Mode=1)
 - [系統連系技術要件の改定について（JC-STAR★1要件化）（資源エネルギー庁・2026-10-06）](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_04_00.pdf)
 - [よくあるご質問（JC-STAR。資源エネルギー庁・2026-07-23）](https://www.enecho.meti.go.jp/category/electricity_and_gas/other/cybersecurity/data/01.pdf)
 - [系統用蓄電池の開発許可制度上の取扱いに関する質疑応答について（国土交通省・国都計第137号・2026-12-16）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)

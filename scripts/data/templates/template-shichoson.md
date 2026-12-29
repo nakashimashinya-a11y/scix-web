@@ -6,7 +6,7 @@ description: 系統用蓄電池（蓄電所）の相談を受けた市町村の�
 who: 自治体
 card: 話が来た日に読む4頁と、必ず聞く事10。住民に配る1枚つき
 published: 2026-12-26
-modified: 2026-12-28
+modified: 2026-12-29
 order: 8
 ---
 
