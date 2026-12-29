@@ -32,6 +32,8 @@
    最初に選ぶ管区（上から順・2026-12-18 に 1・3 と、2 の -day を足した＝終わりの帯に着いた人に、読んだ管区の売り案件が最初から出ているように）:
      1. 住所の印 ?area=<管区>（COLUMN 56 の頁。hokkaido〜kyushu。毎朝の頁は図が同じ印を読むので 2 で届く）。
      2. 頁の図に出ている管区（図2〔-areas〕の管区の札・図〔-day＝蓄電所の1日〕の管区の札・毎朝の頁の「ひと目で」の管区の札）。
+        ただし図の初めの管区（読み手が選んだ物ではない）に、カードに出せる案件が1件も無ければ使わず、3 → 4 へ進む（2026-12-29: 図2の初めは順の先頭の北海道で、
+        北海道が0件の日は、帯が写真の1枚も無い「いまありません」で始まっていた）。読み手が自分で選んだ管区は、0件でもその管区のまま。
      3. COLUMN 56 のほかの頁で、読み手がこの訪問の間に自分で選んだ管区（地図・図の札・帯の札・1 の印。sessionStorage の scix-earn-area＝タブを閉じれば消える）。
         毎朝の頁は持ち越さない（頁の住所だけで決める＝2026-12-03 中島「誤解しないように」）。
      4. どれも無ければ「全国」＝写真のある物を先に、新しく売りに出た順の3枚（件数の一番多い管区は、地図で一番少ない額の管区と重なる事があり、
@@ -40,7 +42,7 @@
      ・頁の図で管区を選び直すと、帯も替わる（地図の管区を押す・図2の札・-day の図の札・毎朝の頁の「ひと目で」の札と図の枠・「くわしく見る」の中の管区の札と図）。
        帯の札で選んでも図は替えない。
      ・見出しは「◯◯で、いま売りに出ている蓄電所（N件）」（N は札・主のボタンと同じ＝一覧に並ぶ全部の数。事実の言い方だけ・先の値段や収益はすすめない）。
-   件数の無い管区: 「◯◯で売りに出ている案件は、いまありません。」と、近くの管区の札（件数のある物だけ）を出し、主のボタンは全国の一覧へ。
+   件数の無い管区: 「◯◯で売りに出ている案件は、いまありません。」と、近くの管区の札（件数のある物だけ）と、その管区の案件のカード3枚（2026-12-29）を出し、主のボタンは全国の一覧へ。
    件数はあるが、材料のそろった案件が無い管区: カードを出さず「◯◯の案件（N件）は、蓄電所マーケットの一覧で見られます。」と近くの管区の札・主のボタンは管区の入口。
      （「出たら知らせる」とは書かない＝マーケットに管区ごとの知らせの仕組みは無い。週1回の新着のお知らせは、見た案件に近い新着を先に並べるだけ）
    元: 蓄電所マーケットのログイン前のカードの口 /api/open/cards（site-cards.js と同じ口・件数を数えるので全件を1回だけ読む）。5秒で打ち切り。
@@ -93,7 +95,7 @@
       goAll: function (n) { return '全国の案件を見る（' + n + '件）→'; },
       reg: '価格と資料は、無料の登録で見られます。', regLink: '無料で登録',
       none: function (a) { return a + 'で売りに出ている案件は、いまありません。'; },
-      list: function (a, n) { return a + 'の案件（' + n + '件）は、蓄電所マーケットの一覧で見られます。'; }, near: '近くの管区:',
+      list: function (a, n) { return a + 'の案件（' + n + '件）は、蓄電所マーケットの一覧で見られます。'; }, near: '近くの管区:', nearSale: '近くの管区で、いま売りに出ている蓄電所:',
       status: function (a, n) { return a + '・' + n + '件'; },
       topic: {
         jcstar: { head: function (n) { return '保証金まで支払済みの蓄電所、いま' + n + '件が売りに出ています'; },
@@ -121,7 +123,7 @@
       goAll: function (n) { return 'See all ' + n + ' projects →'; },
       reg: 'Prices and documents are shown after free sign-up.', regLink: 'Sign up free',
       none: function (a) { return 'No projects are for sale in ' + a + ' right now.'; },
-      list: function (a, n) { return (n === 1 ? 'The project in ' + a + ' is' : 'The ' + n + ' projects in ' + a + ' are') + ' listed on Chikudensho Market.'; }, near: 'Nearby areas:',
+      list: function (a, n) { return (n === 1 ? 'The project in ' + a + ' is' : 'The ' + n + ' projects in ' + a + ' are') + ' listed on Chikudensho Market.'; }, near: 'Nearby areas:', nearSale: 'For sale in nearby areas:',
       status: function (a, n) { return a + ': ' + n + ' project' + (n === 1 ? '' : 's'); },
       topic: {
         jcstar: { head: function (n) { return n + ' battery storage project' + (n === 1 ? '' : 's') + ' for sale with the grid deposit already paid'; },
@@ -149,7 +151,7 @@
       goAll: function (n) { return '查看全部项目（' + n + '个）→'; },
       reg: '免费注册后，即可查看价格和资料。', regLink: '免费注册',
       none: function (a) { return a + '区域目前没有在售项目。'; },
-      list: function (a, n) { return a + '区域的' + n + '个项目，可在蓄电所市场的列表中查看。'; }, near: '邻近区域：',
+      list: function (a, n) { return a + '区域的' + n + '个项目，可在蓄电所市场的列表中查看。'; }, near: '邻近区域：', nearSale: '邻近区域正在出售的储能电站：',
       status: function (a, n) { return a + '：' + n + '个'; },
       topic: {
         jcstar: { head: function (n) { return '保证金已支付的储能电站，现有' + n + '个在售'; },
@@ -455,14 +457,19 @@
     if (PAGE !== 'col') return;
     try { if (ai >= 0) window.sessionStorage.setItem(KEEP, AREAS[ai][0]); else window.sessionStorage.removeItem(KEEP); } catch (e) { /* 覚えられなくても帯はそのまま */ }
   }
-  function initialArea() {
+  // 読み手が選んだのでない管区（図の初めの管区・図が後から替わった時）に、カードに出せる案件が1件も無ければ使わない: この訪問で前に自分で選んだ管区 → 無ければ全国（-1）
+  function settle(d, i) {
+    if (!(i >= 0 && i < AREAS.length)) return -1;
+    return d.byArea[i].list.length ? i : recall();
+  }
+  function initialArea(d) {
     var a = -1;
     if (PAGE === 'col') {   // 住所の印 ?area=<管区>（毎朝の頁の ?area= と同じ書き方。毎朝の頁は図が読むので、下の figureArea で届く）
       var m = String(window.location.search || '').match(/[?&]area=([a-z]{4,8})(?:&|$)/);
       a = m ? areaOfSlug(m[1]) : -1;
       if (a >= 0) remember(a);   // 印つきのリンクで来た管区も、次の頁へ持ち越す
     }
-    if (a < 0) a = figureArea();
+    if (a < 0) a = PAGE === 'col' ? settle(d, figureArea()) : figureArea();   // 毎朝の頁の図は、読み手が選ぶか住所の印がある時だけ管区が付く
     if (a < 0 && PAGE === 'col') a = recall();
     return a;
   }
@@ -563,11 +570,14 @@
       mid = '<div class="sc-grid ear-grid">' + mid + '</div>';
       go = '<a class="ear-go" target="_top" href="' + esc(hubHref(n > 0 ? ai : -1)) + '">' + esc(n > 0 && ai >= 0 ? L.goArea(name, n) : L.goAll(d.total)) + '</a>';
     } else {
-      // 件数の無い管区・材料のそろった案件の無い管区: 行き止まりにせず、近くの管区の札と一覧へ
-      var near = '';
+      // 件数の無い管区・材料のそろった案件の無い管区: 行き止まりにせず、近くの管区の札と一覧へ。1件も無い管区は、近くの管区の案件をその場でカードにして見せる（2026-12-29）
+      var near = '', nrows = [], ncards = '';
       var nb = NEAR[ai] || [];
-      for (var q = 0; q < nb.length; q++) if (d.byArea[nb[q]].list.length) near += chipHtml(nb[q], d.byArea[nb[q]].n, false);
-      mid = '<div class="ear-none"><b>' + esc(n > 0 ? L.list(name, n) : L.none(name)) + '</b>' + (near ? '<div>' + esc(L.near) + '</div><div class="ear-chips">' + near + '</div>' : '') + '</div>';
+      for (var q = 0; q < nb.length; q++) if (d.byArea[nb[q]].list.length) { near += chipHtml(nb[q], d.byArea[nb[q]].n, false); if (n < 1) nrows = nrows.concat(d.byArea[nb[q]].list); }
+      nrows = top3(nrows, false);
+      for (var w = 0; w < nrows.length; w++) ncards += cardHtml(nrows[w]);
+      mid = '<div class="ear-none"><b>' + esc(n > 0 ? L.list(name, n) : L.none(name)) + '</b>' + (near ? '<div>' + esc(ncards ? L.nearSale : L.near) + '</div><div class="ear-chips">' + near + '</div>' : '') + '</div>' +
+        (ncards ? '<div class="sc-grid ear-grid">' + ncards + '</div>' : '');
       go = '<a class="ear-go" target="_top" href="' + esc(hubHref(n > 0 ? ai : -1)) + '">' + esc(n > 0 ? L.goArea(name, n) : L.goAll(d.total)) + '</a>';
     }
     // 見出し: 「◯◯で、いま売りに出ている蓄電所（N件）」。N は札・主のボタンと同じ数（一覧に並ぶ全部の数）。0件の管区は件数を書かない（下の文が言う）
@@ -605,7 +615,7 @@
         box.className = TOPIC ? 'ear ear-t' : 'ear';
         box.setAttribute('data-placement', WHERE);
         box.setAttribute('data-nosnippet', '');
-        var cur = TOPIC ? -1 : initialArea();
+        var cur = TOPIC ? -1 : initialArea(d);
         render(box, d, cur);
         box.addEventListener('click', function (e) {
           var b = e.target && e.target.closest ? e.target.closest('button.ear-c') : null;
@@ -629,7 +639,7 @@
         var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
         if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
         if (!TOPIC) follow(function (i, chosen) {
-          if (chosen) remember(i);
+          if (chosen) remember(i); else i = settle(d, i);
           if (i === cur) return;
           cur = i; render(box, d, cur);
         });
