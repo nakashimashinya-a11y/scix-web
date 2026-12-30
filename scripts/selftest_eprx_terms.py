@@ -54,9 +54,29 @@ for rel in A.pages():
     ok(all(p in t.split("\n") for p in ja), "日本語の全文が入っていない: " + rel)
     ok(E.AGREE["ja"] in t and E.AGREE[lang] in html.unescape(re.sub(r"<[^>]+>", "", (re.findall(r"<summary>.*?</summary>", s[m.start():m.end()], re.S) or [""])[0])) if m else False, "同意の1行が無い: " + rel)
     ok(lang == "ja" or (all(p in t for p in E.TERMS[lang]) and E._REF[lang] in t), "訳か「日本語が正」が無い: " + rel)
+    want = ["%s%s" % (E._ORIGIN[lang][0], E._ORIGIN[lang][1].join(E.origin(lang, x) for x in E.names_in(s)))]
+    ok(m is not None and re.findall(r'<p class="eprx-src">(.*?)</p>', html.unescape(s[:m.start()])) == want, "出典の行（加工した旨とは別の1行・覚書8条1項）が区画の頭に無いか、頁の資料の名前と違う: " + rel)
     ends = [x.start() for x in re.finditer(r"<footer\b", s)] or [s.rfind("</main>")]
     ok(m is not None and m.end() < ends[0] and not re.sub(r"<!--.*?-->|</div>|\s", "", s[m.end():ends[0]]), "区画が下の帯（埋め込みは </main>）のすぐ前に無い: " + rel)
 ok(min(n.values()) > 0, "見た頁が無い言葉がある: %s" % n)
+
+# 頁の外へ1つで出る物（CSV・貼る図のコード・月号の PDF）にも、出典と加工した旨の2つ
+for d, ds, fs in os.walk(ROOT):
+    ds[:] = [x for x in ds if not x.startswith(".") and x not in ("scripts", "node_modules", "docs")]
+    for f in fs:
+        if f.endswith(".csv"):
+            with open(os.path.join(d, f), encoding="utf-8", errors="replace") as fh:
+                t = fh.read()
+            ok(E.with_origin(t) == t, "CSV の出典が「加工した旨」だけ（eprx_credit.both を使う）: " + os.path.relpath(os.path.join(d, f), ROOT))
+for rel in ("press.html", "en/press.html"):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+        for code in re.findall(r'<code class="press-embed">(.*?)</code>', fh.read()):
+            ok(E.with_origin(html.unescape(code)) == html.unescape(code), "貼る図のコードの出典が「加工した旨」だけ: " + rel)
+for lang in ("ja", "en"):
+    md = "## 1. x\n\n- %s%s\n\n---\nScienceX\n" % ({"ja": "出典: ", "en": "Source: "}[lang], E.credit(lang))
+    t = E.pdf_text(md, lang)
+    ok(E._ORIGIN[lang][0] + E.origin(lang) in t.split("\n---\n")[0] and all(x in t for x in E.TERMS[lang]) and t.endswith("\n---\nScienceX\n"), "月号の PDF の md に、出典の行と免責の全文が入らない: " + lang)
+    ok(E.pdf_text("## 1. x\n", lang) == "## 1. x\n", "取引所の数の無い md に入る: " + lang)
 
 for lang in ("ja", "en", "zh"):
     c = html.escape(E.credit(lang), quote=False)

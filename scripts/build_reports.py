@@ -183,7 +183,7 @@ def csv_bytes(rows, src, key, lang="ja"):
     buf = _io.StringIO()
     w = _csv.writer(buf, lineterminator="\n")
     w.writerow([("# 出典: %s（%s 号・サイエンスエックス株式会社 蓄電所の市場ノート）" if lang == "ja" else "# Source: %s (%s issue, Science X Inc. Battery Storage Market Notes)")
-                % ((src.split(":", 1)[-1].strip() if src else ("公表データの当社集計" if lang == "ja" else "our tally of published data")), key)])
+                % ((eprx_credit.with_origin(src.split(":", 1)[-1].strip()) if src else ("公表データの当社集計" if lang == "ja" else "our tally of published data")), key)])
     for r in rows:
         w.writerow(r)
     return ("\ufeff" + buf.getvalue()).encode("utf-8")
