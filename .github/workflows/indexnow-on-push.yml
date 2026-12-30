@@ -32,7 +32,9 @@ jobs:
           if [ -z "$CHANGED" ]; then echo "HTML の変更なし"; exit 0; fi
           echo "$CHANGED"
           # Vercel の本番反映を待つ（静的サイトなので通常1〜2分）。最大10分。
-          FIRST=$(echo "$CHANGED" | head -1)
+          # 待つ目印は消えていない頁から取る（消した頁が先頭だと git show が落ち、通知が丸ごと出ない）
+          FIRST=$(git diff --name-only --diff-filter=d "$BEFORE" "$AFTER" -- '*.html' | grep -v '^404.html$' | grep -v -E '^(en/)?embed/' | head -1 || true)
+          if [ -z "$FIRST" ]; then python3 scripts/ping_indexnow.py --changed-since "$BEFORE"; exit 0; fi
           URL="https://www.scix.co.jp/${FIRST%.html}"; [ "$FIRST" = "index.html" ] && URL="https://www.scix.co.jp/"; [ "$FIRST" = "en/index.html" ] && URL="https://www.scix.co.jp/en"
           LOCAL_HASH=$(git show "$AFTER:$FIRST" | md5sum | cut -c1-8)
           for i in $(seq 1 30); do
