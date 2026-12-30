@@ -1517,7 +1517,7 @@ html body :is(.qs-card .qs-btn,.jcl-fold .jcl-btn,.em-code button,.rp-body .rd-d
 html body :is(.qs-card .qs-btn,.jcl-fold .jcl-btn,.em-code button,.rp-body .rd-dl,.rd-links a,.container .rd-toc a,.container nav.g-toc a,.kt nav.kt-tabs a,.kt nav.kt-bar.kh-bar a,.kt p.kt-chips a):hover{background:#EAF1FF!important}
 html body :is(.qs-card .qs-btn,.jcl-fold .jcl-btn,.em-code button,.rp-body .rd-dl):active{transform:translateY(2px)}
 html body :is(.qs-card .qs-btn,.jcl-fold .jcl-btn,.em-code button,.rp-body .rd-dl,.rd-links a,.container .rd-toc a,.container nav.g-toc a,.kt nav.kt-tabs a,.kt nav.kt-bar.kh-bar a,.kt p.kt-chips a,.bt-dl):focus-visible{outline:3px solid #C2560A!important;outline-offset:2px}
-html body .jcl-fold .jcl-btn[hidden]{display:none!important}
+html body .jcl-btn[hidden]{display:none!important}
 html body :is(.kt nav.kt-tabs a:first-child,.kt nav.kt-bar.kh-bar a.on){background:#1D4ED8!important;border-color:#1D4ED8!important;color:#fff!important}
 html body .kt nav.kt-bar.kh-bar a.on::before,html body .kt nav.kt-tabs a:first-child::before{content:"✓"}
 html body .kt nav.kt-bar.kh-bar{padding:6px 2px 9px}
