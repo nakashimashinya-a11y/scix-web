@@ -802,6 +802,7 @@
       msg.scrollIntoView({behavior:'smooth',block:'center'});
     }
 
+    f.addEventListener('keydown', function(ev){ if(ev.key==='Enter' && !ev.isComposing && ev.target.tagName==='INPUT') ev.preventDefault(); });   // 欄の Enter だけでは送らない（送るのはボタンだけ）
     f.addEventListener('submit', function(ev){
       ev.preventDefault();
       var ok = f.company.value.trim() && f.name.value.trim() && f.email.value.trim() && document.getElementById('agree').checked;
