@@ -159,9 +159,15 @@ for (const [url, word] of [['/contact?type=sell', '市場に参加した年月']
     return { shown: !q('[data-ik=ym]').hidden, word: q('[data-ik=ymlabel]').textContent, req: q('[data-ik=yy]').required, kept: q('[data-ik=yy]').value + q('[data-ik=mm]').value, past: !q('[data-ik=yy] option[value="' + (new Date().getFullYear() - 2) + '"]').disabled }; })()`);
   ok(`[${url} 参加した月] 欄が出て必須・前の月は持ち越さない・過ぎた年を選べる`, r.shown && r.word === word && r.req && r.kept === '' && r.past, JSON.stringify(r));
 }
+// 価格の読み方（2026-12-30）: 「千万」「百万」と、円で書いた額も読む。読めない字は送る前に止める
+await size(1280, false); await go('/sourcing');
+{
+  const r = await evalJs(`(() => { const e = document.querySelector('input[name=price_man]'); return ['1億2千万', '１億2,000万円', '5百万円', '1億2千5百万', '120,000,000円', '12,000', '万', '1億2千', '応相談'].map((v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); return e.checkValidity(); }); })()`);
+  ok('価格: 読める字は通り、読めない字は止まる', JSON.stringify(r) === JSON.stringify([true, true, true, true, true, true, false, false, false]), JSON.stringify(r));
+}
 // ---- 3. 送る中身 ----
 const fill = `(() => { const set = (n, v) => { const e = document.querySelector('[name="' + n + '"]'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
-  set('name', '試験'); set('company', '個人'); set('email', 'test@example.test'); set('price_man', '１億2,000万円');
+  set('name', '試験'); set('company', '個人'); set('email', 'test@example.test'); set('price_man', '1億2千万');
   document.querySelector('input[name=price_tax][value="税込"]').click(); document.querySelector('input[name=stage][value=build]').click();
   document.querySelector('select[name=grid_stage]').value = '本回答あり'; document.querySelector('[data-ik=yy]').value = '2027'; document.querySelector('[data-ik=mm]').value = '06';
   return document.querySelector('form').checkValidity(); })()`;
@@ -181,7 +187,7 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
   await sleep(800); await noMarket(at + 'お礼の頁: ');
   ok(at + 'お礼の頁に、送った物と同じ受付番号と宛先が出る', await evalJs(`document.body.innerText.includes(${JSON.stringify(d['受付番号'] || '無し')}) && document.body.innerText.includes('test@example.test')`));
   // 控えのメール（2026-12-28）: 出た時だけ「お送りしました」と書く。出なかった・欄の無い時は「お送りしていません」のまま
-  const zl = url.startsWith('/en') ? 'en' : url.startsWith('/zh') ? 'zh' : 'ja', SENT = { ja: '控えを、このアドレスにメールでお送りしました', en: 'We have sent a copy of your submission', zh: '我们已将受理回执发送到此邮箱' }[zl], NOT = { ja: '自動メールはお送りしていません', en: 'We do not send an automatic', zh: '我们不会自动发送' }[zl];
+  const zl = url.startsWith('/en') ? 'en' : url.startsWith('/zh') ? 'zh' : 'ja', SENT = { ja: '控えを、ご記入のメールアドレスにお送りしました', en: 'We have emailed a copy of your submission', zh: '我们已将受理回执发送到您填写的邮箱' }[zl], NOT = { ja: '自動メールはお送りしていません', en: 'We do not send an automatic', zh: '我们不会自动发送' }[zl];
   ok(at + '控えのメールの言葉', d._lang === zl, String(d._lang));
   const has = (w) => evalJs(`document.body.innerText.includes(${JSON.stringify(w)})`);
   ok(at + 'お礼の頁: 控えを送ったと出る', await has(SENT) && !(await has(NOT)));

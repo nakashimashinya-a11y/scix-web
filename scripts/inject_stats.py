@@ -170,7 +170,7 @@ def render_list(ps, generated_at):
             f'<td data-l="電力の手続き">{_esc(p.get("status") or "—")}</td>'
             f'<td data-l="買い方">{_esc(p.get("scheme") or "確認中")}</td>'
             f'<td class="c-lock" data-l="詳しく見る"><a class="pj-lock" target="_top" href="{DR2_CATALOG}/{pid}" '
-            f"onclick=\"window.gtag&&gtag('event','dr2_promo_click',{{target:'row'}})\">案件の頁を見る</a>"
+            f"onclick=\"window.gtag&&gtag('event','dr2_promo_click',{{target:'row'}})\">案件ページを見る</a>"
             f'<a class="pj-reg" target="_top" rel="nofollow" href="{DR2_REGISTER}" '
             f"onclick=\"window.gtag&&gtag('event','dr2_promo_click',{{target:'row_register'}})\">価格と資料（無料の登録）</a></td></tr>")
         if i % BAND_EVERY == 0 and i != len(ps):
