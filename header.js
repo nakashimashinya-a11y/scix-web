@@ -1112,8 +1112,8 @@
         '<div class="scix-nl-label">メールのお知らせ</div>',
         '<h3>' + (isRp ? '月の市場ノートを、メールで受け取る' : '新しい記事と月の市場ノートを、メールで受け取る') + '</h3>',
         '<p>' + (isRp
-          ? '月号（需給調整市場・卸電気・容量市場の前月の数字）の要点と、新しい記事の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。'
-          : '新しい記事の要点と、月の市場ノート（需給調整市場・卸電気・容量市場の数字）の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。') + '</p>',
+          ? '月号（需給調整市場・卸電力・容量市場の前月の数字）の要点と、新しい記事の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。'
+          : '新しい記事の要点と、月の市場ノート（需給調整市場・卸電力・容量市場の数字）の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。') + '</p>',
         '<form novalidate>',
         mail,
         '  <input type="text" name="name" class="scix-nl-name" placeholder="お名前（任意）" autocomplete="name" aria-label="お名前（任意）">',
@@ -1575,7 +1575,7 @@
   //  7d. 問い合わせの出所: 最初に着いた頁・その前のサイト（ホスト名だけ）・直前に見ていた頁・出所の印（src・utm）を sessionStorage に覚え、
   //      /api/contact へ送るフォームに隠し欄（_entry_page・_entry_ref・_prev_page・_src・_utm）で渡す。受け口（web-contact.ts）は「_」で始まる欄を
   //      断らずに本文から外すので、今は届いても残らない（受け口に記録の行を足せば残る）。頁の住所は path だけ（問い合わせの引数は持たない）。
-  //  7e. 記事 → 市場ノート: 需給調整市場・卸電気・容量市場の記事に、/research/latest.json（build_reports.py が焼く）の「最新の数字」の札を出す。
+  //  7e. 記事 → 市場ノート: 需給調整市場・卸電力・容量市場の記事に、/research/latest.json（build_reports.py が焼く）の「最新の数字」の札を出す。
   //      JSON が読めなければ出さない。札の文は号の頁の「今月の動き」の文そのまま（言い直さない）。
   //  7f. 導線の押下: a[data-cta] が押されたら cta_click（placement・target・src_mark）を1回（2026-11-22）。
   try { (function () {
@@ -1829,7 +1829,7 @@
     }
 
     // ---- 7e. 記事 → 市場ノートの「最新の数字」の札 ----
-    // 需給調整市場・卸電気・容量市場を扱う記事（2026-11-21 に選んだ11本。英語は英語版のある物）
+    // 需給調整市場・卸電力・容量市場を扱う記事（2026-11-21 に選んだ11本。英語は英語版のある物）
     var RP_COLS = ['/column-balancing-market', '/column-eprx', '/column-area-data', '/column-price-cap', '/column-balancing-saturation',
       '/column-bidding-ceiling-market', '/column-day-ahead', '/column-revenue', '/column-regional-revenue', '/column-merchant', '/column-capacity-market'];
     var RP_JA_ONLY = [];   // 英語版の無い記事（容量市場・前日取引化は英語版ができたので外した）

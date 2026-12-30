@@ -220,7 +220,7 @@ L = {
                  ("/img/nakashima.png", "代表 中島 晋也の写真（PNG）")],
         as_data_h="データ（CSV）",
         as_data=[("蓄電所の市場データ", "/research/data", [
-                    ("/research/data/jepx-spot-monthly.csv", "卸電気（JEPX）のエリア別の月平均と値差（月×エリア・全指標）"),
+                    ("/research/data/jepx-spot-monthly.csv", "卸電力（JEPX）のエリア別の月平均と値差（月×エリア・全指標）"),
                     ("/research/data/capacity-main-auction.csv", "容量市場（OCCTO）メインオークションのエリアプライス"),
                     ("/research/data/long-term-decarbonization-auction.csv", "長期脱炭素電源オークションの約定容量")]),
                  ("系統用蓄電池の売り案件 市場データ", "/market-data", [

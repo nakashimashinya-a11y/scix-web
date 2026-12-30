@@ -257,7 +257,7 @@ def series_size(lang, slug, tb=None):
 
 
 def hub_cards(lang, tb=None):
-    """目次の本編の札（gen_knowledge_jsonld・kn_thumbs・newsletter_draft が読む形）。並びは目次の順。"""
+    """目次の本編の札（gen_knowledge_jsonld・kn_thumbs が読む形）。並びは目次の順。"""
     tb = tb or table()
     out = []
     for th in tb["themes"]:
@@ -272,7 +272,7 @@ def hub_cards(lang, tb=None):
 
 
 def page_h1(lang, slug):
-    """記事の頁の題（h1 の字だけ）。構造化データ・トップの新着・メルマガの下書きが使う。"""
+    """記事の頁の題（h1 の字だけ）。構造化データ・トップの新着が使う。"""
     p = col_file(lang, slug)
     if not p.exists():
         return ""

@@ -83,6 +83,21 @@ DR2_REGISTER = "https://dealroom.scix.co.jp/register"
 # 題と説明に数字の月を書くのは、この号から（出ている号の題は変えない＝同じ頁を14日以内に2度変えない決まり・O16-37）
 TITLE_V2_FROM = "2026-12"
 DR2_REGISTER_EN = "https://dealroom.scix.co.jp/en/register"
+# 当社の言い方は「卸電力」（JEPX の正式な言い方）。10月〜11月に作った号の md は「卸電気」のままなので、md は直さず、出す時に本文だけ言い替える
+# （2026-12-30）。<head>（title・検索の説明・構造化データ）は変えない。別の語（卸電気事業・卸電気通信）には当てない。
+TERM_OLD_RE = re.compile("卸電気(?!事業|通信)")
+
+
+def term_body(rel, data):
+    """出す bytes の本文の「卸電気」を「卸電力」にする。頁は </head> より後ろだけ・research/latest.json（記事の札が読む）は全部。"""
+    if rel == "research/latest.json":
+        return TERM_OLD_RE.sub("卸電力", data.decode("utf-8")).encode("utf-8")
+    i = data.find(b"</head>") if rel.endswith(".html") else -1
+    if i < 0:
+        return data
+    return data[:i] + TERM_OLD_RE.sub("卸電力", data[i:].decode("utf-8")).encode("utf-8")
+
+
 # 号の頁に台本が書く決まった字を、やさしい言葉（9_システム/市場の理論/やさしい言葉の決まり.md・毎朝の頁 build_flash.py の字）にするのは、この号から
 # （2026-12-01 中島「相手は素人。電気も統計も数学も知らない」。前に出した号の頁は1字も変えない）。一覧・トップ・latest.json は今の1枚なので常に新しい字。
 PLAIN_FROM = "2026-12"
@@ -521,7 +536,7 @@ def latest_json(m, doc, md_text, en_doc=None, en_md=""):
         mt = re.search(month_re, text)
         return {"eprx": eprx, "jepx": jepx, "eprx_month": mt.group(1) if mt else ""}, moves
     y, mo = m["key"].split("-")
-    ja, _ = pick(doc, "出典:", r"需給調整市場（EPRX）.*(?:応札倍率|買う量100に対して)", r"卸(?:電気|電力市場)（JEPX）",   # 2026-12-01 やさしい言葉の版も
+    ja, _ = pick(doc, "出典:", r"需給調整市場（EPRX）.*(?:応札倍率|買う量100に対して)", r"卸(?:電気|電力(?:市場)?)（JEPX）",   # 2026-12-01 やさしい言葉の版も・2026-12-30 から md は「卸電力」
                  r"対象の月: 需給調整市場（EPRX）は\s*(\d{4}年\d{1,2}月)", md_text)
     out = {"key": m["key"], "issued": doc["issued"], "title": f"{NAME} {y}年{int(mo)}月号", "url": f"/research/{m['key']}", **ja}
     if en_doc:
@@ -1291,6 +1306,7 @@ def main():
         changed = []
         for rel, data in sorted(files.items()):
             data = eprx_credit.with_terms_file(rel, data)   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
+            data = term_body(rel, data)
             p = os.path.join(ROOT, rel)
             old = open(p, "rb").read() if os.path.isfile(p) else None
             if old != data:

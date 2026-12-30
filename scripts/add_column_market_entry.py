@@ -15,6 +15,7 @@
     end    … 監修の欄のすぐ前（関連の記事・出典・よくある質問・近い話題・全体像の、全部の後ろ）の1文
   英語・中国語のコラムは、日本語の行の行き先を使い、文は行き先ごとの決まった文（下の EN・ZH）。
   土地の持ち主向けの4本（column_blocks.LAND）には入れない（O16-5）。JA_ONLY_COLUMNS の頁は日本語だけなので、日本語の1本だけ。
+  売上ラボの頁（column-bess-earnings*）にも入れない: 案件への案内は1つだけ（2026-12-27 中島「もっとシンプルにして」・add_column_entrances.py と同じ）。
 
   リンクの印: ?src=<頁の印>&pos=end
     頁の印は header.js の pageMark・stripMark と同じ形（col-<slug>・英語は -en・中国語は -zh）。マーケットの来訪の表
@@ -215,7 +216,7 @@ def apply(r, s):
         TABLE_ROWS, PROJECTS = load_table(), _projects()
     s = cb.strip(cb.strip(s, "entry-top"), "entry-end")
     slug, lang = cb.slug_of(r), cb.lang_of(r)
-    if slug in cb.LAND:
+    if slug in cb.LAND or slug.startswith("bess-earnings"):
         return s
     row = TABLE_ROWS.get(slug)
     if row is None:
