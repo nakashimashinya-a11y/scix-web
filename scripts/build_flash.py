@@ -24,7 +24,7 @@
 生成するもの（全文を書き直す。手で直さない）:
   research/flash/index.html, en/research/flash/index.html   頁（上の並び）
   research/flash/<名前>.svg, en/research/flash/<名前>.svg     図（速報の数字と同じ置き場の figs/{ja,en}/ から写す。数字と一緒に作られた物だけ＝入力の figs.ok）
-  research/flash/latest.json                              速報の要点（データの日付・今月の動きの文・週の印）。bin/press_release.py の速報の本が読む
+  research/flash/latest.json                              速報の要点（データの日付・今月の動きの文・週の印）。作業域の bin/market_loop_check.py が本番の新しさを見る
   research/flash/jepx-daily.csv, en/research/flash/jepx-daily.csv   卸電気の日ごとの平均と4時間の値差（今月と前月・10エリア）
   research/flash/balancing-*.csv（日英）                  見通し（全国のあす・全国と管区のあすと週・幅に入った割合）・必要量の表・発電所の停止（これから14日・200MW以上）
 見通しの段がある日（入力に outlook.long.show がある日）の頁の頭: 見通し（管区ごとの札＝数字・理由・気をつける予定、図＝実際の線＋前の日の時点の見通し＋これからの幅）→
@@ -265,7 +265,7 @@ def per_en(m, year=False):
 
 
 def week_of(d):
-    """最新の、7日そろった月曜〜日曜の週（bin/press_release.py が速報の本を出す週を決める印に使う）。頁には出さない。"""
+    """最新の、7日そろった月曜〜日曜の週（research/flash/latest.json の週の印）。頁には出さない。"""
     ws = d.get("weeks") or []
     return ws[0] if ws else None
 
@@ -284,7 +284,7 @@ def month_moves(d, lang):
     out = []
     if lang == "ja":
         # やさしい言葉（O16-71・やさしい言葉の決まり.md の「応札倍率◯% → 買う量100に対して、申し込みが◯」・% は付けない。月報の今月の動きと同じ言い方）。
-        # bin/press_release.py の速報の本は、この1本目から期間と「申し込みが◯」を読む（FLASH_TITLE_RX は前の型も読む）。
+        # bin/press_release.py の parse_flash_page は、今月の動きの1本目と終わりの文から期間を読む（FLASH_PERIOD_RX）。
         s = "需給調整市場（EPRX）では、%sの一次調整力（蓄電池向けの枠の分を含む全体）は、送配電会社が買う量100に対して、申し込みが%sでした。値段（平均）は%s円でした（速報値）。" % (
             per_ja(e["mtd"]), f(er["1-0"]["ratio"], 1, ""), f(er["1-0"]["price"]))
         if p10 and epm:
@@ -4218,7 +4218,7 @@ def sec_outlook(d, lang, L, F, data):
         data["tx"] = {"nat": ("灰色の細い線が全国です。全国の待機の種類ごとの図（値段・見通し・申し込み ÷ 買う量）は「全国の流れ」に。" if J else
                               "The thin grey line is Japan as a whole. Charts for Japan by type of standby (price, outlook, offers ÷ volume sought) are under “National trend”."),
                       "natgo": "全国の流れへ →" if J else "National trend →"}
-        # 書き出しの「需給調整市場の見通し」は変えない（報道発表の道具 press_release.py の flash_page_shape と、メールの道具 blastmail_issue.py の OUTLOOK_MARK が、見通しの段がある印として読む）
+        # 書き出しの「需給調整市場の見通し」は変えない（作業域の bin/press_release.py の OUTLOOK_MARK が、見通しの段がある印として読む）
         p.append('<p>%s</p>' % esc("需給調整市場の見通しと実績を、待機の種類ごとに、9つの管区を横に並べました。押さなくても、全部の待機の種類が見えます。値段は、取引所で決まった1日の平均の値段です。発電所や蓄電池のある管区ごとに出しています。" if J else
                                    "The balancing market outlook and actual results, with the nine areas side by side for every type of standby, all visible without tapping. Prices are the day's average price on the exchange. "
                                    "They are shown by area where the power plant or battery is."))
