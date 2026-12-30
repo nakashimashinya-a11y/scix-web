@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def ja_image(rel, src):
     """英語・中国語の頁が、日本語の字の絵（共通の1枚と、日本語のコラムの図の絵）を指しているか（日本語の頁を写して作ると混ざる・2026-12-30 に472頁）。"""
-    return rel.startswith(("en/", "zh/", "zh-", "zh.")) and re.search(r"/img/(?:ogp-m\.png|share/(?!en/|zh/))", src) is not None
+    return rel.startswith(("en/", "zh/", "zh-", "zh.")) and re.search(r"/img/(?:ogp-(?:m|note|data|lab)\.png|share/(?!en/|zh/))", src) is not None
 
 
 def main() -> int:
@@ -111,6 +111,7 @@ def main() -> int:
     ok(ap.missing_entries(f"{m}area/hokkaido {m}voltage/low-voltage") == [] and ap.missing_entries(f"{m}area/hokaido") == ["area/hokaido"], "マーケットの入口: 0件の管区は止めず、無い名前だけ止める")
 
     ok(ja_image("en/a.html", '<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">') and ja_image("zh-a.html", '"url": "https://www.scix.co.jp/img/share/column-x.jpg?v=1"')
+       and all(ja_image("en/a.html", "/img/ogp-%s.png" % k) and not ja_image("en/a.html", "/img/ogp-%s-en.png" % k) for k in ("note", "data", "lab"))
        and not ja_image("en/a.html", '<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-en.png">') and not ja_image("a.html", "/img/ogp-m.png"), "渡した時の絵: 日本語の字の絵を指す英語・中国語の頁を見つける")
     root = os.path.dirname(HERE)
     both = [os.path.relpath(p, root) for p in glob.glob(os.path.join(root, "en", "**", "*.html"), recursive=True) + glob.glob(os.path.join(root, "zh*.html")) + glob.glob(os.path.join(root, "zh", "**", "*.html"), recursive=True)]

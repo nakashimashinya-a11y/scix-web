@@ -48,6 +48,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from inject_stats import BAND_EVERY, NEW_DAYS, _esc, cod_bucket, cod_sort_key, cod_text, is_new  # noqa: E402
 import market_data_more as more  # noqa: E402  2026-11-25 足した集計の段（カードの段・土地・見た人の数・管内×規模・管内×運転開始・リクエストと売り物）
+import ogp_cards  # noqa: E402  頁を渡した時の絵（市場ノート・市場データ・売上ラボ。表に無い頁は共通の1枚）
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 from build_ga_tag import TAGS as GA_BLOCK  # noqa: E402  全頁と同じ GA の区画（本番以外・自動操作は送らない・社内の印）と LinkedIn のタグ（入力のフォームの無い頁）
 
@@ -483,11 +484,11 @@ def head(title, desc, path, jsonld, robots="index,follow,max-image-preview:large
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="ScienceX">
-<meta property="og:image" content="{BASE}/img/ogp-m.png">
+<meta property="og:image" content="{BASE}{ogp_cards.image(path)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{_esc(title)}">
 <meta name="twitter:description" content="{_esc(desc)}">
-<meta name="twitter:image" content="{BASE}/img/ogp-m.png">
+<meta name="twitter:image" content="{BASE}{ogp_cards.image(path)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'">
