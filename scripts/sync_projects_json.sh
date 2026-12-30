@@ -327,7 +327,7 @@ BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 # 「変化なし」と記録しながら本番は古いまま、になる）。commit まで行けば解除する。
 AREA_ADD=""   # 管区の頁を焼き直した回だけ research en/research が入る
 rollback_generated() {
-  [ -z "$AREA_ADD" ] || git checkout -q -- $AREA_ADD >/dev/null 2>&1
+  [ -z "$AREA_ADD" ] || { git reset -q HEAD -- $AREA_ADD; git checkout -q -- $AREA_ADD; } >/dev/null 2>&1
   git reset -q HEAD -- projects.json index.html en/index.html zh.html company.html en/company.html zh-company.html sitemap.xml feed.xml projects-feed.xml smartnews.xml market-data.html en/market-data.html zh-market-data.html files/market-data llms.txt >/dev/null 2>&1
   git checkout -q -- projects.json index.html en/index.html zh.html company.html en/company.html zh-company.html sitemap.xml feed.xml projects-feed.xml smartnews.xml market-data.html en/market-data.html zh-market-data.html files/market-data llms.txt >/dev/null 2>&1
 }
