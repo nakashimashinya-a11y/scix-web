@@ -673,7 +673,48 @@ def load():
         return json.load(fh)
 
 
+def day_pages(today=None):
+    """「1日の動き」の頁（日英中）に焼いてある絵を、いちばん新しい日で焼き直す。日が替わった頁だけ書き、更新の日と sitemap の日も同じ日にする。→ 書いた頁。
+    前は焼いた日が手で直すまで残り、開いた瞬間だけ前の日の額が出て、台本が動くと新しい日に替わっていた（2026-12-30）。"""
+    import datetime
+    t0, out, sm = today or datetime.date.today(), [], os.path.join(ROOT, "sitemap.xml")
+    iso, fig = t0.isoformat(), re.compile(r'<figure class="[^"]*" id="f56-day".*?</figure>', re.S)
+    say = {"ja": "%d.%02d.%02d" % (t0.year, t0.month, t0.day), "zh": "%d.%02d.%02d" % (t0.year, t0.month, t0.day),
+           "en": "%s %d, %d" % (["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][t0.month - 1], t0.day, t0.year)}
+    baked = re.compile(r'data-baked="([^"]*)"')
+    for lang, p in (("ja", "column-bess-earnings-day.html"), ("en", "en/column-bess-earnings-day.html"), ("zh", "zh-column-bess-earnings-day.html")):
+        f = os.path.join(ROOT, p)
+        with open(f, encoding="utf-8") as fh:
+            s = fh.read()
+        old, new = fig.findall(s), day_tool(lang).strip()
+        if len(old) != 1 or not fig.fullmatch(new):
+            raise SystemExit("NG %s: 絵の所が1つに決まらない（書かない）" % p)
+        a, b = baked.search(old[0]).group(1), baked.search(new).group(1)
+        if b <= a:
+            continue
+        upd = re.search(r'<span class="sim-upd">.*?</span>', old[0], re.S)   # 図の下の「更新」は、頁を組む時に入れた物を持ち越す（日は下で今日に替える）
+        s = s.replace(old[0], new.replace('<span class="sim-upd"></span>', upd.group(0)) if upd else new)
+        s = re.sub(r'(?<="dateModified": ")\d{4}-\d\d-\d\d(?=")', iso, s)
+        s = re.sub(r'<time datetime="[^"]*" data-c56-last>[^<]*</time>', '<time datetime="%s" data-c56-last>%s</time>' % (iso, say[lang]), s)
+        with open(f, "w", encoding="utf-8") as fh:
+            fh.write(s)
+        out.append(p)
+    if out:
+        with open(sm, encoding="utf-8") as fh:
+            x = fh.read()
+        for p in out:
+            loc = re.escape("<loc>https://www.scix.co.jp/%s</loc>" % p[:-5])
+            x = re.sub(r"(%s(?:(?!</url>).)*?<lastmod>)[^<]*" % loc, lambda m: m.group(1) + iso, x, flags=re.S)
+        with open(sm, "w", encoding="utf-8") as fh:
+            fh.write(x)
+    return out
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["day"]:
+        x = day_pages()
+        print("1日の動きの頁を焼き直した: %d %s" % (len(x), " ".join(x)))
+        sys.exit(0)
     if sys.argv[1:2] == ["stamp"]:
         x = stamp("--check" not in sys.argv)
         print(("印が違う頁" if "--check" in sys.argv else "印を打ち直した頁") + ": %d %s" % (len(x), " ".join(x)))
