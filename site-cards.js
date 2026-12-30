@@ -341,7 +341,7 @@
   }
 
   function loadCards() {
-    // ready=1＝価格・時期・規模・電力の手続き・写真のそろった案件だけ（2026-12-17 中島「中途半端な材料が揃ってない…は広告として逆にベスマの価値を下げる」）
+    // ready=1＝価格と、運転開始か連系の時期が分かる案件だけ（O16-72）（2026-12-17 中島「中途半端な材料が揃ってない…は広告として逆にベスマの価値を下げる」）
     var url = MARKET + '/api/open/cards?ready=1&limit=' + LIMIT + '&lang=' + dataLang;
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, TIMEOUT_MS);
