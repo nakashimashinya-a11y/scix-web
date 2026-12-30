@@ -6,7 +6,7 @@ h1: 容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能�
 description: 日本容量市场主拍卖的价格变迁、长期脱碳电源拍卖（LDA）的20年固定收入与中标率、容量租赁（Tolling）合约与全市场型的含义，以本公司8篇洞见汇成一页指南。
 columns: zh-column-capacity-market, zh-column-capacity-market-battery, zh-column-capacity-market-rules, zh-column-lda, zh-column-lda-rounds, zh-column-auction, zh-column-merchant, zh-column-long-term-contract
 published: 2026-11-22
-modified: 2026-12-27
+modified: 2026-12-30
 ---
 
 ## @tldr
@@ -85,7 +85,7 @@ more: 详见：[长期脱碳电源拍卖中的储能 ― 第1〜3次的中标，
 
 以固定费用、20年取得运营权的一方中，公开案例明显最多的是东京燃气（广原30MW、石狩30MW、芦屋50MW，以及2026年加入的HDRE〔泓德能源〕约190MW、小千谷49MW、福岛49.7MW、宫崎县49.1MW）。高压方面，PowerX承接了爱川和三重县津市的2件。Bison与Engelhart CTP公布了日本首例的10年保底（框架协议）。日本国内的单价未公开。
 
-融资的先例也已齐备，皆由三菱UFJ银行组建：广原是以包销作为授信基础的收益固定型（日本储能电站项目融资第1号），石狩为包销型，多奈川为仅以市场收益作为还款来源的全市场化·无追索（日本首例）。
+融资的先例也已齐备，皆由三菱UFJ银行组建：广原是以包销作为授信基础的收益固定型（该行在日本国内储能电站的首笔贷款），石狩为包销型，多奈川为仅以市场收益作为还款来源的全市场化·无追索（日本首例）。
 
 出处：东京燃气（2024-04-24·2025-06-30）、HDRE（2026-04-16）、瑞穗证券等（小千谷·2026-04-17）、Hexa Energy Service（2026-07-28·2026-12-24）、MIRARTH（2025-09-08）、PowerX（2026-03-19）、共同社PR Wire（Bison·2025-07-07）。
 

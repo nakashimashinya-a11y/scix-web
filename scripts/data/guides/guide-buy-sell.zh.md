@@ -6,7 +6,7 @@ h1: 日本储能电站的买卖 — 买法、价格、流程与购买前核查
 description: 一页读懂日本电网侧储能电站的买卖：在售标的的四个阶段、四种买法、价格由什么决定、到名义变更的顺序、购买前核查、为何多以现金成交、海外资本的关口，以及持有接入系统研究答复时的选择。
 columns: zh-column-trading, zh-column-transfer, zh-column-pricing, zh-column-buyer-structures, zh-column-project-price, zh-column-buyer-check, zh-column-financing, zh-column-foreign-investor, zh-column-options
 published: 2026-11-22
-modified: 2026-12-26
+modified: 2026-12-30
 ---
 
 ## @tldr
@@ -148,7 +148,7 @@ more: 详见 → [拿到接入系统研究的答复却不建时 ― 3条路，�
 → [蓄电所市场的在售项目（英文页面）](https://dealroom.scix.co.jp/en)
 → [发送您想找的条件](/zh-request) — 我们会挑选最多3个符合的项目，用邮件回复。无需注册。
 
-**想卖的一方** — 请告诉我们所在地（都道府县、分区）、输出功率、出售方式、答复所处阶段、分摊金状态这5点。我们会在第一次回复中写明：是否有由本公司收购的可能、是否为对接买方的形式，以及还缺哪些文件。成交之前不产生费用。
+**想卖的一方** — 只需填写联系方式，以及期望价格、交付方式、时间，即可申请估价。如果还能告诉我们所在地（都道府县、分区）、输出功率、答复所处阶段、分摊金状态，我们会在第一次回复中写明：是否有由本公司收购的可能、是否为对接买方的形式，以及还缺哪些文件。成交之前不产生费用。
 → [联系我们](/zh-contact)
 
 ## @faq
