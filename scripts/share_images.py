@@ -45,7 +45,7 @@ MIN_WIDTH = 600                       # 図の svg の幅（viewBox）がこれ�
 VIEW = 1280                           # 撮る時の画面の幅（図の広い画面の版が出る幅）
 CMD = "~/.openclaw/workspace/.venv-forms/bin/python scripts/share_images.py --apply"
 
-# 組み立ての道具が毎月、頁を丸ごと書き直し、図の数も月ごとに替わる頁（売上ラボの8頁）。絵の数が古くなると誤りになるので、共通の1枚のまま
+# 組み立ての道具が毎月、頁を丸ごと書き直し、図の数も月ごとに替わる頁（売上ラボの8頁）。図の絵は作らず、数の無い1枚（scripts/ogp_cards.py の ogp-lab）を使う
 AUTO = re.compile(r"^column-bess-earnings(-|$)")
 # 目で見て決めた頁: 何番目の図を使うか（1から）。縦横比と字の大きさの決まりは見ない（2026-12-30 に全部の絵を見て決めた）
 PICK = {
