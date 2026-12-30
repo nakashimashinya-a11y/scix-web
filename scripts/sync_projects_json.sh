@@ -26,7 +26,16 @@ FAST_REMOVE="${FAST_REMOVE:-0}"
 # 一覧がこの割合より大きく減ったら、事故を疑って公開しない（D1の部分読みなど）
 MAX_SHRINK_RATIO="${MAX_SHRINK_RATIO:-0.30}"
 
-log() { echo "$(date '+%F %T') $*"; }
+# 朝のまとめ（openclaw_daily_bundle ⑦）は記録の最後の行だけを見るので、途中の NG が後の OK に隠れないように数える（2026-12-30）。
+NG_N=0; NG_FIRST=""; NG_LAST=0
+log() {
+  echo "$(date '+%F %T') $*"
+  case "$*" in
+    "NG "*) NG_N=$((NG_N+1)); NG_LAST=1; [ -n "$NG_FIRST" ] || { NG_FIRST="$*"; NG_FIRST="${NG_FIRST#NG }"; } ;;
+    *) NG_LAST=0 ;;
+  esac
+}
+ng_summary() { [ "$NG_N" -gt 0 ] && [ "$NG_LAST" = "0" ] && log "NG この回の途中に失敗が ${NG_N} 件（最初: ${NG_FIRST}）"; return 0; }
 fail() { log "NG $*"; exit 1; }
 
 cd "$REPO" || fail "リポジトリが無い: $REPO"
@@ -37,7 +46,7 @@ if ! mkdir "$LOCK" 2>/dev/null; then
   else [ "$FAST_REMOVE" = "1" ] || log "別の同期が走っている。今回は見送る。"; exit 0; fi
 fi
 release_lock() { rmdir "$LOCK" 2>/dev/null; }
-trap release_lock EXIT
+trap 'ng_summary; release_lock' EXIT
 [ -x "$WR" ] || fail "wrangler ラッパーが無い: $WR"
 
 # 本体の作業ツリーが main 以外の枝のままだと、下の月報・市場ノートの頁の焼きを黙って飛ばす（2026-12-06 07:51 に合併済みの枝へ
@@ -79,7 +88,7 @@ if [ "$DRY_RUN" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ]; t
       # pull でこのスクリプト自身が新しくなったら、古い判定のまま進めずに読み直す（1回だけ）
       if [ -z "${SCIX_SYNC_REEXEC:-}" ] && ! git diff --quiet "ORIG_HEAD" HEAD -- scripts/sync_projects_json.sh 2>/dev/null; then
         log "同期スクリプトが更新された。読み直す。"
-        rm -f "$TMP"; release_lock; SCIX_SYNC_REEXEC=1 FAST_REMOVE="$FAST_REMOVE" exec bash "$REPO/scripts/sync_projects_json.sh"   # 鍵は読み直す前に外す
+        rm -f "$TMP"; ng_summary; release_lock; SCIX_SYNC_REEXEC=1 FAST_REMOVE="$FAST_REMOVE" exec bash "$REPO/scripts/sync_projects_json.sh"   # 鍵は読み直す前に外す
       fi
     fi
   else
@@ -217,7 +226,11 @@ fi
 # トークン更新の直後に1回だけ失敗することがある（2026-09-05 実測）ので、間を置いて3回まで試す。
 GEN_OK=0
 for attempt in 1 2 3; do
-  if SCIX_WRANGLER="$WR" python3 scripts/build_projects_json.py --out "$TMP" --prev "$REPO/projects.json"; then
+  # 速い回（10分おき）は、生成の内訳を失敗した時だけ記録に出す（毎回出すと記録が膨らむ）
+  if [ "$FAST_REMOVE" = "1" ]; then
+    GEN_LOG="$(SCIX_WRANGLER="$WR" python3 scripts/build_projects_json.py --out "$TMP" --prev "$REPO/projects.json" 2>&1)" && { GEN_OK=1; break; }
+    printf '%s\n' "$GEN_LOG"
+  elif SCIX_WRANGLER="$WR" python3 scripts/build_projects_json.py --out "$TMP" --prev "$REPO/projects.json"; then
     GEN_OK=1; break
   fi
   log "再生成の試行 $attempt が失敗。20秒待って再試行する。"
@@ -316,7 +329,7 @@ rollback_generated() {
   git reset -q HEAD -- projects.json index.html en/index.html zh.html company.html en/company.html zh-company.html sitemap.xml feed.xml projects-feed.xml smartnews.xml market-data.html en/market-data.html zh-market-data.html files/market-data llms.txt >/dev/null 2>&1
   git checkout -q -- projects.json index.html en/index.html zh.html company.html en/company.html zh-company.html sitemap.xml feed.xml projects-feed.xml smartnews.xml market-data.html en/market-data.html zh-market-data.html files/market-data llms.txt >/dev/null 2>&1
 }
-trap 'rollback_generated; release_lock' EXIT
+trap 'rollback_generated; ng_summary; release_lock' EXIT
 cp "$TMP" projects.json && rm -f "$TMP"
 # トップに焼き込んである件数・MW・都道府県数も一緒に更新する（JSでは描かない）
 python3 scripts/inject_stats.py || fail "件数の焼き込みに失敗"
@@ -349,7 +362,7 @@ git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
     commit -q -m "chore(projects): 公開一覧を更新
 
 scripts/sync_projects_json.sh による自動同期。"  || fail "commit に失敗"
-trap release_lock EXIT   # commit できた。ここから先で落ちても commit は手元に残り、次回の冒頭で出し直す
+trap 'ng_summary; release_lock' EXIT   # commit できた。ここから先で落ちても commit は手元に残り、次回の冒頭で出し直す
 
 if ! git push -q origin main 2>/dev/null; then
   # 生成している数十秒の間に origin が進んだ。1回だけ載せ直して出し直す。

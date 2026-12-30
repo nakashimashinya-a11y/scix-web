@@ -20,7 +20,6 @@ import json
 import os
 import pathlib
 import re
-import subprocess
 import sys
 import time
 import urllib.error
@@ -37,19 +36,6 @@ GSC_SITE = "sc-domain:scix.co.jp"
 GA4_PROPERTY = "532483329"
 HOST = "www.scix.co.jp"
 BASE = f"https://{HOST}"
-def _tg_target() -> str:
-    """宛先はリポジトリの外から取る（公開リポジトリに個人の宛先を書かない）。"""
-    v = os.environ.get("SCIX_TG_TARGET")
-    if v:
-        return v.strip()
-    try:
-        with open(os.path.expanduser("~/.config/scix-web/tg_target"), encoding="utf-8") as f:
-            return f.read().strip()
-    except OSError:
-        return ""
-
-
-TG_TARGET = _tg_target()
 UA = "scix-web-metrics/1.0 (+https://www.scix.co.jp/company)"
 
 # 収益ページ（問い合わせに直結する着地・遷移先）。優先は 案件の買い手・売り手 ＞ 投資家。
@@ -263,26 +249,6 @@ def ga4_report(g: Google, start, end, dims, mets, dim_filter=None, limit=100000,
         if offset >= total or not r.get("rows"):
             break
     return out
-
-
-# ---------------------------------------------------------------- 通知
-
-def tg_send(msg: str) -> bool:
-    """通知（代表宛）。rc を必ず見る。--target/--message が正しいフラグ（--to/--text は無い）。"""
-    if not TG_TARGET:
-        log("Telegram 宛先が未設定（SCIX_TG_TARGET）。送らずに続ける: %s" % msg[:80])
-        return False
-    try:
-        r = subprocess.run(["openclaw", "message", "send", "--channel", "telegram",
-                            "--target", TG_TARGET, "--message", msg],
-                           capture_output=True, text=True, timeout=60)
-        if r.returncode != 0:
-            log("Telegram 送信失敗 rc=%d %s" % (r.returncode, (r.stderr or r.stdout)[:200]))
-            return False
-        return True
-    except Exception as e:  # noqa: BLE001
-        log("Telegram 送信失敗: %s" % e)
-        return False
 
 
 # ---------------------------------------------------------------- URL/ファイル
