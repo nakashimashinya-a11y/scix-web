@@ -12,6 +12,7 @@
   - 本文は scripts/data/newsroom/body/<id>.json に持つ（add が配信先の公開の頁を1回読んで取り出す。部品は scripts/newsroom_pages.py）。
   - 本文に載せない物（価格・単価・手数料・負担金の額・利回り・相場・関係者の名前と連絡先・住所・地番・座標・案件の番号と名前・
     取引の実績・先行買取 など）が1つでも当たった本は、頁にしない（一覧の行だけ・題のリンクは今までどおり配信先へ）。
+    売上ラボの頁（--page）を指す本の、当社が計算した売上の額だけは通す（2026-12-30・条件は newsroom_pages.py の LAB_*。計算の元の Excel と PDF は今までどおり止める）。
   - 図は配信先の画像を使わない。本文が指す自社の頁の図がある本だけ --image で決める（無ければ図なし）。
 載せるのは配信が済んだ本だけ（予約中・承認待ちの本を載せると、配信の前に題が出る＝解禁前の公開になる）。
 書かない物: 価格・手数料・利回り・実績（成約件数・取扱高・取引先名）・先行買取・個別の案件名（O16-7・O16-19）。
@@ -602,7 +603,7 @@ def body_problems_for(b: dict, r: dict) -> list:
             out.append(f"{k} は YYYY-MM-DD")
     if re.fullmatch(r"\d{4}-\d\d-\d\d", b.get("posted") or "") and b["posted"] < (r.get("date") or ""):
         out.append("posted が配信の日より前")
-    for why in NP.body_problems(b):
+    for why in NP.body_problems(b, r.get("page")):
         out.append(f"載せない物: {why}")
     for x in b.get("blocks", []):
         for run in x.get("runs", []) if x.get("t") != "fig" else []:

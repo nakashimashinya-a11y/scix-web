@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""頁の技術の側の部品の自己検査（x-default・図を軽くする・報道資料室のリンクの今の行き先・前後の発表・書式の頁の並びと重み・字の形の読み込みの本数）。ネットは使わない。
+"""頁の技術の側の部品の自己検査（x-default・図を軽くする・報道資料室のリンクの今の行き先・前後の発表・書式の頁の並びと重み・字の形の読み込みの本数・渡した時の絵の言葉）。ネットは使わない。
 
     python3 scripts/selftest_seo_tech.py
 """
@@ -12,6 +12,11 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def ja_image(rel, src):
+    """英語・中国語の頁が、日本語の字の絵（共通の1枚と、日本語のコラムの図の絵）を指しているか（日本語の頁を写して作ると混ざる・2026-12-30 に472頁）。"""
+    return rel.startswith(("en/", "zh/", "zh-", "zh.")) and re.search(r"/img/(?:ogp-m\.png|share/(?!en/|zh/))", src) is not None
 
 
 def main() -> int:
@@ -104,6 +109,13 @@ def main() -> int:
     ok(rc == 0 and got == ["2026-12-26", "2026-12-20", "2026-12-27"], "sitemap: 日付の在る頁だけ、頁の日に揃える（置き場の頁も・日付の無い頁は触らない）")
     m = "https://dealroom.scix.co.jp/catalog/"
     ok(ap.missing_entries(f"{m}area/hokkaido {m}voltage/low-voltage") == [] and ap.missing_entries(f"{m}area/hokaido") == ["area/hokaido"], "マーケットの入口: 0件の管区は止めず、無い名前だけ止める")
+
+    ok(ja_image("en/a.html", '<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">') and ja_image("zh-a.html", '"url": "https://www.scix.co.jp/img/share/column-x.jpg?v=1"')
+       and not ja_image("en/a.html", '<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-en.png">') and not ja_image("a.html", "/img/ogp-m.png"), "渡した時の絵: 日本語の字の絵を指す英語・中国語の頁を見つける")
+    root = os.path.dirname(HERE)
+    both = [os.path.relpath(p, root) for p in glob.glob(os.path.join(root, "en", "**", "*.html"), recursive=True) + glob.glob(os.path.join(root, "zh*.html")) + glob.glob(os.path.join(root, "zh", "**", "*.html"), recursive=True)]
+    hit = [f for f in sorted(both) if ja_image(f, open(os.path.join(root, f), encoding="utf-8").read())]
+    ok(len(both) > 100 and not hit, f"渡した時の絵: 英語・中国語の {len(both)} 頁が、日本語の字の絵を指していない（/img/ogp-m-en.png・/img/ogp-m-zh.png にする）" + ("" if not hit else ": " + " ".join(hit[:8])))
 
     ok(sp.shrink(b"x" * 10, "/nonexistent") == b"x" * 10, "図: 小さい物は触らない")
     try:

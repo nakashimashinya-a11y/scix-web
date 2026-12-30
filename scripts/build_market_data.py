@@ -2103,6 +2103,7 @@ def zh_head(title, desc, path, jsonld):
                   f'<link rel="alternate" hreflang="zh-CN" href="{url}">\n<link rel="alternate" hreflang="ja" href="{BASE}/market-data">\n'
                   f'<link rel="alternate" hreflang="en" href="{BASE}/en/market-data">')
          .replace('content="ja_JP"', 'content="zh_CN"')
+         .replace(f'{BASE}/img/ogp-m.png', f'{BASE}/img/ogp-m-zh.png')
          .replace(FONTS, FONTS_ZH))
     return h.replace("'Noto Sans JP',sans-serif", "'Noto Sans SC','Noto Sans JP',sans-serif")
 
