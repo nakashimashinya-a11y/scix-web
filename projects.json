@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-30",
   "schema": 3,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 285,
+  "projectCount": 284,
   "projects": [
     {
       "id": "HV-825",
@@ -1244,23 +1244,6 @@
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-15",
       "updatedAt": "2026-12-16"
-    },
-    {
-      "id": "HV-719",
-      "area": "九州",
-      "pref": "熊本県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 33,
-      "leadBasis": "payment",
-      "live": false,
-      "status": "負担金確定",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-12-15",
-      "updatedAt": "2026-12-17"
     },
     {
       "id": "HV-717",
@@ -3767,7 +3750,7 @@
       "pref": "茨城県",
       "voltage": "高圧",
       "mw": 2.0,
-      "mwh": 8.0,
+      "mwh": 8.4,
       "cod": "2028年度",
       "codYm": "2028-06",
       "leadMonths": 18,
@@ -3776,7 +3759,7 @@
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-10-30",
-      "updatedAt": "2026-12-24"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "HV-449",
@@ -3801,7 +3784,7 @@
       "pref": "静岡県",
       "voltage": "高圧",
       "mw": 2.0,
-      "mwh": 8.0,
+      "mwh": 8.1,
       "cod": "2027年度",
       "codYm": "2027-08",
       "leadMonths": null,
@@ -3810,7 +3793,7 @@
       "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-10-30",
-      "updatedAt": null
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "HV-447",
