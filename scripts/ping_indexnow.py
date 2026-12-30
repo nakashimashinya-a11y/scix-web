@@ -21,7 +21,7 @@ from pathlib import Path
 
 HOST = "www.scix.co.jp"
 BASE = f"https://{HOST}"
-KEY = Path(".indexnow-key").read_text(encoding="utf-8").strip()
+KEY = (Path(__file__).resolve().parent.parent / ".indexnow-key").read_text(encoding="utf-8").strip()
 KEY_LOCATION = f"{BASE}/{KEY}.txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 
@@ -34,6 +34,8 @@ def file_to_url(path: str) -> str | None:
         return BASE + "/"
     if slug == "en/index":
         return BASE + "/en"
+    if slug.endswith("/index"):   # research/flash/index.html → /research/flash（/…/index は 308 の住所・seo/common.py の file_to_url と同じ）
+        return f"{BASE}/{slug[:-6]}"
     return f"{BASE}/{slug}"
 
 
