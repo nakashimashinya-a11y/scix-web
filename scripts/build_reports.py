@@ -702,8 +702,19 @@ EARN_GO_FROM = "2027-01"
 EARN_URL_RE = re.compile(r"https://www\.scix\.co\.jp/(?:en/)?column-bess-earnings(?![\w-])")
 
 
+EARN_ROAD = {
+    "ja": '  <p class="rs-road"><a data-cta="report-earn" href="/column-bess-earnings"><span>この値段で、蓄電所はいくら稼ぐ？</span><b>売上ラボで試算する &rarr;</b></a></p>',
+    "en": '  <p class="rs-road"><a data-cta="report-earn" href="/en/column-bess-earnings"><span>How much does a battery plant earn at these prices?</span><b>Try it in the Revenue Lab &rarr;</b></a></p>'}
+ROAD_CSS = ('.rp-body .rs-road{margin:18px 0 0;max-width:1100px}\n'
+            '.rp-body .rs-road a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;min-height:48px;box-sizing:border-box;padding:9px 10px 9px 16px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1F2A48;font-size:.98rem;font-weight:700;line-height:1.5;text-decoration:none!important;box-shadow:0 3px 0 rgba(29,78,216,.16)}\n'
+            '.rp-body .rs-road a:hover{background:#EAF1FF}\n'
+            '.rp-body .rs-road b{padding:8px 14px;border-radius:9px;background:#1D4ED8;color:#fff;font-size:.92rem;font-weight:800;line-height:1.4;white-space:nowrap}\n'
+            '.rp-body .rs-road a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}\n'
+            '@media(max-width:600px){.rp-body .rs-road a{padding:12px}.rp-body .rs-road b{flex:1 1 100%;text-align:center}}\n')
+
+
 def earn_go(lang):
-    return "<style>%s</style>%s" % (ROAD_CSS.replace("\n", ""), EARN_ROAD[lang].strip().replace("hub-earn", "report-earn"))
+    return "<style>%s</style>%s" % (ROAD_CSS.replace("\n", ""), EARN_ROAD[lang].strip())
 
 
 def render_section(sec, figs, month_key, used, lang="ja"):
