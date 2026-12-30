@@ -90,6 +90,9 @@ def fiscal_half(ym: str) -> str:
     return f"{fy}年度{'上期' if 4 <= m <= 9 else '下期'}"
 
 
+NO_STAGE = "段の記録なし"   # projects.json の status が null の案件（電力の手続きの段の記録が1つも無い・2026-12-30）
+
+
 def stats(ps, today):
     today_ym = today.strftime("%Y-%m")
     mws = [p["mw"] for p in ps if isinstance(p.get("mw"), (int, float))]
@@ -112,7 +115,7 @@ def stats(ps, today):
                     for a in {p.get("area") for p in ps if p.get("area")}},
         "pref": Counter(p.get("pref") for p in ps if p.get("pref")),
         "scheme": Counter(p.get("scheme") or "確認中" for p in ps),
-        "status": Counter(p.get("status") or "確認中" for p in ps),
+        "status": Counter(p.get("status") or NO_STAGE for p in ps),
         "live": sum(1 for p in ps if p.get("live")),
         "ym_known": len(ym), "half": half,
         # 中央値は表（管内ごと・取得の形別・電圧別）と同じ決め方＝_med（偶数個なら真ん中2つの平均）。頁に出すときは _g を通す（16.5・16 の形）
@@ -850,7 +853,7 @@ def summary_rows(ps, s, x, generated, today):
             (f"上位10の外の{k}都道府県（と所在県が確認中の案件）", f"The other {k} prefectures (and projects whose prefecture is under review)"))
     for kind, key, lab in (("電圧区分", "voltage", "By voltage class"), ("取得の形", "scheme", "By structure"), ("進み具合", "status", "By status")):
         lk = {"voltage": "volt", "scheme": "scheme", "status": "status"}[key]
-        for k, c in Counter(p.get(key) or "確認中" for p in ps).most_common():
+        for k, c in Counter(p.get(key) or (NO_STAGE if key == "status" else "確認中") for p in ps).most_common():
             add((kind, lab), (k, _en_label(lk, k)), ("", ""), c, U, n)
     for v in x["vrows"]:
         for sc in x["scols"]:
@@ -1267,7 +1270,7 @@ def section_download(lang, generated, has_weekly, has_needs, name, url, extra=""
 def variables_ja():
     P = lambda n, u=None: {"@type": "PropertyValue", "name": n, **({"unitText": u} if u else {})}  # noqa: E731
     return [P("販売中の案件の件数", "件"), P("合計出力", "MW"), P("合計容量", "MWh"), P("管内（一般送配電事業者の供給区域）"), P("都道府県"),
-            P("電圧区分（高圧・特別高圧・低圧）"), P("取得の形（権利譲渡・完成渡し）"), P("進み具合（接続検討回答済・負担金確定・連系済。低圧は接続検討なし）"),
+            P("電圧区分（高圧・特別高圧・低圧）"), P("取得の形（権利譲渡・完成渡し）"), P("進み具合（接続検討回答済・負担金確定・連系済・段の記録なし。低圧は接続検討なし）"),
             P("規模の区分", "MW"), P("連系までの月数（接続検討回答書の記載・中央値と区分）", "か月"), P("運転開始の予定（年度・半期）"),
             P("掲載月"), P("週ごとの件数と合計出力", "件・MW")]
 
@@ -1399,7 +1402,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">電圧・買い方・手続き</div>
   <h2 class="md-h">電圧区分・取得の形・進み具合</h2>
-  <p class="md-lead">高圧は2MW級が中心で、特別高圧はおおむね10MW以上です。取得の形は、権利で買って自分で建てる「権利譲渡」と、建った状態で受け取る「完成渡し」に分かれます。進み具合は、接続検討の回答までか、契約申込みの本回答まで進んで工事費負担金が確定しているか、連系済みかです。</p>
+  <p class="md-lead">高圧は2MW級が中心で、特別高圧はおおむね10MW以上です。取得の形は、権利で買って自分で建てる「権利譲渡」と、建った状態で受け取る「完成渡し」に分かれます。進み具合は、接続検討の回答までか、契約申込みの本回答まで進んで工事費負担金が確定しているか、連系済みかです。保証金を払っただけの案件は「接続検討回答済」に数えます。「段の記録なし」は、手続きがどこまで進んだかの記録が当社に無い案件です。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">電圧区分</h3>{bar_rows(s['volt'].most_common(), s['n'])}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">取得の形</h3>{bar_rows(s['scheme'].most_common(), s['n'])}</div>
@@ -1524,7 +1527,7 @@ EN_PREF = {
     "沖縄県": "Okinawa",
 }
 EN_VOLT = {"高圧": "High voltage", "特別高圧": "Extra-high voltage", "低圧": "Low voltage"}
-EN_STATUS = {"接続検討なし（低圧）": "No grid study needed (low voltage)", "接続検討回答済": "Grid connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}
+EN_STATUS = {NO_STAGE: "No stage on record", "接続検討なし（低圧）": "No grid study needed (low voltage)", "接続検討回答済": "Grid connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}
 EN_SCHEME = {"完成渡し": "Completed-build handover", "権利譲渡": "Transfer of rights"}
 EN_LEAD = {"payment": "about {n} months after grid cost payment", "apply": "about {n} months after connection application",
            "contract": "about {n} months after contract", "unspecified": "about {n} months of grid work"}
@@ -1915,7 +1918,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">Voltage, structure, status</div>
   <h2 class="md-h">Voltage class, structure and status</h2>
-  <p class="md-lead">High-voltage projects are mostly around 2 MW; extra-high-voltage projects are roughly 10 MW and above. A project is sold either as development rights that the buyer builds out (transfer of rights) or as a completed-build handover. Status shows whether the utility has answered the grid connection study, whether the grid construction cost has been fixed, or whether the project is already connected.</p>
+  <p class="md-lead">High-voltage projects are mostly around 2 MW; extra-high-voltage projects are roughly 10 MW and above. A project is sold either as development rights that the buyer builds out (transfer of rights) or as a completed-build handover. Status shows whether the utility has answered the grid connection study, whether the grid construction cost has been fixed in the final reply, or whether the project is already connected. Projects that have only paid the deposit count as &ldquo;Grid connection study answered&rdquo;. &ldquo;No stage on record&rdquo; means we hold no record of how far the procedure has gone.</p>
   <div class="md-grid">
     <div>{H3}Voltage class</h3>{bar_rows(volt_pairs, n, lang="en")}</div>
     <div>{H3}Structure</h3>{bar_rows(scheme_pairs, n, lang="en")}</div>
@@ -1970,7 +1973,7 @@ ZH_PREF = {
 }
 ZH_VOLT = {"高圧": "高压", "特別高圧": "特别高压", "低圧": "低压"}
 ZH_SCHEME = {"権利譲渡": "权利转让", "完成渡し": "完工交付"}
-ZH_STATUS = {"接続検討なし（低圧）": "低压无需接入系统研究", "接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
+ZH_STATUS = {NO_STAGE: "无阶段记录", "接続検討なし（低圧）": "低压无需接入系统研究", "接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
 ZH_SIZE = {"2MW未満": "不足2MW", "2〜10MW未満": "2MW以上、不足10MW", "10〜30MW未満": "10MW以上、不足30MW", "30MW以上": "30MW以上"}
 ZH_BAND = {"6か月以内": "6个月以内", "7〜12か月": "7–12个月", "13〜24か月": "13–24个月", "25か月以上": "25个月以上"}
 ZH_BASIS = {"payment": "自并网工程费分摊款支付起", "apply": "自提出并网申请起", "contract": "自签约起", "unspecified": "本公司数据中没有起算点"}
@@ -2187,7 +2190,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 <section class="md"><div class="container">
   <div class="section-label">电压、取得方式、进展</div>
   <h2 class="md-h">电压类别、取得方式与进展</h2>
-  <p class="md-lead">高压（日本的电压分类）项目以2MW左右为主；特别高压（日本的电压分类，并非中国800kV级的特高压）大致为10MW以上。取得方式分为两种：通过权利取得并由买方自行建设（权利转让），或以建成状态交付（完工交付）。进展表示：是否已取得接入系统研究（接続検討）的答复、并网工程费分摊（工事費負担金）是否已确定，或是否已并网。</p>
+  <p class="md-lead">高压（日本的电压分类）项目以2MW左右为主；特别高压（日本的电压分类，并非中国800kV级的特高压）大致为10MW以上。取得方式分为两种：通过权利取得并由买方自行建设（权利转让），或以建成状态交付（完工交付）。进展表示：是否已取得接入系统研究（接続検討）的答复、并网工程费分摊（工事費負担金）是否已确定，或是否已并网。仅支付了保证金的项目计入“已取得接入系统研究答复”。“无阶段记录”是指本公司没有手续进展记录的项目。</p>
   <div class="md-grid">
     <div>{H3}电压类别</h3>{bar_rows(volt_pairs, n, lang="zh")}</div>
     <div>{H3}取得方式</h3>{bar_rows(scheme_pairs, n, lang="zh")}</div>

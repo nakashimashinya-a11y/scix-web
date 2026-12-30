@@ -289,7 +289,7 @@ def section_grid_stage(cs, J):
   <h2 class="md-h">案件のカードに出ている電力の手続きの段（{n}件）</h2>
   <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所マーケット</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段を1つ出しています。その段ごとに{n}件を数えました。段は、進んだ順（需給調整市場に参加済み → 完工 → 着工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
   <div class="md-grid"><div>{B.bar_rows(pairs, n)}</div></div>
-  <p class="md-note">段はカードの表示をそのまま数えたもので、上の「進み具合」とは数え方が違うため、件数は合いません（<time datetime="{asof}">{asof}</time> 時点）。</p>
+  <p class="md-note">段はカードの表示をそのまま数えたものです。上の「進み具合」は、この段を大きくまとめた物で、本回答から先（連系の前まで）を「負担金確定」、接続検討の回答からMS番号までを「接続検討回答済」に入れています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
 """
     # 英語の名前がまだ無い段は「Other」に入れる（日本語のまま出さない）。入れた時は注に1文足し、生成の記録にも出す
@@ -305,7 +305,7 @@ def section_grid_stage(cs, J):
   <h2 class="md-h">Grid-process stage shown on the project cards ({n} projects)</h2>
   <p class="md-lead">Each project card on <a href="{MARKET}en" target="_top">Chikudensho Market</a> (visible without registering) shows the grid-process stage reached so far. The {n} cards are counted by that stage, from the furthest along.</p>
   <div class="md-grid"><div>{B.bar_rows(pe, n, lang="en")}</div></div>
-  <p class="md-note">This counts the stage shown on the cards. It is counted differently from the &ldquo;Status&rdquo; figures above, so the numbers do not match.{also} As of <time datetime="{asof}">{asof}</time>.</p>
+  <p class="md-note">This counts the stage shown on the cards. The &ldquo;Status&rdquo; figures above group these stages: from the final reply up to connection as &ldquo;Grid cost confirmed&rdquo;, and from the study answer to the MS number as &ldquo;Grid connection study answered&rdquo;.{also} As of <time datetime="{asof}">{asof}</time>.</p>
 </div></section>
 """
 
