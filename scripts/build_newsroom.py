@@ -90,6 +90,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
 from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 import newsroom_files as NF  # noqa: E402  計算の元のファイル（Excel と PDF）の検査と置き場
+import company_name  # noqa: E402  当社の英語の社名の綴りを1つにする（2026-12-31）
 import eprx_credit  # noqa: E402  取引所（EPRX）の出典の字と免責事項
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import build_world_series as WS  # noqa: E402  連載「海外の蓄電池動向」の並び（/column-world-bess の頭）
@@ -1285,6 +1286,7 @@ def build(check: bool) -> int:
     drift = 0
     want = targets(d)
     for path, text in want.items():
+        text = company_name.text(text)                     # PR TIMES に配った前の本の字に残る、社名の前の綴り
         cur = open(path, encoding="utf-8").read() if os.path.isfile(path) else None
         if cur == text:
             continue

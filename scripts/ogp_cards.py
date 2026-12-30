@@ -41,14 +41,14 @@ CARDS = {
         pages=["/research", "/research/flash", "/research/data", "/research/area/tokyo", "/research/area/kyushu", "/research/embed"]),
     "ogp-note-en": dict(
         lang="en", art="note", size=64, head=["Japan’s battery", "storage market:", "[b:tomorrow’s outlook]"],
-        sub="Prices by area. Free, no sign-up.", tag="Market Notes | Updated daily", org="ScienceX Inc.　scix.co.jp/en",
+        sub="Prices by area. Free, no sign-up.", tag="Market Notes | Updated daily", org="Science X Inc.　scix.co.jp/en",
         pages=["/en/research", "/en/research/flash", "/en/research/data", "/en/research/embed"]),
     "ogp-data": dict(
         lang="ja", art="data", size=84, head=["蓄電所の", "[o:売り案件]、", "いまの数字。"],
         sub="無料・登録なしで見られます", tag="市場データ｜毎朝更新", org="サイエンスエックス株式会社　scix.co.jp", pages=["/market-data"]),
     "ogp-data-en": dict(
         lang="en", art="data", size=70, head=["Battery projects", "[o:for sale] in Japan,", "by the numbers"],
-        sub="By area, size and voltage. Free, no sign-up.", tag="Market Data | Updated daily", org="ScienceX Inc.　scix.co.jp/en", pages=["/en/market-data"]),
+        sub="By area, size and voltage. Free, no sign-up.", tag="Market Data | Updated daily", org="Science X Inc.　scix.co.jp/en", pages=["/en/market-data"]),
     "ogp-data-zh": dict(
         lang="zh", art="data", size=84, head=["日本储能", "[o:在售项目]", "最新数据"],
         sub="免费查看，无需注册", tag="市场数据｜每天更新", org="ScienceX　scix.co.jp/zh", pages=["/zh-market-data"]),
@@ -57,7 +57,7 @@ CARDS = {
         sub="無料・登録なしで見られます", tag="売上ラボ", org="サイエンスエックス株式会社　scix.co.jp", pages=["/column-bess-earnings" + s for s in LAB]),
     "ogp-lab-en": dict(
         lang="en", art="lab", size=76, head=["How much can", "[b:a 2MW battery]", "earn in Japan?"],
-        sub="By area, hour and market. Free, no sign-up.", tag="Revenue Lab", org="ScienceX Inc.　scix.co.jp/en", pages=["/en/column-bess-earnings" + s for s in LAB]),
+        sub="By area, hour and market. Free, no sign-up.", tag="Revenue Lab", org="Science X Inc.　scix.co.jp/en", pages=["/en/column-bess-earnings" + s for s in LAB]),
     "ogp-lab-zh": dict(
         lang="zh", art="lab", size=76, head=["2MW储能电站，", "[o:在日本各地]", "[b:能赚多少]？"],
         sub="免费查看，无需注册", tag="收益实验室", org="ScienceX　scix.co.jp/zh", pages=["/zh-column-bess-earnings" + s for s in LAB]),
