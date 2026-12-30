@@ -118,7 +118,10 @@ OVERLAY_STR = ["status", "voltage", "gridOperator", "area", "connectionDate", "s
                # 連系済み（live）を決める材料。DR2 では上書き欄にだけある（D1 の案件の表に列は無い）。**公開はしない**（読むだけ）
                "completionDate", "marketJoinDate",
                # 受電の日（完工したが連系待ちの印・DR2 の grid_stage.ts の connectWait）。**公開はしない**（読むだけ）
-               "receivedDate"]
+               "receivedDate",
+               # 電力の手続きの段（grid_level）を決める材料。DR2 の grid_stage.ts が読む欄と同じ。**公開はしない**（読むだけ）
+               "studyAnswerDate", "supplyApplyDate", "gridStageSaid", "depositDate", "applicationAcceptedDate", "msNo",
+               "approvalDate", "constructionCostDate"]
 OVERLAY_NUM = ["mw", "capacity", "maxPower",
                "constructionMonths", "leadMonthsFromPayment", "leadMonthsFromApply"]
 
@@ -128,7 +131,7 @@ PUBLIC_KEYS = ["id", "area", "pref", "voltage", "mw", "mwh", "cod", "codYm", "le
                "live", "status", "scheme", "firstSeen", "updatedAt"]
 # 掲載日・更新日の持ち回りで「中身が変わったか」を比べる対象（日付そのものは比べない）
 CONTENT_KEYS = [k for k in PUBLIC_KEYS if k not in ("firstSeen", "updatedAt")]
-SCHEMA = 2   # 1 = 2026-09-20 まで（cod/codYm が回答日由来）。2 = 運転開始予定＋月数＋掲載日
+SCHEMA = 3   # 3 = 進み具合（status）を手続きの段の記録から決める（2026-12-30）。段の記録が無い案件は status が null。 1 = 2026-09-20 まで（cod/codYm が回答日由来）。2 = 運転開始予定＋月数＋掲載日
 
 
 class D1Unavailable(RuntimeError):
@@ -393,21 +396,93 @@ def cod_info(p, today):
     return _ym_str(ym), months, basis, False
 
 
+# 電力の手続きの段の読み（DR2 の functions/_lib/grid_stage.ts の depositKind・costKind・gridStage と同じ条件。片方だけ変えると件数が食い違う）
+_GS_PAID_WORD = re.compile(r"(?:支払い?|払い?込み?|振替払込|振り?込み?|入金|納付)\s*(?:済|完了)")
+_GS_PAID_NEG_BEFORE = re.compile(r"未|まだ|不")
+_GS_PAID_NEG_AFTER = re.compile(r"^\s*み?\s*(?:予定|見込|の?見通し|前|待ち|か(?!ら)|[？?]|では?な|でな|じゃな|になっていな|していな|とな(?:ら|って)な)")
+_GS_CLAUSE = re.compile(r"[・、，,。；;：:（()）\s]")
+_GS_APPROVAL_HINT = re.compile(r"供給承諾|接続承諾|契約申込み?への(?:承諾|回答)|契約申込回答")
+LV_STUDY, LV_APPLY, LV_DEPOSIT, LV_MS, LV_APPROVAL, LV_COST, LV_COMPLETE, LV_MARKET = range(8)
+
+
+def _paid_in(s, other=None):
+    """文の中に「払った」と読める言葉があるか。other＝その言葉の前（同じ区切りの中）にあれば別の物の支払い。"""
+    for m in _GS_PAID_WORD.finditer(s):
+        clause = _GS_CLAUSE.split(s[:m.start()])[-1]
+        if _GS_PAID_NEG_BEFORE.search(clause) or (other and other in clause) or _GS_PAID_NEG_AFTER.match(s[m.end():m.end() + 12]):
+            continue
+        return True
+    return False
+
+
+def _deposit_kind(status, date):
+    s = _gs_str(status)
+    if s.startswith("不要"):
+        return "none"
+    if s.startswith(("未", "まだ")):
+        return "unpaid"
+    if s.startswith("請求書待ち"):
+        return ""
+    if s.startswith("請求"):
+        return "billed"
+    applied = re.search(r"充当(?!\s*(?:予定|見込|前|待ち|でき|され(?:な|ず)|しな))", s) and not re.search(r"未充当|まだ充当", s)
+    if _paid_in(s) or applied or (not s and _GS_DAY.search(_gs_str(date))):
+        return "paid"
+    return ""
+
+
+def _cost_kind(status, date):
+    s = _gs_str(status)
+    if re.search(r"^\d+\s*[%％]\s*支払|分割払い", s):
+        return "partial"
+    if not s.startswith(("未", "まだ")) and _paid_in(re.split(r"[（(。]", s)[0], "保証金"):
+        return "paid"
+    if re.search(r"請求済|請求書あり", s) and not s.startswith(("概算", "未請求")):
+        return "billed"
+    if s.startswith(("概算", "未請求")):
+        return "estimate"
+    return "paid" if not s and _GS_DAY.search(_gs_str(date)) else ""
+
+
+def grid_level(p):
+    """記録のある、いちばん進んだ手続きの段（0＝接続検討の回答 … 4＝本回答・5＝負担金の支払い・6＝完工・7＝需給調整市場）。記録が1つも無ければ -1。
+    蓄電所マーケットのカードの「いま」と同じ決め方（DR2 の gridStage の level）。中の値は公開しない（公開するのは derive_status の言葉だけ）。"""
+    def day(k):
+        m = _GS_DAY.search(_gs_str(p.get(k)))
+        return tuple(int(x) if x else 0 for x in m.groups()) if m else None
+    ds, cs, said = _gs_str(p.get("depositStatus")), _gs_str(p.get("constructionCostStatus")), _gs_str(p.get("gridStageSaid"))
+    dep, cost = _deposit_kind(ds, p.get("depositDate")), _cost_kind(cs, p.get("constructionCostDate"))
+    approval, conn = day("approvalDate"), day("connectionDate")
+    complete, market = grid_done(p)
+    own = {
+        # 回答日が本回答と同じ日なら、それは本回答の日＝接続検討の段に写さない
+        LV_STUDY: day("studyAnswerDate") or (conn and conn != approval) or "接続検討" in cs or said == "接続検討結果あり",
+        LV_APPLY: day("supplyApplyDate") or re.search(r"発調|発電量調整", ds) or dep == "billed",
+        LV_DEPOSIT: dep in ("paid", "none"),
+        LV_MS: day("applicationAcceptedDate") or _gs_str(p.get("msNo")),
+        LV_APPROVAL: approval or said == "本回答あり" or _GS_APPROVAL_HINT.search(cs) or cost in ("billed", "partial"),
+        LV_COST: cost == "paid",
+        LV_COMPLETE: complete,
+        LV_MARKET: market,
+    }
+    return max([k for k, v in own.items() if v], default=-1)
+
+
 def derive_status(p, today):
-    """過剰主張を避けた進捗ラベル。
-    連系予定日が過去でも「実際に連系済み」とは限らない（計画日が後ろ倒しの可能性）ため、
-    『連系済』は完工・需給調整市場の参加の記録がある案件だけ（is_live＝蓄電所マーケットの段と同じ決め方）にし、
-    それ以外は負担金/接続検討の2段階に留める。"""
+    """進み具合の言葉。段の記録（grid_level）がある物だけを書き、記録が無い案件は None（頁では「段の記録なし」）。
+      連系済               完工・需給調整市場の参加の記録があり、連系待ちでない（is_live＝蓄電所マーケットが「運転中」と出す案件）
+      負担金確定           契約申込みの本回答が出ている（工事費負担金の額が決まった段）。負担金を払った物・完工して連系待ちの物も入る
+      接続検討なし（低圧） 低圧（50kW未満）には接続検討の手続きが無く、契約の申込みから始まる（資源エネルギー庁 2026-10-06 資料2 15ページ）
+      接続検討回答済       接続検討の回答から、本回答の前まで（発電調整の申込・保証金の支払い・受付番号まで進んだ物も入る）
+    2026-12-30 まで: 保証金（depositStatus）の支払いを「負担金確定」と読み、段の記録が無い案件も「接続検討回答済」と書いていた。"""
     if is_live(p, today):
         return "連系済"
-    dep = str(p.get("depositStatus") or "").strip()
-    if dep in ("支払済", "入金済"):
+    lv = grid_level(p)
+    if lv >= LV_APPROVAL:
         return "負担金確定"
-    # 低圧（50kW未満）には接続検討の手続きが無く、契約の申込みから始まる（資源エネルギー庁 2026-10-06 資料2 15ページ）。回答済みとは書かない
     if norm_voltage(p.get("voltage")) == "低圧":
         return "接続検討なし（低圧）"
-    # それ以外は dealroom 在庫の前提である「接続検討回答済」を保守的に表示
-    return "接続検討回答済"
+    return "接続検討回答済" if lv >= LV_STUDY else None
 
 
 def apply_overlay(p, edits):
@@ -588,10 +663,18 @@ def selftest():
     # 進み具合（status）と live は同じ決め方: 完工か需給調整市場の記録がある案件だけ「連系済」。販売ステータスからは読まない
     st_cases = [
         ({"completionDate": "2026-05-20"}, ("連系済", True)),
-        ({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "depositStatus": "支払済", "operationStartDate": "2027-01"}, ("負担金確定", False)),
+        ({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "depositStatus": "支払済", "operationStartDate": "2027-01"}, ("負担金確定", False)),   # 完工・連系待ち
         ({"marketJoinDate": "済", "depositStatus": "支払済"}, ("連系済", True)),
-        ({"depositStatus": "支払済"}, ("負担金確定", False)),
-        ({"status": "販売中", "operationStartDate": "2027-10"}, ("接続検討回答済", False)),
+        ({"depositStatus": "支払済"}, ("接続検討回答済", False)),   # 保証金の支払いは負担金ではない
+        ({"depositStatus": "支払済", "approvalDate": "2026-11-20"}, ("負担金確定", False)),
+        ({"constructionCostStatus": "支払済"}, ("負担金確定", False)),
+        ({"constructionCostStatus": "売主負担・保証金は支払済"}, (None, False)),
+        ({"constructionCostStatus": "未払込済"}, (None, False)),
+        ({"connectionDate": "2026-05-20"}, ("接続検討回答済", False)),
+        ({"connectionDate": "2026-05-20", "approvalDate": "2026-05-20"}, ("負担金確定", False)),
+        ({"gridStageSaid": "接続検討結果あり"}, ("接続検討回答済", False)),
+        ({"applicationAcceptedDate": "2026-08-01"}, ("接続検討回答済", False)),
+        ({"status": "販売中", "operationStartDate": "2027-10"}, (None, False)),   # 段の記録なし
         ({"voltage": "低圧", "status": "販売中"}, ("接続検討なし（低圧）", False)),
         ({"voltage": "低圧", "completionDate": "2026-05-20"}, ("連系済", True)),
     ]
@@ -601,11 +684,13 @@ def selftest():
             bad += 1
             print(f"NG {src} → {(r['status'], r['live'])}（期待 {want}）", file=sys.stderr)
     # 連系済みを決める材料の欄が、D1 の上書き欄から読む一覧に入っていること（抜けると黙って連系済みが減る）。公開の欄には入れない
-    for f in ("completionDate", "marketJoinDate", "operationStartDate", "receivedDate"):
+    fields = ("completionDate", "marketJoinDate", "operationStartDate", "receivedDate", "studyAnswerDate", "supplyApplyDate", "gridStageSaid",
+              "depositDate", "applicationAcceptedDate", "msNo", "approvalDate", "constructionCostDate", "depositStatus", "constructionCostStatus")
+    for f in fields:
         if f not in OVERLAY_STR or f in PUBLIC_KEYS:
             bad += 1
             print(f"NG 上書き欄の一覧: {f}", file=sys.stderr)
-    n = len(cases) + 1 + len(st_cases) + 4
+    n = len(cases) + 1 + len(st_cases) + len(fields)
     print(f"selftest: {n - bad}/{n} OK", file=sys.stderr)
     return 1 if bad else 0
 

@@ -201,7 +201,7 @@ def render_new_line(ps):
 CARDS_N = 12
 MARKET_ORIGIN = "https://dealroom.scix.co.jp"
 CARD_ART = {"高圧": ("hv", "/img/market/deals.svg"), "特別高圧": ("ehv", "/img/market/how.svg"), "低圧": ("lv", "/img/market/wants.svg")}
-# 電力の手続きの段（projects.json の status の3値）→ 帯の長さ（%）。マーケットの8段のうち、接続検討の回答・工事費負担金・完工の位置
+# 電力の手続きの段（projects.json の status。段の記録が無い案件は null＝「—」・帯は0）→ 帯の長さ（%）。マーケットの8段のうち、接続検討の回答・工事費負担金・完工の位置
 STATUS_PCT = {"接続検討なし（低圧）": 0, "接続検討回答済": 13, "負担金確定": 75, "連系済": 88}
 CARD_TEXT = {
     "ja": {"vol": {"高圧": "高圧", "特別高圧": "特別高圧", "低圧": "低圧"}, "pick": "新着", "none": "所在県 確認中",

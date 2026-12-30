@@ -144,7 +144,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
  "name": "系統用蓄電池の売り案件 市場データ｜管内別の件数・規模・連系の見込み（285件・毎朝更新）｜サイエンスエックス",
  "description": "当社が扱う系統用蓄電池（蓄電所）の売り案件285件・合計2,363MWを、管内別・都道府県別・電圧別・取得の形・連系の見込み・回答書の工期で集計。接続検討の回答が出た案件だけ。毎朝更新。価格と資料は蓄電所マーケットで（無料登録）。",
  "inLanguage": "ja",
- "dateModified": "2026-12-29",
+ "dateModified": "2026-12-30",
  "isPartOf": {
   "@type": "WebSite",
   "url": "https://www.scix.co.jp/",
@@ -183,7 +183,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   "url": "https://www.scix.co.jp/"
  },
  "isAccessibleForFree": true,
- "dateModified": "2026-12-29",
+ "dateModified": "2026-12-30",
  "temporalCoverage": "2026-06/2026-12",
  "spatialCoverage": {
   "@type": "Place",
@@ -234,7 +234,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   },
   {
    "@type": "PropertyValue",
-   "name": "進み具合（接続検討回答済・負担金確定・連系済。低圧は接続検討なし）"
+   "name": "進み具合（接続検討回答済・負担金確定・連系済・段の記録なし。低圧は接続検討なし）"
   },
   {
    "@type": "PropertyValue",
@@ -380,7 +380,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 <section class="hero"><div class="container">
   <div class="section-label">毎朝更新・当社観測</div>
   <h1>系統用蓄電池の売り案件 市場データ</h1>
-  <p>当社が扱う売り案件285件を、管内・都道府県・電圧・取得の形・連系の見込み・回答書の工期で数えました。どの管内に何件あり、いつ連系する見込みで、権利で買える案件と完成渡しの案件がどれだけあるか。案件を探す前の見当付けと、売る前の相場観（件数の分布）にお使いください。<time datetime="2026-12-29">2026-12-29</time> 時点です。集計は <a href="#download">CSV</a> でも取れます（<a href="/en/market-data" hreflang="en">English</a>）。</p>
+  <p>当社が扱う売り案件285件を、管内・都道府県・電圧・取得の形・連系の見込み・回答書の工期で数えました。どの管内に何件あり、いつ連系する見込みで、権利で買える案件と完成渡しの案件がどれだけあるか。案件を探す前の見当付けと、売る前の相場観（件数の分布）にお使いください。<time datetime="2026-12-30">2026-12-30</time> 時点です。集計は <a href="#download">CSV</a> でも取れます（<a href="/en/market-data" hreflang="en">English</a>）。</p>
   <div class="kpi">
     <div><b>285件</b><span>販売中の案件</span></div>
     <div><b>2,363MW</b><span>合計出力（7,924MWh）</span></div>
@@ -420,7 +420,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 <section class="md"><div class="container">
   <div class="section-label">電圧・買い方・手続き</div>
   <h2 class="md-h">電圧区分・取得の形・進み具合</h2>
-  <p class="md-lead">高圧は2MW級が中心で、特別高圧はおおむね10MW以上です。取得の形は、権利で買って自分で建てる「権利譲渡」と、建った状態で受け取る「完成渡し」に分かれます。進み具合は、接続検討の回答までか、契約申込みの本回答まで進んで工事費負担金が確定しているか、連系済みかです。</p>
+  <p class="md-lead">高圧は2MW級が中心で、特別高圧はおおむね10MW以上です。取得の形は、権利で買って自分で建てる「権利譲渡」と、建った状態で受け取る「完成渡し」に分かれます。進み具合は、接続検討の回答までか、契約申込みの本回答まで進んで工事費負担金が確定しているか、連系済みかです。保証金を払っただけの案件は「接続検討回答済」に数えます。「段の記録なし」は、手続きがどこまで進んだかの記録が当社に無い案件です。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">電圧区分</h3><div class="md-bars">
 <div class="md-bar"><span class="md-bar-l">高圧</span><span class="md-bar-t"><span class="md-bar-f" style="width:100.0%"></span></span><span class="md-bar-v">234件<small>（82%）</small></span></div>
@@ -433,10 +433,11 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 <div class="md-bar"><span class="md-bar-l">確認中</span><span class="md-bar-t"><span class="md-bar-f" style="width:0.6%"></span></span><span class="md-bar-v">1件<small>（0%）</small></span></div>
 </div></div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">進み具合</h3><div class="md-bars">
-<div class="md-bar"><span class="md-bar-l">接続検討回答済</span><span class="md-bar-t"><span class="md-bar-f" style="width:100.0%"></span></span><span class="md-bar-v">184件<small>（65%）</small></span></div>
-<div class="md-bar"><span class="md-bar-l">負担金確定</span><span class="md-bar-t"><span class="md-bar-f" style="width:46.7%"></span></span><span class="md-bar-v">86件<small>（30%）</small></span></div>
-<div class="md-bar"><span class="md-bar-l">連系済</span><span class="md-bar-t"><span class="md-bar-f" style="width:6.5%"></span></span><span class="md-bar-v">12件<small>（4%）</small></span></div>
-<div class="md-bar"><span class="md-bar-l">接続検討なし（低圧）</span><span class="md-bar-t"><span class="md-bar-f" style="width:1.6%"></span></span><span class="md-bar-v">3件<small>（1%）</small></span></div>
+<div class="md-bar"><span class="md-bar-l">負担金確定</span><span class="md-bar-t"><span class="md-bar-f" style="width:100.0%"></span></span><span class="md-bar-v">151件<small>（53%）</small></span></div>
+<div class="md-bar"><span class="md-bar-l">接続検討回答済</span><span class="md-bar-t"><span class="md-bar-f" style="width:63.6%"></span></span><span class="md-bar-v">96件<small>（34%）</small></span></div>
+<div class="md-bar"><span class="md-bar-l">段の記録なし</span><span class="md-bar-t"><span class="md-bar-f" style="width:15.2%"></span></span><span class="md-bar-v">23件<small>（8%）</small></span></div>
+<div class="md-bar"><span class="md-bar-l">連系済</span><span class="md-bar-t"><span class="md-bar-f" style="width:7.9%"></span></span><span class="md-bar-v">12件<small>（4%）</small></span></div>
+<div class="md-bar"><span class="md-bar-l">接続検討なし（低圧）</span><span class="md-bar-t"><span class="md-bar-f" style="width:2.0%"></span></span><span class="md-bar-v">3件<small>（1%）</small></span></div>
 </div></div>
   </div>
 </div></section>
@@ -528,7 +529,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 <section class="md"><div class="container">
   <div class="section-label">週ごとの推移</div>
   <h2 class="md-h">販売中の件数と規模の、週ごとの推移</h2>
-  <p class="md-lead">毎週の終わり（日曜）に、買い手に見えていた案件の件数と合計出力です。直近12週を、月曜はじまりの週で並べています。今週は2026-12-29時点の途中の数です。案件が載ると増え、一覧から外れると減ります。</p>
+  <p class="md-lead">毎週の終わり（日曜）に、買い手に見えていた案件の件数と合計出力です。直近12週を、月曜はじまりの週で並べています。今週は2026-12-30時点の途中の数です。案件が載ると増え、一覧から外れると減ります。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">件数（高圧・特別高圧の積み上げ）</h3><svg class="md-svg" viewBox="0 0 720 230" role="img" aria-label="販売中の件数の週ごとの推移（高圧・特別高圧）" xmlns="http://www.w3.org/2000/svg">
 <title>販売中の件数の週ごとの推移（高圧・特別高圧）</title>
@@ -586,7 +587,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 <div class="md-bar"><span class="md-bar-l">その他</span><span class="md-bar-t"><span class="md-bar-f" style="width:6.8%"></span></span><span class="md-bar-v">6件<small>（2%）</small></span></div>
 <div class="md-bar"><span class="md-bar-l">段の表示なし</span><span class="md-bar-t"><span class="md-bar-f" style="width:29.5%"></span></span><span class="md-bar-v">26件<small>（9%）</small></span></div>
 </div></div></div>
-  <p class="md-note">段はカードの表示をそのまま数えたもので、上の「進み具合」とは数え方が違うため、件数は合いません（<time datetime="2026-12-30">2026-12-30</time> 時点）。</p>
+  <p class="md-note">段はカードの表示をそのまま数えたものです。上の「進み具合」は、この段を大きくまとめた物で、本回答から先（連系の前まで）を「負担金確定」、接続検討の回答からMS番号までを「接続検討回答済」に入れています（<time datetime="2026-12-30">2026-12-30</time> 時点）。</p>
 </div></section>
 <section class="md" id="land"><div class="container">
   <div class="section-label">土地の区分</div>
@@ -696,7 +697,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
   <h2 class="md-h">データのダウンロードと、引用のしかた</h2>
   <p class="md-lead">この頁の集計は CSV でも取れます（UTF-8・BOM 付き）。毎朝、頁と同じデータから作り直しています。価格・案件名・所在地は入っていません。</p>
   <ul class="md-dl"><li><a href="/files/market-data/market-data-summary.csv" download>集計（CSV）</a><small>管内・都道府県（上位10）・電圧・取得の形・進み具合・電圧×取得の形・規模・連系までの月数・運転開始の予定・掲載月</small></li><li><a href="/files/market-data/market-data-weekly.csv" download>週ごとの推移（CSV）</a><small>週ごとの件数・合計出力・電圧と取得の形の内訳・新しく載った件</small></li><li><a href="/files/market-data/buyer-requests-summary.csv" download>買主のリクエストの条件（CSV）</a><small>いま載っている件数と、選択肢ごとの数</small></li><li><a href="/projects.json">公開の一覧（JSON）</a><small>案件ごとの公開項目（管内・県・電圧・規模・進み具合・取得の形・連系の見込み）</small></li></ul>
-  <div class="cite" id="cite"><div class="cite-h">引用のしかた</div><p>この頁の数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p><p class="cite-line">出典: サイエンスエックス株式会社『系統用蓄電池の売り案件 市場データ』（2026-12-29 更新） https://www.scix.co.jp/market-data</p><p class="cite-meta">頁の住所: <a href="https://www.scix.co.jp/market-data">https://www.scix.co.jp/market-data</a>　更新日: <time datetime="2026-12-29">2026-12-29</time></p><p>数字の読み方は <a href="/column-project-price">蓄電所は、いくらで買えるのか</a>（取得価格の中央値）と <a href="/column-study-reply">接続検討回答書とは</a> に。</p></div>
+  <div class="cite" id="cite"><div class="cite-h">引用のしかた</div><p>この頁の数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p><p class="cite-line">出典: サイエンスエックス株式会社『系統用蓄電池の売り案件 市場データ』（2026-12-30 更新） https://www.scix.co.jp/market-data</p><p class="cite-meta">頁の住所: <a href="https://www.scix.co.jp/market-data">https://www.scix.co.jp/market-data</a>　更新日: <time datetime="2026-12-30">2026-12-30</time></p><p>数字の読み方は <a href="/column-project-price">蓄電所は、いくらで買えるのか</a>（取得価格の中央値）と <a href="/column-study-reply">接続検討回答書とは</a> に。</p></div>
 </div></section>
 
 <section class="cta"><div class="container">
