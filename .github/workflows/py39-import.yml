@@ -90,3 +90,5 @@ jobs:
         run: python3 scripts/share_images.py --check
       - name: 市場ノート・市場データ・売上ラボを渡した時の絵が在り、頁がその絵を指すか（ネットもブラウザも使わない。落ちたら出る1行を流す）
         run: python3 scripts/ogp_cards.py --check
+      - name: 動きを測る部品（Clarity）を出す頁と出さない頁の決まり（ネットもブラウザも使わない）
+        run: node scripts/selftest_clarity.mjs
