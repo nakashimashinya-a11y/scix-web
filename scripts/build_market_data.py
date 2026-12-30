@@ -532,7 +532,7 @@ EN_ORG = {"@type": "Organization", "@id": BASE + "/#organization", "name": "Scie
 
 CTA = """<section class="cta"><div class="container">
   <h2>案件そのものは、蓄電所マーケットでご覧いただけます</h2>
-  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、必須は連絡先と、希望の価格・渡し方・時期だけです。</p>
+  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、必須は連絡先と、希望販売価格・渡し方・時期だけです。</p>
   <a class="btn-primary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る →</a>
   <a class="btn-secondary" href="/sourcing">無料で売却査定を依頼する</a>
 </div></section>
@@ -779,9 +779,9 @@ def cite_html(lang, name, url, updated, extra=""):
     t = f'<time datetime="{_esc(updated)}">{_esc(updated)}</time>'
     if lang == "ja":
         return (f'<div class="cite" id="cite"><div class="cite-h">引用のしかた</div>'
-                f'<p>この頁の数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p>'
+                f'<p>このページの数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p>'
                 f'<p class="cite-line">出典: サイエンスエックス株式会社『{_esc(name)}』（{_esc(updated)} 更新） {_esc(url)}</p>'
-                f'<p class="cite-meta">頁の住所: <a href="{_esc(url)}">{_esc(url)}</a>　更新日: {t}</p>{extra}</div>')
+                f'<p class="cite-meta">ページのURL: <a href="{_esc(url)}">{_esc(url)}</a>　更新日: {t}</p>{extra}</div>')
     if lang == "zh":
         return (f'<div class="cite" id="cite"><div class="cite-h">引用方法</div>'
                 f'<p>欢迎引用本页的数字与图表。在文章、资料或内部研讨中使用时，请按下面的格式注明出处。</p>'
@@ -1230,7 +1230,7 @@ def section_download(lang, generated, has_weekly, has_needs, name, url, extra=""
         return f"""<section class="md" id="download"><div class="container">
   <div class="section-label">ダウンロード・引用</div>
   <h2 class="md-h">データのダウンロードと、引用のしかた</h2>
-  <p class="md-lead">この頁の集計は CSV でも取れます（UTF-8・BOM 付き）。毎朝、頁と同じデータから作り直しています。価格・案件名・所在地は入っていません。</p>
+  <p class="md-lead">このページの集計は CSV でも取れます（UTF-8・BOM 付き）。毎朝、ページと同じデータから作り直しています。価格・案件名・所在地は入っていません。</p>
   <ul class="md-dl">{lis}</ul>
   {cite_html("ja", name, url, generated, extra)}
 </div></section>
@@ -1501,7 +1501,7 @@ def render_area(ps_all, area, slug, operator, today, generated):
 <section class="md"><div class="container">
   <div class="section-label">案件</div>
   <h2 class="md-h">{_esc(operator)}管内の案件一覧（{n}件・{_esc(generated)} 更新）</h2>
-  <p class="md-lead">連系が早い順です。案件番号を押すと、蓄電所マーケットのその案件の頁（登録なしで見られる公開の項目）が開きます。価格と資料は、<a href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケット</a>で無料登録のあとに見られます。</p>
+  <p class="md-lead">連系が早い順です。案件番号を押すと、蓄電所マーケットのその案件のページ（登録なしで見られる公開の項目）が開きます。価格と資料は、<a href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケット</a>で無料登録のあとに見られます。</p>
   {list_html}
   <p class="md-note" style="margin-top:16px">ほかの管内: {others}</p>
 </div></section>

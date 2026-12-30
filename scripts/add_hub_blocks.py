@@ -74,7 +74,7 @@ GLOSS = {
         "terms": {
             "c-0": [
                 ("term-english-name", "系統用蓄電池の英語名（BESS・grid-scale battery storage）", "けいとうようちくでんちのえいごめい",
-                 "英語では grid-scale battery storage、または BESS（battery energy storage system の略）と呼びます。海外の資料や英語の案件概要はこの言い方で書かれ、当社の英語の頁と英語の用語集も同じ言い方です。",
+                 "英語では grid-scale battery storage、または BESS（battery energy storage system の略）と呼びます。海外の資料や英語の案件概要はこの言い方で書かれ、当社の英語のページと英語の用語集も同じ言い方です。",
                  "/en/glossary#term-grid-scale-battery", "英語の用語集", "/en/glossary#term-grid-scale-battery"),
             ],
             "c-1": [
@@ -112,13 +112,13 @@ GLOSS = {
             ],
             "c-4": [
                 ("term-rights-sale", "権利渡し（権利売り・権利売買）", "けんりわたし",
-                 "権利譲渡の別の言い方。接続検討の回答と用地の権利を、建つ前の段階で渡す取引を指します。当社の案件一覧では「権利譲渡（開発中）」の区分で載せています。",
+                 "権利譲渡の別の言い方。接続検討の回答と用地の権利を、建つ前の段階で渡す取引を指します。当社の案件一覧では「権利渡し」の区分で載せています。",
                  "#term-権利譲渡", "権利譲渡", "/glossary#term-権利譲渡 /glossary#term-取得の形"),
                 ("term-secondary", "セカンダリー（稼働済みの蓄電所の取得）", "セカンダリー",
                  "商業運転を始め、市場取引の実績を持つ蓄電所を取得すること。買っているのは設備よりも、月ごとに積み上がった確かめられるキャッシュフローで、器は資産のことも SPC の持分のこともあります。",
                  "/column-buyer-structures-track", "動いている蓄電所の「実績」は、いつの数か", "/column-buyer-structures /glossary#term-稼働中案件"),
                 ("term-rtb", "RTB（Ready To Build）", "アールティービー",
-                 "海外の蓄電池の M&A で、開発が進み建設に着手できる段に達した案件を指す言葉。当社の国内の案件一覧ではこの言葉を使わず、権利譲渡・完成渡し・稼働中の3つで表します。",
+                 "海外の蓄電池の M&A で、開発が進み建設に着手できる段に達した案件を指す言葉。当社の国内の案件一覧ではこの言葉を使わず、権利渡し・完成渡し・稼働中の3つで表します。",
                  "/column-buyer-structures", "段が上がると価格が上がる理由", "/column-buyer-structures /glossary#term-取得の形"),
             ],
         },

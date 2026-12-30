@@ -35,7 +35,7 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 - files/forms/jichitai-07-nenji.docx | 蓄電所の運転の状況の報告（年1回）.docx | 変わった所と、点検した日を書いてもらう。変わっていなければ、電話・点検の日・印だけ（1枚） | 場合による | 条例・要綱・約束がある町と、お願いすると決めた町だけ
 
 ## @omomi
-この頁の「必須」は、町が、呼ぶ課と要る手続きを決めるのに要る紙です。法律の義務の印ではありません。条例が無い町では、出してもらうのは町からのお願いです。
+このページの「必須」は、町が、呼ぶ課と要る手続きを決めるのに要る紙です。法律の義務の印ではありません。条例が無い町では、出してもらうのは町からのお願いです。
 
 ## @tldr
 - 急ぐ時は、相談票・計画書・届の3つで足ります。ほかの4つは、その場面が来た時に使います。
@@ -48,8 +48,8 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 2. 紙の上の枠に、お願いする訳と、責任者（課の名前・職・氏名）を書きます。
 3. 今日の相談では、相談票だけを渡します。計画書は、近くの方に説明する前に渡します。届は、工事が始まる前に渡します。
 
-## うちには要らない物の決め方
-| うちの町の様子 | 要らない物 |
+## 自分の町に要らない物の見分け方
+| 町の状況 | 要らない物 |
 |---|---|
 | 町に蓄電所の条例や要綱と、町の様式がある | この1式は要りません。町の様式を渡します |
 | 条例や要綱はあるが、町の様式が無い | 要らない物はありません。決まりの項目を、この紙に足します |
@@ -74,11 +74,11 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 - 土地の権利を持つ人や、道・水路の役所の同意は、別です。法律で要る手続きがあります（盛土の許可・開発許可・農地や借りた土地の手続きなど）。同意が無いと、許可を出せない事があります。
 - 消防への届出や、国への保安規程の届出などは、法律や条例で決まった様式で、別に出します。この書式は、その代わりになりません。
 
-## 次に見る頁
-| こんな時 | 次に見る頁 |
+## 次に見るページ
+| こんな時 | 次に見るページ |
 |---|---|
 | 書いてもらった紙を、役場の中で追う | [役場の中で使う1式](/template-jichitai-uchi)（確認表・台帳・受付票） |
-| 相談が初めてで、何を聞くか分からない | [「うちの町に蓄電所を建てたい」と言われたら](/template-shichoson)（はじめの4頁） |
+| 相談が初めてで、何を聞くか分からない | [「うちの町に蓄電所を建てたい」と言われたら](/template-shichoson)（はじめの4ページ） |
 | 事業者が、説明会を開く | [住民説明会の1式](/template-setsumeikai) |
 | 事業者と、協定を結ぶかを考える | [蓄電所の協定書のひな形](/template-kyotei) |
 
@@ -87,7 +87,7 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 ## 渡す前に、町がする事（6つ）
 1. **町の名前に書き換えます（必ず）。** Word の「置換」で、【市町村名】を町の名前に全部まとめて書き換えます。【担当課の名前】と、事故・異常の報告書の【消防本部の名前】も書き換えます。
 2. **お願いする訳と責任者を書きます（必ず）。** 紙の上の枠に欄があります（「見せない所の申し出」は、町の担当だけ）。条例や要綱がある町は、その名前と条を書きます。
-3. **計画書に、説明をお願いする範囲を書きます（できれば）。** 距離の全国の決まりはありません。空のままなら「町と相談して決める」になります。市の決まりの例は、[住民説明会の1式の「市の決まりの例」](/template-setsumeikai#shi)に在ります。
+3. **計画書に、説明をお願いする範囲を書きます（できれば）。** 距離の全国の決まりはありません。空のままなら「町と相談して決める」になります。市の決まりの例は、[住民説明会の1式の「市の決まりの例」](/template-setsumeikai#shi)にあります。
 4. **届に、町の日数を書きます（できれば）。** 空のまま渡すと、紙には「町に聞きます」と出ます。町に決まりが無い時は、ほかの市の日数を参考に決めます。
    ・工事を始める届: 福島市・中津川市は1か月前まで。
    ・工事が終わった届: 終わった日の翌日から数えます。呉市・浜松市・沼津市・中津川市は10日以内、福島市は14日以内、小川町は20日以内。
@@ -154,10 +154,10 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 - [消防庁 蓄電池設備の基準の告示（令和5年消防庁告示第7号）を載せた報道資料（2023年5月31日）](https://www.fdma.go.jp/pressrelease/houdou/items/230531_yobou.pdf)
 - [消防庁 消防消第122号ほか（2024年4月26日。電池の火事では、電気を切ってから水をかける事・爆発の危険）](https://www.fdma.go.jp/laws/tutatsu/items/23bab9ff197a3806c371fb28f9130c43360543dd.pdf)
 - [消防庁 消防予第558号（2025年12月23日。UL 1973・UL 9540の追加）](https://www.fdma.go.jp/laws/tutatsu/items/251223_yobou_1.pdf)
-- [情報処理推進機構（IPA） JC-STARの頁（通信の守りのラベルの説明と、取った製品。高圧と特別高圧の蓄電所には、2027年4月1日以降に受け付ける契約の申込みから求める予定（低圧は2027年10月1日から）。国の委員会は2026年12月24日に「異存なし」と答えた。国の認可が出たかは、電力会社に聞く。2026-12-27確認）](https://www.ipa.go.jp/security/jc-star/index.html)
+- [情報処理推進機構（IPA） JC-STARのページ（通信の守りのラベルの説明と、取った製品。高圧と特別高圧の蓄電所には、2027年4月1日以降に受け付ける契約の申込みから求める予定（低圧は2027年10月1日から）。国の委員会は2026年12月24日に「異存なし」と答えた。国の認可が出たかは、電力会社に聞く。2026-12-27確認）](https://www.ipa.go.jp/security/jc-star/index.html)
 - [情報処理推進機構（IPA） JC-STAR 適合ラベル取得申請の手引（JSM-02-A・2025年3月。★の数の違い）](https://www.ipa.go.jp/security/jc-star/begoj90000003563-att/JSM-02-A.pdf)
 - [環境省 廃棄物処理法施行令の改正の発表（リチウム蓄電池の処理の基準。2026年12月23日公布・2027年4月1日に始まる）](https://www.env.go.jp/press/press_05963.html)
-- [福島市 系統用蓄電池の頁（事前協議書から撤去までの様式のWord。2026年12月4日更新）](https://www.city.fukushima.fukushima.jp/soshiki/5/1018/2/15311.html)
+- [福島市 系統用蓄電池のページ（事前協議書から撤去までの様式のWord。2026年12月4日更新）](https://www.city.fukushima.fukushima.jp/soshiki/5/1018/2/15311.html)
 - [浜松市 特定蓄電事業計画書（様式第1号）のWord（要綱は2025年12月1日施行）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/yousiki1.docx)
 - [神戸市 条例の様式一式のWord（条例は2025年7月1日施行）](https://www.city.kobe.lg.jp/documents/80763/yoshiki_isshiki.docx)
 - [石巻市 条例の様式と事前相談書のWord（zip。2026年3月31日作成）](https://www.city.ishinomaki.lg.jp/cont/10301000/chouwajorei/youshikiword.zip)
@@ -165,7 +165,7 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 - [福島市系統用蓄電池設備に関するガイドライン（令和8年5月）](https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf)
 - [浜松市 工事を始める時の届（様式第3号）のWord（電力会社に契約を申し込んだ日と、承諾の日を書く欄）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/yousiki_3.docx)
 - [浜松市適正な蓄電池設備の設置等に関する要綱（2025年12月1日施行）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/youkou.pdf)
-- [浜松市の再生可能エネルギーと蓄電池の頁（開発許可の扱いを含む）](https://www.city.hamamatsu.shizuoka.jp/shin-ene/new_ene/index.html)
+- [浜松市の再生可能エネルギーと蓄電池のページ（開発許可の扱いを含む）](https://www.city.hamamatsu.shizuoka.jp/shin-ene/new_ene/index.html)
 - [呉市系統用蓄電池設備の設置及び運用等に関する要綱（2026年12月4日施行）](https://www.city.kure.lg.jp/uploaded/attachment/115989.pdf)
 - [湖西市再生可能エネルギー発電設備等の適正な設置に関する条例に基づく手続きについて（湖西市環境課・令和8年2月発行）](https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf)
 - [中津川市 系統用蓄電池設備に関するガイドライン（2026年12月25日から。届の日数・片づけるお金・濁った水）](https://www.city.nakatsugawa.lg.jp/material/files/group/55/R8gaidorain.pdf)
@@ -173,7 +173,7 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 - [沼津市 系統用蓄電池設備の指導要綱（届の日数）](https://www.city.numazu.shizuoka.jp/shisei/jourei/yoko/pdf/kankyo/kankyo_004.pdf)
 - [浜田市 太陽光発電と蓄電所のガイドライン（第16条5項。いつも見張る体制）](https://www.city.hamada.shimane.jp/www/contents/1781837697180/simple/taiyou_gaidorain.pdf)
 - [御殿場市の条例（2026年10月1日施行）](https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/jourei.pdf)
-- [神戸市の条例と規則の頁（蓄電所は2025年7月1日施行）](https://www.city.kobe.lg.jp/a66958/business/kaihatsu/plan/sp.html)
+- [神戸市の条例と規則のページ（蓄電所は2025年7月1日施行）](https://www.city.kobe.lg.jp/a66958/business/kaihatsu/plan/sp.html)
 - [資源エネルギー庁の定置用蓄電システムの調査報告書（2026年3月31日。安全の規格の名前）](https://www.meti.go.jp/meti_lib/report/2025FY/080825/report_202608251639_0.pdf)
 - [米サンディア国立研究所の報告書（2025年10月。UL 9540Aは試験の方法）](https://www.osti.gov/servlets/purl/3453390)
 - [行政手続法 第3条・第32条・第35条・第46条（第35条はお願いの訳と責任者を示す決まり、第46条は町も同じ考えで手続きを整えるよう努める決まり）（e-Gov法令検索。2026年12月27日に確認）](https://laws.e-gov.go.jp/law/405AC0000000088)

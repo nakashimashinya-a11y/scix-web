@@ -1011,7 +1011,7 @@
   // （資料を頼む売る方へメールで渡す /sell-form には、頁の HTML にも画面にも市場の名前と行き先を出さない＝SELLER_VIEW）。
   function selfSell() {
     var p = SELLER_VIEW ? null : document.getElementById('selfSell');
-    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所を出す（無料・約5分）→</a><br>ご自身で蓄電所の頁を作り、蓄電所マーケットに載せる形です。下のフォームは、当社が資料を読んでお返事する査定です。';
+    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所を出す（無料・約5分）→</a><br>ご自身で蓄電所のページを作り、蓄電所マーケットに載せる形です。下のフォームは、当社が資料を読んでお返事する査定です。';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selfSell); else selfSell();
 
@@ -1169,7 +1169,7 @@
             done.setAttribute('role', 'status');
             done.setAttribute('tabindex', '-1');
             // 2026-12-27: 登録の後に「いつ・何が届くか」を言う。前に止めた人は、ボタンを押すと宛先と文の入ったメールが開く
-            var what = '新しい記事と月の市場ノートの案内を、まとめてお送りします。送る日は決めていません（不定期）。登録の確認メールは出ません。';
+            var what = '新しい記事と月の市場ノートの案内を、まとめてお送りします。送る日は決めていません（不定期）。登録の確認メールはお送りしていません。';
             if (res.j.unsubscribed) {
               done.innerHTML = '<p>このアドレスは、前に配信を止めています。まだ登録していません。もう一度受け取るには、下のボタンを押し、開いたメールをそのまま送ってください。</p>' +
                 '<a class="scix-nl-again" href="mailto:s@scix.co.jp?subject=' + encodeURIComponent('更新メール再開希望') + '&body=' + encodeURIComponent('更新メールをもう一度受け取りたいです。\n届け先: ' + email) + '">再開のメールを開く →</a>' +
