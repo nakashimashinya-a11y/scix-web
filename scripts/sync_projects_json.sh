@@ -384,23 +384,4 @@ if ! git push -q origin main 2>/dev/null; then
   [ -z "$(git ls-files -u)" ] || fail "載せ直しのあと、手元の未コミット変更を戻すときに衝突した（変更は git stash に残っている）"
   git push -q origin main || fail "push に失敗（commit は手元に残っている。次回の冒頭で出し直す）"
 fi
-
-# 管区の頁（/research/area）の公開案件の件数は projects.json から数える。上の月報の焼きは書き直す前の一覧を数えるので、
-# 一覧を公開した同じ回に、そこだけを焼き直す（2026-12-30: 九州の頁が72件、一覧は71件のまま残っていた）。一覧の公開は先に済んでいるので、ここで落ちても戻さない。
-AREA_NOTE=""
-if git diff --quiet -- research/area && [ -z "$(git ls-files -o --exclude-standard research/area)" ]; then
-  if ! "$HOME/.openclaw/bin/python3" scripts/build_reports.py --area-only >/dev/null 2>&1; then
-    git checkout -q -- research/area 2>/dev/null
-    AREA_NOTE="管区の頁の件数の焼き直しに失敗（python3 scripts/build_reports.py --area-only）"
-  elif ! git diff --quiet -- research/area; then
-    { git add research/area \
-        && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
-             commit -q -m "chore(report): 管区の頁の公開案件の件数を今の一覧に合わせる（自動発行）" \
-        && git push -q origin main; } || AREA_NOTE="管区の頁の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
-  fi
-else
-  AREA_NOTE="research/area に未コミットの変更があるので、管区の頁の件数は焼き直していない"
-fi
-# 朝のまとめは記録の最後の行だけを見るので、管区の頁の NG は一覧の OK より後ろに出す
 log "OK$([ "$FAST_REMOVE" = "1" ] && echo '（速い回）') ${OLD}→${NEW}件（${DELTA}）を公開した。追加=${ADDED:-なし} 削除=${REMOVED:-なし} 項目変更=${CHANGED:-なし}"
-[ -z "$AREA_NOTE" ] || log "NG $AREA_NOTE"

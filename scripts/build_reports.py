@@ -1303,8 +1303,6 @@ def main():
         if sm2 != sm:
             files["sitemap.xml"] = sm2.encode("utf-8")
 
-        if "--area-only" in sys.argv:      # 管区の頁の公開案件の件数は projects.json から数える。一覧を書き直した後に、そこだけを焼き直す
-            files = {k: v for k, v in files.items() if k.startswith("research/area/")}
         changed = []
         for rel, data in sorted(files.items()):
             data = eprx_credit.with_terms_file(rel, data)   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
