@@ -14,7 +14,8 @@
   → コラム → その他（問い合わせ・個人情報の方針）
 各区画の中は 日本語 → English → 中文 の順、言葉の中は sitemap の順（市場ノートの区画だけは issue_key() の順）。
 CSV の行の字は、その頁のダウンロードのリンクの字をそのまま使う。
-マーケットの2行は dealroom.scix.co.jp の頁の title と description をそのまま写す（MARKET。マーケットの頁の字が変わったら写し直す）。
+マーケットの2行は、書く時に dealroom.scix.co.jp の頁の title と description を読んで写す（market_heads）。読めない時は今の llms.txt の行のまま、
+それも無ければ下の MARKET（手で写し直す形は、マーケットの字が替わっても古いまま残った）。
 
     python3 scripts/build_llms_txt.py           # llms.txt を書く
     python3 scripts/build_llms_txt.py --check   # 書かずに、ずれているかだけ見る（ずれていれば 1）
@@ -25,22 +26,50 @@ import html
 import os
 import re
 import sys
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.scix.co.jp"
 OUT = os.path.join(ROOT, "llms.txt")
 
-# 蓄電所マーケット（別のリポジトリ・別の住所）の頁の title と description。2026-11-23 に本番の頁で字を確かめて写した（日本語は 2026-11-27 に写し直した）。
+# 蓄電所マーケット（別のリポジトリ・別の住所）の頁の title と description。本番の頁が読めず、今の llms.txt にも行が無い時だけ使う写し（2026-12-30 に写した）。
 MARKET = {
     "ja": ("https://dealroom.scix.co.jp/",
-           "系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所マーケット",
-           "いま売りに出ている系統用蓄電池（蓄電所）の売り案件を、写真つきの一覧で。高圧・特別高圧、完成渡し・権利渡し、エリア・電圧・電力の手続きの段階から探せます。"
-           "蓄電所マーケットは、買いたい会社と売りたい会社をつなぐ売買の場です。登録は無料、買いたい方の社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。"),
+           "蓄電所マーケット（ベスマ）｜系統用蓄電池（蓄電所）の売り案件一覧・売買",
+           "蓄電所マーケット（ベスマ）は、系統用蓄電池（蓄電所）を買いたい会社と売りたい会社をつなぐ売買の場です。いま販売中の売り案件を、写真つきの一覧で見られます。"
+           "高圧・特別高圧、完成渡し・権利渡し、エリア・電圧・電力の手続きの段階から探せます。登録は無料、買主の社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。"),
     "en": ("https://dealroom.scix.co.jp/en",
-           "BESS projects for sale in Japan | Chikudensho Market",
-           "Grid-scale battery storage (BESS) projects for sale in Japan: completed plants and land-and-grid-rights deals. "
-           "Buy and sell; prices after free registration."),
+           "Chikudensho Market | BESS projects for sale in Japan",
+           "Chikudensho Market: grid-scale battery storage (BESS) projects for sale in Japan, completed plants and land-and-grid-rights deals. "
+           "Prices after free sign-up."),
 }
+
+
+def fetch_head(url):
+    """本番の頁の (title, description)。読めない・どちらかが無い時は None。"""
+    if os.environ.get("SCIX_TEST_OFFLINE"):
+        return None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "scix-web-build/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            s = r.read().decode("utf-8", "replace")
+    except (OSError, ValueError):
+        return None
+    t = re.search(r"<title>([^<]+)</title>", s)
+    d = re.search(r'<meta name="description" content="([^"]+)"', s)
+    return (html.unescape(t.group(1)).strip(), html.unescape(d.group(1)).strip()) if t and d else None
+
+
+def market_heads(cur, fetch=fetch_head):
+    """マーケットの2行の {言葉: (住所, title, description)}。本番の字 → 今の llms.txt の行 → 下の写し、の順。"""
+    out = {}
+    for lg, (url, t, d) in MARKET.items():
+        got = fetch(url)
+        if not got:
+            m = re.search(r"^- \[(.+?)\]\(" + re.escape(url) + r"\): (.+)$", cur, re.M)
+            got = m.groups() if m else (t, d)
+        out[lg] = (url,) + tuple(got)
+    return out
 
 # 区画: (鍵, 見出し)。頁の振り分けは section_of()。
 SECTIONS = [
@@ -136,13 +165,14 @@ def issue_key(url):
 
 
 def build():
+    cur = open(OUT, encoding="utf-8").read() if os.path.isfile(OUT) else ""
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     urls = []
     for u in re.findall(r"<loc>([^<]+)</loc>", sm):
         if u not in urls:
             urls.append(u)
     groups = {(k, lg): [] for k, _ in SECTIONS for lg in LANG_NAMES}
-    for lg, (mu, t, d) in MARKET.items():
+    for lg, (mu, t, d) in market_heads(cur).items():
         groups[("market", lg)].append((mu, [f"- [{t}]({mu}): {d}"]))
     seen_csv = set()
     for u in urls:
