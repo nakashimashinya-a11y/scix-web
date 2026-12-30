@@ -22,7 +22,7 @@ def credit(lang="ja", name=""):
     if lang == "zh":
         return "依据一般社団法人電力需給調整力取引所（EPRX，电力供需调整力交易所）《%s》，由 ScienceX（サイエンスエックス株式会社）加工" % (name or "需給調整市場 取引実績データ")
     en = {"": "Balancing Market Trading Results Data", "調整力必要量": "Required Reserve Volumes", "取引会員一覧": "List of Trading Members"}[name]
-    return "Based on “%s” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc." % en
+    return "Based on “%s” by Electric Power Reserve eXchange (EPRX), processed by Science X Inc." % en
 
 
 NAMES = ("", "調整力必要量", "取引会員一覧")          # credit の name に渡せる資料の名前（"" は取引実績データ）

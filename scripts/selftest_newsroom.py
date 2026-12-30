@@ -370,7 +370,7 @@ def t_same():
            f"add: 先の本が頁にしない本（nopage）なら、後から足す本は今までどおり rc={rc} new={new}")
 
 
-def book(path, cells=(("管区", "月の値"), ("北海道", 134)), sheet="はじめに", state="visible", author="Dr. Shinya Nakashima", company="ScienceX Inc.",
+def book(path, cells=(("管区", "月の値"), ("北海道", 134)), sheet="はじめに", state="visible", author="Dr. Shinya Nakashima", company="Science X Inc.",
          names="", styles="", fmt=0, formula="", links="", extra=None):
     """試しの Excel（標準の zipfile だけで作る）。extra＝足す部品 {名前: 中身}。"""
     import zipfile
@@ -458,7 +458,7 @@ def t_files():
             ok(NF.file_problems(put("d.pdf", pdf)) == [] and any("見ていない" in n and "d.pdf" in n for n in NF.NOTES), f"PDF: 道具が無い所では「見ていない」と出す {NF.NOTES}")
             ok(NF.file_problems(put("e.pdf", pdf + b"<</S/JavaScript/JS(x)>>")) and NF.file_problems(put("e.pdf", pdf + b"(file:///Users/mihon)")), "PDF: 動く部品・手元の道は、道具が無くても止める")
         NF.NOTES[:] = keep
-        info = "Author:   Dr. Shinya Nakashima, ScienceX Inc.\nPages: 1\n"
+        info = "Author:   Dr. Shinya Nakashima, Science X Inc.\nPages: 1\n"
 
         def tool(text, meta=info):
             return mock.patch.object(NF, "_tool", lambda n: "/x/" + n), mock.patch.object(

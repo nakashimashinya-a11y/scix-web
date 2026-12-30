@@ -73,6 +73,7 @@ import sim_earn  # noqa: E402  見た目と台本の住所の印（ver）
 import research_tool  # noqa: E402  入口の「過去の月を選んで見る」（図は作業域の c56build.py が毎月 scripts/data/research_tool.json に書く）
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import shrink_png  # noqa: E402  月報の図を、住所と寸法を変えずに軽くする
+import company_name  # noqa: E402  当社の英語の社名の綴りを1つにする（2026-12-31）
 import build_report_data as brd  # noqa: E402  市場データ（/research/data）とエリアの頁（/research/area/<slug>）
 
 HOME = os.path.expanduser("~")
@@ -1318,6 +1319,7 @@ def main():
         for rel, data in sorted(files.items()):
             data = eprx_credit.with_terms_file(rel, data)   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
             data = term_body(rel, data)
+            data = company_name.data_of(rel, data)          # 前の号の md・PDF に残る社名の前の綴りを直して出す（Drive の元は変えない）
             p = os.path.join(ROOT, rel)
             old = open(p, "rb").read() if os.path.isfile(p) else None
             if old != data:

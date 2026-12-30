@@ -41,7 +41,7 @@ ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage 
 
 “How much can a 2MW battery storage plant earn?” gives revenue and the breakdown for each area; its page “How much will your plant earn?” lets you move between months and compare the areas.
 
-Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.
+Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by Science X Inc.
 
 more: Read more: [Where, and how much, can a 2MW battery storage plant earn?](/en/column-bess-earnings)
 more: Compare the areas month by month: [Revenue in your area, and what you keep](/en/column-bess-earnings-areas)
