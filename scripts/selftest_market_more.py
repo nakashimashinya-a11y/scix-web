@@ -206,11 +206,42 @@ def _t(cx):
     return {k: v for k, v in cx["t"].items() if v}
 
 
+def months_area_problem(page, ps, made, ja):
+    """管内ごとの月数の段が、いまの一覧から作った物と同じか。だめな訳を返す（合っていれば空）。
+    案件の中身が変わらない朝は、projects.json を書き換えずに頁だけをその日の日付で焼き直す（sync_projects_json.sh）。
+    だから比べる日付は、頁の段に書いてある日付を使い、その日付が一覧を作った日より古い時だけ止める（2026-12-30）。"""
+    m = re.search(r'<section class="md" id="grid-months-area">.*?</section>', page, re.S)
+    d = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})">', m.group(0)) if m else None
+    if not d:
+        return "管内ごとの月数の段が入っていない"
+    day = datetime.date.fromisoformat(d.group(1))
+    if day < made:
+        return f"管内ごとの月数の段が古い（段の日付 {day}・一覧を作った日 {made}）"
+    if M.section_months_area(M.project_stats(ps, day), ja) not in page:
+        return "管内ごとの月数の段が、いまの一覧から作った物と違う"
+    return ""
+
+
+def months_area_rules():
+    """上の比べ方そのものの検査（ネット無し・作り物の一覧）。"""
+    ps = [{"area": "東京", "voltage": "高圧", "mw": 2.0, "scheme": "権利譲渡", "leadMonths": m} for m in (6, 9, 12, 18, 24, 30)]
+    made, one = datetime.date(2026, 12, 29), datetime.timedelta(days=1)
+    for ja in (True, False):
+        def page(day, rows=ps):
+            return "<main>" + M.section_months_area(M.project_stats(rows, day), ja) + "</main>"
+        ok(not months_area_problem(page(made), ps, made, ja), "月数の段の比べ方: 一覧を作った日に焼いた頁を止めている")
+        ok(not months_area_problem(page(made + one), ps, made, ja), "月数の段の比べ方: 一覧を作った後の日に焼き直した頁を止めている")
+        ok(months_area_problem(page(made - one), ps, made, ja), "月数の段の比べ方: 一覧より古い頁を通している")
+        ok(months_area_problem(page(made, ps[1:]), ps, made, ja), "月数の段の比べ方: 数の違う頁を通している")
+        ok(months_area_problem("<main></main>", ps, made, ja), "月数の段の比べ方: 段の無い頁を通している")
+
+
 def main():
     live = "--live" in sys.argv
     rules()
     stage_rules()
     median_rules()
+    months_area_rules()
     cs = M.load_cards()
     ok(cs is not None, f"控え {M.CARDS_JSON} が無い")
     ok(not M.unnamed_stages(cs), f"控え {M.CARDS_JSON} に、英語の名前の無い段がある（market_data_more.py の STAGE_EN に足す）: " + "・".join(M.unnamed_stages(cs)))
@@ -252,7 +283,8 @@ def main():
     if cs:
         for name, lang in (("market-data.html", "ja"), ("en/market-data.html", "en")):
             with open(os.path.join(ROOT, name), encoding="utf-8") as f:
-                ok(M.section_months_area(M.project_stats(ps, today), lang == "ja") in f.read(), f"{name}: 管内ごとの月数の段が入っていない（build_market_data.py を回し直す）")
+                why = months_area_problem(f.read(), ps, today, lang == "ja")
+            ok(not why, f"{name}: {why}（build_market_data.py を回し直す）")
     if live:
         cards = M.read_cards()
         now = M.cards_summary(cards)
