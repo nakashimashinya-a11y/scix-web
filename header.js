@@ -2131,7 +2131,7 @@
       }
       var cp = ft.querySelector('.copy');
       if (!cp) { for (var c2 = ft.children.length - 1; c2 >= 0; c2--) if (/©/.test(ft.children[c2].textContent)) { cp = ft.children[c2]; break; } }
-      if (cp) copyHtml = cp.innerHTML;
+      if (cp) copyHtml = cp.innerHTML.replace(/(2025[–-])20\d\d/, function (m, h) { return h + Math.max(2026, new Date().getFullYear()); });   // 年は開いた日の年（頁の字は手で替えない・2026-12-30）
       if (!name || !lines.length || !copyHtml) return null;
       var company = document.createElement('div');
       company.innerHTML = '<div class="company-name">' + name + '</div>' + lines.join('<br>') + (rep ? '<div class="representative">' + rep + '</div>' : '');

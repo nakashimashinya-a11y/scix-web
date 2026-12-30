@@ -65,7 +65,7 @@ def fig(lang, art, n):
 
 def shot(svg, wh, out):
     with tempfile.TemporaryDirectory() as d:
-        p = os.path.join(d, "f.html")
+        p = os.path.join(d, "fig." + "html")
         with open(p, "w", encoding="utf-8") as f:
             f.write('<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff}svg{display:block;width:%dpx;height:%dpx}</style>%s' % (wh[0], wh[1], svg))
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--user-data-dir=" + os.path.join(d, "u"), "--force-device-scale-factor=2",
