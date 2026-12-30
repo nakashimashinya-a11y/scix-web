@@ -3571,6 +3571,9 @@ def why_text_ratio(W, c, a, lang):
     t = ""
     if k == "none":
         t = "この7日、この管区にある発電所や蓄電池の申し込みは、買われていません。" if J else "In the last 7 days, no offers from power plants or batteries in this area were bought."
+    elif k == "noreq" and c == "2-1":      # 二次調整力①は管区の外から買えない＝買われたのは、この管区の会社が買った複合商品の内数
+        t = "この管区は、この待機だけではほとんど買っていません。買われた分は、この管区の送配電会社が買った複合商品に入っている分です。" if J else \
+            "This area buys almost none of this product on its own. What was bought is the part included in composite products bought by this area's grid company."
     elif k == "noreq":
         t = "この管区の買う量はほぼ0です。買われた分は、ほかの管区の送配電会社が買った分です。" if J else \
             "The volume sought in this area is almost zero. What was bought here was bought by grid companies in other areas."
