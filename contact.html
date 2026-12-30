@@ -961,6 +961,7 @@
 <script>
 var intake = window.ScixIntake.mount({ lang: 'ja', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
 
+var askedInsurance = false;   // ?intent=insurance で来たか
 function toggleChip(el) {
   var chips = document.querySelectorAll('.chip');
   for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
@@ -969,7 +970,7 @@ function toggleChip(el) {
   input.checked = true;
   var intent = input.getAttribute('data-intent') || '';
   var intentField = document.getElementById('intentField');
-  if (intentField) intentField.value = intent;
+  if (intentField) intentField.value = (askedInsurance && intent === 'other') ? 'insurance' : intent;
   syncConditionalFields(intent);
   intake.choose(intent);
   setInquiryMissing(false);
@@ -1039,7 +1040,7 @@ function syncConditionalFields(intent) {
   if (window.ScixIntake.wantsSell()) intent = 'seller';
   if (intent) {
     // 旧い ?intent= は、いまの3つの選択肢に寄せる（送る intent は元の値のまま）
-    var alias = { investor: 'other', proposal: 'other', vendor: 'other', media: 'other', partner: 'other', land: 'other', owner: 'buyer', dealroom: 'buyer', buy: 'buyer', sell: 'seller' };
+    var alias = { investor: 'other', proposal: 'other', vendor: 'other', media: 'other', partner: 'other', land: 'other', insurance: 'other', owner: 'buyer', dealroom: 'buyer', buy: 'buyer', sell: 'seller' };
     var key = intent.replace(/[^a-z]/g, '');
     var chipInput = document.querySelector('.chip input[data-intent="' + key + '"]') ||
       (alias[key] ? document.querySelector('.chip input[data-intent="' + alias[key] + '"]') : null);
@@ -1051,6 +1052,11 @@ function syncConditionalFields(intent) {
       if (key === 'investor') {   // 「投資の相談をする」から来た方: 何を書けばよいかを、ひとことの欄に出す
         var im = document.querySelector('textarea[name="message"]');
         if (im) im.setAttribute('placeholder', '分かる範囲でお書きください。\n（例：決算月は3月。蓄電所を1棟、自社で持つことを考えています。予算は◯億円まで）');
+      }
+      if (key === 'insurance') {   // 保険のコラムの「無料で相談する」から来た方。用件の「その他」を押し直しても、保険の相談として数える
+        askedInsurance = true;
+        var hm = document.querySelector('textarea[name="message"]');
+        if (hm) hm.setAttribute('placeholder', '分かる範囲でお書きください。\n（例：2MW・8MWh、千葉県、これから建てる。火災保険の見積もりを取りたい）');
       }
     }
     else { syncConditionalFields(intent); }
