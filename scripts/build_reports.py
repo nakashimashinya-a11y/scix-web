@@ -127,6 +127,8 @@ MONTH_PLAIN_JA = [
     (re.compile(r"「システム（全国）」は、日本全体を1つの市場とみなしたときの値段です（システムプライス）。管区の間の送電線が混み合うと、北海道から九州までの管区ごとの値段が分かれます（エリアプライス）。"),
      "電気の値段は、2つで見ます。日本全体を1つの市場とみなした「全国の値段」（システムプライス）と、管区の間の送電線が混み合って、北海道から九州までの管区ごとに分かれた「管区の値段」（エリアプライス）です。"),
     (re.compile(r"システム（全国）"), "全国"),
+    (re.compile(r"今の数は市場データの頁で見られます"), "今の数は市場データのページで見られます"),
+    (re.compile(r"「買主のリクエスト」の頁（"), "「買主のリクエスト」のページ（"),
 ]
 MONTH_PLAIN_EN = [
     (re.compile(r'The words in parentheses \(certain, probable, not known\) show how sure each explanation is\.'),
@@ -654,7 +656,7 @@ def move_partial(doc, lang="ja"):
 
 # 「これから」の節（月報の今月の見通し・先月の見通しの振り返り・新しい発表と論文＝bin/market_outlook_report.py・2026-11-29）だけ、本文の URL をリンクにする。
 # ほかの節の URL は今までどおり文字のまま（前に出した号の頁を変えない）。英語の見出しは bin/monthly_report.py の EN_OUTLOOK のとおり。
-OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers|^必要量の表の月ごとの値｜需給調整市場$|^Outlook for the next three months|^Outlook by area|^Monthly values in the requirement tables|見通し｜需給調整市場（管区ごと）$|に決まっている(?:事|こと)｜需給調整市場$|^Outlook for the next one to two weeks|^Already set for this month|^これからの見通しは、毎朝の頁で$|^For the outlook, see the daily page$|管区ごとに値段が違った(?:訳|理由)｜需給調整市場$|^Why prices differed by grid area ")   # 2026-11-29 夜: これから1〜2週間（管区ごと）と今月決まっている事の節も
+OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers|^必要量の表の月ごとの値｜需給調整市場$|^Outlook for the next three months|^Outlook by area|^Monthly values in the requirement tables|見通し｜需給調整市場（管区ごと）$|に決まっている(?:事|こと)｜需給調整市場$|^Outlook for the next one to two weeks|^Already set for this month|^これからの見通しは、毎朝の(?:頁|ページ)で$|^For the outlook, see the daily page$|管区ごとに値段が違った(?:訳|理由)｜需給調整市場$|^Why prices differed by grid area ")   # 2026-11-29 夜: これから1〜2週間（管区ごと）と今月決まっている事の節も
 URL_IN_TEXT = re.compile(r"https?://[A-Za-z0-9._~:/?#\[\]@!$&;=%+,*'-]+")
 
 

@@ -6,7 +6,7 @@ h1: Capacity Market, LDA, Tolling and Full Merchant — How a Battery's Long-Ter
 description: Japan capacity market prices, LTDA (LDA) 20-year income and award rates, tolling and full merchant contracts for grid batteries, in one guide.
 columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-capacity-market-rules, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
 published: 2026-11-22
-modified: 2026-12-27
+modified: 2026-12-30
 ---
 
 ## @tldr
@@ -100,7 +100,7 @@ We found 11 published offtake agreements in Japan as of December 2026. The 7 tha
 
 On the side that takes dispatch rights for a fixed fee over 20 years, Tokyo Gas has published by far the most (Hirohara 30 MW, Ishikari 30 MW, Ashiya 50 MW, and, added in 2026, about 190 MW with HDRE (HD Renewable Energy), Ojiya 49 MW, Fukushima 49.7 MW and Miyazaki Prefecture 49.1 MW). At high voltage, PowerX has taken on 2 plants, in Aikawa and in Tsu, Mie. Bison and Engelhart CTP have announced Japan's first 10-year floor (heads of terms). Domestic unit prices are not disclosed.
 
-The financing precedents are now all in place, all arranged by MUFG Bank: Hirohara, a fixed-revenue type built on offtake as the credit base (Japan's first storage PF); Ishikari, an offtake type; and Tanagawa, a full-merchant non-recourse deal repaid from market revenue alone (a Japanese first).
+The financing precedents are now all in place, all arranged by MUFG Bank: Hirohara, a fixed-revenue type built on offtake as the credit base (the bank's first loan to a storage plant in Japan); Ishikari, an offtake type; and Tanagawa, a full-merchant non-recourse deal repaid from market revenue alone (a Japanese first).
 
 Sources: Tokyo Gas (2024-04-24 / 2025-06-30), HDRE (2026-04-16), Mizuho Securities and others (Ojiya, 2026-04-17), Hexa Energy Service (2026-07-28 / 2026-12-24), MIRARTH (2025-09-08), PowerX (2026-03-19), Kyodo PR Wire (Bison, 2025-07-07).
 

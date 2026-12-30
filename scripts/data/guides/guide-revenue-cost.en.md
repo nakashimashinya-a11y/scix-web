@@ -6,7 +6,7 @@ h1: Grid battery revenue and cost in Japan — revenue stacking, the nine areas,
 description: Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit, cost per kWh, IRR and DSCR.
 columns: en/column-bess-earnings, en/column-bess-earnings-areas, en/column-revenue, en/column-regional-revenue, en/column-construction-cost, en/column-biz, en/column-cashflow
 published: 2026-11-22
-modified: 2026-12-27
+modified: 2026-12-30
 show_modified: yes
 ---
 
@@ -81,7 +81,7 @@ more: Read more: [20 years of cash flow at a battery storage plant — How to re
 
 ## What to watch — rule changes that move the revenue
 
-- From deliveries on 14 March 2026, the balancing-market cap for primary, secondary-① and the composite product was cut from ¥19.51 to ¥15.00 (secondary-② and tertiary-① stay at ¥7.21; tertiary-② remains uncapped). From the same deliveries, procurement for primary and secondary-① was cut from a 3σ to a 1σ equivalent (about 13% down).
+- From deliveries on 14 March 2026, the balancing-market cap for primary, secondary-① and the composite product was cut from ¥19.51 to ¥15.00 (secondary-② and tertiary-① stay at ¥7.21; tertiary-② remains uncapped). From the same deliveries, procurement for primary and secondary-① was cut from a 3σ to a 1σ equivalent. The government had projected a fall of about 13%; actual volumes in April–August 2026 were 0.71 of the year before for both products, about 30% down.
 - From delivery on 1 September 2026, the cap for primary, secondary 1 and the combined product has fallen to 10.00 yen/ΔkW per 30 minutes.
 - The price of standby is set by the amount batteries offer against the amount the grid operators buy. In November 2026, in Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku the batteries on offer still fell short of the amount to buy; in Tokyo, Chubu and Kyushu they exceeded it. As more batteries start operating, prices can fall even in areas where they are high today. Not relying on Primary Reserve alone — combining the composite product, other products and the capacity market — is the shape that keeps earning.
 - The capacity market comes with obligations. Failure to meet the capacity-securing requirements carries an economic penalty; the floor is not "revenue you receive" but "revenue in exchange for obligations".

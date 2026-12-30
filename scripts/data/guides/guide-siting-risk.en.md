@@ -6,7 +6,7 @@ h1: Noise, Hazard and Siting Risk for Grid-Scale Battery Storage in Japan
 description: Battery storage in Japan: night-time noise, flood risk (EAL), DC-side O&M gaps, insurance and site checks before buying.
 columns: en/column-four-labels, en/column-noise, en/column-hazard-eal, en/column-om, en/column-bess-insurance, en/column-buyer-check
 published: 2026-11-22
-modified: 2026-12-27
+modified: 2026-12-30
 ---
 
 ## @tldr
@@ -61,7 +61,7 @@ The "movables + business interruption" package used for solar may fall short as 
 
 Set the sum insured at the rebuild (replacement) cost, not market value. If it falls short, proportional indemnity cuts the payout: a 2 MW / 8 MWh plant costs about ¥576 million to rebuild (the national average for subsidised projects in fiscal 2025), and insuring it for ¥400 million pays only about ¥139 million on a ¥200 million loss.
 
-The other pressure point is timing. Insurers pay once the cause and the amount of loss are confirmed, and at Moss Landing in the US (fire in January 2025) the investigation into the cause was still going on about 1 year and 8 months later. From before any incident, keep BMS and EMS records, operating and maintenance records and camera footage outside the plant; decide how many years to keep to match the manufacturer's warranty terms and what the insurer asks for. On the hazard side, damage from earthquakes, volcanic eruptions and tsunamis is outside the basic cover of commercial fire insurance, as are fires and water caused by them; filling the gap requires an earthquake-risk endorsement.
+The other pressure point is timing. Insurers pay once the cause and the amount of loss are confirmed, and at Moss Landing in the US (fire in January 2025) the investigation into the cause was still going on in September 2026, about 1 year and 8 months later. From before any incident, keep BMS and EMS records, operating and maintenance records and camera footage outside the plant; decide how many years to keep to match the manufacturer's warranty terms and what the insurer asks for. On the hazard side, damage from earthquakes, volcanic eruptions and tsunamis is outside the basic cover of commercial fire insurance, as are fires and water caused by them; filling the gap requires an earthquake-risk endorsement.
 
 more: Read more → [Insurance for battery storage plants ― get quotes for six covers, and submit seven items](/en/column-bess-insurance) / [The sum insured for a battery storage plant](/en/column-bess-insurance-amount) / [After an accident at a battery storage plant, until the insurance money arrives](/en/column-bess-insurance-claim)
 

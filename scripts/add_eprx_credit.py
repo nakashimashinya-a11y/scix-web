@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from eprx_credit import credit  # noqa: E402
 
 JA, EN, ZH = (html.escape(credit(x), quote=False) for x in ("ja", "en", "zh"))
-TAIL = {"ja": "（この頁の需給調整市場の数字と、それを使った売上の計算）",
+TAIL = {"ja": "（このページの需給調整市場の数字と、それを使った売上の計算）",
         "en": " (balancing market figures on this page, and revenue calculated from them)",
         "zh": "（本页的供需调整市场数字，以及据此计算的收入）"}
 LI_RE = re.compile(r"<li data-eprx-credit>.*?</li>", re.S)

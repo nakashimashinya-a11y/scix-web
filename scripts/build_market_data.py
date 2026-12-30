@@ -91,7 +91,7 @@ def fiscal_half(ym: str) -> str:
     return f"{fy}年度{'上期' if 4 <= m <= 9 else '下期'}"
 
 
-NO_STAGE = "段の記録なし"   # projects.json の status が null の案件（電力の手続きの段の記録が1つも無い・2026-12-30）
+NO_STAGE = "段階の記録なし"   # projects.json の status が null の案件（電力の手続きの段の記録が1つも無い・2026-12-30）
 
 
 def stats(ps, today):
@@ -1403,7 +1403,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">電圧・買い方・手続き</div>
   <h2 class="md-h">電圧区分・取得の形・進み具合</h2>
-  <p class="md-lead">高圧は2MW級が中心で、特別高圧はおおむね10MW以上です。取得の形は、権利で買って自分で建てる「権利譲渡」と、建った状態で受け取る「完成渡し」に分かれます。進み具合は、接続検討の回答までか、契約申込みの本回答まで進んで工事費負担金が確定しているか、連系済みかです。保証金を払っただけの案件は「接続検討回答済」に数えます。「段の記録なし」は、手続きがどこまで進んだかの記録が当社に無い案件です。</p>
+  <p class="md-lead">高圧は2MW級が中心で、特別高圧はおおむね10MW以上です。取得の形は、権利で買って自分で建てる「権利譲渡」と、建った状態で受け取る「完成渡し」に分かれます。進み具合は、接続検討の回答までか、契約申込みの本回答まで進んで工事費負担金が確定しているか、連系済みかです。保証金を払っただけの案件は「接続検討回答済」に数えます。「段階の記録なし」は、手続きがどこまで進んだかの記録が当社に無い案件です。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">電圧区分</h3>{bar_rows(s['volt'].most_common(), s['n'])}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">取得の形</h3>{bar_rows(s['scheme'].most_common(), s['n'])}</div>

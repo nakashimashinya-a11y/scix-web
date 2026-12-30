@@ -370,7 +370,7 @@ SERIES = [
 
 LANGS = {
     # 言葉: (頁のファイル, 頁の住所, タブの名札の字)
-    "ja": (lambda s: f"column-{s}.html", lambda s: f"/column-{s}", lambda n: f"{n} の頁"),
+    "ja": (lambda s: f"column-{s}.html", lambda s: f"/column-{s}", lambda n: f"{n} のページ"),
     "en": (lambda s: f"en/column-{s}.html", lambda s: f"/en/column-{s}", lambda n: f"{n} pages"),
     "zh": (lambda s: f"zh-column-{s}.html", lambda s: f"/zh-column-{s}", lambda n: f"{n} 各页"),
 }
@@ -479,7 +479,7 @@ def num_label(name, idx):
 
 
 FOOT_WORDS = {
-    "ja": dict(lb="この連載は{n}本です。いま読んだのは{k}本目です。", nx="次に読む", back="連載の入口へ戻る", here="いまの頁"),
+    "ja": dict(lb="この連載は{n}本です。いま読んだのは{k}本目です。", nx="次に読む", back="連載の入口へ戻る", here="いまのページ"),
     "en": dict(lb="This series has {n} parts. You have just read part {k}.", nx="Read next", back="Back to the overview", here="You are here"),
     "zh": dict(lb="本系列共{n}篇，您刚读完第{k}篇。", nx="接着读", back="返回本系列导读", here="当前页"),
 }

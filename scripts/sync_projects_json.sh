@@ -121,7 +121,11 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --ab
    && [ -z "$(git ls-files -o --exclude-standard research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed)" ]; then
   # 焼くのは入口の Python（~/.openclaw/bin/python3）。「1日と今月の動き」の段は外付けの SSD の市場データの棚を読み、Mac に元からある
   # /usr/bin/python3 には launchd から SSD を読む許可が無い（2026-12-25 15:15 に authorization denied で段が丸ごと抜けた）。latest.json を作るのも同じ Python。
-  "$HOME/.openclaw/bin/python3" scripts/build_flash.py; RC=$?
+  BF_OUT="$("$HOME/.openclaw/bin/python3" scripts/build_flash.py)"; RC=$?; printf '%s\n' "$BF_OUT"
+  case "$BF_OUT" in *"NG 埋め込み"*)   # 他のサイトに貼る図の頁は、焼けなくても rc 0 で返る（頁は前の版のまま）＝黙らない
+    MSG="他のサイトに貼る図の頁（/embed/flash/）を焼き直せず、前の版のまま: $(printf '%s\n' "$BF_OUT" | grep -m1 'NG 埋め込み' | cut -c1-300)"
+    log "NG $MSG"; "$HOME/.openclaw/bin/python3" "$HOME/.openclaw/workspace/bin/action_log.py" append --job projects-json --text "$MSG" >/dev/null 2>&1 || true;;
+  esac
   # 段が抜けた頁は、焼けていても黙らない（共通ルール O17-48）
   for F in research/flash/index.html en/research/flash/index.html; do
     if [ "$RC" = "0" ] && ! grep -q 'id="fl-mid"' "$F"; then

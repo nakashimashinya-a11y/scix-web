@@ -34,7 +34,7 @@ OUT = os.path.join(ROOT, "llms.txt")
 MARKET = {
     "ja": ("https://dealroom.scix.co.jp/",
            "系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所マーケット",
-           "いま売りに出ている系統用蓄電池（蓄電所）の売り案件を、写真つきの一覧で。高圧・特別高圧、完成渡し・権利渡し、エリア・電圧・電力の手続きの段から探せます。"
+           "いま売りに出ている系統用蓄電池（蓄電所）の売り案件を、写真つきの一覧で。高圧・特別高圧、完成渡し・権利渡し、エリア・電圧・電力の手続きの段階から探せます。"
            "蓄電所マーケットは、買いたい会社と売りたい会社をつなぐ売買の場です。登録は無料、買いたい方の社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。"),
     "en": ("https://dealroom.scix.co.jp/en",
            "BESS projects for sale in Japan | Chikudensho Market",
@@ -47,7 +47,7 @@ SECTIONS = [
     ("data", "売り案件の市場データ（Market data: BESS projects for sale in Japan）"),
     ("notes", "市場リサーチと売上ラボ: 市場ノート・市場データ・2MW の蓄電所の売上（Market research and the 2MW Revenue Lab）"),
     ("market", "蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）"),
-    ("pillar", "柱の頁（Guides and main pages）"),
+    ("pillar", "柱のページ（Guides and main pages）"),
     ("form", "書式・手引き: 蓄電所の売買と開発で使う書式（Templates for BESS projects in Japan, Japanese only, free download）"),
     ("press", "プレスリリース（Press releases）"),
     ("column", "コラム（Columns）"),
@@ -161,8 +161,8 @@ def build():
     _, top_d = head_of(os.path.join(ROOT, "index.html"))
     _, en_co_d = head_of(os.path.join(ROOT, "en", "company.html"))
     out = ["# ScienceX（サイエンスエックス株式会社）", "", "> " + top_d, ">", "> " + en_co_d, "",
-           "このファイルは、サイトにある頁の題と説明の一覧です（各頁の title と description をそのまま載せています）。"
-           "蓄電所マーケットの2行は dealroom.scix.co.jp の頁の title と description、CSV の行は各頁のダウンロードのリンクの字をそのまま載せています。",
+           "このファイルは、サイトにあるページの題と説明の一覧です（各ページの title と description をそのまま載せています）。"
+           "蓄電所マーケットの2行は dealroom.scix.co.jp のページの title と description、CSV の行は各ページのダウンロードのリンクの字をそのまま載せています。",
            ""]
     for key, name in SECTIONS:
         out.append("## " + name)

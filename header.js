@@ -1053,7 +1053,7 @@
 
   // --------------- 2b. 新しい記事と月の市場ノートをメールで受け取る（JAのみ・2026-09-17 追加・2026-11-25 文と市場ノートの頁の置き場。入力はなるべく簡単に） ---------------
   // 入力はメールアドレスだけ（お名前は任意）。受け口は scix-dealroom2 の /api/newsletter（D1に積む→毎朝
-  // blastmail_sync.py がブラストメールへ登録）。置き場所: <div data-scix-newsletter> があればそこ、
+  // 名簿に入れ、火曜の blastmail_newid.py がブラストメールへ足す）。置き場所: <div data-scix-newsletter> があればそこ、
   // 無ければ JA コラムの末尾（関連記事の下・フッターの上）。コラムの1記事1CTA（案件/フォーム）とは別物＝更新通知。
   var NL_API = 'https://dealroom.scix.co.jp/api/newsletter';
   var NL_SKIP = /^\/(contact|request|sell-form|sourcing|thanks|privacy)$/;
@@ -2131,7 +2131,7 @@
       }
       var cp = ft.querySelector('.copy');
       if (!cp) { for (var c2 = ft.children.length - 1; c2 >= 0; c2--) if (/©/.test(ft.children[c2].textContent)) { cp = ft.children[c2]; break; } }
-      if (cp) copyHtml = cp.innerHTML;
+      if (cp) copyHtml = cp.innerHTML.replace(/(2025[–-])20\d\d/, function (m, h) { return h + Math.max(2026, new Date().getFullYear()); });   // 年は開いた日の年（頁の字は手で替えない・2026-12-30）
       if (!name || !lines.length || !copyHtml) return null;
       var company = document.createElement('div');
       company.innerHTML = '<div class="company-name">' + name + '</div>' + lines.join('<br>') + (rep ? '<div class="representative">' + rep + '</div>' : '');
