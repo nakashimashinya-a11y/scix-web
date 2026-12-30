@@ -106,7 +106,7 @@ AGREE = {"ja": "ご利用の方は、これに同意いただいたものとし�
 _SUM = {"ja": "電力需給調整力取引所の免責事項（全文）。" + AGREE["ja"],
         "en": "Disclaimer of the Electric Power Reserve eXchange (EPRX), full text. " + AGREE["en"],
         "zh": "电力供需调整力交易所（EPRX）的免责事项（全文）。" + AGREE["zh"]}
-_LEAD = {"ja": "この頁には、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。",
+_LEAD = {"ja": "このページには、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。",
          "en": "This page contains figures that ScienceX processed from data EPRX publishes on its website. Below is the full text of the EPRX disclaimer in Japanese, followed by a translation for reference. The Japanese text governs. “This website” in the disclaimer means the EPRX website.",
          "zh": "本页载有本公司根据该交易所在其网站上公布的数据加工而成的数字。以下是该交易所免责事项的日文全文，其后附有供参考的译文，以日文为准。免责事项中的“本法人”指该交易所，“本网站”指该交易所的网站。"}
 _REF = {"en": "Translation for reference (the Japanese text governs)", "zh": "参考译文（以日文为准）"}

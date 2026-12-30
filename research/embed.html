@@ -358,7 +358,7 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 <section class="hero"><div class="container">
   <div class="section-label">無料・毎日自動で新しくなる</div>
   <h1>市場ノートの図を、自分のサイトに貼れます</h1>
-  <p class="fl-one">需給調整市場の管区ごとの図と、卸電力市場（JEPX）の図を、コードを1行貼るだけで、自分のサイト・ブログ・社内の頁に載せられます。登録も申し込みも要りません。図は毎日、公表データから自動で新しくなるので、貼ったあとの更新の手間はありません。</p>
+  <p class="fl-one">需給調整市場の管区ごとの図と、卸電力市場（JEPX）の図を、コードを1行貼るだけで、自分のサイト・ブログ・社内のページに載せられます。登録も申し込みも要りません。図は毎日、公表データから自動で新しくなるので、貼ったあとの更新の手間はありません。</p>
   <ul class="fl-toc" aria-label="このページの段"><li><a class="fl-t" href="#s1"><b>1</b>貼ると、こうなります</a></li><li><a class="fl-t" href="#s2"><b>2</b>貼り方（3ステップ）</a></li><li><a class="fl-t" href="#s3"><b>3</b>貼れる図の一覧（見本とコード）</a></li><li><a class="fl-t" href="#s4"><b>4</b>高さを自動で合わせる（任意）</a></li><li><a class="fl-t" href="#s5"><b>5</b>ご利用にあたって</a></li></ul>
 </div></section>
 <section class="md" id="s1"><div class="container rp-body">
@@ -370,8 +370,8 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 <section class="md" id="s2"><div class="container rp-body">
 <div class="section-label">02</div>
 <h2 class="md-h">貼り方（3ステップ）</h2>
-<ol class="em-steps"><li>下の一覧から、載せたい図を選びます。見本は、そのままの動きです（管区に触れると数字が出ます）。</li><li>図の下の「コードをコピー」を押して、貼るコード（iframe）をコピーします。</li><li>自分のサイトの頁の HTML に貼ります。WordPress なら「カスタム HTML」のブロックに、ほかのサービスでも「HTML を埋め込む」欄に貼れます。</li></ol>
-<p class="md-note">iframe を使えないサービスには、貼れません。その場合は、図の元の頁へのリンクを載せてください。 <a href="/research/flash">図の元の頁（見通し）を見る</a></p>
+<ol class="em-steps"><li>下の一覧から、載せたい図を選びます。見本は、そのままの動きです（管区に触れると数字が出ます）。</li><li>図の下の「コードをコピー」を押して、貼るコード（iframe）をコピーします。</li><li>自分のサイトのページの HTML に貼ります。WordPress なら「カスタム HTML」のブロックに、ほかのサービスでも「HTML を埋め込む」欄に貼れます。</li></ol>
+<p class="md-note">iframe を使えないサービスには、貼れません。その場合は、図の元のページへのリンクを載せてください。 <a href="/research/flash">図の元のページ（見通し）を見る</a></p>
 </div></section>
 <section class="md" id="s3"><div class="container rp-body">
 <div class="section-label">03</div>
@@ -393,7 +393,7 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 <section class="md" id="s4"><div class="container rp-body">
 <div class="section-label">04</div>
 <h2 class="md-h">高さを自動で合わせる（任意）</h2>
-<p>貼るコードの高さは、最も狭い画面でも切れない値にしてあります。ぴったり合わせたい場合は、貼る頁に次の短いコードを1回だけ足してください。図の頁が送ってくる高さを受け取って、iframe の高さを合わせます（高さ以外は何も変えません）。</p>
+<p>貼るコードの高さは、最も狭い画面でも切れない値にしてあります。ぴったり合わせたい場合は、貼るページに次の短いコードを1回だけ足してください。図のページが送ってくる高さを受け取って、iframe の高さを合わせます（高さ以外は何も変えません）。</p>
 <div class="em-code"><pre id="code-resize"><code>&lt;script&gt;
 window.addEventListener(&#x27;message&#x27;, function (e) {
   var d = e.data;
@@ -410,7 +410,7 @@ window.addEventListener(&#x27;message&#x27;, function (e) {
 <section class="md" id="s5"><div class="container rp-body">
 <div class="section-label">05</div>
 <h2 class="md-h">ご利用にあたって</h2>
-<ul><li>図の中身は、変えずにお使いください。出典のリンクは消さないでください。</li><li>需給調整市場の数字は、一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工した物です。卸電力市場の数字は、日本卸電力取引所（JEPX）が公表したデータを、サイエンスエックスが集計した物です。需給調整市場の数字は速報値で、月が終わると変わることがあります。</li><li>見通しは、過去の試しで幅が当たっている物だけを出す参考の値で、将来を約束する物ではありません。投資や取引の判断は、ご自身でお願いします。</li><li>貼った先の頁のレイアウトが崩れる、図が出ないなどの場合は、お問い合わせください。貼ったことを教えていただけると、とても助かります。</li></ul>
+<ul><li>図の中身は、変えずにお使いください。出典のリンクは消さないでください。</li><li>需給調整市場の数字は、一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工した物です。卸電力市場の数字は、日本卸電力取引所（JEPX）が公表したデータを、サイエンスエックスが集計した物です。需給調整市場の数字は速報値で、月が終わると変わることがあります。</li><li>見通しは、過去の試しで幅が当たっている物だけを出す参考の値で、将来を約束する物ではありません。投資や取引の判断は、ご自身でお願いします。</li><li>貼った先のページのレイアウトが崩れる、図が出ないなどの場合は、お問い合わせください。貼ったことを教えていただけると、とても助かります。</li></ul>
 <p class="md-note"><a href="/contact">お問い合わせ</a></p>
 </div></section>
 <section class="md"><div class="container rp-body"><div class="fl-mk"><p>いま売りに出ている蓄電所の案件は、蓄電所マーケットで登録なしで一覧できます（価格と資料は無料の登録のあと）。</p><a class="btn-primary" href="https://dealroom.scix.co.jp/" data-cta="body" data-cta-target="market">蓄電所マーケットで案件を見る</a></div></div></section>
@@ -421,7 +421,7 @@ window.addEventListener(&#x27;message&#x27;, function (e) {
   function sel(){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');done();}catch(x){}}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,sel);}else{sel();}});});})();</script>
 <!-- scix-eprx-terms:begin -->
-<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>電力需給調整力取引所の免責事項（全文）。ご利用の方は、これに同意いただいたものとします</summary><div class="eprx-terms-b"><p>この頁には、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。</p><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div></details></div>
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>電力需給調整力取引所の免責事項（全文）。ご利用の方は、これに同意いただいたものとします</summary><div class="eprx-terms-b"><p>このページには、電力需給調整力取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。</p><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div></details></div>
 <!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">

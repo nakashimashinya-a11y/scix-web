@@ -37,7 +37,7 @@ MARKET = "https://dealroom.scix.co.jp/"
 MIN_GROUP = 5
 OTHER = "その他"
 NONE_LAND = "判定なし"
-NONE_STAGE = "段の表示なし"
+NONE_STAGE = "段階の表示なし"
 
 # 段の名前（公開のカードの「いまの段」の字）と英語の名前。並びは手続きの進んだ順（先頭がいちばん進んだ段）。
 # 着工済み＝工事負担金まで済んで着工した案件。受付番号あり＝MS番号ありと同じ段の、別の呼び名。
@@ -285,11 +285,11 @@ def section_grid_stage(cs, J):
     if J:
         pairs = merged_pairs(Counter(cs["stage"]), STAGE_ORDER)
         return f"""<section class="md" id="grid-stage"><div class="container">
-  <div class="section-label">電力の手続きの段</div>
-  <h2 class="md-h">案件のカードに出ている電力の手続きの段（{n}件）</h2>
-  <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所マーケット</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段を1つ出しています。その段ごとに{n}件を数えました。段は、進んだ順（需給調整市場に参加済み → 完工 → 着工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
+  <div class="section-label">電力の手続きの段階</div>
+  <h2 class="md-h">案件のカードに出ている電力の手続きの段階（{n}件）</h2>
+  <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所マーケット</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段階を1つ出しています。その段階ごとに{n}件を数えました。段階は、進んだ順（需給調整市場に参加済み → 完工 → 着工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
   <div class="md-grid"><div>{B.bar_rows(pairs, n)}</div></div>
-  <p class="md-note">段はカードの表示をそのまま数えたものです。上の「進み具合」は、この段を大きくまとめた物で、本回答から先（連系の前まで）を「負担金確定」、接続検討の回答からMS番号までを「接続検討回答済」に入れています（<time datetime="{asof}">{asof}</time> 時点）。</p>
+  <p class="md-note">段階はカードの表示をそのまま数えたものです。上の「進み具合」は、この段階を大きくまとめた物で、本回答から先（連系の前まで）を「負担金確定」、接続検討の回答からMS番号までを「接続検討回答済」に入れています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
 """
     # 英語の名前がまだ無い段は「Other」に入れる（日本語のまま出さない）。入れた時は注に1文足し、生成の記録にも出す

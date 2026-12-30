@@ -244,7 +244,7 @@ Excel の表は、「はじめに」の質問に答えると、要らない行�
 - [蓄電池設備の規格の追加（消防庁 消防予第558号・2025-12-23）](https://www.fdma.go.jp/laws/tutatsu/items/251223_yobou_1.pdf)
 - [リチウムイオン蓄電池の貯蔵及び取扱いに係る運用（消防庁 消防危第303号・2024-07-02に全部改正・2024-09-17訂正。電解液が危険物に当たる時の扱い）](https://www.fdma.go.jp/laws/tutatsu/items/240917_kiho_jimu1.pdf)
 - [蓄電池の仕様書のひな形・英語（米国エネルギー省・工場の試験の章）](https://www.energy.gov/sites/default/files/2026-03/technical-specifications-lithium-ion-battery-storage_2025.docx)
-- [蓄電設備の導入の手引き・英語（米国 EPRI・2017年・工場の試験の段）](https://restservice.epri.com/publicdownload/000000003002010896/0/Product)
+- [蓄電設備の導入の手引き・英語（米国 EPRI・2017年・工場の試験の段階）](https://restservice.epri.com/publicdownload/000000003002010896/0/Product)
 - [湖西市 再生可能エネルギー発電設備等の条例（第2条の「事業」・第15条の標識・第17条の承継。2026-12-26確認）](https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001158.html)
 - [湖西市 同じ条例の施行規則（第13条。標識に書く9つの内容。2026-12-26確認）](https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001172.html)
 - [福島市 系統用蓄電池設備に関するガイドライン（令和8年5月。工事の標識。2026-12-26確認）](https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf)

@@ -675,7 +675,7 @@ def cap_lda_section(data, lang, base, latest_doc, csv_cap, csv_lda, area_only=No
                 "Download CSV (area prices)", "Download CSV (contracted capacity)", "Issue")}[lang]
     area_links = ""
     if lang == "ja":
-        area_links = '<div class="rd-links">' + "".join(f'<a href="/research/area/{s}">{esc(a)}エリアの頁 →</a>' for a, s in AREA_PAGES) + "</div>"
+        area_links = '<div class="rd-links">' + "".join(f'<a href="/research/area/{s}">{esc(a)}エリアのページ →</a>' for a, s in AREA_PAGES) + "</div>"
     return f"""<section class="md" id="capacity"><div class="container rp-body">
   <h2 class="md-h">{esc(H[0])}</h2>
   {cap_latest}
@@ -1002,7 +1002,7 @@ def projects_block(br, area, slug):
     volt = s["volt"].most_common()
     return f"""<section class="md" id="projects"><div class="container rp-body">
   <h2 class="md-h">このエリアでいま公開している案件 {n}件</h2>
-  <p>{esc(area)}エリア（{esc(dict((a, o) for a, _, o in br.bmd.AREAS).get(area, ""))}管内）で当社が扱う、接続検討の回答が出た系統用蓄電池（蓄電所）の案件です。案件名・県と市区町村・写真・電圧・渡し方・規模・運転開始の時期・手続きの段は、蓄電所マーケットで登録なしでご覧いただけます。価格と資料は、無料登録のあとに見られます。</p>
+  <p>{esc(area)}エリア（{esc(dict((a, o) for a, _, o in br.bmd.AREAS).get(area, ""))}管内）で当社が扱う、接続検討の回答が出た系統用蓄電池（蓄電所）の案件です。案件名・県と市区町村・写真・電圧・渡し方・規模・運転開始の時期・手続きの段階は、蓄電所マーケットで登録なしでご覧いただけます。価格と資料は、無料登録のあとに見られます。</p>
   <div class="rd-kpi">
     <div><b>{n}<small>件</small></b><span>販売中の案件</span></div>
     <div><b>{s['mw']:,}<small>MW</small></b><span>出力が分かる{n_mw}件の合計（容量が分かる{n_mwh}件で{s['mwh']:,}MWh）</span></div>

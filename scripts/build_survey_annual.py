@@ -445,7 +445,7 @@ def fig_gap(d, lang):
         for r in g["voltage"]:
             out.append(pair(r["k"] if J else VOLT_EN[r["k"]], r["req"], g["voltSet"], r["list"], g["listings"]))
     if g.get("stage"):
-        out.append(f'<p class="sva-g">{"電力の手続きの段" if J else "Grid-procedure stage"}</p>')
+        out.append(f'<p class="sva-g">{"電力の手続きの段階" if J else "Grid-procedure stage"}</p>')
         for r in g["stage"]:
             out.append(pair((STAGE_JA if J else STAGE_EN)[r["k"]], r["req"], g["stageSet"], r["list"], g["listings"]))
     if g["cod"]:
@@ -460,9 +460,9 @@ def fig_gap(d, lang):
     if sale_t:
         label += (f'権利渡しは、リクエスト{g["saleSet"]}件のうち{sale_t["req"]}件、売り案件{g["listings"]}件のうち{sale_t["list"]}件。' if J else
                   f' Transfer of rights: {sale_t["req"]} of {g["saleSet"]} requests; {sale_t["list"]} of {g["listings"]} listings.')
-    cap = ((f'青は、その条件を書いたリクエストの割合です（管区は{g["areaSet"]}件、渡し方は{g["saleSet"]}件、電圧は{g.get("voltSet", 0)}件、電力の手続きの段は{g.get("stageSet", 0)}件、運転開始の期限は{g["codSet"]}件のリクエストが条件を書いています）。'
+    cap = ((f'青は、その条件を書いたリクエストの割合です（管区は{g["areaSet"]}件、渡し方は{g["saleSet"]}件、電圧は{g.get("voltSet", 0)}件、電力の手続きの段階は{g.get("stageSet", 0)}件、運転開始の期限は{g["codSet"]}件のリクエストが条件を書いています）。'
             f'緑は、売り案件{g["listings"]}件のうち、その条件に合う割合です。渡し方が「両方」の売り案件は、どちらにも合う扱いです。'
-            f'電力の手続きの段は、送配電会社との接続の手続きがどこまで進んだかです。段がそこまで進んでいると分かる売り案件を数え、段の表示のない売り案件は合わない扱いです。'
+            f'電力の手続きの段階は、送配電会社との接続の手続きがどこまで進んだかです。段階がそこまで進んでいると分かる売り案件を数え、段階の表示のない売り案件は合わない扱いです。'
             f'運転開始の期限は、見込みがその月まで（運転中を含む）の売り案件を数え、見込みのない売り案件は合わない扱いです。リクエストが{MIN_SHOW}件未満の選択肢は出していません。') if J else
            (f'Blue: share of requests stating the condition ({g["areaSet"]} requests state a grid area, {g["saleSet"]} a deal type, {g.get("voltSet", 0)} a voltage class, {g.get("stageSet", 0)} a grid-procedure stage, {g["codSet"]} a deadline). '
             f'Green: share of the {g["listings"]} listings that meet it. A listing offered as “either” matches both deal types. '
@@ -557,7 +557,7 @@ def annual_csv(d, lang):
     f3 = "3 管区ごとの、工事費負担金の支払いの進み具合" if J else "3 grid connection cost payment by grid area"
     sa = d["survey"]["stageByArea"]
     for r in sa["rows"] + [dict(area="全国" if J else "All areas", **sa["all"])]:
-        for k, item in (("paid", "支払済と分かる" if J else "shown as paid"), ("before", "それより前の段と分かる" if J else "shown at an earlier stage"), ("none", "段の表示なし" if J else "no stage shown")):
+        for k, item in (("paid", "支払済と分かる" if J else "shown as paid"), ("before", "それより前の段階と分かる" if J else "shown at an earlier stage"), ("none", "段階の表示なし" if J else "no stage shown")):
             add(f3, an(r["area"], lang), item, r[k], U, r["n"])
     f4 = "4 運転開始の見込みの時期" if J else "4 planned start of operation"
     for r in d["cod"]["rows"]:
@@ -575,7 +575,7 @@ def annual_csv(d, lang):
     for grp, rs, key, base, nm in ((("管区", "grid area"), g["area"], "area", g["areaSet"], lambda k: an(k, lang)),
                                    (("渡し方", "deal type"), g["sale"], "k", g["saleSet"], lambda k: k if J else SCHEME_EN[k]),
                                    (("電圧", "voltage class"), g.get("voltage") or [], "k", g.get("voltSet", 0), lambda k: k if J else VOLT_EN[k]),
-                                   (("電力の手続きの段", "grid-procedure stage"), g.get("stage") or [], "k", g.get("stageSet", 0), lambda k: (STAGE_JA if J else STAGE_EN)[k]),
+                                   (("電力の手続きの段階", "grid-procedure stage"), g.get("stage") or [], "k", g.get("stageSet", 0), lambda k: (STAGE_JA if J else STAGE_EN)[k]),
                                    (("運転開始の期限", "deadline"), g["cod"], "limit", g["codSet"], lambda k: (bs.ja_ym(k) + "まで") if J else ("by " + bs.en_ym(k)))):
         for r in rs:
             add(f6, f"{grp[0 if J else 1]}: {nm(r[key])}", "条件を書いたリクエスト" if J else "requests stating it", r["req"], "件" if J else "requests", base)
@@ -656,7 +656,7 @@ def overview(d, lang):
   <dt>調べた者</dt><dd>サイエンスエックス株式会社（蓄電所マーケットの運営会社）</dd>
   <dt>対象</dt><dd>蓄電所マーケット（<a href="{MARKET}/">dealroom.scix.co.jp</a>）に、時点で販売中として公開されていた系統用蓄電池（蓄電所）の売り案件 {nl}件と、公開されていた買主のリクエスト {nreq}件。需給調整市場の数字は、取引所が公表した取引結果です。</dd>
   <dt>期間と時点</dt><dd>売り案件とリクエストは <time datetime="{_esc(d['asOf'])}">{when}</time>。週ごとの件数は {d['weekly'][0]['week']} の週から {d['weekly'][-1]['week']} の週まで。需給調整市場は {span}（月ごと）{("と、" + ym_lab(ba['month'], 'ja') + "（管区ごと）") if ba else ""}。</dd>
-  <dt>方法</dt><dd>蓄電所マーケットの、登録なしで読める公開の一覧と、当社サイトの公開の一覧（都道府県までの項目）を、機械で数えました。使った項目は、管区・電圧・渡し方・電力の手続きの段・運転開始の見込み・回答書に書かれた連系までの月数と、買主のリクエストに書かれた条件です。価格・案件名・所在地は使っていません。</dd>
+  <dt>方法</dt><dd>蓄電所マーケットの、登録なしで読める公開の一覧と、当社サイトの公開の一覧（都道府県までの項目）を、機械で数えました。使った項目は、管区・電圧・渡し方・電力の手続きの段階・運転開始の見込み・回答書に書かれた連系までの月数と、買主のリクエストに書かれた条件です。価格・案件名・所在地は使っていません。</dd>
   <dt>数え方</dt><dd><ul>
     <li>図1・図3・図6・図7: 蓄電所マーケットの公開の一覧の売り案件 {nl}件を数えました。数え方は、<a href="/research/survey">毎月の号</a>と同じです。</li>
     <li>図2: 週の終わりに一覧に載っていた件数です（<a href="/market-data">売り案件の市場データ</a>の「週ごとの推移」と同じ数字）。</li>

@@ -86,7 +86,7 @@
       var s = sel(form, k);
       if (s && s.value) L.push(s.getAttribute('data-ja') + ': ' + s.options[s.selectedIndex].getAttribute('data-ja'));
     });
-    L.push('頁の言葉: ' + (LANG_JA[lang] || lang));
+    L.push('ページの言葉: ' + (LANG_JA[lang] || lang));
     L.push('条件の印: ' + (codes(form).map(function (p) { return p[0] + '=' + p[1]; }).join(';') || 'なし'));
     if (val('note')) L.push('ひとこと: ' + val('note'));
     return L.join('\n');
