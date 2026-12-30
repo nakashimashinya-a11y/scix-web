@@ -7,6 +7,7 @@
      リンクは、配信先の数え口をほどき、計測の印（utm_*・src）を外し、蓄電所マーケット行きに ?src=newsroom が付くか。配信先の画像は持たないか。
   2. 載せない物: 価格・手数料・利回り・負担金の額・相場・実績・先行買取・地番・市区町村・案件の番号・人の名前・連絡先・知らない会社名・
      倉の外の一覧の語 が1つでも入った本文は止まるか。市場の公表価格・件数・当社の連絡先は通るか。allow は人が確かめた言い回しだけ外すか。
+     売上ラボの売上の額の狭い例外（2026-12-30）: 条件が揃った額だけ通り、1つでも欠けた額・値段や払うお金の額・ほかの決まりは今までどおり止まるか。
   3. 頁: 作り物の日本語の本と英語の本から作った頁に、canonical・hreflang・NewsArticle（headline・日時・author と publisher が当社・
      mainEntityOfPage・image は図を決めた本だけ）・出典の書き方・配信先の頁・蓄電所マーケットの入口（?src=newsroom）が入るか。
   4. 本物（リポジトリの今の中身）: 決まりに触れていないか・頁と sitemap がデータとずれていないか・本文を持つ本は頁と sitemap の行と一覧からのリンクがあり、
@@ -161,6 +162,60 @@ def t_rules():
         else:
             os.environ[NP.NG_FILE_ENV] = old
         os.remove(f.name)
+
+
+def t_lab():
+    """売上ラボの売上の額だけを通す狭い例外（newsroom_pages.py の LAB_*・2026-12-30）。額と日は作り物。"""
+    day = "/column-bess-earnings-day"
+    title = "蓄電所1基の1日の売上　3月5日の北海道は120.5万円、次の日は18.3万円（当社の計算）"
+    para = "2026年3月5日の北海道は、120.5万円でした。3月でいちばん多い日です。次の日は18.3万円でした。"
+    cap = {"t": "fig", "caption": "3月の毎日の売上（当社の計算）。いちばん多い日は5日の120.5万円、いちばん少ない日は1日の15.2万円でした。出典: 取引実績データ"}
+
+    def why(*blocks, page=day, **kw):
+        b = {"title": title, "subtitle": "", "blocks": [{"t": "h" if x.startswith("【") else "p", "runs": [x]} if isinstance(x, str) else x for x in blocks]}
+        return NP.body_problems(dict(b, **kw), page)
+
+    def price(hit):                                      # 止めた訳が「価格」の決まりだけ（ほかの決まりに助けられていない）
+        return [h.split(":")[0] for h in hit] == [NP.PRICE]
+
+    # 通る: 題・段・図の説明・地域ごとの並び・全角の数字
+    for x in ([para], [para, cap], ["【買われない日がある】", "稼ぎが0円の日もあります。", "いちばん少ない日は1日で、15.2万円でした。"],
+              ["売上は、北海道1,200万円・東北980万円・東京で月561万円、2月は約1,100万円でした。"], ["次の日は１８.３万円でした。"]):
+        ok(why(*x) == [], f"売上ラボの売上の額が止まった: {x} → {why(*x)}")
+    ok(why(para, page=day + "?area=hokkaido#d") == [] and why(para, page="/column-bess-earnings") == [], "売上ラボの頁（印つき・本体）でも通る")
+    ok(why(para, title="蓄電所1基の1日の売上を公開", blocks=[{"t": "p", "runs": [para]}, {"t": "p", "runs": ["額は、公表データから当社が計算しました。"]}]) == [], "「当社が計算」が本文に在れば通る")
+    # 本の条件が1つでも欠ければ、今までどおり止まる
+    for pg in (None, "", "/market-data", "/column-bess-earnings-build", "/column-bess-earnings-actuals", "/column-bess-earningsx", "/en" + day, "/column-x?u=" + day, B.MARKET_HOSTS[0] + day):
+        ok(price(why(para, page=pg)), f"関係する頁が売上ラボでない本が通った: {pg}")
+    plain = body_of(para, title=title)
+    ok(price(NP.body_problems(plain)), "page を渡さなければ、今までどおり止まる")
+    ok(price(why(para, title=title.replace("（当社の計算）", ""))), "「当社の計算」が無い本は止まる")
+    ok(price(why(para, title="蓄電所1基の1日　3月5日の北海道は120.5万円（当社の計算）", subtitle="毎日の売上を公開しています")), "題が売上の話でない本は止まる")
+    # 同じ本の中の、値段や払うお金の額は止まる
+    for x in ("土地代は500万円です。", "負担金は3,200万円です。", "販売価格は1億2,000万円です。", "1kWあたり3万円です。", "北海道の土地は、500万円でした。", "建設にかかるお金は、北海道で900万円です。",
+              "北海道は500万円で買えます。", "北海道は500万円で売り出し中です。", "北海道は、設備が500万円です。", "東京は、ある事業者の蓄電所が月500万円でした。", "当社の粗利は、北海道で500万円です。"):
+        ok(why(para, x), f"値段や払うお金の額が通った: {x}")
+        ok(NP.PRICE in " ".join(why(para, x)), f"価格の決まりで止まっていない: {x} → {why(para, x)}")
+    # 形が「数字＋万円」だけでない額・1億円以上・すぐ前が地域や日や売上でない額は止まる
+    for x in ("北海道は1億2,000万円でした。", "北海道は12,000万円でした。", "北海道は2億円でした。", "北海道は120万円/kWでした。", "北海道は120万円 ／ 年でした。", "北海道は120 万円でした。",
+              "北海道は¥1,200,000でした。", "北海道は113〜147万円でした。", "北海道は3千200万円でした。", "北海道は12.0.5万円でした。", "ある蓄電所は、3,000万円で決まりました。", "500万円です。", "敷金500万円。"):
+        ok(price(why(para, x)), f"形の違う額・何の額か分からない額が通った: {x} → {why(para, x)}")
+    # まわり: 章の見出し・すぐ上の札の行（リンクの行き先は飛ばす）・売上の話でない章
+    link = {"t": "p", "runs": [{"href": "/column-bess-earnings", "text": "https://www.scix.co.jp/column-bess-earnings"}]}
+    for x in (["【土地の値段】", "売上とは別です。", "北海道は500万円です。"], ["土地代", "北海道は500万円です。"], ["土地代（税抜）:", link, "北海道は500万円です。"], ["【地域ごとのちがい】", "北海道は500万円です。"]):
+        ok(price(why(para, *x)), f"まわりの語を見ずに通った: {x} → {why(para, *x)}")
+    # 例外の効く本でも、ほかの決まりは全部かかる
+    for x in ("売主は株式会社見本です。", "担当の見本様からお聞きしました。", "見本県見本市の蓄電所です。", "所在は字見本123番4です。", "HV-000 の蓄電所です。", "手数料は3%です。", "成約は12件です。", "窓口は sample@example.co.jp です。"):
+        ok(why(para, x) and NP.PRICE not in " ".join(why(para, x)), f"ほかの決まりが効いていない: {x} → {why(para, x)}")
+    # 呼ぶ所: 1本ごとの頁は一覧の行の page を見る。媒体の記事の題と、計算の元のファイルには例外が無い
+    r = rec(title=title, page=day)
+    b = dict(plain, id=r["id"], source=r["url"], published=r["date"] + "T10:00:00+09:00", posted=r["date"])
+    hit = [[w for w in B.body_problems_for(b, dict(r, page=pg)) if "載せない物" in w] for pg in (day, "/market-data")]
+    ok(hit[0] == [] and len(hit[1]) == 1, f"1本ごとの頁の点検が、関係する頁を渡していない {hit}")
+    ok(B.media_text_problems({"title": title, "outlet": "x", "page": day}), "媒体の記事の題は、今までどおり止まる")
+    ok(NF.text_problems(title), "計算の元のファイルの中の字は、今までどおり止まる")
+    for pg in NP.LAB_PAGES:
+        ok(B.page_file(pg), f"例外に書いた売上ラボの頁が無い: {pg}")
 
 
 def rec(**kw):
@@ -758,6 +813,7 @@ def t_real():
 def main():
     t_extract()
     t_rules()
+    t_lab()
     t_page()
     t_hosts()
     t_same()
