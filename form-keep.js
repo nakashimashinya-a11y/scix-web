@@ -10,11 +10,11 @@
   var FREE = /^(message|note)$/;
   var T = {
     ja: { back: '前に入れた内容を戻しました。お名前・ご連絡先と資料は、もう一度入れてください。', clear: '消して、初めから',
-          no: '受付番号', sub: 'お電話やメールでお尋ねの時は、この番号をお伝えください。', copy: '送った内容の写しを見る', hint: 'お名前とご連絡先は、ここには出していません。写しが要る方は、この画面を保存してください。', files: '資料', n: '本', mail: '受け付けの控えを、このアドレスにメールでお送りしました。' },
+          no: '受付番号', sub: 'お電話やメールでお尋ねの時は、この番号をお伝えください。', copy: '送った内容の写しを見る', hint: 'お名前とご連絡先は、ここには出していません。写しが要る方は、この画面を保存してください。', files: '資料', n: '本', mail: '受け付けの控えを、ご記入のメールアドレスにお送りしました。' },
     en: { back: 'We put back what you entered before. Please enter your name and contact details, and add your files, again.', clear: 'Clear and start over',
-          no: 'Reference number', sub: 'Please quote this number if you call or write to us about this message.', copy: 'See a copy of what you sent', hint: 'Your name and contact details are not shown here. If you need a copy, please save this page.', files: 'Files', n: '', mail: 'We have sent a copy of your submission to this address.' },
+          no: 'Reference number', sub: 'Please quote this number if you call or write to us about this message.', copy: 'See a copy of what you sent', hint: 'Your name and contact details are not shown here. If you need a copy, please save this page.', files: 'Files', n: '', mail: 'We have emailed a copy of your submission to the address you entered.' },
     zh: { back: '已恢复您之前填写的内容。姓名、联系方式和资料，请重新填写和上传。', clear: '清除并重新填写',
-          no: '受理编号', sub: '来电或来信询问时，请告知此编号。', copy: '查看所提交内容的副本', hint: '此处不显示您的姓名和联系方式。如需留存，请保存本页面。', files: '资料', n: '份', mail: '我们已将受理回执发送到此邮箱。' }
+          no: '受理编号', sub: '来电或来信询问时，请告知此编号。', copy: '查看所提交内容的副本', hint: '此处不显示您的姓名和联系方式。如需留存，请保存本页面。', files: '资料', n: '份', mail: '我们已将受理回执发送到您填写的邮箱。' }
   };
   function store(kind) { try { var s = window[kind]; s.setItem('scix_t', '1'); s.removeItem('scix_t'); return s; } catch (e) { return null; } }
   var L = store('localStorage'), S = store('sessionStorage');

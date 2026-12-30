@@ -272,13 +272,16 @@
       '</fieldset>';
   }
 
-  /* 「12,000」「１億2000万円」→ 万円の数（受け口の読み方と同じ）。読めなければ null */
+  /* 「12,000」「１億2000万円」「1億2千万」「5百万円」「120,000,000円」→ 万円の数（受け口の読み方と同じ）。読めなければ null */
   function priceMan(v) {
     var s = String(v || '');
     if (s.normalize) s = s.normalize('NFKC');
-    var m = /^(?:(\d+(?:\.\d+)?)億)?(?:(\d+(?:\.\d+)?)万?)?$/.exec(s.replace(/[,\s、]/g, '').replace(/円$/, ''));
-    if (!m || (m[1] == null && m[2] == null)) return null;
-    var n = Math.round((Number(m[1] || 0) * 10000 + Number(m[2] || 0)) * 100) / 100;
+    s = s.replace(/[,\s、]/g, '');
+    if (/^\d{7,}円$/.test(s)) s = String(Number(s.slice(0, -1)) / 10000);   // 円で書いた額（100万円以上）。万円の欄の「12000円」は、これまでどおり12,000万円と読む
+    var d = '(\\d+(?:\\.\\d+)?)';
+    var m = new RegExp('^(?:' + d + '億)?(?:(?:' + d + '千)?(?:' + d + '百)?' + d + '?万|' + d + ')?$').exec(s.replace(/円$/, ''));
+    if (!m || m.slice(1).every(function (x) { return x == null; }) || (/万$/.test(s.replace(/円$/, '')) && m.slice(2, 5).every(function (x) { return x == null; }))) return null;
+    var n = Math.round((Number(m[1] || 0) * 10000 + Number(m[2] || 0) * 1000 + Number(m[3] || 0) * 100 + Number(m[4] || m[5] || 0)) * 100) / 100;
     return n > 0 && n <= 100000000 ? n : null;
   }
 
