@@ -3999,8 +3999,8 @@ def why_csv(d, lang):
                                      g(w.get("price")), g(w.get("bid"), 1), g(w.get("req"), 1), g(w.get("won"), 1), g(w.get("ratio")), g(w.get("award"), 3),
                                      g(bd.get("p10")), g(bd.get("p90")), g(x.get("n_bid"), 1), la.get("date") or "", g(la.get("price")), g(la.get("ratio")), x.get("kind") or "",
                                      g(cp[0]) if cp else "", g(cp[1], 3) if cp else "", str(cp[2]) if cp else ""]))
-    src = ("出典: %s（取引結果の速報値・%s%s#why）。複合商品の申し込みを含む待機の種類があります" % (eprx_credit.credit("ja"), BASE, PATH)) if J else \
-          ("Source: %s Trading results, preliminary (%s%s#why). Some types of standby include offers for the composite product" % (eprx_credit.credit("en"), BASE, PATH_EN))
+    src = ("出典: %s（取引結果の速報値・%s%s#why）。複合商品の申し込みを含む待機の種類があります" % (eprx_credit.both("ja"), BASE, PATH)) if J else \
+          ("Source: %s Trading results, preliminary (%s%s#why). Some types of standby include offers for the composite product" % (eprx_credit.both("en"), BASE, PATH_EN))
     out.append('"%s"' % src)
     return ("﻿" + "\r\n".join(out) + "\r\n").encode("utf-8")
 
@@ -4870,14 +4870,14 @@ def simple_csv(d, lang, which):
                 s = series(d, L, c, NAT)
                 for dt, p in s["days"][:1]:      # あすの行だけ（2〜7日先の日ごとの幅は、過去の試しで確かめた物に入っていない＝出さない）
                     out.append(",".join([dt, pn(c), f2(p.get("mid")), f2(p.get("lo80")), f2(p.get("hi80")), "", "", "", L["made_on"]]))
-            out.append('"%s"' % (("出典: %s（取引結果の速報値・調整力必要量）。内閣府ほかの公表も使い、機械で計算した参考の値。過去の試しで幅が当たっている物だけ（%s%s）" % (eprx_credit.credit("ja"), BASE, PATH)) if J else
-                                 "Source: %s Reference values calculated automatically from trading results (preliminary) and requirement tables, the Cabinet Office and others; only outlooks whose ranges held in past tests (%s%s)" % (eprx_credit.credit("en"), BASE, PATH_EN)))
+            out.append('"%s"' % (("出典: %s（取引結果の速報値・調整力必要量）。内閣府ほかの公表も使い、機械で計算した参考の値。過去の試しで幅が当たっている物だけ（%s%s）" % (eprx_credit.both("ja"), BASE, PATH)) if J else
+                                 "Source: %s Reference values calculated automatically from trading results (preliminary) and requirement tables, the Cabinet Office and others; only outlooks whose ranges held in past tests (%s%s)" % (eprx_credit.both("en"), BASE, PATH_EN)))
         else:
             out.append('"%s"' % ("今日は見通しを出していません（%s%s）" % (BASE, PATH) if J else "No outlook today (%s%s)" % (BASE, PATH_EN)))
         return ("﻿" + "\r\n".join(out) + "\r\n").encode("utf-8")
-    src = ('"出典: ' + eprx_credit.credit("ja") + '（取引結果の速報値 https://www.eprx.or.jp/information/results.php ・調整力必要量 https://www.eprx.or.jp/information/requirements_table.php ）、'
+    src = ('"出典: ' + eprx_credit.both("ja") + '（取引結果の速報値 https://www.eprx.or.jp/information/results.php ・調整力必要量 https://www.eprx.or.jp/information/requirements_table.php ）、'
            '内閣府「国民の祝日について」（https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html）から サイエンスエックス株式会社が機械で計算した参考の値。過去の試しで幅が当たっている物だけ（%s%s）"' % (BASE, PATH)) if J else \
-          ('"Source: ' + eprx_credit.credit("en") + ' Reference values calculated automatically by Science X Inc. from EPRX trading results (https://www.eprx.or.jp/information/results.php) and requirement tables '
+          ('"Source: ' + eprx_credit.both("en") + ' Reference values calculated automatically by Science X Inc. from EPRX trading results (https://www.eprx.or.jp/information/results.php) and requirement tables '
            '(https://www.eprx.or.jp/information/requirements_table.php) and the Cabinet Office holiday list (https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html); only outlooks whose ranges held in past tests (%s%s)"' % (BASE, PATH_EN))
     out = [src]
     if which == "long":

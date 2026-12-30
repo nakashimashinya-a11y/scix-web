@@ -24,6 +24,8 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import eprx_credit  # noqa: E402  取引所（EPRX）の決まった出典の字（貼るコードは頁の外へ出るので、出典と加工した旨の2つ）
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 MARK = os.path.join(ROOT, "scripts/data/press_figs.json")
 BASE = "https://www.scix.co.jp"
@@ -33,11 +35,11 @@ FIGS = [("column-price-cap", 1, "price-cap-steps", "pub"), ("column-area-data", 
         ("column-project-price", 1, "project-price-fig1", "obs"), ("column-project-price", 2, "project-price-fig2", "obs")]
 CSVS = [("jepx-spot-monthly.csv", "jepx"), ("capacity-main-auction.csv", "capacity"), ("long-term-decarbonization-auction.csv", "long-term")]
 T = {
-    "ja": {"page": "press.html", "pre": "", "suf": "", "art": "記事", "png": "PNG を開く", "src": "出典: サイエンスエックス株式会社『%s』", "obs": "当社の観測", "pub": "公表データの当社集計", "eprx": "一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工", "sep": " ── ",
+    "ja": {"page": "press.html", "pre": "", "suf": "", "art": "記事", "png": "PNG を開く", "src": "出典: サイエンスエックス株式会社『%s』", "obs": "当社の観測", "pub": "公表データの当社集計", "eprx": eprx_credit.both("ja"), "sep": " ── ",
            "csv_h": "<strong>市場の数字の表（CSV）</strong> ── 毎月、新しい月を足して作り直します。", "csv_t": "（CSV・出典つき）",
            "csv": {"jepx": "卸電力市場（JEPX）の値段 ― 月ごと・管区ごと", "capacity": "容量市場メインオークションの管区ごとの値段 ― 全部の年度", "long-term": "長期脱炭素電源オークションの約定した容量 ― 年度ごと"},
            "csv_more": '図で見る時は<a target="_top" href="/research/data">市場データ</a>、需給調整市場の月ごとの数字は<a target="_top" href="/research/">市場ノートの月の号</a>へ。', "fig_h": "（PNG・2倍の大きさ）", "upd": ("最終更新日：", "%d年%d月%d日")},
-    "en": {"page": "en/press.html", "pre": "/en", "suf": "-en", "art": "article", "png": "Open PNG", "src": "Source: Science X Inc., “%s”", "obs": "ScienceX observation", "pub": "ScienceX tabulation of published data", "eprx": "Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.", "sep": " ── ",
+    "en": {"page": "en/press.html", "pre": "/en", "suf": "-en", "art": "article", "png": "Open PNG", "src": "Source: Science X Inc., “%s”", "obs": "ScienceX observation", "pub": "ScienceX tabulation of published data", "eprx": eprx_credit.both("en"), "sep": " ── ",
            "csv_h": "<strong>Market figures (CSV)</strong> ── rebuilt every month with the newest month added.", "csv_t": " (CSV with sources; column names are in Japanese)",
            "csv": {"jepx": "Wholesale prices (JEPX) by month and area", "capacity": "Capacity market main-auction prices by area, all delivery years", "long-term": "Long-term decarbonization auction: awarded capacity by year"},
            "csv_more": 'For charts, see <a target="_top" href="/en/research/data">Market data</a>; for monthly balancing-market figures, see the <a target="_top" href="/en/research/">monthly issues</a>.', "fig_h": " (PNG, 2x)", "upd": ("Last updated: ", None)},

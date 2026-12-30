@@ -25,6 +25,32 @@ def credit(lang="ja", name=""):
     return "Based on “%s” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc." % en
 
 
+NAMES = ("", "調整力必要量", "取引会員一覧")          # credit の name に渡せる資料の名前（"" は取引実績データ）
+_CUT = {"ja": ("", "を基に"), "en": ("Based on ", ", processed by"), "zh": ("依据", "，由 ScienceX")}
+_SEP = {"ja": "／", "en": " / ", "zh": "／"}
+
+
+def origin(lang="ja", name=""):
+    """出典だけの字（加工した旨を含まない）。覚書8条は、出典（1項）と加工した旨（2項「出典とは別途」）の2つを求める（2026-12-30）。字は credit から切り出す＝写さない。"""
+    s, (a, b) = credit(lang, name), _CUT[lang]
+    if not s.startswith(a) or b not in s:
+        raise ValueError("出典の字の形が変わった＝出典だけの字を切り出せない: " + s[:60])
+    return s[len(a):s.index(b)]
+
+
+def both(lang="ja", name=""):
+    """出典と加工した旨の2つを並べた字。頁の外へ1つで出る物（CSV・貼る図のコード）に使う。頁は、免責の区画の頭に出典の行が入る（terms_block）。"""
+    return origin(lang, name) + _SEP[lang] + credit(lang, name)
+
+
+def with_origin(text):
+    """字の中の決まった字（credit）を、2つを並べた字（both）にする。もう2つ並んでいる所は変えない。"""
+    for lg in ("ja", "en", "zh"):
+        for n in NAMES:
+            text = text.replace(both(lg, n), credit(lg, n)).replace(credit(lg, n), both(lg, n))
+    return text
+
+
 # 月号の原稿（Drive の md）の出典の行 → 決まった字。号の数字・文には触らない（出典の行の中だけ）。
 _JA_Q = "電力需給調整力取引所（EPRX）"
 
@@ -114,12 +140,21 @@ TERMS_MARK = "data-eprx-terms"
 _BEGIN, _END = "<!-- scix-eprx-terms:begin -->", "<!-- scix-eprx-terms:end -->"      # scripts/seo/common.py の SHARED_REGIONS と同じ名前（全頁共通の区画＝頁の中身の変更に数えない）
 _TERMS_RE = re.compile(re.escape(_BEGIN) + r".*?" + re.escape(_END) + r"\n?", re.S)
 _TERMS_CSS = ("<style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}"
-              ".eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}"
+              ".eprx-src{margin:0;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}"
               ".eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style>")
 
 
-def terms_block(lang="ja"):
-    """免責事項の全文と同意の1行（畳んだ形。閉じていても、題と同意の1行は見える）。台本（JavaScript）を使わない。"""
+_ORIGIN = {"ja": ("出典：", "、"), "en": ("Source: ", "; "), "zh": ("出处：", "、")}
+
+
+def names_in(text):
+    """頁に在る決まった字の、資料の名前（NAMES の並び）。"""
+    t = _html.unescape(_TERMS_RE.sub("", text))
+    return [n for n in NAMES if any(credit(lg, n) in t for lg in ("ja", "en", "zh"))]
+
+
+def terms_block(lang="ja", names=("",)):
+    """出典の行（加工した旨は頁の中の決まった字）と、免責事項の全文と同意の1行（畳んだ形。閉じていても、題と同意の1行は見える）。台本（JavaScript）を使わない。"""
     e = lambda t: _html.escape(t, quote=False)  # noqa: E731
     ps = lambda k: "".join("<p>%s</p>" % e(t) for t in TERMS[k])  # noqa: E731
     inner = "<p>%s</p>" % e(_LEAD[lang])
@@ -128,14 +163,14 @@ def terms_block(lang="ja"):
     else:
         inner += '<div lang="ja">%s<p>%s。</p></div><p>%s</p>%s<p>%s</p>' % (
             ps("ja"), e(AGREE["ja"]), e(_REF[lang]), ps(lang), e(AGREE[lang] + ("." if lang == "en" else "。")))
-    return ('%s\n<div class="eprx-terms-w" data-nosnippet>%s<details class="eprx-terms" id="eprx-terms" %s><summary>%s</summary><div class="eprx-terms-b">%s</div></details></div>\n%s\n'
-            % (_BEGIN, _TERMS_CSS, TERMS_MARK, e(_SUM[lang]), inner, _END))
+    src = _ORIGIN[lang][0] + _ORIGIN[lang][1].join(origin(lang, n) for n in names)
+    return ('%s\n<div class="eprx-terms-w" data-nosnippet>%s<p class="eprx-src">%s</p><details class="eprx-terms" id="eprx-terms" %s><summary>%s</summary><div class="eprx-terms-b">%s</div></details></div>\n%s\n'
+            % (_BEGIN, _TERMS_CSS, e(src), TERMS_MARK, e(_SUM[lang]), inner, _END))
 
 
 def has_credit(text):
     """頁に、決まった出典の字（取引の数・調整力必要量・取引会員一覧）があるか。"""
-    t = _html.unescape(_TERMS_RE.sub("", text))
-    return any(credit(lg, n) in t for lg in ("ja", "en", "zh") for n in ("", "調整力必要量", "取引会員一覧"))
+    return bool(names_in(text))
 
 
 def lang_of(rel):
@@ -148,13 +183,30 @@ def with_terms(text, lang="ja"):
     """決まった出典の字がある頁に、免責の区画をちょうど1つ入れる（下の帯の前・下の帯の無い埋め込みの図は </main> の前）。
     前に入れた区画は今の字に入れ替えるので、何度通しても同じ。出典の字が無い頁は、区画の無い形で返す。"""
     t = _TERMS_RE.sub("", text)
-    if not has_credit(t):
+    names = names_in(t)
+    if not names:
         return t
     m = re.search(r"<footer\b", t)
     at = m.start() if m else t.rfind("</main>")
     if at < 0:
         at = t.rfind("</body>")
-    return t if at < 0 else t[:at] + terms_block(lang) + t[at:]
+    return t if at < 0 else t[:at] + terms_block(lang, names) + t[at:]
+
+
+def pdf_text(text, lang="ja"):
+    """月号の PDF にする md。頁の免責の区画が無いので、出典の行（資料の名前ごと）と免責事項の全文を、終わりの区切り（---）の前に足す（md のファイルは変えない・2026-12-30）。
+    呼ぶ所: 作業域 bin/monthly_report.py の eprx_credit。取引所の数の出典が無い号には足さない。"""
+    t = report_text(text, lang)
+    names = names_in(t)
+    if not names:
+        return t
+    head = {"ja": "## 電力需給調整力取引所（EPRX）の数字の出典と免責事項", "en": "## Source and disclaimer for Electric Power Reserve eXchange (EPRX) figures"}[lang]
+    lead = {"ja": "このノートには、同取引所がウェブサイトで公表しているデータを、当社が加工した数字があります。次は、同取引所の免責事項の全文です（「当法人」は同取引所、「当ウェブサイト」は同取引所のウェブサイトのことです）。" + AGREE["ja"] + "。",
+            "en": "This issue contains figures that ScienceX processed from data EPRX publishes on its website. Below is a translation of the EPRX disclaimer for reference; the Japanese text governs. Anyone who uses this issue is deemed to have agreed to it."}[lang]
+    add = [head, "", *["- " + _ORIGIN[lang][0] + origin(lang, n) for n in names], "", lead, ""] + [x for p in TERMS[lang] for x in (p, "")]
+    i = t.rfind("\n---\n")
+    body, tail = (t.rstrip("\n") + "\n", "") if i < 0 else (t[:i].rstrip("\n") + "\n", t[i:])
+    return body + "\n" + "\n".join(add).rstrip("\n") + "\n" + tail
 
 
 def with_terms_file(rel, data):
