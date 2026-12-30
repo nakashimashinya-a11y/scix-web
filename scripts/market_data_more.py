@@ -326,7 +326,7 @@ def section_land(cs, J):
         return f"""<section class="md" id="land"><div class="container">
   <div class="section-label">土地の区分</div>
   <h2 class="md-h">土地の区分ごとの件数（{n}件）</h2>
-  <p class="md-lead">蓄電所マーケットの案件の頁に出している土地の区分（市街化の区分・地形・地目の中心）ごとに、{n}件を数えました。市街化の区分と地形は、案件の一覧の「こだわり」にある絞り込み（「調整区域でない」「ほぼ平ら・ゆるい」）にも使っています。区分は決まった言葉だけで、数値と根拠は出していません。</p>
+  <p class="md-lead">蓄電所マーケットの案件のページに出している土地の区分（市街化の区分・地形・地目の中心）ごとに、{n}件を数えました。市街化の区分と地形は、案件の一覧の「こだわり」にある絞り込み（「調整区域でない」「ほぼ平ら・ゆるい」）にも使っています。区分は決まった言葉だけで、数値と根拠は出していません。</p>
   <div class="md-grid">{"".join(blocks)}</div>
   <p class="md-note">「{NONE_LAND}」は、その区分をまだ出していない案件です。区分は当社が公表の地図などから判定したおおよその物で、現地の確認に代わるものではありません。件数が{MIN_GROUP}件未満の区分は「その他」にまとめました。割合は{n}件に対する割合です。毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
@@ -377,7 +377,7 @@ def section_views(cs, J):
   <h2 class="md-h">見た人の数で見る、関心の集まり方</h2>
   <p class="md-lead">蓄電所マーケットの案件のカードには「見た人の数」を出しています。その数を、取得の形・電圧・管内ごとに、カード1件あたりの中央値と平均で並べました。{va['n']}件のカード全体では、中央値が{_fmt(va['median'])}人です。</p>
   <div class="md-grid">{"".join(tables)}</div>
-  <p class="md-note">見た人の数は、カードに出している数をそのまま使っています（案件の頁を見た人の数で、売れ行きを表すものではありません）。載った日が新しいカードほど数が少なくなります。区分はカードの表示で分けているので、上の集計の件数と少し違います。{note_small}毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
+  <p class="md-note">見た人の数は、カードに出している数をそのまま使っています（案件のページを見た人の数で、売れ行きを表すものではありません）。載った日が新しいカードほど数が少なくなります。区分はカードの表示で分けているので、上の集計の件数と少し違います。{note_small}毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
 """
     note_small = f" Groups with fewer than {MIN_GROUP} cards are combined as &ldquo;Other&rdquo;, and not shown if still fewer than {MIN_GROUP}, so the rows may add up to less than {va['n']}." if smalls else ""
@@ -526,7 +526,7 @@ def section_needs_supply(ps, nd, J):
   <h2 class="md-h">買主のリクエストが求めるエリアと、売り物の並び</h2>
   <p class="md-lead">いま載っている買主のリクエスト{n}件が求めるエリア（1件で複数を選べる・延べ）ごとに、そのエリアで販売中の売り案件の件数を並べました。{n}件のうち{rights}件は、買い方に権利渡しだけを選んでいます。</p>
   {tbl}
-  <p class="md-note">リクエストの件数が{_B().NEEDS_MIN}件未満のエリアは、上の「買主のリクエストの条件」と同じく「その他の選択肢」にまとめ、この表には出していません。販売中の件数は、この頁の集計と同じ一覧（projects.json）から数えています。リクエストの件数が最後に変わった日: <time datetime="{asof}">{asof}</time>。</p>
+  <p class="md-note">リクエストの件数が{_B().NEEDS_MIN}件未満のエリアは、上の「買主のリクエストの条件」と同じく「その他の選択肢」にまとめ、この表には出していません。販売中の件数は、このページの集計と同じ一覧（projects.json）から数えています。リクエストの件数が最後に変わった日: <time datetime="{asof}">{asof}</time>。</p>
 </div></section>
 """
     return f"""<section class="md" id="needs-supply"><div class="container">

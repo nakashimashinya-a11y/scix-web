@@ -89,7 +89,9 @@ PLAIN_FROM = "2026-12"
 PLAIN_WORDS = [("エリアの卸電気の", "の卸電力市場の"), ("、エリアの公開案件", "、管区の公開案件"), ("卸電気（JEPX）", "卸電力市場（JEPX）"), ("卸電気 JEPX", "卸電力市場 JEPX"), ("卸電気", "卸電力市場"),
                ("系統につなぐ", "送電網につなぐ"), ("エリア別に", "管区ごとに"),
                ("Wholesale power (JEPX)", "Wholesale electricity market (JEPX)"), ("JEPX wholesale power", "JEPX wholesale electricity market"),
-               ("この頁の数字", "このページの数字"), ("頁の住所:", "ページの住所:")]   # 終わりの2つ＝引用の箱（build_market_data.cite_html は他の頁と共用なので、号の頁でだけ言い換える）
+               ("この頁の数字", "このページの数字"), ("頁の住所:", "ページのURL:")]
+# 引用の箱（build_market_data.cite_html・他の頁と共用）の字は 2026-12-30 に替えた。PLAIN_FROM より前に出した号は、出した時の字のままにする
+CITE_BEFORE = [("このページの数字・図表の引用", "この頁の数字・図表の引用"), ("ページのURL:", "頁の住所:")]
 
 
 # 「コマ」は当社の中の呼び名なので、文の中では「30分」にする（2026-12-20 素人の目）。正式名の対応表の「30分ごとの区切り＝コマ」（＝の後ろ）の1回だけ残す。
@@ -155,6 +157,8 @@ def month_plain(text, lang):
 def plain(text, key=None):
     """key が PLAIN_FROM より前の号なら text のまま（前の号の頁を変えない）。key=None は一覧・トップ（今の1枚）＝常に言い換える。"""
     if key is not None and key < PLAIN_FROM:
+        for new, old in CITE_BEFORE:
+            text = text.replace(new, old)
         return text
     for a, b in PLAIN_WORDS:
         text = text.replace(a, b)
