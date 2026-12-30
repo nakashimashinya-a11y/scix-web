@@ -85,6 +85,21 @@ const MARKET = `(() => { const c = document.body.cloneNode(true); c.querySelecto
   return { text: (document.body.innerText.match(w) || []).length, html: (c.outerHTML.match(w) || []).length, links: document.querySelectorAll('a[href*="dealroom"]').length }; })()`;
 const noMarket = async (at) => { const m = await evalJs(MARKET); ok(at + '当社の市場の名前と行き先が無い', !m.text && !m.html && !m.links, JSON.stringify(m)); };
 
+// ---- 0. 欄の中で Enter を押しただけでは送らない（2026-12-30・入力の途中で送られた、という声）。送信のボタンでは送れる ----
+for (const [url, form] of [['/contact', '#contactForm'], ['/en/contact', '#contactForm'], ['/zh-contact', '#contactForm'], ['/request', '#requestForm'], ['/en/request', '#requestForm'], ['/zh-request', '#requestForm'], ['/sourcing', '#sellForm'], ['/fund', '#invForm']]) {
+  await size(1280, false); await go(url); const at = `[${url} Enter] `, was = posted.length;
+  await evalJs(`(() => { const f = document.querySelector('${form}'); window.__sub = 0; f.addEventListener('submit', (e) => { window.__sub++; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+    f.querySelectorAll('[required]').forEach((e) => { if (e.type === 'radio' || e.type === 'checkbox') e.checked = true; else if (e.tagName === 'SELECT') e.selectedIndex = 1; else e.value = e.type === 'email' ? 'a@example.com' : 'テスト'; });
+    const i = [...f.querySelectorAll('input')].find((e) => /^(text|email|tel)$/.test(e.type) && e.offsetParent); i.focus(); })()`);
+  for (const type of ['rawKeyDown', 'char', 'keyUp']) await S('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, ...(type === 'char' ? { text: '\r' } : {}) });
+  await sleep(150);
+  ok(at + '欄の Enter では送らない', await evalJs('window.__sub') === 0 && posted.length === was, String(await evalJs('window.__sub')));
+  await evalJs(`document.querySelector('${form} button[type=submit]').click()`); await sleep(100);
+  ok(at + 'ボタンでは送れる', await evalJs(`window.__sub > 0 || !document.querySelector('${form}').checkValidity()`));
+}
+await evalJs('localStorage.clear(); sessionStorage.clear()');   // 入れた値の控えを、次の確かめに持ち込まない
+if (process.env.ONLY_ENTER) { console.log(`${pass}/${all}`); chrome.kill(); server.close(); process.exit(pass === all ? 0 : 1); }
+
 // ---- 1. 資料を頼む売る方へ渡す住所 ----
 for (const url of ['/contact?type=sell', '/en/contact?type=sell', '/zh-contact?type=sell', '/contact#sell', '/sell-form']) {
   for (const [w, m] of [[1280, false], [375, true]]) {

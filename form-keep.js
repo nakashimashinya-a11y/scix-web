@@ -193,5 +193,13 @@
     return true;
   }
 
+  /* 欄の中で Enter を押しただけでは送らない（2026-12-30・入力の途中で送られた、という声）。送るのは送信のボタンだけ。
+     自由に書く欄（改行）・ボタン・漢字の確定の Enter は今までどおり */
+  document.addEventListener('keydown', function (ev) {
+    var el = ev.target;
+    if (ev.key !== 'Enter' || ev.isComposing || !el || el.tagName !== 'INPUT' || /^(submit|button|image|reset|file)$/i.test(el.type || '')) return;
+    if (el.form && el.form.getAttribute('action') === '/api/contact') ev.preventDefault();
+  });
+
   window.ScixKeep = { draft: draft, no: no, lines: lines, sent: sent, show: show };
 })();
