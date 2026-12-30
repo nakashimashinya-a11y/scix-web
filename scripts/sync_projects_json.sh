@@ -164,6 +164,23 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$BD_TOOL" ] && [ 
   fi
 fi
 
+# 「1日の動き」の頁（/column-bess-earnings-day・日英中）に焼いてある絵を、いちばん新しい日にそろえる（2026-12-30）。前は手で焼いた日が残り、
+# 開いた瞬間だけ前の日の額が出て、台本が動くと新しい日に替わっていた。日が替わっていない回は何も書かない。
+DY_PATHS="column-bess-earnings-day.html en/column-bess-earnings-day.html zh-column-bess-earnings-day.html sitemap.xml"
+if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] && git diff --quiet -- $DY_PATHS research/bess-day && git diff --cached --quiet; then
+  "$HOME/.openclaw/bin/python3" scripts/sim_earn.py day >>/tmp/ai.scix.projects-json.out 2>&1; RC=$?
+  if [ "$RC" != "0" ]; then
+    git checkout -q -- $DY_PATHS 2>/dev/null
+    log "NG 「1日の動き」の頁を焼き直せなかった（sim_earn.py day rc=$RC・/tmp/ai.scix.projects-json.out）。頁は前の版のまま"
+  elif ! git diff --quiet -- $DY_PATHS; then
+    git add $DY_PATHS \
+      && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
+           commit -q -m "chore(report): 「1日の動き」の頁の絵をいちばん新しい日に（sim_earn.py day による自動発行）" \
+      && git push -q origin main && log "OK 「1日の動き」の頁をいちばん新しい日で出した" \
+      || log "NG 「1日の動き」の頁の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
+  fi
+fi
+
 # 管区ごとの、蓄電所の毎月の売上（「売上ラボ」の道具の元 research/earnings/data.json・2026-12-13 中島「各管区で毎月の平均的な売上を確認・比較できるところを作って」）。
 # 頁 /research/earnings は 2026-12-27 に /column-bess-earnings へ送った（頁は無い）。ここで出すのは data.json の1つだけ。
 # 作業域の area_benchmark.py が毎朝 08:20 に前の月の控え（state/area_benchmark/<月>.json）を作る。ここでは、控えがあって頁の data.json に
