@@ -92,3 +92,9 @@ jobs:
         run: python3 scripts/ogp_cards.py --check
       - name: 動きを測る部品（Clarity）を出す頁と出さない頁の決まり（ネットもブラウザも使わない）
         run: node scripts/selftest_clarity.mjs
+      - name: 凍結・語の割り当て・落ちた頁・立ち上がりの自己検査（ネットは使わない）
+        run: |
+          python3 scripts/seo/selftest_cooldown.py
+          python3 scripts/seo/selftest_keyword_map.py
+          python3 scripts/seo/selftest_access_drop.py
+          python3 scripts/seo/selftest_ramp.py
