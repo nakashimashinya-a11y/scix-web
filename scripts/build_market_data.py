@@ -1087,15 +1087,15 @@ def section_year(ps, s, today, lang):
     if ja:
         head_, h2 = "動き出す年", f"{y}年に動き出す予定の売り案件は{n}件"
         txt = (f"運転開始の予定の月が決まっている{s['ym_known']}件のうち、{y}年の1月から12月までに動き出す予定の案件です。"
-               + (f"県では、{_esc(top[0][0])}が{top[0][1]}件でいちばん多くなっています。" if lead else "") + "予定の月は、売りに出している会社の資料にある日付です。")
+               + (f"県では、{_esc(top[0][0])}が{top[0][1]}件でいちばん多くなっています。" if lead else "") + "予定の月は、売りに出している会社の資料や連絡などをもとに、当社が一覧に載せた月です。当社が約束するものではありません。")
         names = ("3か月ごと", "管内ごと", "取得の形")
-        note = f"上の図の「年度」は4月はじまりですが、ここは1月から12月までの1年で数えています。{YEAR_KEEP}件より少ない管内は「その他」にまとめました。当社の観測で、市場全体の数ではありません。"
+        note = f"上の図の「年度」は4月はじまりですが、ここは1月から12月までの1年で数えています。{YEAR_KEEP}件より少ない管内は「その他」にまとめました。電線につながる月だけが分かっている案件は、その月で数えました。同じ土地を完成渡しと権利譲渡の両方で売りに出している所は、取得の形ごとに1件と数えています。当社の観測で、市場全体の数ではありません。"
     else:
         head_, h2 = "Start year", f"{n} listed projects plan to start operating in {y}"
         txt = (f"Of the {s['ym_known']} projects with a planned operation month, these plan to start between January and December {y}. "
-               + (f"By prefecture, {_esc(_en_label('pref', top[0][0]))} has the most, with {top[0][1]}. " if lead else "") + "The planned months come from the sellers&rsquo; documents.")
+               + (f"By prefecture, {_esc(_en_label('pref', top[0][0]))} has the most, with {top[0][1]}. " if lead else "") + "Each planned month is the one ScienceX shows in its listings, based on documents and messages from the seller. It is not a promise by ScienceX.")
         names = ("By quarter", "By grid area", "By structure")
-        note = f"The chart above uses Japanese fiscal years, which start in April; this one uses the calendar year. Grid areas with fewer than {YEAR_KEEP} projects are grouped as &ldquo;Other&rdquo;. These are ScienceX&rsquo;s own listings, not the whole Japanese market."
+        note = f"The chart above uses Japanese fiscal years, which start in April; this one uses the calendar year. Grid areas with fewer than {YEAR_KEEP} projects are grouped as &ldquo;Other&rdquo;. Where only the grid-connection month is known, the project is counted by that month. A site listed both as a completed plant and as a rights transfer counts as two listings. These are ScienceX&rsquo;s own listings, not the whole Japanese market."
     ent = YEAR_ENTRY.get(y)
     link = ("" if not ent else
             f'  <p style="margin-top:12px;font-weight:700"><a class="bt-go" href="https://dealroom.scix.co.jp/catalog/cod/{ent}" target="_top">{y + 1}年3月までに動き出す見込みの案件を、1件ずつ見る →</a></p>\n' if ja else
