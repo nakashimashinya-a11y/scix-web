@@ -19,8 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "scripts", "data")
 LAND = {"land-buyback", "land-lease", "land-value", "land-zoning"}   # 土地の持ち主向けの4本（O16-5・導線を入れない）
 # entry-end＝売り案件への1行の入口（add_column_market_entry.py・2026-12-02）。末尾の並びの一番後ろ＝監修の欄のすぐ前（2026-12-17 によくある質問の前から移した）
-# newer＝同じ話題の新しい頁への案内（add_column_newer.py・2026-12-07）。上の並びの追記の後
-ORDER = {"entry-top": -1, "summary": 0, "update": 1, "newer": 2, "mid-cta": 9, "faq": 20, "role": 21, "cluster": 22, "entry-end": 23}
+ORDER = {"entry-top": -1, "summary": 0, "update": 1, "mid-cta": 9, "role": 21, "cluster": 22, "entry-end": 23}
 BLOCK_RE = re.compile(r"<!-- scix-([a-z][a-z0-9-]*):begin -->.*?<!-- scix-\1:end -->\n?", re.S)
 
 
