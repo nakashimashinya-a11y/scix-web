@@ -194,6 +194,19 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --ab
   fi
 fi
 
+# 帯の著作権の年（© 2025–2026）を、年が替わった最初の回に全部の頁でそろえる（2026-12-30）。ふだんの日は何も書かない。
+if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] && git diff --quiet && git diff --cached --quiet; then
+  "$HOME/.openclaw/bin/python3" scripts/footer_year.py --apply >>/tmp/ai.scix.projects-json.out 2>&1; RC=$?
+  if [ "$RC" != "0" ]; then
+    git checkout -q -- . 2>/dev/null
+    log "NG 帯の年をそろえられなかった（footer_year.py rc=${RC}・/tmp/ai.scix.projects-json.out）"
+  elif ! git diff --quiet; then
+    git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" commit -q -a -m "chore: 帯の著作権の年をいまの年に（footer_year.py による自動発行）" \
+      && git push -q origin main && log "OK 帯の著作権の年を全部の頁でいまの年にした" \
+      || log "NG 帯の年の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
+  fi
+fi
+
 # 管区ごとの、蓄電所の毎月の売上（「売上ラボ」の道具の元 research/earnings/data.json・2026-12-13 中島「各管区で毎月の平均的な売上を確認・比較できるところを作って」）。
 # 頁 /research/earnings は 2026-12-27 に /column-bess-earnings へ送った（頁は無い）。ここで出すのは data.json の1つだけ。
 # 作業域の area_benchmark.py が毎朝 08:20 に前の月の控え（state/area_benchmark/<月>.json）を作る。ここでは、控えがあって頁の data.json に
