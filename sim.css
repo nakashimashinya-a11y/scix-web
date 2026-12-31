@@ -613,7 +613,9 @@ html[lang] .sim-keys.mix{min-height:88px;align-content:start}
 @media(min-width:768px){.sim-v .c2 .h{min-height:42px}}      /* 題が2行になっても（長い管区の名前・料金を引いた後）、棒の箱の高さは同じ */
 @media(min-width:768px) and (max-width:1279px){html[lang^="zh"] .sim-keys.mix{min-height:110px}html[lang="en"] .sim-keys.mix{min-height:128px}}
 @media(max-width:1279px){.sim-keys{min-height:42px;align-content:start}}
-@media(min-width:1024px) and (max-width:1199px){.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{font-size:15px;padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}ol.sim-cols{padding-left:36px}}
+@media(min-width:1200px) and (max-width:1599px){.sim-cols li.on b{padding:0 2px;font-size:15px}}
+@media(min-width:1200px) and (max-width:1365px){.sim-cols li.on b{padding:0 1px;font-size:14px}}
+@media(min-width:768px) and (max-width:899px),(min-width:1024px) and (max-width:1199px){.sim-cols em span:not(.x){display:none}.sim-cols em .x{display:none}.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{font-size:15px;padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}ol.sim-cols{padding-left:42px}.sim-cols li:first-child:not(.on) b{left:0;transform:none}}
 @media(min-width:1024px) and (max-width:1365px){html[lang="en"] .sim-tg{font-size:12.5px}}
 @media(min-width:768px) and (max-width:1439px){html[lang="en"] .sim-keys{min-height:42px;align-content:start}}
 @media(max-width:767px){html[lang="en"] .sim-keys{min-height:62px}html[lang] .sim-keys.mix{min-height:106px}html[lang="en"] .sim-keys.mix{min-height:152px}}
@@ -743,8 +745,11 @@ html[lang] .dy-one .sim-keys.mix{min-height:24px;margin-bottom:6px}
 .dl ol.dl-u .op{padding:8px 7px 10px}.dy-one .ot button{min-height:38px;padding:3px 10px}.dl .dy-ch{height:auto}
 }
 /* 頭の1行（切り替え・地図のトップへ・答え）が入らない幅: 絵を外す → 答えを次の行へ */
+@media(min-width:1024px) and (max-width:1365px){:is([data-step="2"],[data-step="3"]) .sim-hd{flex-wrap:wrap}:is([data-step="2"],[data-step="3"]) .sim-hd .sim-a1{flex:1 1 100%;height:44px}:is([data-step="2"],[data-step="3"]) .sim-hd .sim-a1 strong{font-size:33px}}
+/* 段②の細い毎月の棒: 月の数字は1つおき（選んだ月はいつも・その両隣は出さない） */
+@media(min-width:1024px) and (max-width:1439px){html:not([lang="en"]) [data-step="2"] .sim-cols li:not(.on):is(:nth-child(even),:has(+.on),.on+li) em{visibility:hidden}}
 @media(min-width:768px) and (max-width:1279px){.sim-vw svg.ic{display:none!important}}
 @media(min-width:768px) and (max-width:1439px){html[lang="en"] .sim-vw svg.ic{display:none!important}html[lang="en"] :is([data-step="2"],[data-step="3"]) .sim-a1 .n{font-size:20px}html[lang="en"] :is([data-step="2"],[data-step="3"]) .sim-a1 strong{font-size:30px}}
-@media(min-width:1024px) and (max-width:1679px){html[lang="en"] :is([data-step="2"],[data-step="3"]) .sim-hd{flex-wrap:wrap}html[lang="en"] :is([data-step="2"],[data-step="3"]) .sim-hd .sim-a1{flex:1 1 100%;height:44px}}
-@media(min-width:1024px) and (max-width:1199px){.sim-cols li:first-child:has(+.j) small{visibility:hidden}:is([data-step="2"],[data-step="3"]) .sim-hd,html[lang="en"] .sim-hd{flex-wrap:wrap}:is([data-step="2"],[data-step="3"]) .sim-hd .sim-a1,html[lang="en"] .sim-hd .sim-a1{flex:1 1 100%}[data-step="2"] .c2 .sim-keys.mix{gap:1px 9px;font-size:12px}}
+@media(min-width:1024px) and (max-width:1679px){html[lang="en"] .sim-hd{flex-wrap:wrap}html[lang="en"] .sim-hd .sim-a1{flex:1 1 100%;height:44px}html[lang="en"] .sim-hd .sim-a1 strong{font-size:33px}}
+@media(min-width:1024px) and (max-width:1199px){.sim-cols li:first-child:has(+.j) small{visibility:hidden}.sim-hd{flex-wrap:wrap}.sim-hd .sim-a1{flex:1 1 100%;height:44px}.sim-hd .sim-a1 strong{font-size:33px}[data-step="2"] .c2 .sim-keys.mix{gap:1px 9px;font-size:12px}}
 @media(max-width:767px){html[lang="en"] .sim-vw svg.ic{display:none}html[lang="en"] .sim-ar button{flex-direction:column;justify-content:center;gap:0;min-height:44px}html[lang^="zh"] .sim-ar button{padding:2px 6px}html[lang^="zh"] .sim-ar em{font-size:12px;letter-spacing:-.05em}}

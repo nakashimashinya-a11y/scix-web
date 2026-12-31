@@ -191,12 +191,16 @@
       return location.origin + location.pathname + '?' + p.join('&');
     }
     // 選んだ物は、この訪問の間 覚える（行き先を行き来しても同じ画面）。住所の字も同じにする（写せばそのまま渡せる）
+    // 住所は、読み手が何か押すまで書かない（自分で選んでいない管区が area= に入ると、下の案件の案内が「全国」で始まらない）
+    var mine = false;
     function addr() {
       window.SIM.keep({ m: S.m === PRE[0] ? '' : S.m, ng: S.ng ? '' : '0', v: S.net ? 'net' : '', day: ['t=' + (S.k >= 0 ? S.k : ''), 'k=' + (S.B ? S.B.kinds[S.q][0] : ''), 'x=' + (S.w || ''), 'c=' + (S.by ? 'p' : '')].join('&') });
+      if (!mine) return;
       try { history.replaceState(null, '', url() + location.hash); } catch (e) { /* 住所を書けなくても画面はそのまま */ }
     }
     // 1つの入口: o＝替える物。段が替わる時は、ブラウザの「戻る」で前の段に戻れるように、住所の控えを1つ足す
     function go(o) {
+      mine = true;
       var s0 = S.bid ? 3 : S.step, k0 = key(), s1, x, list;
       s1 = 'bid' in o ? (o.bid ? 3 : S.step) : 'step' in o ? o.step : s0;
       if (s1 !== s0) { addr(); try { history.pushState(null, '', url() + location.hash); } catch (e) { /* 控えが無くても切り替えはできる */ } }
@@ -286,7 +290,7 @@
       for (m in N) if (ML.indexOf(m) < 0 && N[m].rows && N[m].rows.length === 9 && N[m].days) { ML.push(m); ROW[m] = N[m].rows; NOW[m] = N[m]; }
       ML.sort(); done = ML.filter(function (y) { return !part(y); }).pop(); top = axis();
       $('.sim-ym').innerHTML = ML.map(function (y) { return '<option value="' + y + '">' + ymL(y).replace(/^([A-Z][a-z]{2})[a-z]*/, '$1') + '</option>'; }).join('');
-      V = window.SIMDAY.view(root, C, K, S, { go: go, step: step, get: get, months: function () { return ML; }, last: last, has: has, addr: addr, top: function () { return barH() + band.offsetHeight; } });
+      V = window.SIMDAY.view(root, C, K, S, { go: go, step: step, get: get, months: function () { return ML; }, last: last, has: has, addr: function () { mine = true; addr(); }, top: function () { return barH() + band.offsetHeight; } });
       read(); bind(); draw(); addr(); want1();
       if (PRE.indexOf(S.m) < 0 || (!S.ng && works(S.m)) || (S.bid && S.by)) $('.pk-more').open = true;      // 3つの選び方と違う組で開いた時は、細かく選ぶ所を開いて見せる
       return S.bid || S.step === 2 ? load().then(function () { if (S.day) { V.see(); } see(); }) : null;
