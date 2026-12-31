@@ -30,8 +30,8 @@ SVG_W, SVG_H = 660, 372                                       # 焼いておく�
 W = {
     "ja": dict(
         rail="市場リサーチ", go=("あすの値段", "月ごとのまとめ", "過去の月を選んで見る"), g_mk="市場", mk=("需給調整市場", "卸電力市場"), g_code="待機の種類",
-        w1="あす", w0="きょう", n_e="{a}の{c}", n_j="{a}の卸電力", yen="{v}円", v="{w} {y}", set_="{d}の決まった値段", out="{d}の見通し", none="買われた待機がありません",
-        nofc="次の日の見通しは出していません", gray="（灰色は見通しなし）", up="直近7日の平均より{v}円高い", dn="直近7日の平均より{v}円安い", eq="直近7日の平均と同じ", sep="・",
+        w1="あす", w0="きょう", n_e="{a}の{c}", n_j="{a}の卸電力", yen="{v}円", v="{w} {y}", set_="{d}の決まった値段", out="{d}の見通し", none="買われた待機がありません", none_m="買いなし",
+        nofc="値動きが読みにくく、次の日の見通しは出していません", gray="（灰色は{d}の値段）", up="直近7日の平均より{v}円高い", dn="直近7日の平均より{v}円安い", eq="直近7日の平均と同じ", sep="・",
         map="{w}の値段", map_d="{d}の値段", all="全国", ln="{n}の値段", u_e="1kW を30分待機した時の円", u_j="1kWh あたりの円",
         k_a="決まった値段", k_t="次の日の見通し", k_w="1週間の平均の見通し（10回のうち8回が入る幅）", k_32="この種類だけ目盛りが0〜80円（ほかは0〜10円）",
         past="これまで2週間", past_j="これまで3週間", fwd="これから1週間", unit="円", wk="平均 {v}円", wk_no=("見通しは", "出していません"),
@@ -41,8 +41,8 @@ W = {
         foot="速報値。出典: {e}／日本卸電力取引所（JEPX）、当社集計。", foot_upd="更新 {t}"),
     "en": dict(
         rail="Market Research", go=("Tomorrow’s price", "Monthly issues", "Choose a past month"), g_mk="Market", mk=("Balancing", "Wholesale"), g_code="Type of standby",
-        w1="Tomorrow", w0="Today", n_e="{a}: {c}", n_j="{a}: wholesale", yen="{v} yen", v="{w} {y}", set_="settled, {d}", out="outlook, {d}", none="no standby was bought",
-        nofc="no next-day outlook here", gray=" (grey: no outlook)", up="{v} yen above the 7-day average", dn="{v} yen below the 7-day average", eq="same as the 7-day average", sep=" · ",
+        w1="Tomorrow", w0="Today", n_e="{a}: {c}", n_j="{a}: wholesale", yen="{v} yen", v="{w} {y}", set_="settled, {d}", out="outlook, {d}", none="no standby was bought", none_m="none bought",
+        nofc="too hard to call, so no next-day outlook here", gray=" (grey: {d}’s price)", up="{v} yen above the 7-day average", dn="{v} yen below the 7-day average", eq="same as the 7-day average", sep=" · ",
         map="{w}’s price", map_d="Price on {d}", all="Japan", ln="{n}", u_e="yen for 1 kW on standby for 30 min", u_j="yen per kWh",
         k_a="Settled price", k_t="Next-day outlook", k_w="Outlook, 7-day average (range holds 8 times in 10)", k_32="This type alone uses a 0–80 yen scale (others 0–10)",
         past="Last 2 weeks", past_j="Last 3 weeks", fwd="Next 7 days", unit="yen", wk="average {v}", wk_no=("No outlook", "shown"),
@@ -153,6 +153,13 @@ def name(D, code, slug):
     return w["n_j"].format(a=D["ar"][slug]) if code == "j" else w["n_e"].format(a=D["ar"][slug], c=D["n"][code])
 
 
+def shown(D, code, slug, day):
+    """地図の1つの管区に書く値と種類。見通しを出していない管区は、いちばん新しい決まった値段（"old"＝灰色のまま値だけ書く。2026-12-31 中島「なんで値段ない管区あるの？」）。"""
+    v, kind = pick(D, code, slug, day)
+    ld = cell(D, code, slug)[0]
+    return (v, kind) if kind or not ld else (pick(D, code, slug, ld)[0], "old")
+
+
 def answer(lang, D, code, slug, today):
     w, day = D["w"], day_of(D, code, today)
     v, kind = pick(D, code, slug, day)
@@ -174,8 +181,9 @@ def answer(lang, D, code, slug, today):
 def map_title(lang, D, code, today):
     day = day_of(D, code, today)
     wd = word(lang, day, today)
-    ks = [pick(D, code, s, day)[1] for s in SLUGS]
-    return (D["w"]["map"].format(w=wd) if wd else D["w"]["map_d"].format(d=dw(day, lang))) + (D["w"]["gray"] if "out" in ks and "" in ks else "")
+    ks, ld = [shown(D, code, s, day)[1] for s in SLUGS], cell(D, code, "all")[0]
+    d = word(lang, ld, today) if ld else ""
+    return (D["w"]["map"].format(w=wd) if wd else D["w"]["map_d"].format(d=dw(day, lang))) + (D["w"]["gray"].format(d=(d if lang == "ja" else d.lower()) or md(ld, lang)) if "out" in ks and "old" in ks else "")
 
 
 class _V(float):
@@ -186,11 +194,11 @@ def map_html(lang, D, code, slug, today):
     """売上ラボと同じ地図の形に、値段の字と固定の色を入れる。"""
     day, vals, raw = day_of(D, code, today), [], []
     for s in SLUGS:
-        v = pick(D, code, s, day)[0]
+        v, kind = shown(D, code, s, day)
         x = _V(v if num(v) else 0)
-        x.lab = D["w"]["yen"].format(v="%.2f" % v) if num(v) else "—"
+        x.lab = D["w"]["yen"].format(v="%.2f" % v) if num(v) else D["w"]["none_m"] if kind else "—"
         vals.append(x)
-        raw.append(v)
+        raw.append(None if kind == "old" else v)
     h = sim_earn.map_svg(lang, vals, fmt=lambda x: x.lab, on=SLUGS.index(slug) if slug in SLUGS else -1)
     for i, v in enumerate(raw):
         h, n = re.subn(r'(<g class="sim-a[^"]*" data-i="%d" fill=")[^"]*' % i, lambda m, c=tint(code, v): m.group(1) + c, h)
