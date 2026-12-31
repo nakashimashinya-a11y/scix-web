@@ -26,6 +26,8 @@
     if (n <= 0) { i = q.r[0].length - 1 + n; return i >= 0 ? [q.r[0][i], 'set'] : [null, '']; }
     return n === 1 && q.r[1] ? [q.r[1][0], 'out'] : [null, ''];
   }
+  // 地図の1つの管区に書く値と種類。見通しを出していない管区は、いちばん新しい決まった値段（'old'＝灰色のまま値だけ書く）
+  function seen(c, s, day) { var v = pick(c, s, day), ld = cell(c, s).ld; return v[1] || !ld ? v : [pick(c, s, ld)[0], 'old']; }
   function dayOf(c) { var t = add(today, 1); return SL.concat('all').some(function (s) { return pick(c, s, t)[1]; }) ? t : cell(c, 'all').ld; }
   function word(day) { var n = dn(day) - dn(today); return n === 1 ? D.w.w1 : n === 0 ? D.w.w0 : ''; }
   function name(c, s) { return c === 'j' ? fill(D.w.n_j, { a: D.ar[s] }) : fill(D.w.n_e, { a: D.ar[s], c: D.n[c] }); }
@@ -129,14 +131,14 @@
       (r[2] ? '<span><i class="kw" style="background:' + C + '"></i>' + esc(t.k_w) + '</span>' : '') + (c === '3-2' ? '<span>' + esc(t.k_32) + '</span>' : '');
   }
   function draw(move) {
-    var c = key(), s = cur.area, day = dayOf(c), wd = word(day), t = D.w, ks = SL.map(function (k) { return pick(c, k, day)[1]; }), h = (wd ? fill(t.map, { w: wd }) : fill(t.map_d, { d: dw(day) })) + (ks.indexOf('out') >= 0 && ks.indexOf('') >= 0 ? t.gray : '');
+    var c = key(), s = cur.area, day = dayOf(c), wd = word(day), t = D.w, ks = SL.map(function (k) { return seen(c, k, day)[1]; }), ld = cell(c, 'all').ld, gd = ld ? word(ld) : '', h = (wd ? fill(t.map, { w: wd }) : fill(t.map_d, { d: dw(day) })) + (ks.indexOf('out') >= 0 && ks.indexOf('old') >= 0 ? fill(t.gray, { d: (JA ? gd : gd.toLowerCase()) || md(ld) }) : '');
     $('.sim-a1').innerHTML = answer(c, s);
     $('.c1 .t').textContent = h; $('.sim-map').setAttribute('aria-label', h);
     root.querySelectorAll('.sim-a').forEach(function (g) {
       var k = SL[+g.getAttribute('data-i')], on = k === s;
       g.setAttribute('fill', tint(c, pick(c, k, day)[0])); g.classList.toggle('on', on); g.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    root.querySelectorAll('.sim-l').forEach(function (g) { var v = pick(c, SL[+g.getAttribute('data-i')], day)[0], x = g.querySelector('.v'); if (x) x.textContent = num(v) ? fill(t.yen, { v: f2(v) }) : '—'; });
+    root.querySelectorAll('.sim-l').forEach(function (g) { var v = seen(c, SL[+g.getAttribute('data-i')], day), x = g.querySelector('.v'); if (x) x.textContent = num(v[0]) ? fill(t.yen, { v: f2(v[0]) }) : v[1] ? t.none_m : '—'; });
     $('.c2 .t').textContent = fill(t.ln, { n: name(c, s) }); $('.c2 .h small').textContent = c === 'j' ? t.u_j : t.u_e;
     $('.sim-keys').innerHTML = keys(c, s);
     $('.fl-w').innerHTML = '<b>' + esc(c === 'j' ? t.why_j : t.why) + '</b> <span>' + esc(c === 'j' ? t.mech_j : (D.why[c] || {})[s] || t.mech) + '</span>';

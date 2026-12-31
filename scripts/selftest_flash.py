@@ -206,6 +206,15 @@ def check_top(html, lang, d):
             assert (r[1] is None or sh.get("tomorrow")) and (r[2] is None or (sh.get("weeks") or 0) >= 1), (c, a, r[1:3])
         for t in (V["why"].get(c) or {}).values():               # なぜの文は、束の文の頭の2文まで
             assert len(re.findall("。" if J else r"[.](?=\s|$)", re.sub(r"（[^）]*）", "", t))) <= 2, t
+    today = page_data(html)["today"]
+    for c in V["codes"] + ["j"]:                                 # 地図: 見通しの無い管区も、いちばん新しい決まった値段を灰色の所に書く（値の空いた管区を作らない。2026-12-31 中島「なんで値段ない管区あるの？」）
+        day, h = ft.day_of(V, c, today), htmllib.unescape(ft.map_html(lang, V, c, "all", today))
+        lab, fil = re.findall(r'<text class="v"[^>]*>([^<]*)</text>', h), re.findall(r'<g class="sim-a[^"]*" data-i="\d" fill="([^"]*)"', h)
+        assert len(lab) == len(fil) == 9, c
+        for s_, t, f in zip(ft.SLUGS, lab, fil):
+            v, kind = ft.shown(V, c, s_, day)
+            assert t == (V["w"]["yen"].format(v="%.2f" % v) if ft.num(v) else V["w"]["none_m"] if kind else "—") and (f == "#E5E9F0") == (kind == "old" or not ft.num(v)), (c, s_, t, f)
+            assert kind or not any(ft.num(x) for x in ft.cell(V, c, s_)[1][0]), (c, s_, "値段が在るのに空き")
     jd = {x["date"]: x["areas"] for x in d["jepx"]["daily"]}
     assert V["j"]["ld"] == d["jepx"]["latest_day"] and all(V["j"]["a"][s][0][-1] == round(jd[V["j"]["ld"]][a]["avg"], 2) for a, s in [("システム", "all")] + list(b.AREA_SLUG.items())), "卸電力"
     dn = V["j"]["a"]["all"]
