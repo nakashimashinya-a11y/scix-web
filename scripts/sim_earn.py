@@ -112,12 +112,13 @@ W = {
     "ja": dict(
         # 部品（市場リサーチの頁・読む頁の操作盤も使う）
         panel="操作盤", hint="押すと、下の図がその場で変わります", bd="条件", dk="条件を変える", cp="リンクを写す", rs="戻す", x="閉じる", month="月", area="管区", prev="前の月", next="次の月", on="入", off="切", open="開く", close="閉じる",
-        reset="はじめに戻す", copy="この選び方のリンクを写す", copied="写しました", more="細かく選ぶ", go2="月を押すと、毎日の中身へ", bar_go="押すと、毎日と30分ごと", upto="{m}・{d}日まで", pt="{d}日まで", list_h="{a}の、{m}の毎日", net_why="毎日の額は、料金を引く前だけです。", net_part="途中の月は、料金を引く前だけです。", ar="管区を替える", mix="{m}の中身", nil="0円", zero="0円の市場は、この月は入れても売上が増えないので、使わない計算です。", same="全部の市場に出した時と同じ額",
+        reset="はじめに戻す", copy="この選び方のリンクを写す", copied="写しました", more="細かく選ぶ", go2="{m}の毎日を見る", bar_1="押すと、この月の額が出ます", bar_go="もう1度押すと、この月の毎日へ", upto="{m}・{d}日まで", pt="{d}日まで", list_h="{a}の、{m}の毎日", net_why="毎日の額は、料金を引く前だけです。", net_part="途中の月は、料金を引く前だけです。", ar="管区を替える", mix="{m}の中身", nil="0円", zero="0円の市場は、この月は入れても売上が増えないので、使わない計算です。", same="全部の市場に出した時と同じ額",
         # 選ぶ物
         g_mkt="電気を売る市場", presets=["全部", "一次＋卸だけ", "卸だけ"], mk=["一次調整力", "複合商品", "二次・三次調整力", "卸電力市場", "容量市場"],
         s_ng="充電しながら待機も売る（ネガポジ）", s_net="料金を引いた後の額で見る", ng_why="卸と待機の市場を両方入れた時だけ選べます",
         # 答えの1行・図の題・下の1行
-        v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_1="9つの管区で1番", r_n="9つの管区で{n}番目", r_tie="（{a}も、ほぼ同じ額）", sep="・", sep2="・", all_h="この図は、市場を全部入れた、料金を引く前の額です。",
+        v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_1="9つの管区で1番", r_n="9つの管区で{n}番目", r_tie="（{a}も、ほぼ同じ額）", r_ties="（ほか{n}つとほぼ並ぶ）", all_h="この図は、市場を全部入れた、料金を引く前の額です。",
+        yv="年 {v}", yw="{d}までの1年・{r}", yc="{a}〜\n{b}の合計", ycn="{a}〜\n{b}の\n手元に残る額の合計", ymc="{m}の売上", ymn="{m}の手元に残る額", yt=("月の額", "年の額"), yg="地図に出す額",
         map_h="場所を選ぶ", bars_h="{a}の、毎月の売上（万円）", bars_net="{a}の、毎月の手元に残る額（万円）", less="全部の市場より {v} 少ない", more_v="全部の市場より {v} 多い", g_all="全部の市場に出した時", g_net="全部の市場に出した時の、料金を引く前の額", none="市場を1つ以上入れてください。",
         foot="2MW・8MWh の蓄電所1基が、毎日休まず動いた時の売上の計算です（税抜・送電の料金などを引く前）。", foot_net="2MW・8MWh の蓄電所1基の、送電の料金や止まる日の分を引いて、手元に残る額の計算です（税抜）。", read="この計算の説明を読む",
         aria="日本地図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。ページを開き直してください。",
@@ -133,10 +134,11 @@ W = {
     ),
     "en": dict(
         panel="Controls", hint="Tap to change the chart below", bd="Settings", dk="Change settings", cp="Copy link", rs="Reset", x="Close", month="Month", area="Area", prev="Previous month", next="Next month", on="On", off="Off", open="Open", close="Close",
-        reset="Reset", copy="Copy a link to this view", copied="Copied", more="More options", go2="Tap a month to see its days", bar_go="Tap for each day and 30 minutes", upto="{m} (to day {d})", pt="to {d}", list_h="{a}: each day of {m}", net_why="Daily amounts are before charges only.", net_part="A month in progress is shown before charges only.", ar="Change area", mix="{m}", nil="¥0", zero="¥0 = adding that market would not raise sales that month, so the calculation leaves it out.", same="Same as selling in all markets",
+        reset="Reset", copy="Copy a link to this view", copied="Copied", more="More options", go2="See the days of {m}", bar_1="Tap to see this month", bar_go="Tap again to see its days", upto="{m} (to day {d})", pt="to {d}", list_h="{a}: each day of {m}", net_why="Daily amounts are before charges only.", net_part="A month in progress is shown before charges only.", ar="Change area", mix="{m}", nil="¥0", zero="¥0 = adding that market would not raise sales that month, so the calculation leaves it out.", same="Same as selling in all markets",
         g_mkt="Markets to sell in", presets=["All", "Primary + wholesale", "Wholesale only"], mk=["Primary reserve", "Composite product", "Secondary / tertiary", "Wholesale market", "Capacity market"],
         s_ng="Sell standby while charging (nega-posi)", s_net="Show what is left after charges", ng_why="Needs wholesale + a standby market",
-        v="{v} a month", when="{m} · {r}", net="after charges", r_1="1st of the 9 areas", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", sep=", ", sep2=" and ", all_h="This chart uses all markets, before charges.",
+        v="Month {v}", when="{m} · {r}", net="after charges", r_1="1st of the 9 areas", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", r_ties=" ({n} others nearly equal)", all_h="This chart uses all markets, before charges.",
+        yv="Year {v}", yw="Year to {d} · {r}", yc="Total, {a}\n– {b}", ycn="After charges,\n{a}\n– {b}", ymc="Sales in {m}", ymn="After charges,\n{m}", yt=("Month", "Year"), yg="Amount shown on the map",
         map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", less="{v} less than all markets", more_v="{v} more than all markets", g_all="Selling in all markets", g_net="All markets, before charges", none="Turn on at least one market.",
         foot="Our calculation of sales for one 2MW / 8MWh battery running every day (excluding tax, before grid charges).", foot_net="Our calculation of what one 2MW / 8MWh battery keeps after grid charges and stopped days (excluding tax).", read="Read how this is calculated",
         aria="Map of Japan with the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.",
@@ -151,10 +153,11 @@ W = {
     ),
     "zh": dict(
         panel="操作面板", hint="点一下，下面的图马上变化", bd="条件", dk="更改条件", cp="复制链接", rs="恢复", x="收起", month="月份", area="分区", prev="上个月", next="下个月", on="开", off="关", open="展开", close="收起",
-        reset="恢复初始", copy="复制这个选择的链接", copied="已复制", more="详细选择", go2="点击月份，查看每天的内容", bar_go="点击查看每天和每30分钟", upto="{m}・至{d}日", pt="至{d}日", list_h="{a}{m}的每一天", net_why="每天的金额只有扣除费用之前的。", net_part="未结束的月份只有扣除费用之前的金额。", ar="切换分区", mix="{m}的构成", nil="0", zero="金额为0的市场，是因为当月即使加入也不会增加销售额，所以计算中没有使用。", same="与在全部市场出售时相同",
+        reset="恢复初始", copy="复制这个选择的链接", copied="已复制", more="详细选择", go2="查看{m}的每一天", bar_1="点击显示该月金额", bar_go="再点一次，查看该月的每一天", upto="{m}・至{d}日", pt="至{d}日", list_h="{a}{m}的每一天", net_why="每天的金额只有扣除费用之前的。", net_part="未结束的月份只有扣除费用之前的金额。", ar="切换分区", mix="{m}的构成", nil="0", zero="金额为0的市场，是因为当月即使加入也不会增加销售额，所以计算中没有使用。", same="与在全部市场出售时相同",
         g_mkt="卖电的市场", presets=["全部", "只有一次＋批发", "只有批发"], mk=["一次调频", "复合商品", "二次・三次备用", "批发电力市场", "容量市场"],
         s_ng="充电时也出售待命（负正交易）", s_net="查看扣除费用后的金额", ng_why="批发和待命的市场都打开时才能选择",
-        v="每月 {v}", when="{m}・{r}", net="扣除费用后", r_1="9个分区中第1", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", sep="、", sep2="、", all_h="此图为全部市场、扣除费用前的金额。",
+        v="当月 {v}", when="{m}・{r}", net="扣除费用后", r_1="9个分区中第1", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", r_ties="（另有{n}个几乎相同）", all_h="此图为全部市场、扣除费用前的金额。",
+        yv="一年 {v}", yw="截至{d}的一年・{r}", yc="{a}至\n{b}的合计", ycn="{a}至\n{b}的\n到手金额合计", ymc="{m}的销售额", ymn="{m}的到手金额", yt=("月金额", "年金额"), yg="地图上显示的金额",
         map_h="选择地点", bars_h="{a}每个月的销售额（万日元）", bars_net="{a}每个月的到手金额（万日元）", less="比全部市场少 {v}", more_v="比全部市场多 {v}", g_all="在全部市场出售时", g_net="在全部市场出售、扣除费用前", none="请至少打开一个市场。",
         foot="这是2MW・8MWh储能电站1座每天不停运行时的销售额计算值（不含税・扣除输电费用等之前）。", foot_net="这是2MW・8MWh储能电站1座扣除输电费用和停机日之后的到手金额计算值（不含税）。", read="阅读计算说明",
         aria="日本地图。按分区表示{m}1个月的金额。{vals}。", err="无法读取数字，请重新打开页面。",
@@ -190,6 +193,26 @@ def money(v, lang):
     if lang == "en":
         return "%s¥%.2fM" % (s, n / 100.0)
     return "%s%s%s" % (s, format(n, ","), "万円" if lang == "ja" else "万日元")
+
+
+def big(v, lang, short=False):
+    """1年の額（1億円を超える）の書き方。short＝地図の中の短い字。sim-earn.js の big と同じ。"""
+    n = rnd(v)
+    s, n = "−" if n < 0 else "", abs(n)
+    if lang == "en":
+        return "%s¥%.1fM" % (s, n / 100.0)
+    if n < 10000:
+        return money(v, lang)
+    oku, yen = ("億", "円") if lang == "ja" else ("亿", "日元")
+    if short:
+        return "%s%.2f%s%s" % (s, n / 10000.0, oku, yen)
+    return "%s%d%s%s%s" % (s, n // 10000, oku, format(n % 10000, ",") + "万" if n % 10000 else "", yen)
+
+
+def day_label(d, lang):
+    """2026-12-31 → その言葉の日付（sim-earn.js の dayL と同じ）。"""
+    y, m, x = int(d[:4]), int(d[5:7]), int(d[8:10])
+    return "%s %d, %d" % (MN[m - 1][:3], x, y) if lang == "en" else "%d年%d月%d日" % (y, m, x)
 
 
 def ym_label(ym, lang, short=False):
@@ -333,6 +356,36 @@ def merge(d, now):
     return dict(d, months=sorted(d["months"] + list(add)), data=dict(d["data"], **{m: x["rows"] for m, x in add.items()})), {m: x for m, x in add.items() if not x["complete"]}
 
 
+def divmod_ym(m):
+    """次の月（年, 月）。"""
+    y, k = divmod(int(m[:4]) * 12 + int(m[5:]), 12)
+    return y, k + 1
+
+
+def year(d, part):
+    """今日までの1年（中島さん 2027-01-01「今日までの年間売上も欲しい」）→ (始めの日, 終わりの日, 足す行の並び〔1つ＝9つの管区の行〕) か None。
+    終わった月で終わる時は、続いた12か月。途中の月がある時は、途中の月＋間の11か月＋1年前の同じ月の残りの日（now.json の ago）。ago が読めない時は、終わった12か月。sim-earn.js の year() と同じ。"""
+    ms, last = d["months"], d["months"][-1]
+    ago = (part.get(last) or {}).get("ago")
+    run12 = lambda u: len(u) == 12 and all(b == "%d-%02d" % divmod_ym(a) for a, b in zip(u, u[1:]))      # 12か月が続いていなければ、1年の額は出さない
+    if last in part and ago and run12(ms[-12:]) and len(ago["rows"]) == (9 if ago["days"] else 0):
+        use = ms[-12:]
+        return ago["from"] or use[0] + "-01", part[last]["upto"], [d["data"][m] for m in use] + ([ago["rows"]] if ago["days"] else [])
+    use = [m for m in ms if m not in part][-12:]
+    return (use[0] + "-01", baked_to(dict(d, months=use), {}), [d["data"][m] for m in use]) if run12(use) else None
+
+
+def year_vals(Y, key=None):
+    """今日までの1年の、9つの管区の額（全部の市場・売上）。"""
+    return [sum(calc(rows[i], key or ALL, True)[1] for rows in Y[2]) for i in range(9)]
+
+
+def year_line(lang, Y, i):
+    """答えの2つ目（1年の額）の HTML。"""
+    w, v = W[lang], year_vals(Y)
+    return '<strong>%s</strong> <span class="w">%s</span>' % (esc(w["yv"].format(v=big(v[i], lang))), esc(w["yw"].format(d=day_label(Y[1], lang), r=rank(lang, v, i))))
+
+
 def baked_to(d, part):
     """焼いた数の、いちばん新しい日。"""
     import calendar
@@ -369,13 +422,13 @@ def lead(v):
 
 
 def rank(lang, v, i):
-    """「9つの管区で◯番」。ほぼ並ぶ組の中の管区は、並ぶ相手を名前で添える（1つの管区だけを言い切らない）。"""
+    """「9つの管区で◯番」。ほぼ並ぶ組の中の管区は、並ぶ相手を添える（1つなら名前・2つからは数。1つの管区だけを言い切らない）。"""
     w, g = W[lang], lead(v)
     k = sorted(range(len(v)), key=lambda j: (-v[j], j)).index(i)
     t = w["r_n"].format(n=ORD[k] if lang == "en" else k + 1) if k else w["r_1"]
     if g and i in g:
         a = [AREAS[j][LI[lang]] for j in g if j != i]
-        t += w["r_tie"].format(a=w["sep"].join(a[:-1]) + (w["sep2"] if len(a) > 1 else "") + a[-1])
+        t += w["r_ties"].format(n=len(a)) if len(a) > 1 else w["r_tie"].format(a=a[0])
     return t
 
 
@@ -539,11 +592,12 @@ def tool(lang, d, step=1, base=None):
     ym = d["months"][-1] if step == 2 else done[-1]
     vals = [calc(r, ALL, True)[1] for r in d["data"][ym]]
     a = max(range(9), key=lambda i: vals[i])
+    Y = year(d, part)
     vals_t = ("; " if lang == "en" else "、").join("%s %s" % (AREAS[i][j], money(vals[i], lang)) for i in range(9))
     me = sys.modules.get(__name__) or _self()
     p = dy.parts(me, lang, ym if step == 2 else None, a, base)
-    text = {"t": {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "less", "more_v", "g_all", "g_net", "sep", "sep2", "bars_h", "bars_net", "mix", "nil", "zero", "same", "none", "foot", "foot_net", "ng_why", "aria", "err",
-                                    "bar_go", "upto", "pt", "list_h", "net_why", "net_part")}, "c": p["C"]}
+    text = {"t": {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "r_ties", "less", "more_v", "g_all", "g_net", "bars_h", "bars_net", "mix", "nil", "zero", "same", "none", "foot", "foot_net", "ng_why", "aria", "err",
+                                    "go2", "bar_1", "bar_go", "upto", "pt", "list_h", "net_why", "net_part", "yv", "yw", "yc", "ycn", "ymc", "ymn")}, "c": p["C"]}
     # 「料金を引いた後」は額が全部替わるので、畳む所の外でいつも見せる（12/28 中島さん「ボタンの押し方によって数字が変わる」＝閉じた所に隠れたまま効いていた）
     pick = picks(pk(w["month"], month_box(lang, d["months"], ym) + p["day"], "pk-m") + p["bid"] + pk(w["g_mkt"], choose("preset", w["presets"]), "dy-gm")
                  + '<div class="pk pk-net">%s<p class="net-n" hidden></p></div>' % toggle("net", w["s_net"], on=False)
@@ -553,11 +607,14 @@ def tool(lang, d, step=1, base=None):
         % ("f56-day" if step == 2 else "f56-map", lang, step, baked_to(d, part), a),
         dy.DEFS, pick,
         '<div class="sim-band" inert>%s<p><b class="n"></b> <span class="m"></span> <strong class="v"></strong></p>%s%s</div>' % (home_btn(lang), step_btn(lang, -1), step_btn(lang, 1)),
-        '<div class="sim-hd">%s%s<p class="sim-a1" role="status">%s</p></div>' % (views(lang, step), home_btn(lang), answer(lang, ym, vals, a, part)),
+        '<div class="sim-hd">%s%s<div class="sim-an"><p class="sim-a1" role="status">%s</p><p class="sim-yr"%s>%s</p></div></div>'
+        % (views(lang, step), home_btn(lang), answer(lang, ym, vals, a, part), "" if Y else " hidden", year_line(lang, Y, a) if Y else ""),
         '<div class="sim-ar" role="group" aria-label="%s">%s</div>' % (attr(w["ar"]), "".join('<button type="button" data-n="%d" aria-pressed="%s"><span>%s</span><em>%s</em></button>' % (i, "true" if i == a else "false", esc(AREAS[i][j]), esc(money(vals[i], lang))) for i in range(9))),
-        '<div class="sim-two"><div class="sim-card c1"><p class="h">%s</p>%s</div>' % (esc(w["map_h"]), map_svg(lang, vals, on=a)),
+        '<div class="sim-two"><div class="sim-card c1"><p class="h"><span class="t">%s</span><span class="sim-mt" role="group" aria-label="%s"%s>%s</span></p><p class="sim-mc">%s</p>%s</div>'
+        % (esc(w["map_h"]), attr(w["yg"]), "" if Y else " hidden", "".join('<button type="button" data-y="%d" aria-pressed="%s">%s</button>' % (k, "false" if k else "true", esc(t)) for k, t in enumerate(w["yt"])),
+           esc(w["ymc"].format(m=upto_label(ym, lang, part))), map_svg(lang, vals, on=a)),
         '<div class="sim-card c2"><p class="h"><span class="t">%s</span><a class="sim-dayl" target="_top" href="%s-day" data-sim-link data-step="2"><span>%s</span><i aria-hidden="true">→</i></a></p><p class="sim-keys mix mm">%s</p>%s</div>'
-        % (esc(w["bars_h"].format(a=AREAS[a][j])), BASE_PATH[lang], esc(w["go2"]), mix(lang, ym, calc(d["data"][ym][a], ALL, True)[0], part), cols(lang, d, ym, a, part)),
+        % (esc(w["bars_h"].format(a=AREAS[a][j])), BASE_PATH[lang], esc(w["go2"].format(m=ym_label(ym, lang))), mix(lang, ym, calc(d["data"][ym][a], ALL, True)[0], part), cols(lang, d, ym, a, part)),
         '<div class="sim-card c3"><p class="h"><span class="t">%s</span></p>%s</div>' % (esc(w["list_h"].format(a=AREAS[a][j], m=ym_label(ym, lang))), p["list"]),
         p["table"] + "</div>",
         '<p class="sim-foot"><span class="t">%s</span> <span class="sim-upd"></span>%s</p>' % (esc(w["foot"]), ' <span class="dy-free">%s</span>' % esc(dy.free(lang)) if step == 2 else ""),

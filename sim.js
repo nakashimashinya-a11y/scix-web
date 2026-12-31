@@ -36,7 +36,7 @@
     },
     // 選んだ市場（m＝5桁の入切）・ネガポジ（ng）・見る額（v）も、この訪問の間 覚える（売上の道具が使う。空の字＝はじめの形）。day＝見ていた30分と、自分の値段の商品・値段（住所の印の形のまま。ほかの札へ行って戻っても、同じ画面）
     keep: function (o) { for (var k in o) store(k, o[k]); },
-    kept: function () { return { m: read('m'), ng: read('ng'), v: read('v'), day: read('day') }; },
+    kept: function () { return { m: read('m'), ng: read('ng'), v: read('v'), y: read('y'), day: read('day') }; },
     links: links
   };
   links();

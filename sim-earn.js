@@ -21,9 +21,18 @@
     var lang = root.getAttribute('data-lang'), X = JSON.parse(root.querySelector('.sim-text').textContent), T = X.t, C = X.c, names = A[lang], home = +root.getAttribute('data-step'), DAY = root.getAttribute('data-day');
     // 部品が1つ無いだけで道具ごと止まらないように、無い部品は頁に出ない空の札で受ける
     var $ = function (s) { return root.querySelector(s) || document.createElement('button'); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
-    var K = window.SIMDAY.kit(C), S = { step: home, bid: 0, ym: '', a: -1, m: PRE[0], ng: true, net: 0, day: 0, k: -1, q: 0, x: 0, w: 0, by: 0, bd: 0, M: null, raw: null, J: null, B: null };
-    var ROW = {}, NOW = {}, ML = [], done = '', top = 1, two = $('.sim-two'), busy = 0, cache = {}, V = null, band = $('.sim-band'), still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var K = window.SIMDAY.kit(C), S = { step: home, bid: 0, yr: 0, ym: '', a: -1, m: PRE[0], ng: true, net: 0, day: 0, k: -1, q: 0, x: 0, w: 0, by: 0, bd: 0, M: null, raw: null, J: null, B: null };
+    var ROW = {}, NOW = {}, ML = [], done = '', top = 1, two = $('.sim-two'), busy = 0, cache = {}, V = null, YR = null, band = $('.sim-band'), still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
     function money(v) { var n = rnd(v), s = n < 0 ? '−' : ''; n = Math.abs(n); return s + (lang === 'en' ? '¥' + (n / 100).toFixed(2) + 'M' : comma(n) + (lang === 'ja' ? '万円' : '万日元')); }
+    // 1年の額（1億円を超える）の書き方。short＝地図の中の短い字（sim_earn.py の big() と同じ）
+    function big(v, short) {
+      var n = Math.abs(rnd(v)), s = rnd(v) < 0 ? '−' : '', z = lang === 'ja' ? ['億', '円'] : ['亿', '日元'];
+      if (lang === 'en') return s + '¥' + (n / 100).toFixed(1) + 'M';
+      if (n < 10000) return money(v);
+      return s + (short ? (n / 10000).toFixed(2) + z[0] : Math.floor(n / 10000) + z[0] + (n % 10000 ? comma(n % 10000) + '万' : '')) + z[1];
+    }
+    function dayL(d) { var y = d.slice(0, 4), m = +d.slice(5, 7), x = +d.slice(8); return lang === 'en' ? MN[m - 1].slice(0, 3) + ' ' + x + ', ' + y : y + '年' + m + '月' + x + '日'; }
+    function end(ym) { return ym + '-' + new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5), 0)).getUTCDate(); }
     function ymL(ym) { var y = ym.slice(0, 4), m = +ym.slice(5); return lang === 'en' ? MN[m - 1] + ' ' + y : y + '年' + m + '月'; }
     function part(ym) { return NOW[ym] && !NOW[ym].complete ? NOW[ym] : null; }      // まだ終わっていない月
     function ymP(ym) { var p = part(ym); return p ? fill(T.upto, { m: ymL(ym), d: +p.upto.slice(8) }) : ymL(ym); }
@@ -55,15 +64,31 @@
     function rank(v, i) {
       var g = lead(v), k = order(v).indexOf(i), t = k ? fill(T.r_n, { n: lang === 'en' ? ORD[k] : k + 1 }) : T.r_1, a;
       if (!g || g.indexOf(i) < 0) return t;
-      a = g.filter(function (j) { return j !== i; }).map(function (j) { return names[j]; });      // ほぼ並ぶ時は、並ぶ相手を名前で添える
-      return t + fill(T.r_tie, { a: a.slice(0, -1).join(T.sep) + (a.length > 1 ? T.sep2 : '') + a[a.length - 1] });
+      a = g.filter(function (j) { return j !== i; }).map(function (j) { return names[j]; });      // ほぼ並ぶ時は、並ぶ相手を添える（1つなら名前・2つからは数＝月と年の額を並べても字が重ならない長さ）
+      return t + (a.length > 1 ? fill(T.r_ties, { n: a.length }) : fill(T.r_tie, { a: a[0] }));
     }
     function vals() { return ROW[S.ym].map(function (r) { return calc(r).t; }); }
+    // 今日までの1年（中島さん 2027-01-01「今日までの年間売上も欲しい」）: 終わった月で終わる時は、続いた12か月。途中の月がある時は、途中の月＋間の11か月＋1年前の同じ月の残りの日（now.json の ago）。
+    function nextYm(m) { var y = +m.slice(0, 4), k = +m.slice(5); return k === 12 ? (y + 1) + '-01' : y + '-' + (k < 9 ? '0' : '') + (k + 1); }
+    // どの月を見ていても、いつも最新の日までの1年（sim_earn.py の year() と同じ）
+    function year() {
+      var L = ML[ML.length - 1], p = part(L), g = p && p.ago, use;
+      function run12(u) { return u.length === 12 && u.every(function (m, k) { return !k || m === nextYm(u[k - 1]); }) ? u : null; }      // 12か月が続いていなければ、1年の額は出さない（抜けた月の分を二重に数えない）
+      if (g && g.rows && run12(ML.slice(-12)) && g.rows.length === (g.days ? 9 : 0)) {
+        use = ML.slice(-12); return { a: g.from || use[0] + '-01', b: p.upto, rows: use.map(function (m) { return ROW[m]; }).concat(g.days ? [g.rows] : []) };
+      }
+      use = ML.filter(function (m) { return !part(m); }).slice(-12);
+      return !run12(use) ? null : { a: use[0] + '-01', b: end(use[11]), rows: use.map(function (m) { return ROW[m]; }) };
+    }
+    function yvals(f) { return names.map(function (_, i) { return YR.rows.reduce(function (s, r) { return s + f(r[i]); }, 0); }); }
     function check(b, on) { b.setAttribute('aria-checked', on ? 'true' : 'false'); }
 
+    // 月の棒（中島さん 2027-01-01）: 1回目は、その月の額が出るだけ。はじめから選んである月でも、1回目では進まない。同じ棒をもう1度押すか「毎日を見る」で段②へ。tap＝段①で最後に押した棒の月
+    var tap = '';
     // ================ 描く
     function draw() {
       var none = S.m === '00000' && !S.bid, w = works(S.m), p = PRE.indexOf(S.m), step = S.bid ? 3 : S.step, v = vals(), r = ROW[S.ym][S.a], mi = ML.indexOf(S.ym), t;
+      if (step !== 1) tap = '';
       root.setAttribute('data-step', step); root.setAttribute('data-a', S.a);      // data-a は、下の案件の案内（/earn-road.js）が見る
       $$('.sim-vw a').forEach(function (x) { if (+x.getAttribute('data-step') === step) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
       if (rail) { if (step === 1) rail.setAttribute('aria-current', 'page'); else rail.removeAttribute('aria-current'); }
@@ -76,11 +101,17 @@
       $('.sim-tg.by').hidden = !S.bid; check($('.sim-tg.by'), S.by); check($('.sim-tg.own'), S.bid); $('.dy-gm').hidden = !!S.bid; ['.dy-gk', '.dy-gx', '.dy-d'].forEach(function (x) { $(x).hidden = !S.bid; });
       $('.sim-ym').value = S.ym; $$('.sim-prev.m').forEach(function (b) { b.disabled = mi <= 0; }); $$('.sim-next.m').forEach(function (b) { b.disabled = mi >= ML.length - 1; });
       two.hidden = none; $('.sim-ar').hidden = none; all.hidden = step !== 3; $('.sim-foot .t').textContent = step === 3 ? C.foot_bid : net(r) ? T.foot_net : T.foot;
+      $('.sim-yr').hidden = none || step === 3 || !YR; $('.sim-mt').hidden = $('.sim-mc').hidden = step === 3 || !YR;
       if (none) { $('.sim-a1').textContent = T.none; $('.sim-sr').textContent = ''; $('.sim-band .v').textContent = ''; return; }
       if (step === 3) { bid(); return; }
       $('.sim-a1').innerHTML = '<b class="n">' + names[S.a] + '</b> <strong>' + (part(S.ym) ? money(v[S.a]) : fill(T.v, { v: money(v[S.a]) })) + '</strong> ' + gap(v[S.a]) + '<span class="w">' +
         fill(T.when, { m: ymP(S.ym), r: net(r) ? fill(T.when, { m: T.net, r: rank(v, S.a) }) : rank(v, S.a) }) + '</span>';
-      strip(money(v[S.a])); map(v.map(money), v, Math.max.apply(null, ROW[S.ym].map(full)));
+      strip(money(v[S.a]));
+      var y = YR && yvals(function (x) { return calc(x).t; });      // 1年の額は、どの段でもいつも出す。地図の額だけ、月と年を選べる
+      if (y) $('.sim-yr').innerHTML = '<strong>' + fill(T.yv, { v: big(y[S.a]) }) + '</strong> <span class="w">' + fill(T.yw, { d: dayL(YR.b), r: net(r) ? fill(T.when, { m: T.net, r: rank(y, S.a) }) : rank(y, S.a) }) + '</span>';
+      $$('.sim-mt button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === S.yr ? 'true' : 'false'); });
+      if (y && S.yr) { map(y.map(function (x) { return big(x, true); }), y, Math.max.apply(null, yvals(full))); $('.sim-mc').textContent = fill(net(r) ? T.ycn : T.yc, { a: dayL(YR.a), b: dayL(YR.b) }); }
+      else { map(v.map(money), v, Math.max.apply(null, ROW[S.ym].map(full))); $('.sim-mc').textContent = fill(net(r) ? T.ymn : T.ymc, { m: ymP(S.ym) }); }
       $$('.sim-ar button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === S.a ? 'true' : 'false'); b.querySelector('em').textContent = money(v[k]); });
       $('.sim-sr').textContent = fill(T.aria, { m: ymP(S.ym), vals: names.map(function (n, k) { return n + ' ' + money(v[k]); }).join(lang === 'en' ? '; ' : '、') });
       bars();
@@ -121,7 +152,7 @@
         if (!show.some(function (q) { return Math.abs(q - k) < 2; })) show.push(k);      // 狭い所で額の字を出す月
       });
       $('.c2 .t').textContent = fill(sn ? T.bars_net : T.bars_h, { a: names[S.a] });
-      $('.sim-cols').classList.toggle('part', !!grey);
+      $('.sim-cols').classList.toggle('part', !!grey); $('.sim-dayl span').textContent = fill(T.go2, { m: ymL(S.ym) }); $('.sim-dayl').classList.toggle('tap', tap === S.ym);      // 棒を1回押したら、次に押す所を塗って見せる
       Y.forEach(function (x, k) {
         var pos = z, neg = z, e = li[k], b = e.firstElementChild, box = b.querySelectorAll('.p i'), m = +ms[k].slice(5), a = Math.abs(rnd(x.t)), on = ms[k] === S.ym, f = full(R[k]), pt = part(ms[k]);
         e.querySelector('u').style.height = pc(f);
@@ -130,7 +161,7 @@
           neg -= Math.max(0, -y); box[j].style.bottom = pc(y >= 0 ? pos : neg); box[j].style.height = pc(Math.abs(y)); pos += Math.max(0, y);
         });
         e.className = [on ? 'on' : '', show.indexOf(k) >= 0 ? 'k' : '', m === 1 ? 'j' : '', pt ? 'pt' : ''].filter(Boolean).join(' ');
-        b.setAttribute('data-ym', ms[k]); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', ymP(ms[k]) + ' ' + money(x.t)); b.title = T.bar_go;
+        b.setAttribute('data-ym', ms[k]); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', ymP(ms[k]) + ' ' + money(x.t)); b.title = on && (S.step !== 1 || tap === ms[k]) ? T.bar_go : T.bar_1;
         f += z; b.querySelector('b').style.bottom = pc(grey && f > pos && f - pos < top * 0.1 ? f : pos);      // 額の字は棒のすぐ上。点線の枠との差が小さい時は、枠を隠さないように枠の上
         b.querySelector('b').textContent = (rnd(x.t) < 0 ? '−' : '') + (lang === 'en' ? (a / 100).toFixed(1) : comma(a));
         b.querySelector('em').innerHTML = lang === 'en' ? MN[m - 1].charAt(0) + '<span class="x">' + MN[m - 1].slice(1, 3) + '</span>' : m + '<span>月</span>';
@@ -143,13 +174,13 @@
       var B = S.B, n, t, v; if (!B || B.ym !== S.ym) return;
       V.price0(); t = V.bt(); n = K.topOf(B, S.q); v = K.bidVals(B, t, S.q, S.x);
       $('.dy-d select').innerHTML = K.dayOpts(B, t); $('.dy-d .sim-prev').disabled = ML.indexOf(S.ym) <= 0 && !t; $('.dy-d .sim-next').disabled = B.days[t].d === last();
-      $('.dy-gk select').selectedIndex = S.q; rng.max = n; rng.value = S.x; rng.setAttribute('aria-valuetext', K.yn(S.x)); rng.style.setProperty('--p', (n > 1 ? (S.x - 1) / (n - 1) * 100 : 0) + '%'); $('.dy-gx .px-v').textContent = K.yn(S.x); $('.dy-gx .mi').disabled = S.x <= 1; $('.dy-gx .pu').disabled = S.x >= n;
+      $$('.dy-gk button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === S.q ? 'true' : 'false'); }); rng.max = n; rng.value = S.x; rng.setAttribute('aria-valuetext', K.yn(S.x)); rng.style.setProperty('--p', (n > 1 ? (S.x - 1) / (n - 1) * 100 : 0) + '%'); $('.dy-gx .px-v').textContent = K.yn(S.x); $('.dy-gx .mi').disabled = S.x <= 1; $('.dy-gx .pu').disabled = S.x >= n;
       $('.sim-a1').innerHTML = K.bidAns(B, t, S.a, S.q, S.x); strip(v[S.a] === null ? '—' : K.dayVal(v[S.a])); $('.sim-band p .m').textContent = K.dt(B.days[t].d, C.md);
       map(v.map(function (x) { return x === null ? '—' : K.dayVal(x); }), v, K.scB(B).y); $('.c4 .t').textContent = S.by ? C.h_by : C.h_bid; V.bid();
     }
 
     // ================ 日ごとの数を読む
-    function last() { var m = ML[ML.length - 1]; return NOW[m] ? NOW[m].upto : S.raw && S.raw.ym === m ? S.raw.upto : m + '-' + new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(); }
+    function last() { var m = ML[ML.length - 1]; return NOW[m] ? NOW[m].upto : S.raw && S.raw.ym === m ? S.raw.upto : end(m); }
     function get(f) {      // f＝月（2026-12）か、sim/ の下の名前
       if (!cache[f]) {
         cache[f] = fetch(DAY + f + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { if (!d || !d.days || !d.days.length) throw new Error('bad'); return d; });
@@ -186,7 +217,7 @@
     function url() {      // m はいつも書く（受け取った人の、前の選び方と混ざらない）
       var step = S.bid ? 3 : S.step, open = step === 2 && S.day, d = open ? S.day : step === 3 ? S.bd : 0, p = [];
       if (step === 3) p.push('view=bid'); else if (step !== home && !open) p.push(step === 1 ? 'view=map' : 'view=month');
-      p.push(d ? 'd=' + S.ym + '-' + ('0' + d).slice(-2) : 'ym=' + S.ym, 'area=' + window.SIM.AREAS[S.a], 'm=' + S.m); if (!S.ng) p.push('ng=0'); if (S.net) p.push('v=net');
+      p.push(d ? 'd=' + S.ym + '-' + ('0' + d).slice(-2) : 'ym=' + S.ym, 'area=' + window.SIM.AREAS[S.a], 'm=' + S.m); if (!S.ng) p.push('ng=0'); if (S.net) p.push('v=net'); if (S.yr) p.push('y=1');
       if (step === 3 && S.B) p.push('k=' + S.B.kinds[S.q][0], 'x=' + S.x); if (step === 3 && S.by) p.push('c=p'); if (open && S.k >= 0) p.push('t=' + S.k);
       return location.origin + location.pathname + '?' + p.join('&');
     }
@@ -194,7 +225,7 @@
     // 住所は、読み手が何か押すまで書かない（自分で選んでいない管区が area= に入ると、下の案件の案内が「全国」で始まらない）
     var mine = false;
     function addr() {
-      window.SIM.keep({ m: S.m === PRE[0] ? '' : S.m, ng: S.ng ? '' : '0', v: S.net ? 'net' : '', day: ['t=' + (S.k >= 0 ? S.k : ''), 'k=' + (S.B ? S.B.kinds[S.q][0] : ''), 'x=' + (S.w || ''), 'c=' + (S.by ? 'p' : '')].join('&') });
+      window.SIM.keep({ m: S.m === PRE[0] ? '' : S.m, ng: S.ng ? '' : '0', v: S.net ? 'net' : '', y: S.yr ? '1' : '', day: ['t=' + (S.k >= 0 ? S.k : ''), 'k=' + (S.B ? S.B.kinds[S.q][0] : ''), 'x=' + (S.w || ''), 'c=' + (S.by ? 'p' : '')].join('&') });
       if (!mine) return;
       try { history.replaceState(null, '', url() + location.hash); } catch (e) { /* 住所を書けなくても画面はそのまま */ }
     }
@@ -249,9 +280,10 @@
       on('.sim-tg.mk', 'click', function (e, k) { var m = S.m.split(''); m[k] = m[k] === '1' ? '0' : '1'; go({ m: m.join('') }); });
       on('.sim-tg.ng', 'click', function () { go({ ng: !S.ng }); });
       on('.sim-tg.net', 'click', function () { go({ net: S.net ? 0 : 1 }); });
+      on('.sim-mt button', 'click', function (e, k) { go({ yr: k }); });
       on('.sim-tg.own', 'click', function () { go({ bid: S.bid ? 0 : 1 }); up(); });
       on('.sim-tg.by', 'click', function () { go({ by: S.by ? 0 : 1 }); });
-      on('.dy-gk select', 'change', function () { go({ q: this.selectedIndex }); });
+      on('.dy-gk button', 'click', function (e, k) { go({ q: k }); });
       on('.dy-d select', 'change', function () { go({ bd: +S.B.days[+this.value].d.slice(8) }); });
       on('.dy-d .sim-prev', 'click', function () { step(-1); }); on('.dy-d .sim-next', 'click', function () { step(1); });
       rng.addEventListener('input', function () { S.w = +rng.value; bid(); }); rng.addEventListener('change', addr);
@@ -263,8 +295,8 @@
       var mp = $('.sim-map');
       mp.addEventListener('click', function (e) { var g = e.target.closest('[data-i]'); if (g) go({ a: +g.getAttribute('data-i') }); });
       mp.addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var g = e.target.closest('.sim-a'); if (g) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
-      // 月の棒: 段①では段②へ進む・段②では右の一覧がその月に替わる
-      on('.sim-cols', 'click', function (e) { var b = e.target.closest('button[data-ym]'), ym = b && b.getAttribute('data-ym'); if (!b) return; toDays(ym); b = root.querySelector('button[data-ym="' + ym + '"]'); if (b) b.focus({ preventScroll: true }); });
+      // 月の棒: 段①の1回目は、その月の額に替わるだけ。選んである月をもう1度押すと段②へ（中島さん 2027-01-01）・段②では右の一覧がその月に替わる
+      on('.sim-cols', 'click', function (e) { var b = e.target.closest('button[data-ym]'), ym = b && b.getAttribute('data-ym'); if (!b) return; if (S.step === 1 && !S.bid && (tap !== ym || S.ym !== ym)) { tap = ym; go({ ym: ym }); } else toDays(ym); b = root.querySelector('button[data-ym="' + ym + '"]'); if (b) b.focus({ preventScroll: true }); });
       on('.sim-cols', 'pointerover', function (e) { var b = e.target.closest('button[data-ym]'); if (b) want(b.getAttribute('data-ym')); });
       window.addEventListener('scroll', see, { passive: true }); window.addEventListener('resize', see);
       window.addEventListener('popstate', function () { if (url() === location.origin + location.pathname + location.search) return; read(); draw(); want1(); see(); if (S.bid || S.step === 2) load().then(function () { see(); }); });
@@ -279,6 +311,7 @@
       if (ML.indexOf(ym) < 0) { ym = S.step === 1 && !S.bid ? done : ML[ML.length - 1]; if (d) d = ym + '-31'; }      // はじめの月: 段①は終わった月のいちばん新しい月（月の初めに1日ぶんの額を出さない）・段②は昨日までの今月
       S.ym = ym; S.day = S.step === 2 && !S.bid && q('view') !== 'month' && (d || q('view') === '30') ? +(d.slice(8) || 31) : 0; S.bd = S.bid && d ? +d.slice(8) : 0;
       if (/^[01]{5}$/.test(q('m')) || q('ng') || q('v')) o = { m: q('m'), ng: q('ng'), v: q('v') };      // 住所に印が在れば住所だけ・無ければ、この訪問で前に選んだ物
+      S.yr = (q('y') || (location.search.length > 1 ? '' : o.y)) === '1' ? 1 : 0;
       S.m = /^[01]{5}$/.test(o.m) ? o.m : PRE[0]; S.ng = o.ng !== '0'; S.net = o.v === 'net' ? 1 : 0;
       t = q('t', memo); S.k = /^\d{1,2}$/.test(t) && +t < 48 ? +t : -1; S.q = Math.max(0, '15234'.indexOf(q('k', memo) || '1')); S.by = q('c', memo) === 'p' ? 1 : 0; t = q('x', memo); S.w = /^\d{1,2}$/.test(t) ? +t : 0;
       S.a = a >= 0 ? a : s.area >= 0 ? s.area : S.a >= 0 ? S.a : order(vals())[0];      // 管区をまだ選んでいない時は、いまの選び方でいちばん多い管区
@@ -288,7 +321,7 @@
       var D = x[0], N = x[1].months || {}, m;
       ML = D.months.slice(); D.months.forEach(function (y) { ROW[y] = D.data[y]; });
       for (m in N) if (ML.indexOf(m) < 0 && N[m].rows && N[m].rows.length === 9 && N[m].days) { ML.push(m); ROW[m] = N[m].rows; NOW[m] = N[m]; }
-      ML.sort(); done = ML.filter(function (y) { return !part(y); }).pop(); top = axis();
+      ML.sort(); done = ML.filter(function (y) { return !part(y); }).pop(); top = axis(); YR = year();
       $('.sim-ym').innerHTML = ML.map(function (y) { return '<option value="' + y + '">' + ymL(y).replace(/^([A-Z][a-z]{2})[a-z]*/, '$1') + '</option>'; }).join('');
       V = window.SIMDAY.view(root, C, K, S, { go: go, step: step, get: get, months: function () { return ML; }, last: last, has: has, addr: function () { mine = true; addr(); }, top: function () { return barH() + band.offsetHeight; } });
       read(); bind(); draw(); addr(); want1();
@@ -296,7 +329,7 @@
       return S.bid || S.step === 2 ? load().then(function () { if (S.day) { V.see(); } see(); }) : null;
     }).then(function () {
       root.setAttribute('data-ready', '1');
-      root.__sim = { state: function () { return { step: S.bid ? 3 : S.step, ym: S.ym, a: S.a, m: S.m, ng: S.ng, view: S.net, day: S.day, slot: S.k, kind: S.B ? S.B.kinds[S.q][0] : '', x: S.x, by: S.by, bd: S.bd, last: last() }; }, url: url, go: go, kit: K, S: S, months: ML };
+      root.__sim = { state: function () { return { step: S.bid ? 3 : S.step, ym: S.ym, a: S.a, m: S.m, ng: S.ng, view: S.net, yr: S.yr, day: S.day, slot: S.k, kind: S.B ? S.B.kinds[S.q][0] : '', x: S.x, by: S.by, bd: S.bd, last: last() }; }, url: url, go: go, kit: K, S: S, months: ML };
     }).catch(function (e) { root.classList.add('sim-off'); root.setAttribute('data-ready', '0'); if (window.console) console.warn('sim-earn: ' + T.err, e); });
   }
   document.querySelectorAll('[data-sim-tool]').forEach(start);

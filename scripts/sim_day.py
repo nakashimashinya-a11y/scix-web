@@ -169,7 +169,7 @@ def parts(S, lang, ym, a, base=None):
     return {
         "C": C,
         "day": '<div hidden class="dy-d sim-month"><button type="button" class="sim-prev" aria-label="%s">◀</button><select aria-label="%s"></select><button type="button" class="sim-next" aria-label="%s">▶</button></div>' % (attr(w["d_p"]), attr(w["g_d"]), attr(w["d_n"])),
-        "bid": hide(S.pk(w["g_kind"], '<div class="sim-pick"><select aria-label="%s">%s</select></div>' % (attr(w["g_kind"]), "".join("<option>%s</option>" % esc(x) for x in kinds)), "dy-gk"))
+        "bid": hide(S.pk(w["g_kind"], '<div class="sim-gk" role="group" aria-label="%s">%s</div>' % (attr(w["g_kind"]), "".join('<button type="button" aria-pressed="%s">%s</button>' % ("false" if k else "true", esc(x)) for k, x in enumerate(kinds))), "dy-gk"))
         + '<div hidden class="pk dy-gx"><p class="sim-lb">%s<small>%s</small><b class="px-v"></b></p><div class="px-r"><button type="button" class="mi" aria-label="%s">−</button><input type="range" min="1" max="10" step="1" value="5" aria-label="%s"><button type="button" class="pu" aria-label="%s">＋</button></div></div>'
         % (esc(w["g_price"]), esc(w["g_price_s"]), attr(w["p_minus"]), attr(w["g_price"]), attr(w["p_plus"])),
         "by": S.toggle("by", w["by_t"], on=False, data="hidden"),
