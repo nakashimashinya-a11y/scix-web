@@ -704,7 +704,7 @@ def overview(d, lang):
   <dt>How we counted</dt><dd><ul>
     <li>Figures 1, 3, 6 and 7: the {nl} listings on the marketplace's public list, counted the same way as in the <a href="/en/research/survey">monthly issues</a>.</li>
     <li>Figure 2: listings shown at the end of each week (the same figures as “weekly trend” on <a href="/en/market-data">market data</a>).</li>
-    <li>Figures 4 and 5: of the {L['base']} projects on our website's public list, the {c['n']} with a planned month of start in {bs.en_ym(d['asOf'][:7])} or later (Figure 4) and the {L['n']} counted for months to grid connection (Figure 5). For Figure 5: {left_out(L, 'en')} The starting point of the period is as written in each reply.</li>
+    <li>Figures 4 and 5: of the {L['base']} projects on our website's public list, the {c['n']} with a planned month of start in {bs.en_ym(d['asOf'][:7])} or later (Figure 4) and the {L['n']} counted for months to grid connection (Figure 5). In Figure 5, {(lambda s: s[:1].lower() + s[1:])(left_out(L, 'en'))} The starting point of the period is as written in each reply.</li>
     <li>The median in Figure 5 is the middle value when listings are ordered by months; the band covers the middle half of listings.</li>
     <li>Figure 6: for each condition, the number of requests stating it and the number of listings meeting it. A request may name several grid areas, so shares add up to more than 100%.</li>
     <li>Figures 8 and 9: {eprx_credit.credit("en")} Trading results, preliminary. Only figures already published in Battery Storage Market Notes are used.</li>
