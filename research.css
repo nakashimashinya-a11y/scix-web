@@ -182,6 +182,9 @@ html body .rp-body ul.rp-list.rs-list li:has(>a.t)::after{content:"→";min-heig
 #tool .sim-month select{flex:1 1 auto;min-width:0;min-height:46px;padding:0 4px;border-radius:9px;background:#fff;color:var(--sim-navy);font:900 15px/1 var(--m-cjk);text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;border:1.5px solid var(--sim-blue);cursor:pointer}
 #tool .sim-g[data-rt="ym"]>.sim-lb{display:none}
 :lang(en) #tool .sim-month select{padding:0;font-size:12.5px;letter-spacing:-.02em}
+/* 月の箱に、押すと選べると分かる ▼ を付ける（theme.css の select の白い地に消されないよう !important・2027-01-01） */
+#tool .sim-month select{padding:0 14px 0 2px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D4ED8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 5px center/9px auto!important}
+:lang(en) #tool .sim-month select{padding:0 12px 0 0;background-position:right 3px center!important;background-size:8px auto!important}
 #tool .sim-month button{flex:0 0 46px;min-height:46px;padding:0;border:1.5px solid var(--sim-blue);border-radius:9px;background:var(--sim-blue);color:#fff;font-size:17px;cursor:pointer}
 #tool .sim-month button:hover{background:var(--sim-navy);border-color:var(--sim-navy)}
 #tool .sim-month button:disabled{background:#E6EBF3;border-color:#CBD5E1;color:#98A4B7;cursor:default}
