@@ -300,6 +300,7 @@ def connect_wait(p, today=None):
       完工の記録があって、需給調整市場の参加の記録も「運転開始済・稼働中・稼働実績・連系済」の言葉も無く、
       ① receivedDate（受電の日・日付か「済」）がある → 連系待ち
       ② receivedDate が無くても、運転開始予定の欄の頭の年月が今月より後で、完工の月より後 → 連系待ち
+        その欄に「予定」「見込み」とあれば、月が今月でも過ぎても連系待ちのまま
     返り: True／False（予定の月は cod_info が運転開始予定の欄から読む）"""
     op = _gs_str(p.get("operationStartDate"))
     comp, join = _gs_str(p.get("completionDate")), _gs_str(p.get("marketJoinDate"))
@@ -317,7 +318,9 @@ def connect_wait(p, today=None):
     today = today or _jst_today()
     c = _GS_DAY.search(comp)
     comp_ym = (int(c.group(1)), int(c.group(2))) if c else None
-    return plan > (today.year, today.month) and (comp_ym is None or plan > comp_ym)
+    # 「予定」「見込み」と書いてある月は、今月になっても過ぎても「つながった」と読まない（2027-01-01: 月が替わっただけで連系済に数えていた案件があった）
+    planned = plan > (today.year, today.month) or "予定" in op or "見込" in op
+    return planned and (comp_ym is None or plan > comp_ym)
 
 
 def is_live(p, today=None):
@@ -736,6 +739,9 @@ def selftest():
         (c({"completionDate": "2026-09-10", "receivedDate": "済", "operationStartDate": "2026-09-10"}), (None, None, None, False)),
         # 受電の印が無くても、完工の月より後で今月より後の運転開始の予定がある＝連系待ち
         (c({"completionDate": "2026-09", "operationStartDate": "2027-03", "constructionCostStatus": "支払済"}), ("2027-03", None, None, False)),
+        # 「予定」と書いてある月は、過ぎても連系済みにしない（月も出さない）。予定の字の無い日付だけなら今までどおり連系済み
+        (c({"completionDate": "2026-05", "operationStartDate": "2026年6月（予定）", "constructionCostStatus": "支払済"}), (None, None, None, False)),
+        (c({"completionDate": "2026-05", "operationStartDate": "2026-06"}), (None, None, None, True)),
         # 受電の日があっても、需給調整市場に参加・運転開始予定の欄に連系済みとあれば連系済み
         (c({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "marketJoinDate": "済"}), (None, None, None, True)),
         (c({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "operationStartDate": "2027年1月 連系済み"}), (None, None, None, True)),
