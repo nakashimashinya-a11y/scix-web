@@ -22,7 +22,7 @@
   function links() {
     var a = okA(read('area')), m = okM(read('ym'));
     document.querySelectorAll('a[data-sim-link]').forEach(function (x) {
-      var h = x.getAttribute('href').split('?')[0], s = [a && 'area=' + a, m && 'ym=' + m].filter(Boolean).join('&');
+      var o = x.getAttribute('href'), d = /[?&]view=30\b/.test(o), h = o.split('?')[0], s = [d && 'view=30', a && 'area=' + a, !d && m && 'ym=' + m].filter(Boolean).join('&');      // view=30＝いちばん新しい日へ行くリンク（前に見た月は渡さない）
       x.setAttribute('href', s ? h + '?' + s : h);
     });
   }

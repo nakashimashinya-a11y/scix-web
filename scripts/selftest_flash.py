@@ -541,7 +541,7 @@ def market_only_tests(d):
     for lang in ("ja", "en"):
         J = lang == "ja"
         h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-        assert market_only(h, lang, "render") == [b.EARN_DAY[lang]], "道は1本・1日の頁へ"
+        assert market_only(h, lang, "render") == [b.EARN_DAY[lang] + "?view=30"], "道は1本・いちばん新しい日（昨日）へ"
         ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
         order = [ez.index(k) for k in ('class="sim-pk"', 'class="sim-a1"', 'class="sim-map"', 'class="fl-line"', 'class="fl-w"', 'class="fl-road"', 'class="sim-foot"')]
         assert order == sorted(order), ("最初の画面の並び: 選ぶ所 → 答え → 地図 → 折れ線 → なぜ → 売上への道 → 出典", order)

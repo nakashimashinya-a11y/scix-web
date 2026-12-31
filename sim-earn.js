@@ -275,7 +275,7 @@
     function read() {
       var s = window.SIM.get(), o = window.SIM.kept(), memo = '&' + o.day, d = q('d'), v = VIEW[q('view')] || 0, ym, a = window.SIM.AREAS.indexOf(q('area') || q('a')), t;
       d = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ''; S.step = v === 1 || v === 2 ? v : d && !v ? 2 : home; S.bid = v === 3 ? 1 : 0;
-      ym = q('ym') || d.slice(0, 7) || s.ym;
+      ym = q('ym') || d.slice(0, 7) || (q('view') === '30' ? ML[ML.length - 1] : s.ym);      // view=30＝いちばん新しい日（この訪問で前に見た月があっても）
       if (ML.indexOf(ym) < 0) { ym = S.step === 1 && !S.bid ? done : ML[ML.length - 1]; if (d) d = ym + '-31'; }      // はじめの月: 段①は終わった月のいちばん新しい月（月の初めに1日ぶんの額を出さない）・段②は昨日までの今月
       S.ym = ym; S.day = S.step === 2 && !S.bid && q('view') !== 'month' && (d || q('view') === '30') ? +(d.slice(8) || 31) : 0; S.bd = S.bid && d ? +d.slice(8) : 0;
       if (/^[01]{5}$/.test(q('m')) || q('ng') || q('v')) o = { m: q('m'), ng: q('ng'), v: q('v') };      // 住所に印が在れば住所だけ・無ければ、この訪問で前に選んだ物
