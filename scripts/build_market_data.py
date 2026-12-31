@@ -455,7 +455,7 @@ FOOTER = """<footer class="scix-footer">
         <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
-      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+      <div class="scix-footer-copyright">&copy; 2025–2027 Science X Inc. All Rights Reserved.</div>
     </div>
   </div>
 </footer>"""
@@ -1681,7 +1681,7 @@ EN_FOOTER = """<footer class="scix-footer">
         <!-- scix-ft-dest:end -->
         <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
       </div>
-      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+      <div class="scix-footer-copyright">&copy; 2025–2027 Science X Inc. All Rights Reserved.</div>
     </div>
   </div>
 </footer>"""
@@ -2148,7 +2148,7 @@ ZH_FOOTER = """<footer class="scix-footer">
         <!-- scix-ft-dest:end -->
         <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
       </div>
-      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+      <div class="scix-footer-copyright">&copy; 2025–2027 Science X Inc. All Rights Reserved.</div>
     </div>
   </div>
 </footer>"""
