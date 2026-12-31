@@ -294,12 +294,37 @@ def grid_done(p):
     return complete, market
 
 
+_PLAN_ASIS = re.compile("予定(?:どおり|通り|より)|市場[^()。、・,;]{0,8}?(?:参入|参加)[^()。、・,;]{0,12}?(?:予定|見込み?)")
+_PLAN_WORD = re.compile("予定|見込")
+_PLAN_DONE = re.compile("完了|済|しました")
+_PLAN_CONNECT = re.compile("運転開始|連系|運開")
+_PLAN_GROW = re.compile("増設|二期|2期")
+_PLAN_OTHER = re.compile("(?<!予定)(?<!見込)(?<!見込み)は|市場|参入|参加|追加|引渡|引き渡|精算|登記|契約|入金|支払|検査|竣工|完工")
+
+
+def _plan_head(v):
+    """運転開始の欄の頭の年月 (年, 月)|None と、その月に「予定・見込み」が掛かっているか。欄を（）。、・で区切って、区切りごとに「何の予定か」を見る:
+      「予定どおり・予定通り・予定より」と「市場へ…参入予定」は予定と読まない／頭の区切りに「運転開始・連系」と「完了・済・しました」があれば（予定の字が無い限り）もう済んだ月／
+      運転開始・連系の予定か、何の予定か書いていない区切り（「31日の予定」）だけを、この月の予定と読む。増設・市場への参入・引渡し などの予定は読まない。
+    DR2 の functions/_lib/grid_stage.ts の planHead と同じ読み・同じ例の試験（片方だけ変えると件数が食い違う）"""
+    s = _PLAN_ASIS.sub("", re.sub(r"\s+", "", unicodedata.normalize("NFKC", _gs_str(v))))
+    m = re.search(r"(20[0-9]{2})[-/年.]([0-9]{1,2})", s) if re.match(r"[^0-9]{0,4}20[0-9]{2}", s) else None
+    if not m:
+        return None, False
+    parts = [c for c in re.split(r"[()。、・,;]", s) if c]
+    head = next((c for c in parts if m.group(0) in c), "")
+    planned = not (_PLAN_CONNECT.search(head) and _PLAN_DONE.search(head) and not _PLAN_WORD.search(head)) and any(
+        _PLAN_WORD.search(c) and not _PLAN_GROW.search(c) and (_PLAN_CONNECT.search(c) or not _PLAN_OTHER.search(c)) for c in parts)
+    return (int(m.group(1)), int(m.group(2))), planned
+
+
 def connect_wait(p, today=None):
     """完工したが、まだ系統につないでいない（連系待ち）か。DR2 の functions/_lib/grid_stage.ts の connectWait と同じ読み
     （売主側が「受電済み＝完工」と言う案件。マーケットのカードは「完工・受電済み／連系は◯年◯月の予定」で運転中と出さない）:
       完工の記録があって、需給調整市場の参加の記録も「運転開始済・稼働中・稼働実績・連系済」の言葉も無く、
       ① receivedDate（受電の日・日付か「済」）がある → 連系待ち
       ② receivedDate が無くても、運転開始予定の欄の頭の年月が今月より後で、完工の月より後 → 連系待ち
+        その月に「予定」「見込み」と書いてあれば（_plan_head）、完工と同じ月でも、月が今月でも過ぎても連系待ちのまま
     返り: True／False（予定の月は cod_info が運転開始予定の欄から読む）"""
     op = _gs_str(p.get("operationStartDate"))
     comp, join = _gs_str(p.get("completionDate")), _gs_str(p.get("marketJoinDate"))
@@ -310,14 +335,14 @@ def connect_wait(p, today=None):
     rv = _gs_str(p.get("receivedDate"))
     if _GS_DAY.search(rv) or "済" in rv:
         return True
-    m = re.match(r"^\D{0,4}(20\d{2})\s*[-/年.]\s*(\d{1,2})", op)
-    if not m:
+    plan, planned = _plan_head(op)
+    if not plan:
         return False
-    plan = (int(m.group(1)), int(m.group(2)))
     today = today or _jst_today()
     c = _GS_DAY.search(comp)
     comp_ym = (int(c.group(1)), int(c.group(2))) if c else None
-    return plan > (today.year, today.month) and (comp_ym is None or plan > comp_ym)
+    # 「予定」「見込み」と書いてある月は、今月になっても過ぎても「つながった」と読まない（2027-01-01: 月が替わっただけで連系済に数えていた案件があった）
+    return (plan > (today.year, today.month) or planned) and (comp_ym is None or plan > comp_ym or (planned and plan == comp_ym))
 
 
 def is_live(p, today=None):
@@ -379,6 +404,14 @@ def cod_info(p, today):
             ym = alt
     if ym and ym < this_month:
         ym = None
+    if connect_wait(p, today):   # 工事は終わっている＝入金からの月数は出さない。予定の月だけ（DR2 の connectWait の plan と同じ: 受電・完工の月より後で、今月以降）
+        plan, planned = _plan_head(raw)
+        rv = _GS_DAY.search(_gs_str(p.get("receivedDate")))
+        got = rv or "済" in _gs_str(p.get("receivedDate"))
+        c = rv or _GS_DAY.search(_gs_str(p.get("completionDate")))
+        base = (int(c.group(1)), int(c.group(2))) if c else None
+        ok = plan and plan >= this_month and (base is None or plan > base or (planned and not got and plan == base))
+        return (_ym_str(plan) if ok else None), None, None, False
     months, basis = lead_info(p)
     paid = grid_cost_paid(p, today)
     if paid == "paid":
@@ -736,6 +769,21 @@ def selftest():
         (c({"completionDate": "2026-09-10", "receivedDate": "済", "operationStartDate": "2026-09-10"}), (None, None, None, False)),
         # 受電の印が無くても、完工の月より後で今月より後の運転開始の予定がある＝連系待ち
         (c({"completionDate": "2026-09", "operationStartDate": "2027-03", "constructionCostStatus": "支払済"}), ("2027-03", None, None, False)),
+        # 「予定」と書いてある月は、過ぎても連系済みにしない（月も出さない）。予定の字の無い日付だけなら今までどおり連系済み
+        (c({"completionDate": "2026-05", "operationStartDate": "2026年6月（予定）", "constructionCostStatus": "支払済"}), (None, None, None, False)),
+        (c({"completionDate": "2026-05", "operationStartDate": "2026-06"}), (None, None, None, True)),
+        (c({"completionDate": "2026-05", "operationStartDate": "2026年5月予定", "leadMonthsFromPayment": 12}), (None, None, None, False)),
+        # 月に掛かる「予定」だけを読む（DR2 の tests/connect_wait.test.mjs と同じ例）
+        *[(c({"completionDate": "2026-04", "operationStartDate": s}), (None, None, None, False)) for s in (
+            "2026年6月（30日の予定・竣工は2026年4月に済み）", "2026-06（予定）", "2026年6月 運転開始予定", "2026年6月末見込み", "予定 2026年6月", "2026/6/25 予定", "2026 年 6 月 予定", "２０２６年６月予定",
+            "2026年6月 運転開始（予定）", "2026年6月 連系（予定）", "2026-06 系統連系(見込み)", "2026年6月30日 運転開始（予定）", "2026年6月（30日）予定", "2026年6月(末)予定", "2026年6月、運転開始予定", "2026年6月・運転開始予定", "2026年6月 追加工事の後に連系予定", "2026年6月 需給調整市場と同時に運転開始予定", "2026年6月 工事完了予定", "連系は2026年6月の予定",
+            "2026年6月以降（売主の見込みは2026年6月〜7月ごろ）", "2026年6月 工事完了・連系予定", "2026年6月 竣工済、運転開始予定")],
+        *[(c({"completionDate": "2026-04", "operationStartDate": s}), (None, None, None, True)) for s in (
+            "2026年6月 連系完了（予定どおり）", "2026-06 予定どおり運転開始", "2026年6月に系統連系（予定より前倒し）", "2026年6月 運転開始（増設は予定）", "2026-06 連系・需給調整市場は2027年3月に参入予定",
+            "2026-06 商業運転開始、需給調整市場は2027年度の見込み", "2026-06 運開済（増設予定）", "2026年6月 運転開始しました（市場参入は予定）",
+            "予定通り2026年6月に運転開始", "2026年6月 連系完了（需給調整市場の運転開始は2027年3月予定）", "2026年6月 運転開始（引渡しは2027年3月の予定）", "2026年6月 運転開始（増設分の運転開始は2027年3月予定）",
+            "2026年6月 運転開始 2027年4月市場参入予定", "2026年6月に運転開始し市場参入は2027年度予定", "2026年6月 連系完了 市場参入予定")],
+        (c({"completionDate": "2026-04", "operationStartDate": "2026年度（2027-03 予定）"}), ("2027-03", None, None, False)),
         # 受電の日があっても、需給調整市場に参加・運転開始予定の欄に連系済みとあれば連系済み
         (c({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "marketJoinDate": "済"}), (None, None, None, True)),
         (c({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "operationStartDate": "2027年1月 連系済み"}), (None, None, None, True)),
