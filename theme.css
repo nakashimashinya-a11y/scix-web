@@ -626,7 +626,8 @@ section :is(p,li,dd,td) a:not([class]):not([style*="color"]){color:var(--m-blue)
 .sc-img img.ph{object-fit:cover}
 .sc-img img.ph[data-k=sat]{object-position:center bottom}   /* 航空写真は右下に出典の字が焼いてある＝枠で切らない（2026-12-17） */
 .sc-img img.art{object-fit:contain;padding:8px 0}
-.sc-tl{position:absolute;left:0;top:12px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+/* 札（おすすめ・新着）は写真の上に浮いているだけ＝押したらカードと同じ行き先へ通す（2026-12-31: 札の所だけ、押しても何も起きなかった） */
+.sc-tl{position:absolute;left:0;top:12px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
 .sc-rec{padding:4px 12px 4px 10px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#C9971F,#E9BD46);color:#3A2A00;font-size:12.5px;font-weight:900;box-shadow:0 2px 8px rgba(120,80,0,.3)}
 .sc-new{margin-left:10px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:#8A6410;font-size:11.5px;font-weight:900;box-shadow:0 1px 5px rgba(16,24,40,.25)}
 .sc-body{display:flex;flex-direction:column;gap:8px;padding:12px 16px 14px;min-width:0;flex:1 1 auto}
