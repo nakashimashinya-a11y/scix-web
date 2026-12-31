@@ -340,6 +340,34 @@ def head_texts(text: str) -> tuple:
     return (_squash(html.unescape(m.group(1))) if m else "", metas.get("description", ""), metas.get("robots", "").lower())
 
 
+def _own_body(body: str) -> str:
+    """<body> から、その頁だけの中身でない物（全頁共通・同期の区画・下の帯・パンくず・script・コメント）を外す。"""
+    body = _UNSEEN_RE.sub(" ", body)
+    body = _GENERATED_RE.sub(" ", body)
+    body = _SHARED_REGION_RE.sub(" ", body)
+    body = _LINK_NAME_RE.sub("", body)
+    body = _AD_BOX_RE.sub(" ", body)
+    body = _SITE_FOOTER_RE.sub(" ", body)
+    body = _CRUMB_RE.sub(" ", body)
+    return _COMMENT_RE.sub(" ", body)
+
+
+# 段落・見出し・表のマスなどの切れ目になるタグ（page_text_blocks）。これ以外（a・strong・span・tspan…）は文の途中にある
+_BLOCK_TAG_RE = re.compile(r"</?(?:address|article|aside|blockquote|br|button|caption|dd|details|dialog|div|dl|dt|figcaption|figure|form|"
+                           r"h[1-6]|header|hr|label|li|main|nav|ol|option|p|pre|section|summary|svg|table|tbody|td|text|tfoot|th|thead|tr|ul)"
+                           r"\b[^>]*>", re.I)
+_SENTENCE_END_RE = re.compile(r"(?<=[。！？])|(?<=[.!?])(?=\s)")
+
+
+def page_text_blocks(text: str) -> list:
+    """その頁だけの中身の、本文の見える文字（題・説明・リンクの行き先・画像・alt は入れない）を、段落と文で区切り、空白を抜いた並び。
+    凍結の「言い替えだけか」の字数はこれで測る（build_brief.is_rewording）。外す区画は page_own_content と同じ。"""
+    b = text.find("<body")
+    body = _BLOCK_TAG_RE.sub("\x00", _own_body(text[b:] if b >= 0 else text))
+    body = html.unescape(_ANY_TAG_RE.sub("", body))
+    return [x for part in body.split("\x00") for s in _SENTENCE_END_RE.split(part) if (x := re.sub(r"\s+", "", s))]
+
+
 def page_own_content(text: str) -> str:
     """読み手と検索エンジンが見る、その頁だけの中身（O16-37 で「変えた」と数える物）。2 つの版でこれが同じなら、その差は共通の部品だけ。
 
@@ -362,14 +390,7 @@ def page_own_content(text: str) -> str:
         elif tag.lower() == "link" and (a.get("rel") or "").lower() == "canonical":
             out.append("canonical " + a.get("href", ""))
     out.extend("modified " + (x or y) for x, y in _MODIFIED_RE.findall(text))
-    body = _UNSEEN_RE.sub(" ", body)
-    body = _GENERATED_RE.sub(" ", body)
-    body = _SHARED_REGION_RE.sub(" ", body)
-    body = _LINK_NAME_RE.sub("", body)
-    body = _AD_BOX_RE.sub(" ", body)
-    body = _SITE_FOOTER_RE.sub(" ", body)
-    body = _CRUMB_RE.sub(" ", body)
-    body = _COMMENT_RE.sub(" ", body)
+    body = _own_body(body)
 
     def tag(mt):
         if mt.group(1):

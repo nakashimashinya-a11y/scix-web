@@ -10,6 +10,8 @@
   - title・description・本文の文字・見出しの印・リンクの行き先・画像・dateModified・頁ごとの区画（よくある質問）の差＝凍結する
   - 足したファイル＝凍結する／chore( のコミット・15 日より前のコミット＝凍結しない／マージがあっても数え方が崩れない
   - 変更台帳に載った頁＝git に差が無くても凍結する（14 日を過ぎた行は外れる）
+  - 一斉の言い替え（1 つのコミットで 20 頁以上）＝凍結しない。同じコミットでも題・説明・canonical・robots・画像が違う頁、段落を足した・
+    消した・書き直した頁、直しの多い頁、足した頁は凍結する。19 頁以下の小さい直しは今までどおり凍結する
   - git の履歴を読めない・blob を読めない: strict=True は例外、ブリーフ用（strict=False）は落とさない（blob は変えた側に数える）
   - 検査（guard_diff.cooldown_problems）も同じ数え方: 下の帯だけ変わった頁は止めず、題を変えた頁は止める
 本物には触らない: リポジトリと台帳は一時ディレクトリ。python3 は呼んだもの（launchd の 3.9 でも走る形）。
@@ -73,6 +75,19 @@ PAGE = """<!DOCTYPE html>
 """
 
 
+# 一斉の直しの試験の頁: 本文を長くする（3% の中に 1 段落が収まる長さ＝一続きの字の線が効くことを確かめる）
+FILLER = "".join(f"<p>系統につなぐ蓄電所の手続きと費用の話を{i}番目の段で順に書きます。</p>\n" for i in range(90))
+LONG = "この段は書き直しや削除の試験に使う段で、蓄電所を建てる前に確かめる土地と連系と資金の三つを順に述べています。"
+BULK = PAGE.replace("<!-- scix-faq:begin -->", "<p>この頁は段を追って読む頁です。</p>\n<p>" + LONG + "</p>\n" + FILLER.replace("{", "{{").replace("}", "}}")
+                    + "<!-- scix-faq:begin -->")
+
+
+def reword(s: str) -> str:
+    """言い替えだけ: 本文の「頁」を「ページ」に、「段を追って」を「段階を追って」に（<head> は変えない）。"""
+    head, body = s.split("<body>", 1)
+    return head + "<body>" + body.replace("この頁は段を追って読む頁です。", "このページは段階を追って読むページです。").replace("頁 ", "ページ ")
+
+
 def run(args, cwd, env=None, check=False):
     r = subprocess.run([str(a) for a in args], cwd=str(cwd), capture_output=True, text=True, errors="replace", env=env)
     if check and r.returncode != 0:
@@ -111,9 +126,16 @@ def main() -> int:
 
         names = ["footer", "shared", "title", "desc", "body", "heading", "href", "img", "modified", "faq", "chore", "old",
                  "ledger", "ledger-old", "merge-side", "untouched", "lang", "cache"]
+        plain = [f"bulk-{i:02d}" for i in range(20)]
+        special = ["bulk-title", "bulk-desc", "bulk-canon", "bulk-robots", "bulk-para", "bulk-rewrite", "bulk-cut", "bulk-many",
+                   "bulk-img", "bulk-imgver"]
+        small = [f"small-{i:02d}" for i in range(19)]
+        edge = [f"edge-{i:02d}" for i in range(20)]
         git("init", "-q", "-b", "main")
         for n in names:
             (repo / f"column-{n}.html").write_text(PAGE.format(n=n), encoding="utf-8")
+        for n in plain + special + small + edge:
+            (repo / f"column-{n}.html").write_text(BULK.format(n=n), encoding="utf-8")
         git("add", "-A")
         git("commit", "-qm", "selftest: 30 日前の中身", days_ago=30)
         # 15 日前のコミット（凍結の窓の外）。git log --since は、親より古い日付のコミットの先祖をたどらない＝日付は古い順に積む
@@ -163,6 +185,38 @@ def main() -> int:
         git("checkout", "-q", "main")
         edit("lang", "ここが本文の二段落目です。", "ここが本文の二段落目です（本線）。", "fix: 本線の本文", days_ago=3)
         git("merge", "-q", "--no-ff", "side", "-m", "Merge branch side", days_ago=1)
+        # 一斉の言い替え（20 頁以上の 1 コミット）。同じコミットの中で、中身を変えた頁だけが凍結に残る
+        def rewrite(n, *pairs):
+            p = repo / f"column-{n}.html"
+            s = reword(p.read_text(encoding="utf-8"))
+            for a, b in pairs:
+                assert a in s, f"{n}: {a!r} が無い"
+                s = s.replace(a, b)
+            p.write_text(s, encoding="utf-8")
+
+        for n in plain:
+            rewrite(n)
+        rewrite("bulk-title", ("<title>selftest の頁 bulk-title｜", "<title>selftest の頁 bulk-title｜短い"))
+        rewrite("bulk-desc", ("selftest の頁 bulk-desc の説明。", "selftest の頁 bulk-desc の説明文。"))
+        rewrite("bulk-canon", ('rel="canonical" href="https://www.scix.co.jp/bulk-canon"', 'rel="canonical" href="https://www.scix.co.jp/bulk-00"'))
+        rewrite("bulk-robots", ('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'))
+        rewrite("bulk-para", ("<!-- scix-faq:begin -->",
+                              "<p>蓄電所を売る前には、土地の権利と電力会社の回答書の期限を先に確かめておくと、話が早く進みます。</p>\n<!-- scix-faq:begin -->"))
+        rewrite("bulk-rewrite", (LONG, "別の話に差し替えます。買う人は、引き渡しの後に誰が運用し、故障の時にどの会社が駆けつけるかを契約の前に聞いてください。"))
+        rewrite("bulk-cut", ("<p>" + LONG + "</p>\n", ""))
+        rewrite("bulk-many", ("番目の段で順に", "個目の章で次々"))
+        rewrite("bulk-img", ("/img/selftest/bulk-img.png", "/img/selftest/bulk-img-new.png"))
+        rewrite("bulk-imgver", ("/img/selftest/bulk-imgver.png", "/img/selftest/bulk-imgver.png?v=2"))
+        (repo / "column-bulk-added.html").write_text(PAGE.format(n="bulk-added"), encoding="utf-8")
+        git("add", "column-bulk-added.html")
+        git("commit", "-qam", "fix(site): 全頁の言い方をそろえる")
+        for n in small:                       # 19 頁の同じ直し＝一斉に数えない
+            rewrite(n)
+        git("commit", "-qam", "fix(site): 19 頁の言い方")
+        for n in edge:                        # ちょうど 20 頁＝一斉
+            rewrite(n)
+        git("commit", "-qam", "fix(site): 20 頁の言い方")
+
         # 変更台帳
         rows = [{"id": "auto-1", "date": str(TODAY - datetime.timedelta(days=3)), "class": "title", "source": "auto",
                  "pages": ["/column-ledger"], "summary": "selftest: 台帳の変更"},
@@ -183,6 +237,26 @@ def main() -> int:
         check("凍結の理由は、その頁を変えた新しいコミットの件名（題を変えた頁）",
               cd.get("/column-title", ("", ""))[1].startswith("seo: 題"), cd.get("/column-title"))
         check("凍結の理由: 台帳の行は台帳の日付と summary", cd.get("/column-ledger", ("", ""))[0] == rows[0]["date"], cd.get("/column-ledger"))
+        for n in plain + ["bulk-imgver"] + edge:
+            check(f"一斉の言い替えだけは凍結しない: /column-{n}", f"/column-{n}" not in frozen, cd.get(f"/column-{n}"))
+        for n, why in (("title", "題"), ("desc", "説明"), ("canon", "canonical"), ("robots", "robots"), ("para", "段落を足した"),
+                       ("rewrite", "段落を書き直した"), ("cut", "段落を消した"), ("many", "直しが本文の 3% を超える"), ("img", "画像"),
+                       ("added", "足した頁")):
+            check(f"一斉のコミットでも凍結する（{why}）: /column-bulk-{n}", f"/column-bulk-{n}" in frozen)
+        for n in small:
+            check(f"19 頁の直しは凍結する: /column-{n}", f"/column-{n}" in frozen)
+        base_long = BULK.format(n="u")
+        blocks = common.page_text_blocks(base_long)
+        check("一斉の線の前提: 足した段落は本文の 3% の中に収まる長さ（一続きの字の線で止まる）", sum(map(len, blocks)) * bb.BULK_MAX_RATIO > 60,
+              sum(map(len, blocks)))
+        check("page_text_blocks: リンクの行き先・alt・下の帯は字に数えない",
+              not any("column-grid" in x or "図u" in x or "会社案内" in x for x in blocks), [x for x in blocks if "図" in x])
+        bulk_probs = gd.cooldown_problems([{"class": "title", "files": ["column-bulk-00.html", "column-bulk-para.html"],
+                                            "pages": ["/column-bulk-00", "/column-bulk-para"]}],
+                                          ["column-bulk-00.html", "column-bulk-para.html"], False, {})
+        check("検査: 一斉の言い替えだけの頁は凍結で止めず、段落を足した頁は止める",
+              not any(x.startswith("/column-bulk-00:") for x in bulk_probs) and any(x.startswith("/column-bulk-para:") for x in bulk_probs),
+              bulk_probs)
         check("ブリーフ用（strict=False）も同じ結果", set(bb.cooldown_pages()) == frozen)
         check("構成レビュー用（structure=True）もハブ・トップ以外は同じ結果", set(bb.cooldown_pages(structure=True)) == frozen)
 
