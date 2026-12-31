@@ -35,6 +35,7 @@
 from __future__ import annotations  # launchd の python3 は 3.9
 
 import datetime
+import functools
 import json
 import os
 import re
@@ -577,6 +578,62 @@ def _g(v):
     return f"{v:g}" if _num(v) else "—"
 
 
+# ---------------------------------------------------------------- 連系までの月数を数えた範囲（2026-12-31）
+# 一覧の leadMonths は、工事費負担金を払い終えた・もうつながっている・予定がずっと先の案件では空にしてある（build_projects_json.py の cod_info）。
+# 「月数が無い」のではないので、除いた件数を生成器の控え（projects.json の leadSummary・件数だけ）から書く。
+@functools.lru_cache(maxsize=1)
+def lead_summary():
+    try:
+        with open(os.path.join(ROOT, "projects.json"), encoding="utf-8") as f:
+            return json.load(f).get("leadSummary")
+    except (OSError, ValueError):
+        return None
+
+
+def lead_scope(lang):
+    """表の題や書き出しに添える、数えた範囲。"""
+    return {"ja": "工事のお金を払い終えた案件などを除いた", "en": "projects already paid for, already connected or planned much later are left out",
+            "zh": "不含已付清并网工程费等的项目"}[lang]
+
+
+def lead_left_out(n, k, lang):
+    """n 件のうち、月数を数えた k 件のほかの案件が何か。控えが無いか数が合わない時は、件数の内訳を書かない。"""
+    r, d = n - k, lead_summary()
+    if not r:
+        return ""
+    e = (d or {}).get("excluded") or {}
+    if d and d["withMonths"] - sum(e.values()) == k and d["none"] + sum(e.values()) == r:
+        a, p, c, f = d["none"], e["paid"], e["live"], e["later"]
+        return {"ja": (f"全{n}件のうち残りの{r}件は数えていません。月数が無い案件が{a}件、工事のお金を払い終えた案件が{p}件、もうつながっている案件が{c}件、"
+                       f"運転開始の予定が、いまから月数を足した月より1年を超えて先の案件が{f}件です。払い終えた案件を除くのは、月数がもう進んでいるからです。"),
+                "en": (f"The other {r} of the {n} projects are not counted: {a} have no figure, {p} have already paid the grid construction cost (their months are already running), "
+                       f"{c} are already connected, and {f} are planned to start operating more than a year later than the months suggest."),
+                "zh": (f"全部{n}个项目中，其余{r}个未计入：没有月数的{a}个，已付清并网工程费的{p}个（月数已开始计算），已经并网的{c}个，"
+                       f"预计投运时间比按月数推算的时间晚一年以上的{f}个。")}[lang]
+    return {"ja": f"全{n}件のうち残りの{r}件は、月数が無いか、工事のお金を払い終えた案件・もうつながっている案件・運転開始の予定がずっと先の案件なので、数えていません。",
+            "en": f"The other {r} of the {n} projects are not counted: they have no figure, have already paid the grid construction cost, are already connected, or are planned much later.",
+            "zh": f"全部{n}个项目中，其余{r}个没有月数，或已付清并网工程费、已经并网、预计投运时间晚很多，因此未计入。"}[lang]
+
+
+def lead_with_excluded(lead_ps, lang):
+    """除いた案件も入れると割合がどう変わるか（九州の2年超・東京の1年以内）。控えが無い・件数が少ない管区は書かない。"""
+    by = (lead_summary() or {}).get("byArea") or {}
+    out = []
+    for area, en, key, hit in (("九州", "Kyushu", "over24", lambda m: m > 24), ("東京", "Tokyo", "within12", lambda m: m <= 12)):
+        a, xs = by.get(area), [p["leadMonths"] for p in lead_ps if p.get("area") == area]
+        if not a or len(xs) < MIN_GROUP or a["n"] <= len(xs):
+            continue
+        h, k = sum(1 for m in xs if hit(m)), len(xs)
+        pa, pk = f"{100 * a[key] / a['n']:.0f}", f"{100 * h / k:.0f}"
+        if lang == "ja":
+            what = "2年を超える" if key == "over24" else "1年以内の"
+            out.append(f"{area}で{what}案件は、除いた案件も入れると{a['n']}件のうち{a[key]}件（{pa}%）、除くと{k}件のうち{h}件（{pk}%）です。")
+        else:
+            what = "over two years" if key == "over24" else "within one year"
+            out.append(f" In {en}, {a[key]} of {a['n']} projects ({pa}%) are {what} with the left-out projects included, and {h} of {k} ({pk}%) without them.")
+    return "".join(out)
+
+
 def extra_stats(ps):
     """電圧×取得の形・規模の区分・連系までの月数（取得の形別・電圧別）。件数が MIN_GROUP 未満の電圧は「その他」にまとめる。"""
     n = len(ps)
@@ -868,12 +925,13 @@ def summary_rows(ps, s, x, generated, today):
         add(("規模の中央値（電圧別）", "Median size by voltage class"), (v, _en_label("volt", v)), ("", ""), _g(med), ("MW（中央値）", "MW (median)"), k)
     for ja, en in LEAD_BANDS:
         add(("連系までの月数の区分", "Months to grid connection (bands)"), (ja, en), ("", ""), s["bands"].get(ja, 0), U, len(s["lead"]),
-            (f"月数の無い{n - len(s['lead'])}件は除く・起点は回答書の記載のまま", f"Excludes {n - len(s['lead'])} projects without a figure; start point as written in the utility's answer"))
+            (f"月数の無い案件と、工事のお金を払い終えた・もうつながっている・予定がずっと先の案件、あわせて{n - len(s['lead'])}件は除く。起点は回答書の記載のまま",
+             f"Excludes {n - len(s['lead'])} projects that have no figure, are already paid for, are already connected or are planned much later; start point as written in the utility's answer"))
     for kind, rws, other, lk in ((("連系までの月数（取得の形別）", "Months to grid connection by structure"), x["lead_s"], x["lead_s_other"], "scheme"),
                                  (("連系までの月数（電圧別）", "Months to grid connection by voltage class"), x["lead_v"], x["lead_v_other"], "volt")):
         for r in rws:
             add(kind, (r["k"], _en_label(lk, r["k"])), ("中央値", "median"), _g(r["med"]), ("か月", "months"), r["n"],
-                ((f"月数のある{MIN_GROUP}件未満の区分（{other}件）は除く" if other else ""), (f"Groups with fewer than {MIN_GROUP} figures ({other} projects) excluded" if other else "")))
+                ((f"数えた案件が{MIN_GROUP}件未満の区分（{other}件）は除く" if other else ""), (f"Groups with fewer than {MIN_GROUP} figures ({other} projects) excluded" if other else "")))
             for ja, en in LEAD_BANDS:
                 add(kind, (r["k"], _en_label(lk, r["k"])), (ja, en), r["bands"].get(ja, 0), U, r["n"])
     for h, c in sorted(s["half"].items()):
@@ -1119,8 +1177,8 @@ def section_lead_by_scheme(x, s, lang):
     n, k = x["n"], x["n_lead"]
     if not x["lead_s"]:
         return ""
-    h1_, h2_, h3_ = {"ja": ("取得の形", "月数のある件", "中央値"), "en": ("Structure", "Projects with a figure", "Median"),
-                     "zh": ("取得方式", "有月数的项目", "中位数")}[lang]
+    h1_, h2_, h3_ = {"ja": ("取得の形", "数えた件", "中央値"), "en": ("Structure", "Projects counted", "Median"),
+                     "zh": ("取得方式", "计入的项目", "中位数")}[lang]
     head = [h1_, h2_, h3_] + [(ja if J else (_zh_label("band", ja) if lang == "zh" else en)) for ja, en in LEAD_BANDS]
     unit_m = {"ja": "か月", "en": " months", "zh": "个月"}[lang]
     body = "".join(
@@ -1128,23 +1186,23 @@ def section_lead_by_scheme(x, s, lang):
         + "".join(f'<td class="n">{r["bands"].get(ja, 0)}</td>' for ja, _ in LEAD_BANDS) + "</tr>" for r in x["lead_s"])
     if J:
         vmed = "、".join(f"{_vl(r['k'], lang)}が{_g(r['med'])}か月（{r['n']}件）" for r in x["lead_v"])
-        other = f"月数のある件が{MIN_GROUP}件未満の取得の形（{x['lead_s_other']}件）は表に出していません。" if x["lead_s_other"] else ""
+        other = f"数えた案件が{MIN_GROUP}件未満の取得の形（{x['lead_s_other']}件）は表に出していません。" if x["lead_s_other"] else ""
         return f"""<section class="md" id="lead-structure"><div class="container">
   <div class="section-label">連系までの月数×取得の形</div>
   <h2 class="md-h">連系までの月数を、取得の形ごとに</h2>
-  <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」がある{k}件を、取得の形ごとに数えました（全{n}件のうち{n - k}件は月数が無く、数えていません）。{f"電圧で分けると、中央値は{vmed}です。" if vmed else ""}</p>
-  <div class="md-scroll"><table class="md-t"><caption>取得の形ごとの、回答書の連系までの月数（中央値と区分ごとの件数・月数のある{k}件）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
+  <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」を、{lead_scope("ja")}{k}件で、取得の形ごとに数えました。{lead_left_out(n, k, "ja")}{f"電圧で分けると、中央値は{vmed}です。" if vmed else ""}</p>
+  <div class="md-scroll"><table class="md-t"><caption>取得の形ごとの、回答書の連系までの月数（中央値と区分ごとの件数・{lead_scope("ja")}{k}件）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
   <p class="md-note">運転開始の予定日から数えた月数ではありません。{other}</p>
 </div></section>
 """
     if lang == "zh":
         vmed = "；".join(f"{_vl(r['k'], lang)}为{_g(r['med'])}个月（{r['n']}个）" for r in x["lead_v"])
-        other = f"有月数的项目不足{MIN_GROUP}个的取得方式（{x['lead_s_other']}个）未列入表中。" if x["lead_s_other"] else ""
+        other = f"计入的项目不足{MIN_GROUP}个的取得方式（{x['lead_s_other']}个）未列入表中。" if x["lead_s_other"] else ""
         return f"""<section class="md" id="lead-structure"><div class="container">
   <div class="section-label">并网所需月数×取得方式</div>
   <h2 class="md-h">按取得方式看并网所需月数</h2>
-  <p class="md-lead">将接入系统研究答复书中写明“并网所需月数”的{k}个项目，按取得方式统计（全部{n}个项目中有{n - k}个没有月数，未计入）。{f"按电压区分，中位数为：{vmed}。" if vmed else ""}</p>
-  <div class="md-scroll"><table class="md-t"><caption>答复书所载并网所需月数，按取得方式统计（中位数与各区间项目数，有月数的{k}个项目）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
+  <p class="md-lead">将接入系统研究答复书中写明“并网所需月数”的项目中的{k}个，按取得方式统计。{lead_left_out(n, k, "zh")}{f"按电压区分，中位数为：{vmed}。" if vmed else ""}</p>
+  <div class="md-scroll"><table class="md-t"><caption>答复书所载并网所需月数，按取得方式统计（中位数与各区间项目数，{k}个项目，{lead_scope("zh")}）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
   <p class="md-note">这不是自预计投运日起算的月数。{other}</p>
 </div></section>
 """
@@ -1154,8 +1212,8 @@ def section_lead_by_scheme(x, s, lang):
     return f"""<section class="md" id="lead-structure"><div class="container">
   <div class="section-label">Months to connection × structure</div>
   <h2 class="md-h">Months to grid connection, by structure</h2>
-  <p class="md-lead">The {k} projects whose grid connection study answer states the months needed to connect, counted by structure ({n - k} of the {n} projects have no figure and are not counted).{f" By voltage class, the median is {vmed}." if vmed else ""}</p>
-  <div class="md-scroll"><table class="md-t"><caption>Months to grid connection stated in the utility&rsquo;s answer, by structure (median and counts per band, {k} projects with a figure)</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
+  <p class="md-lead">{k} projects whose grid connection study answer states the months needed to connect, counted by structure. {lead_left_out(n, k, "en")}{f" By voltage class, the median is {vmed}." if vmed else ""}</p>
+  <div class="md-scroll"><table class="md-t"><caption>Months to grid connection stated in the utility&rsquo;s answer, by structure (median and counts per band, {k} projects; {lead_scope("en")})</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
   <p class="md-note">These are not months from the planned commercial operation date.{other}</p>
 </div></section>
 """
@@ -1414,7 +1472,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">連系の時期</div>
   <h2 class="md-h">連系の見込み</h2>
-  <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないが月数が分かるのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。回答書に月数が書かれているのは、予定の決まっている件も合わせて{len(s['lead'])}件で、「回答書の工期」の図はこの{len(s['lead'])}件を数えています。月数は回答書の記載のままです。数え始め（工事費負担金の入金からなど）まで当社のデータに入っているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。残りは当社のデータに数え始めが無いだけで、回答書に書かれていないという意味ではありません。</p>
+  <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないので月数で数えたのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。「回答書の工期」の図は、予定の決まっている件も合わせて{len(s['lead'])}件を数えています。{lead_left_out(s['n'], len(s['lead']), 'ja')}月数は回答書の記載のままです。数え始め（工事費負担金の入金からなど）まで当社のデータに入っているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。数えた案件の残りは、当社のデータに数え始めが無いだけで、回答書に書かれていないという意味ではありません。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">運転開始の予定（年度・半期）</h3>{bar_rows(half_pairs, s['ym_known'])}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">回答書の工期（連系までの月数）{f'　中央値 {_g(s["lead_median"])}か月' if s['lead_median'] else ''}</h3>{bar_rows(band_pairs, len(s['lead']))}
@@ -1930,7 +1988,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">Grid connection timing</div>
   <h2 class="md-h">Expected grid connection</h2>
-  <p class="md-lead">Projects with a planned operation date are counted by Japanese fiscal half-year (the fiscal year starts in April); the others by the months to connection stated in the grid connection study answer. {s['ym_known']} projects have a planned date, {s['lead_only']} have no planned date but a stated number of months, and {undated} are under review. In all, {len(s['lead'])} projects (including some with a planned date) have a stated number of months; the &ldquo;Months to connection&rdquo; chart counts these {len(s['lead'])}.</p>
+  <p class="md-lead">Projects with a planned operation date are counted by Japanese fiscal half-year (the fiscal year starts in April); the others by the months to connection stated in the grid connection study answer. {s['ym_known']} projects have a planned date, {s['lead_only']} have no planned date and are counted by the stated months, and {undated} are under review. The &ldquo;Months to connection&rdquo; chart counts {len(s['lead'])} projects, including some with a planned date. {lead_left_out(s['n'], len(s['lead']), 'en')}</p>
   <div class="md-grid">
     <div>{H3}Planned operation (fiscal half-year)</h3>{bar_rows(half_pairs, s['ym_known'], lang="en")}</div>
     <div>{H3}Months to connection in the answer{f" &middot; median {_g(s['lead_median'])} months" if s['lead_median'] else ""}</h3>{bar_rows(band_pairs, len(s['lead']), lang="en")}
@@ -2203,7 +2261,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 <section class="md"><div class="container">
   <div class="section-label">并网时间</div>
   <h2 class="md-h">预计并网</h2>
-  <p class="md-lead">已定预计投运日的项目按财年（日本的财年自4月起）上、下半期统计；其余项目按接入系统研究答复书中写明的“并网所需月数”统计。已定预计日期的有{s['ym_known']}个，没有预计日期但写明月数的有{s['lead_only']}个，时间待确认的有{undated}个。答复书中写明月数的项目（含已定预计日期的）共{len(s['lead'])}个，“答复书所载并网所需月数”的图统计的就是这{len(s['lead'])}个。月数以答复书的记载为准。连起算点（如自并网工程费分摊款支付起算）也录入本公司数据的有{len(s['lead']) - s['basis'].get('unspecified', 0)}个。其余只是本公司数据中没有起算点，并不表示答复书没有写明。</p>
+  <p class="md-lead">已定预计投运日的项目按财年（日本的财年自4月起）上、下半期统计；其余项目按接入系统研究答复书中写明的“并网所需月数”统计。已定预计日期的有{s['ym_known']}个，没有预计日期、按月数统计的有{s['lead_only']}个，时间待确认的有{undated}个。“答复书所载并网所需月数”的图统计了{len(s['lead'])}个项目（含已定预计日期的）。{lead_left_out(s['n'], len(s['lead']), 'zh')}月数以答复书的记载为准。连起算点（如自并网工程费分摊款支付起算）也录入本公司数据的有{len(s['lead']) - s['basis'].get('unspecified', 0)}个。计入的其余项目只是本公司数据中没有起算点，并不表示答复书没有写明。</p>
   <div class="md-grid">
     <div>{H3}预计投运（财年上、下半期）</h3>{bar_rows(half_pairs, s['ym_known'], lang="zh")}</div>
     <div>{H3}答复书所载并网所需月数{median}</h3>{bar_rows(band_pairs, len(s['lead']), lang="zh")}

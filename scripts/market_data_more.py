@@ -235,7 +235,7 @@ def project_stats(ps, today):
     mcx["med"] = {r: (_B()._med(mgrp[r]) if len(mgrp[r]) >= MIN_GROUP else None) for r in mcx["rows"]}
     mcx["all_med"] = _B()._med([p["leadMonths"] for p in lead_ps]) if len(lead_ps) >= MIN_GROUP else None
     mcx["unspec"] = sum(1 for p in lead_ps if (p.get("leadBasis") or "unspecified") == "unspecified")
-    return {"asof": today.isoformat(), "n_lead": len(lead_ps), "area_months": mcx, "n": len(ps), "n_mw": len(mw_ps), "n_cod": len(cod_ps),
+    return {"asof": today.isoformat(), "n_lead": len(lead_ps), "lead_ps": lead_ps, "area_months": mcx, "n": len(ps), "n_mw": len(mw_ps), "n_cod": len(cod_ps),
             "area_size": cross(mw_ps, lambda p: p.get("area") or "確認中", lambda p: _size_bin(p["mw"]), SIZE_BINS),
             "scheme_size": cross(mw_ps, lambda p: p.get("scheme") if p.get("scheme") in ("権利譲渡", "完成渡し") else "確認中",
                                  lambda p: _size_bin(p["mw"]), SIZE_BINS),
@@ -448,11 +448,11 @@ def _months_table(cx, J, k):
     if J:
         head = ["管内"] + cols + ["計", "中央値（月）"]
         u, mu = "件", "か月"
-        cap = f"管内ごとの、回答書の連系までの月数（区分ごとの件数と中央値・月数のある{k}件）"
+        cap = f"管内ごとの、回答書の連系までの月数（区分ごとの件数と中央値・{B.lead_scope('ja')}{k}件）"
     else:
         head = ["Grid area"] + [dict(B.LEAD_BANDS)[c] for c in cols] + ["Total", "Median (months)"]
         u, mu = "", " months"
-        cap = f"Months to grid connection stated in the utility's answer, by grid area (counts per band and median, {k} projects with a figure)"
+        cap = f"Months to grid connection stated in the utility's answer, by grid area (counts per band and median, {k} projects; {B.lead_scope('en')})"
 
     def med(v):
         return "—" if v is None else f"{B._g(v)}{mu}"
@@ -476,7 +476,7 @@ def section_months_area(pst, J):
         return f"""<section class="md" id="grid-months-area"><div class="container">
   <div class="section-label">連系までの月数×管内</div>
   <h2 class="md-h">連系までの月数を、管内ごとに</h2>
-  <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」がある{k}件を、管内ごとに数えました。どの管内で、回答書の月数がどのくらいの案件が多いかの見当付けにお使いください。</p>
+  <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」を、{_B().lead_scope("ja")}{k}件で、管内ごとに数えました。どの管内で、回答書の月数がどのくらいの案件が多いかの見当付けにお使いください。{_B().lead_with_excluded(pst["lead_ps"], "ja")}</p>
   {_months_table(cx, True, k)}
   <p class="md-note">起点の違う月数が混ざっており、運転開始の予定日から数えた月数ではありません。{_small_note(cx, J=True)}中央値は、その行の件数が{MIN_GROUP}件以上のときだけ出しています。毎朝、公開の一覧（projects.json）から数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
@@ -484,7 +484,7 @@ def section_months_area(pst, J):
     return f"""<section class="md" id="grid-months-area"><div class="container">
   <div class="section-label">Months to connection &times; grid area</div>
   <h2 class="md-h">Months to grid connection, by grid area</h2>
-  <p class="md-lead">The {k} projects whose grid connection study answer states the months needed to connect, counted by grid area.</p>
+  <p class="md-lead">The {k} projects whose grid connection study answer states the months needed to connect, counted by grid area ({_B().lead_scope("en")}).{_B().lead_with_excluded(pst["lead_ps"], "en")}</p>
   {_months_table(cx, False, k)}
   <p class="md-note">Figures with different start points are mixed; these are not months from the planned commercial operation date.{_small_note(cx, J=False)} A median is shown only for rows with {MIN_GROUP} or more projects. Recounted every morning from the public project list (as of <time datetime="{asof}">{asof}</time>).</p>
 </div></section>
