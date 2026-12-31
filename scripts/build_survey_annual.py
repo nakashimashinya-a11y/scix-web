@@ -13,7 +13,7 @@
   research/flash/index.html（市場ノート 見通し）                         管区ごとの前月の値段・決まっている予定
 
 決め: 管区の並びはどの図でも 北海道→九州 の決まった順（値で並べ替えない）。件数が MIN_AREA 未満の管区は「そのほかの管区」にまとめる。
-      月数の中央値は、月数のある案件が MIN_LEAD 件以上の区分だけ出す。1か所の収益・先の値段・価格は書かない。
+      月数の中央値は、数えた案件が MIN_LEAD 件以上の区分だけ出す。1か所の収益・先の値段・価格は書かない。
 
 使い方（年の終わりに、出す日の数字で1回）:
     python3 scripts/build_survey_annual.py --year 2026 --fetch            # 公開の口と、リポジトリの今の頁から数えて控えを作り、頁と CSV を焼く（控えが既にあれば止まる）
@@ -42,7 +42,7 @@ from inject_stats import _esc  # noqa: E402
 
 BASE, MARKET = bs.BASE, bs.MARKET
 AREA_ORDER, OTHER = bs.AREA_ORDER, bs.OTHER
-MIN_LEAD = 5            # 月数の中央値を出す区分の下限（月数のある案件の数）
+MIN_LEAD = 5            # 月数の中央値を出す区分の下限（数えた案件の数）
 MIN_SHOW = 3            # リクエストの数がこれ未満の選択肢は出さない（/market-data の買主のリクエストの段と同じ線）
 SLUG = {a: s for a, s, _ in bmd.AREAS}
 C_G, C_B, C_N, C_X = bs.C_PAID, bs.C_BEFORE, "#1F2A48", bs.C_NONE   # 緑・青・紺・灰（明るさも違う組）
@@ -66,6 +66,7 @@ def mix_cell(xs):
 
 def lead_stats(projects):
     """projects.json（公開の項目）→ 連系までの月数（回答書の記載）の、管区・電圧・渡し方ごとの中央値と真ん中の半分。"""
+    # 一覧の leadMonths は、払い終えた・もうつながっている・予定がずっと先の案件では空（build_projects_json.py の cod_info）＝「月数のある案件の全部」ではない
     ps = [p for p in projects if isinstance(p.get("leadMonths"), (int, float)) and not isinstance(p.get("leadMonths"), bool)]
 
     def rows(key, order):
@@ -221,7 +222,7 @@ def schedule(fd, year):
             if isinstance(x, dict) and str(x.get("d") or "")[:4] == str(year + 1) and x.get("k") in ("need", "auction", "rule") and x.get("u")]
 
 
-def collect(year, as_of, cards, needs, projects, weekly_csv, monthly, fd, generated_at=""):
+def collect(year, as_of, cards, needs, projects, weekly_csv, monthly, fd, generated_at="", lead_summary=None):
     """公開の元 → 年のまとめの控え（区分ごとの数だけ）。"""
     sv = bs.count(cards, needs, as_of, generated_at)
     return {
@@ -230,7 +231,7 @@ def collect(year, as_of, cards, needs, projects, weekly_csv, monthly, fd, genera
         "mix": {"rows": bs._area_rows(cards, mix_cell), "all": mix_cell(cards)},
         "weekly": weekly_rows(weekly_csv),
         "cod": cod_stats(projects, as_of),
-        "lead": lead_stats(projects),
+        "lead": dict(lead_stats(projects), **({"summary": lead_summary} if lead_summary else {})),
         "gap": gap_stats(cards, needs),
         "frame": {"monthly": monthly, "byArea": area_prices(fd)},
         "schedule": schedule(fd, year),
@@ -263,9 +264,11 @@ def fetch(year, as_of):
     cards, needs = c.get("cards"), n.get("needs")
     if not isinstance(cards, list) or not isinstance(needs, list):
         raise ValueError("公開の口の形が変わった（cards・needs が配列でない）")
-    projects = json.loads(_read("projects.json")).get("projects") or []
+    pj = json.loads(_read("projects.json"))
+    projects, ls = pj.get("projects") or [], pj.get("leadSummary")
     return collect(year, as_of, cards, needs, projects, _read("files/market-data/market-data-weekly.csv"),
-                   frame_monthly(os.path.join(ROOT, "research"), year), flash_data(_read("research/flash/index.html")), str(c.get("generatedAt") or ""))
+                   frame_monthly(os.path.join(ROOT, "research"), year), flash_data(_read("research/flash/index.html")), str(c.get("generatedAt") or ""),
+                   {k: ls[k] for k in ("withMonths", "none", "excluded")} if ls else None)
 
 
 # ---------------------------------------------------------------- 言葉と図
@@ -395,6 +398,11 @@ def fig_cod(d, lang):
     return _fig(label, lg + "".join(rows), cap)
 
 
+def left_out(L, lang):
+    """月数を数えなかった案件が何か（/market-data と同じ字）。訳ごとの件数は、その日の控え（L["summary"]）が在る号だけ書く。"""
+    return bmd.lead_left_out(L["base"], L["n"], lang, L.get("summary") or {})
+
+
 def fig_lead(d, lang):
     """連系までの月数: 管区・電圧・渡し方ごとの、中央値（点）と真ん中の半分（帯）。"""
     J = lang == "ja"
@@ -405,8 +413,8 @@ def fig_lead(d, lang):
     u = "か月" if J else " mo"
 
     def row(name, r, key=False):
-        tip = (f'{name}: 中央値 {bs.n_(r["median"])}か月（真ん中の半分は {bs.n_(r["q1"])}〜{bs.n_(r["q3"])}か月・月数のある{r["n"]}件）' if J else
-               f'{name}: median {bs.n_(r["median"])} months (middle half {bs.n_(r["q1"])}–{bs.n_(r["q3"])}; {r["n"]} listings with a figure)')
+        tip = (f'{name}: 中央値 {bs.n_(r["median"])}か月（真ん中の半分は {bs.n_(r["q1"])}〜{bs.n_(r["q3"])}か月・数えた{r["n"]}件）' if J else
+               f'{name}: median {bs.n_(r["median"])} months (middle half {bs.n_(r["q1"])}–{bs.n_(r["q3"])}; {r["n"]} listings counted)')
         tr = (f'<span class="sva-r"><span class="sva-rg" style="left:{bs._w(r["q1"], mx)};width:{bs._w(r["q3"] - r["q1"], mx)}"></span>'
               f'<span class="sva-dot" style="left:{bs._w(r["median"], mx)}"></span></span>')
         return _row(name, (f'{r["n"]}件' if J else f'{r["n"]} listings'), tr, bs.n_(r["median"]), u, tip, key)
@@ -414,12 +422,12 @@ def fig_lead(d, lang):
     parts = [f'<p class="sva-g">{"管区ごと" if J else "By grid area"}</p>'] + [row(an(r["k"], lang), r) for r in L["byArea"]]
     parts += [f'<p class="sva-g">{"電圧ごと" if J else "By voltage class"}</p>'] + [row(r["k"] if J else VOLT_EN[r["k"]], r) for r in L["byVoltage"]]
     parts += [f'<p class="sva-g">{"渡し方ごと" if J else "By deal type"}</p>'] + [row(r["k"] if J else SCHEME_EN[r["k"]], r) for r in L["byScheme"]]
-    lab_areas = ("、" if J else ", ").join(f'{an(r["k"], lang)}{bs.n_(r["median"])}' + ("か月" if J else "") for r in L["byArea"])
+    lab_areas = ("、" if J else ", ").join(an(r["k"], lang) + ("" if J else " ") + bs.n_(r["median"]) + ("か月" if J else "") for r in L["byArea"])
     label = (f'連系までの月数の中央値。管区ごとに、{lab_areas}。' if J else f'Median months to grid connection by area: {lab_areas}.')
     lg = ('<ul class="sv-legend"><li><i style="background:#0F7A52;border-radius:50%"></i>' + ("中央値（真ん中の値）" if J else "Median") + '</li>'
           '<li><i style="background:#9AD3B8;height:8px;width:18px;border-radius:4px"></i>' + ("真ん中の半分の案件が入る幅" if J else "Range covering the middle half of listings") + "</li></ul>")
-    cap = (f'「連系までの月数」は、送配電会社の回答書（接続検討回答書）に書かれた、電線につながるまでの工事の月数です。起点（工事費負担金の支払いからなど）は回答書の記載のままです。売り案件{L["base"]}件のうち、月数のある{L["n"]}件を数えました。月数のある案件が{MIN_LEAD}件未満の区分は出していません。' if J else
-           f'“Months to grid connection” is the works period written in the grid operator’s connection study reply; the starting point (for example, from payment of the grid connection cost) is as written there. Of {L["base"]} listings, the {L["n"]} with a figure are counted. Groups with fewer than {MIN_LEAD} such listings are not shown.')
+    cap = (f'「連系までの月数」は、送配電会社の回答書（接続検討回答書）に書かれた、電線につながるまでの工事の月数です。起点（工事費負担金の支払いからなど）は回答書の記載のままです。売り案件{L["base"]}件のうち、{L["n"]}件を数えました。{left_out(L, "ja")}数えた案件が{MIN_LEAD}件未満の区分は出していません。' if J else
+           f'“Months to grid connection” is the works period written in the grid operator’s connection study reply; the starting point (for example, from payment of the grid connection cost) is as written there. Of {L["base"]} listings, {L["n"]} are counted. {left_out(L, "en")} Groups with fewer than {MIN_LEAD} counted listings are not shown.')
     return _fig(label, lg + "".join(parts) + ax, cap)
 
 
@@ -508,7 +516,7 @@ def fig_frame_area(d, lang):
             tip = f'{name}・{nm}: ' + (f"{v:.2f}円" if v is not None else "数字なし") if J else f'{name}, {nm}: ' + (f"{v:.2f} yen" if v is not None else "no figure")
             out.append(_row(name if i == 0 else "", "", _bar(v or 0, mx, cls), (f"{v:.2f}" if v is not None else "—"), ("円" if J else " yen") if v is not None else "", tip, cls="is-a" if i == 0 else ""))
     fr = [r for r in ba["rows"] if r["frame"] is not None]
-    lab_areas = ("、" if J else ", ").join(f'{an(r["area"], lang)}{r["frame"]:.2f}' + ("円" if J else "") for r in fr)
+    lab_areas = ("、" if J else ", ").join(an(r["area"], lang) + ("" if J else " ") + f'{r["frame"]:.2f}' + ("円" if J else "") for r in fr)
     label = (f'{ym_lab(ba["month"], lang)}の蓄電池向けの枠の値段の平均。{lab_areas}。' if J else f'Average price of the battery category in {ym_lab(ba["month"], lang)}: {lab_areas} (yen).')
     lg = _legend([(C_N, "蓄電池向けの枠" if J else "Battery category"), (C_B, "一次調整力（蓄電池向けの枠の分を含む全体）" if J else "Primary reserve (all, including the battery category)")])
     cap = (f'{ym_lab(ba["month"], lang)}の月の全部の日の平均です。値段は、1kWの設備を30分待機させた時に受け取る額です。出典: {eprx_credit.credit("ja")}（取引結果の速報値・<a href="/research/flash">蓄電所の市場ノート 見通し</a>の「ひと目で」と同じ数字）。「—」は、その月の数字がない管区です。' if J else
@@ -622,7 +630,7 @@ def texts(d, lang):
         sub = f"売りに出ている蓄電所の案件{nl}件を、管区・電圧・渡し方で数えました。連系までの月数は、管区で大きく違います"
         desc = (f"{bs.ja_day(d['asOf'])}時点。系統用蓄電池（蓄電所）の売り案件{nl}件の、管区・電圧・渡し方ごとの数、連系までの月数の管区ごとの中央値（{lead_span}）、"
                 f"買主のリクエストとのずれ、需給調整市場の1年。図と CSV つき。運営 サイエンスエックス。")
-        three = [f"送配電会社の回答書に書かれた<b>連系までの月数</b>の中央値は、管区ごとに、<b>{lead_ja}</b>でした（月数のある{L['n']}件）。"]
+        three = [f"送配電会社の回答書に書かれた<b>連系までの月数</b>の中央値は、管区ごとに、<b>{lead_ja}</b>でした（{bmd.lead_scope('ja')}{L['n']}件）。"]
         if sr:
             three.append(f"買主のリクエストで渡し方を書いた{g['saleSet']}件のうち、<b>{sr['req']}件が権利渡し</b>を挙げました。売り案件{g['listings']}件のうち、権利渡しに合うのは<b>{sr['list']}件（{bs.pct(sr['list'], g['listings'])}%）</b>です。")
         if f:
@@ -633,13 +641,24 @@ def texts(d, lang):
         sub = f"{nl} battery storage projects for sale in Japan, counted by grid area, voltage class and deal type. Months to grid connection differ widely by area."
         desc = (f"As of {bs.en_day(d['asOf'])}: {nl} battery storage projects for sale in Japan by grid area, voltage and deal type, "
                 "months to grid connection and buyer demand.")
-        three = [f"The median <b>months to grid connection</b> written in grid operators’ replies, by area: <b>{lead_en}</b> ({L['n']} listings with a figure)."]
+        three = [f"The median <b>months to grid connection</b> written in grid operators’ replies, by area: <b>{lead_en}</b> ({L['n']} listings; {bmd.lead_scope('en')})."]
         if sr:
             three.append(f"Of the {g['saleSet']} buyer requests stating a deal type, <b>{sr['req']} name transfer of rights</b>. Of {g['listings']} listings, <b>{sr['list']} ({bs.pct(sr['list'], g['listings'])}%)</b> can be bought that way.")
         if f:
             three.append(f"In the balancing market’s battery category (national), {ym_lab(f['month'], 'en')} saw <b>{p1(f['per100'])}</b> offered per 100 of volume bought, at an average price of <b>{f['yen']:.2f} yen</b>; "
                          f"{ym_lab(l['month'], 'en')} saw <b>{p1(l['per100'])}</b> and <b>{l['yen']:.2f} yen</b>.")
     return {"title": title, "sub": sub, "desc": desc, "three": three}
+
+
+def modified(d):
+    """直した日（直した点が無ければ、数えた日）。構造化データと sitemap の更新日。"""
+    return max([d["asOf"]] + [x["d"] for x in d.get("corrections") or []])
+
+
+def fixes(d, lang):
+    """発行した後に直した点（控えの corrections。数は動かさず、書き方の間違いだけを直した時に1行足す）。"""
+    J = lang == "ja"
+    return "".join(f'    <li>{bs.ja_day(x["d"]) + "に直した点: " if J else "Correction, " + bs.en_day(x["d"]) + ": "}{_esc(x[lang])}</li>\n' for x in d.get("corrections") or [])
 
 
 def overview(d, lang):
@@ -660,7 +679,7 @@ def overview(d, lang):
   <dt>数え方</dt><dd><ul>
     <li>図1・図3・図6・図7: 蓄電所マーケットの公開の一覧の売り案件 {nl}件を数えました。数え方は、<a href="/research/survey">毎月の号</a>と同じです。</li>
     <li>図2: 週の終わりに一覧に載っていた件数です（<a href="/market-data">売り案件の市場データ</a>の「週ごとの推移」と同じ数字）。</li>
-    <li>図4・図5: 当社サイトの公開の一覧の {L['base']}件のうち、運転開始の見込みの月が{bs.ja_ym(d['asOf'][:7])}か、それより後の {c['n']}件（図4）と、回答書に連系までの月数が書かれている {L['n']}件（図5）を数えました。月数の起点は、回答書の記載のままです。</li>
+    <li>図4・図5: 当社サイトの公開の一覧の {L['base']}件のうち、運転開始の見込みの月が{bs.ja_ym(d['asOf'][:7])}か、それより後の {c['n']}件（図4）と、連系までの月数を数えた {L['n']}件（図5）です。図5では、{left_out(L, 'ja')}月数の起点は、回答書の記載のままです。</li>
     <li>図5の中央値は、案件を月数の短い順に並べた時の、真ん中の値です。帯は、真ん中の半分の案件が入る幅です。</li>
     <li>図6: リクエストが書いた条件ごとに、その条件を書いたリクエストの数と、条件に合う売り案件の数を並べました。管区はいくつも選べるので、割合の合計は100%を超えます。</li>
     <li>図8・図9: {eprx_credit.credit("ja")}した数字です（取引結果の速報値）。蓄電所の市場ノートの月報と、毎朝のページに載せた数字だけを使っています。</li>
@@ -670,8 +689,8 @@ def overview(d, lang):
     <li>売り案件の数の増え方は、当社が一覧に載せた作業の波で、市場の伸びを表すものではありません。</li>
     <li>連系までの月数は、回答書に書かれた見込みです。実際にかかる月数は、案件ごとに変わります。</li>
     <li>需給調整市場の数字は、過去の月の結果です。これからの値段を示すものではありません。1か所の蓄電所の収入を示すものでもありません。</li>
-    <li>件数が{bs.MIN_AREA}件未満の管区は「{OTHER}」にまとめ、月数のある案件が{MIN_LEAD}件未満の区分は出していません。</li>
-    <li>数は時点のものです。毎朝の数は<a href="/market-data">売り案件の市場データ</a>と<a href="/research/flash">蓄電所の市場ノート 見通し</a>にあります。</li>
+    <li>件数が{bs.MIN_AREA}件未満の管区は「{OTHER}」にまとめ、数えた案件が{MIN_LEAD}件未満の区分は出していません。</li>
+{fixes(d, 'ja')}    <li>数は時点のものです。毎朝の数は<a href="/market-data">売り案件の市場データ</a>と<a href="/research/flash">蓄電所の市場ノート 見通し</a>にあります。</li>
   </ul></dd>
 </dl>"""
     when = bs.en_day(d["asOf"]) + (f" (public list generated at {t[1]} JST on {bs.en_day(t[0])})" if t else "")
@@ -685,7 +704,7 @@ def overview(d, lang):
   <dt>How we counted</dt><dd><ul>
     <li>Figures 1, 3, 6 and 7: the {nl} listings on the marketplace's public list, counted the same way as in the <a href="/en/research/survey">monthly issues</a>.</li>
     <li>Figure 2: listings shown at the end of each week (the same figures as “weekly trend” on <a href="/en/market-data">market data</a>).</li>
-    <li>Figures 4 and 5: of the {L['base']} projects on our website's public list, the {c['n']} with a planned month of start in {bs.en_ym(d['asOf'][:7])} or later (Figure 4) and the {L['n']} whose reply states the months to grid connection (Figure 5). The starting point of the period is as written in each reply.</li>
+    <li>Figures 4 and 5: of the {L['base']} projects on our website's public list, the {c['n']} with a planned month of start in {bs.en_ym(d['asOf'][:7])} or later (Figure 4) and the {L['n']} counted for months to grid connection (Figure 5). In Figure 5, {(lambda s: s[:1].lower() + s[1:])(left_out(L, 'en'))} The starting point of the period is as written in each reply.</li>
     <li>The median in Figure 5 is the middle value when listings are ordered by months; the band covers the middle half of listings.</li>
     <li>Figure 6: for each condition, the number of requests stating it and the number of listings meeting it. A request may name several grid areas, so shares add up to more than 100%.</li>
     <li>Figures 8 and 9: {eprx_credit.credit("en")} Trading results, preliminary. Only figures already published in Battery Storage Market Notes are used.</li>
@@ -695,8 +714,8 @@ def overview(d, lang):
     <li>Growth in the number of listings reflects when we added projects to the list; it is not a measure of market growth.</li>
     <li>Months to grid connection are the estimates written in the replies; actual periods vary by project.</li>
     <li>Balancing-market figures are results for past months. They do not indicate future prices, nor the income of any single plant.</li>
-    <li>Grid areas with fewer than {bs.MIN_AREA} listings are grouped as “Other areas”; groups with fewer than {MIN_LEAD} listings with a figure are not shown.</li>
-    <li>The figures are a snapshot. Daily figures are on <a href="/en/market-data">market data</a> and <a href="/en/research/flash">Battery Storage Market Notes: Daily Outlook</a>.</li>
+    <li>Grid areas with fewer than {bs.MIN_AREA} listings are grouped as “Other areas”; groups with fewer than {MIN_LEAD} counted listings are not shown.</li>
+{fixes(d, 'en')}    <li>The figures are a snapshot. Daily figures are on <a href="/en/market-data">market data</a> and <a href="/en/research/flash">Battery Storage Market Notes: Daily Outlook</a>.</li>
   </ul></dd>
 </dl>"""
 
@@ -731,10 +750,10 @@ def render_annual(d, lang):
              [("Home", "/en"), ("Market Research", "/en/research"), ("Chikudensho Market Survey", idx), (f"{d['year']} in Review", path)])
     jsonld = "\n".join([
         bmd.ld({"@context": "https://schema.org", "@type": "Report", "@id": BASE + path + "#report", "url": BASE + path, "headline": name, "name": tx["title"],
-                "description": tx["desc"], "inLanguage": lang, "datePublished": d["asOf"], "dateModified": d["asOf"], "author": org, "publisher": org,
+                "description": tx["desc"], "inLanguage": lang, "datePublished": d["asOf"], "dateModified": modified(d), "author": org, "publisher": org,
                 "isPartOf": {"@type": "WebSite", "url": BASE + "/", "name": "ScienceX"}, "mainEntityOfPage": BASE + path}),
         bmd.ld({"@context": "https://schema.org", "@type": "Dataset", "@id": BASE + path + "#dataset", "name": name, "description": tx["desc"] + (" 価格・案件名・所在地は含まない。" if J else " No prices, project names or sites."),
-                "url": BASE + path, "inLanguage": lang, "creator": org, "publisher": org, "isAccessibleForFree": True, "datePublished": d["asOf"], "dateModified": d["asOf"],
+                "url": BASE + path, "inLanguage": lang, "creator": org, "publisher": org, "isAccessibleForFree": True, "datePublished": d["asOf"], "dateModified": modified(d),
                 "temporalCoverage": str(d["year"]), "spatialCoverage": {"@type": "Place", "name": "日本（9電力管内）" if J else "Japan (9 grid areas)"},
                 "keywords": (["系統用蓄電池", "蓄電所", "売り案件", "管区", "連系までの月数", "買主のリクエスト", "需給調整市場", "調査"] if J else
                              ["Japan", "grid-scale battery storage", "BESS", "projects for sale", "grid connection lead time", "balancing market", "survey"]),

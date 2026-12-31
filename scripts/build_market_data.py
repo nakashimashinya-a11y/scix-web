@@ -592,13 +592,14 @@ def lead_summary():
 
 def lead_scope(lang):
     """表の題や書き出しに添える、数えた範囲。"""
-    return {"ja": "工事のお金を払い終えた案件などを除いた", "en": "projects already paid for, already connected or planned much later are left out",
+    return {"ja": "工事のお金を払い終えた案件などを除いた", "en": "projects that have already paid the grid construction cost, are already connected or are planned much later are left out",
             "zh": "不含已付清并网工程费等的项目"}[lang]
 
 
-def lead_left_out(n, k, lang):
-    """n 件のうち、月数を数えた k 件のほかの案件が何か。控えが無いか数が合わない時は、件数の内訳を書かない。"""
-    r, d = n - k, lead_summary()
+def lead_left_out(n, k, lang, d=None):
+    """n 件のうち、月数を数えた k 件のほかの案件が何か。控えが無いか数が合わない時は、件数の内訳を書かない。
+    d＝数えた時の控え（書かなければ今の一覧の控え）。日を決めて数えた頁（年の調べ）は、その日の控えか、無ければ {} を渡す（今の控えを混ぜない）。"""
+    r, d = n - k, lead_summary() if d is None else d
     if not r:
         return ""
     e = (d or {}).get("excluded") or {}
@@ -926,7 +927,7 @@ def summary_rows(ps, s, x, generated, today):
     for ja, en in LEAD_BANDS:
         add(("連系までの月数の区分", "Months to grid connection (bands)"), (ja, en), ("", ""), s["bands"].get(ja, 0), U, len(s["lead"]),
             (f"月数の無い案件と、工事のお金を払い終えた・もうつながっている・予定がずっと先の案件、あわせて{n - len(s['lead'])}件は除く。起点は回答書の記載のまま",
-             f"Excludes {n - len(s['lead'])} projects that have no figure, are already paid for, are already connected or are planned much later; start point as written in the utility's answer"))
+             f"Excludes {n - len(s['lead'])} projects that have no figure, have already paid the grid construction cost, are already connected or are planned much later; start point as written in the utility's answer"))
     for kind, rws, other, lk in ((("連系までの月数（取得の形別）", "Months to grid connection by structure"), x["lead_s"], x["lead_s_other"], "scheme"),
                                  (("連系までの月数（電圧別）", "Months to grid connection by voltage class"), x["lead_v"], x["lead_v_other"], "volt")):
         for r in rws:
