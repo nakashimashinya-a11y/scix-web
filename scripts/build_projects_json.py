@@ -39,6 +39,7 @@ import datetime
 import json
 import os
 import re
+import statistics
 import subprocess
 import sys
 
@@ -265,11 +266,21 @@ def _pos_int(v):
     return n if 1 <= n <= 120 else None
 
 
+# 「支払済」で始まらない書き方の払い終え（2026-12-31）: 「払込済み…」「払込の手続き済み…」と、「…へ振込（振込の控えあり…」。
+# 最初の句だけを読む。保証金だけ・分割の途中・残りがある物は払い終えにしない。
+_COST_DONE = re.compile(r"^(?:払い?込み?(?:の手続き)?済|[^（(。]*へ振り?込み?[（(]振り?込み?の控えあり)")
+_COST_DONE_NG = re.compile(r"保証金|未|予定")
+_COST_PART = re.compile(r"分割|回目|残額|残り|一部|\d\s*(?:割|[%％])")
+
+
 def grid_cost_paid(p):
-    """工事費負担金の支払状況を内部判定用に3値へ。**公開はしない**（判断①の範囲外）。
+    """工事費負担金の支払状況を内部判定用に3値へ。**案件ごとの値は公開しない**（判断①の範囲外。出すのは lead_summary の件数だけ）。
     自由記述（「1割入金済み・残額は買主負担」など）は unknown に倒す。"""
     v = str(p.get("constructionCostStatus") or "").strip()
     if v.startswith(("支払済", "支払い済", "入金済")):
+        return "paid"
+    m = _COST_DONE.match(v)
+    if m and not _COST_DONE_NG.search(m.group(0)) and not _COST_PART.search(v):
         return "paid"
     if v.startswith(("未払", "未納")):
         return "unpaid"
@@ -394,6 +405,32 @@ def cod_info(p, today):
         if hints and max(hints) > _add_months(this_month, months + 12):
             months, basis = None, None
     return _ym_str(ym), months, basis, False
+
+
+LEAD_AREA_MIN = 5   # 管区ごとの控えは、月数が在る案件がこの数以上の管区だけ（市場データの頁の MIN_GROUP と同じ）
+
+
+def lead_summary(items, today):
+    """連系までの月数の控え（件数だけ・案件の番号は入れない）。一覧の leadMonths は、払い終えた・もうつながっている・予定の日がずっと先の案件では空なので、
+    「月数が在るのに数えていない」件数は一覧だけからは分からない。市場データの頁が、除いた件数と、除かない時の数を書くのに使う。
+    items: [(DR2 の案件（上書き済み）, 公開の1件)]。
+      withMonths 月数が在る件数／none 月数が無い件数／excluded 月数は在るが数えていない訳ごとの件数／byArea 除いた物も入れた時の管区ごとの数"""
+    exc = {"paid": 0, "live": 0, "later": 0}
+    months, by_area = [], {}
+    for p, rec in items:
+        n = rec.get("leadMonths") or lead_info(p)[0]
+        if not n:
+            continue
+        months.append(n)
+        by_area.setdefault(rec.get("area") or "確認中", []).append(n)
+        if rec.get("leadMonths"):
+            continue
+        exc["live" if is_live(p, today) else "paid" if grid_cost_paid(p) == "paid" else "later"] += 1
+    areas = {}
+    for a, xs in sorted(by_area.items()):
+        if len(xs) >= LEAD_AREA_MIN:
+            areas[a] = {"n": len(xs), "within12": sum(x <= 12 for x in xs), "over24": sum(x > 24 for x in xs), "median": statistics.median(xs)}
+    return {"withMonths": len(months), "none": len(items) - len(months), "excluded": exc, "byArea": areas}
 
 
 # 電力の手続きの段の読み（DR2 の functions/_lib/grid_stage.ts の depositKind・costKind・gridStage と同じ条件。片方だけ変えると件数が食い違う）
@@ -609,6 +646,14 @@ def selftest():
         # 自由記述の支払状況は「支払済」と見なさない
         (c({"operationStartDate": "2027-01", "leadMonthsFromPayment": 12,
             "constructionCostStatus": "一部入金済み・残額は別途"}), (None, 12, "payment", False)),
+        # 「支払済」で始まらない払い終えの書き方（2026-12-31）。保証金だけ・分割の途中・残りがある物は払い終えにしない
+        (c({"operationStartDate": "2026-10", "leadMonthsFromPayment": 12, "constructionCostStatus": "払込済み（控えは取り寄せ中）"}), ("2026-10", None, None, False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "払込の手続き済み（領収書は確認中）"}), (None, None, None, False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "請求額を電力会社へ振込（振込の控えあり）"}), (None, None, None, False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "保証金を電力会社へ振込（振込の控えあり）"}), (None, 12, "payment", False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "分割払い（1回目 払込済・2回目は来年）"}), (None, 12, "payment", False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "払込済み（1回目だけ。2回目は来年）"}), (None, 12, "payment", False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "未払込（請求済）"}), (None, 12, "payment", False)),
         # 起点の優先順
         (c({"leadMonthsFromApply": 24, "constructionMonths": 30}), (None, 24, "apply", False)),
         (c({"operationStartDate": "契約後6か月"}), (None, 6, "contract", False)),
@@ -690,7 +735,15 @@ def selftest():
         if f not in OVERLAY_STR or f in PUBLIC_KEYS:
             bad += 1
             print(f"NG 上書き欄の一覧: {f}", file=sys.stderr)
-    n = len(cases) + 1 + len(st_cases) + len(fields)
+    # 月数の控え: 除いた訳ごとの件数を足すと、月数が在る件数と合う・番号や自由記述は入らない
+    srcs = [c({"id": "HV-%d" % i, "gridOperator": "東京電力", "leadMonthsFromPayment": 8, **x}) for i, x in enumerate(
+        [{}, {}, {"constructionCostStatus": "払込済み"}, {"completionDate": "済"}, {"operationStartDate": "2031-01"}, {"leadMonthsFromPayment": None}])]
+    recs = [to_public(p, t) for p in srcs]
+    got = lead_summary(list(zip(srcs, recs)), t)
+    if (got["withMonths"], got["none"], got["excluded"]) != (5, 1, {"paid": 1, "live": 1, "later": 1}) or "HV-" in json.dumps(got):
+        bad += 1
+        print(f"NG 月数の控え: {got}", file=sys.stderr)
+    n = len(cases) + 2 + len(st_cases) + len(fields)
     print(f"selftest: {n - bad}/{n} OK", file=sys.stderr)
     return 1 if bad else 0
 
@@ -824,6 +877,7 @@ def main():
         "schema": SCHEMA,
         "source": "dealroom2 (auto-export / public-safe subset)",
         "projectCount": len(public),
+        "leadSummary": lead_summary([(raw_by_id[r["id"]], r) for r in public], today),
         "projects": public,
     }
     with open(out_path, "w", encoding="utf-8") as f:

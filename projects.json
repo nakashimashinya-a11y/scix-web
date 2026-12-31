@@ -3,6 +3,53 @@
   "schema": 3,
   "source": "dealroom2 (auto-export / public-safe subset)",
   "projectCount": 284,
+  "leadSummary": {
+    "withMonths": 245,
+    "none": 39,
+    "excluded": {
+      "paid": 90,
+      "live": 7,
+      "later": 12
+    },
+    "byArea": {
+      "中国": {
+        "n": 13,
+        "within12": 6,
+        "over24": 3,
+        "median": 15
+      },
+      "中部": {
+        "n": 44,
+        "within12": 15,
+        "over24": 5,
+        "median": 18.0
+      },
+      "九州": {
+        "n": 67,
+        "within12": 22,
+        "over24": 31,
+        "median": 23
+      },
+      "東京": {
+        "n": 71,
+        "within12": 47,
+        "over24": 10,
+        "median": 8
+      },
+      "東北": {
+        "n": 25,
+        "within12": 11,
+        "over24": 3,
+        "median": 17
+      },
+      "関西": {
+        "n": 18,
+        "within12": 8,
+        "over24": 4,
+        "median": 15.0
+      }
+    }
+  },
   "projects": [
     {
       "id": "HV-825",
@@ -759,15 +806,15 @@
       "voltage": "高圧",
       "mw": 1.99,
       "mwh": 8.1,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 5,
-      "leadBasis": "payment",
+      "cod": "2026年度",
+      "codYm": "2027-02",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-20",
-      "updatedAt": "2026-12-21"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "HV-772",
@@ -1135,13 +1182,13 @@
       "mwh": 8.1,
       "cod": null,
       "codYm": null,
-      "leadMonths": 18,
-      "leadBasis": "payment",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": null,
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-15",
-      "updatedAt": "2026-12-16"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "HV-731",
@@ -1966,15 +2013,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.4,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 6,
-      "leadBasis": "payment",
+      "cod": "2027年度",
+      "codYm": "2027-05",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-09",
-      "updatedAt": "2026-12-25"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "SHV-644",
@@ -4127,13 +4174,13 @@
       "mwh": 8.1,
       "cod": null,
       "codYm": null,
-      "leadMonths": 18,
-      "leadBasis": "payment",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-10-01",
-      "updatedAt": "2026-10-04"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "SHV-367",
@@ -4263,13 +4310,13 @@
       "mwh": 8.0,
       "cod": "2027年度",
       "codYm": "2027-04",
-      "leadMonths": 3,
-      "leadBasis": "unspecified",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-09-16",
-      "updatedAt": "2026-10-25"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "HV-353",

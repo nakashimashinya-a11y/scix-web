@@ -260,7 +260,8 @@ cur_path, new_path, max_shrink = sys.argv[1], sys.argv[2], float(sys.argv[3])
 def load(p):
     with open(p, encoding="utf-8") as f:
         d = json.load(f)
-    return d.get("schema", 1), {x.get("id"): x for x in d.get("projects", [])}
+    return (d.get("schema", 1), d.get("leadSummary")), {x.get("id"): x for x in d.get("projects", [])}
+# leadSummary＝連系までの月数の控え（件数だけ）。一覧の項目が同じでも、払い終えた案件の月数が DR2 で変わるとこれだけ動く
 (cs, cur), (ns, new) = load(cur_path), load(new_path)
 added, removed = sorted(set(new) - set(cur)), sorted(set(cur) - set(new))
 # 既存案件の公開項目の変更。掲載日・更新日そのものの違いは数えない（中身が変われば生成側が更新日を動かす）
