@@ -137,7 +137,7 @@ W = {
         g_mkt="Markets to sell in", presets=["All", "Primary + wholesale", "Wholesale only"], mk=["Primary reserve", "Composite product", "Secondary / tertiary", "Wholesale market", "Capacity market"],
         s_ng="Sell standby while charging (nega-posi)", s_net="Show what is left after charges", ng_why="Needs wholesale + a standby market",
         v="{v} a month", when="{m} · {r}", net="after charges", r_1="1st of the 9 areas", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", sep=", ", sep2=" and ", all_h="This chart uses all markets, before charges.",
-        map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", less="{v} less than all markets", more_v="{v} more than all markets", g_all="Selling in all markets", g_net="All markets, before charges", none="Turn on at least one market.",
+        map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", less="{v} less than all markets", more_v="{v} more than all markets", g_all="Selling in all markets", g_net="All markets, before charges", none="Turn on at least one market.",
         foot="Our calculation of sales for one 2MW / 8MWh battery running every day (excluding tax, before grid charges).", foot_net="Our calculation of what one 2MW / 8MWh battery keeps after grid charges and stopped days (excluding tax).", read="Read how this is calculated",
         aria="Map of Japan with the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.",
         how="How this is counted, and sources",

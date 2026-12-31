@@ -575,7 +575,7 @@ ol.sim-cols li{display:flex;min-width:0;margin:0;padding:0}
 ol.sim-cols li::before{content:none}
 .sim-cols button{display:flex;flex-direction:column;width:100%;margin:0;padding:4px 0;border:0;border-radius:9px;background:none;font-family:inherit;color:#0B1530;text-align:center;cursor:pointer}
 .sim-cols button:hover{background:rgba(29,78,216,.04)}
-.sim-cols li.on button{background:rgba(29,78,216,.08);box-shadow:inset 0 0 0 2px var(--sim-blue)}
+.sim-cols li.on .p::before{content:"";position:absolute;inset:-26px 0 -3px;box-sizing:border-box;border:2px solid var(--sim-blue);border-radius:9px;background:rgba(29,78,216,.08)}      /* 選んだ月の枠は棒の所で閉じる（下の「30日まで」の字が枠を切らない） */
 /* 額の字は、棒のすぐ上（全部でない時は灰色の棒の上に重なる）。選んだ月は、青い札に白い字 */
 .sim-cols b{position:absolute;left:50%;z-index:1;transform:translateX(-50%);height:20px;margin-bottom:1px;font-size:13px;line-height:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 3px #fff,0 0 3px #fff;transition:bottom .3s ease}
 .sim-cols li.on b{z-index:2;height:24px;margin-bottom:4px;padding:0 7px;border-radius:7px;background:var(--sim-blue);color:#fff;font-size:16px;line-height:24px;font-weight:900;text-shadow:none}
@@ -633,7 +633,7 @@ html[lang] .sim-keys.mix{min-height:88px;align-content:start}
 .sim-card{padding:8px 10px 10px}
 .sim-card.c1 .h{min-height:26px}
 .sim-bars{height:300px;min-height:0;margin-top:4px}ol.sim-cols{padding-left:36px}.sim-ax span{font-size:12px;letter-spacing:-.03em}
-.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}
+.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}.sim-cols li:first-child:not(.on) b{left:0;transform:none}
 .sim-cols em{font-size:12px}.sim-cols em span:not(.x){display:none}
 .sim-cols small{margin:0 -8px}.sim-cols li:first-child:has(+.j) small{visibility:hidden}
 .pk-more>summary{min-height:44px;font-size:15px}
@@ -747,6 +747,7 @@ html[lang] .dy-one .sim-keys.mix{min-height:24px;margin-bottom:6px}
 /* 頭の1行（切り替え・地図のトップへ・答え）が入らない幅: 絵を外す → 答えを次の行へ */
 @media(min-width:1024px) and (max-width:1365px){:is([data-step="2"],[data-step="3"]) .sim-hd{flex-wrap:wrap}:is([data-step="2"],[data-step="3"]) .sim-hd .sim-a1{flex:1 1 100%;height:44px}:is([data-step="2"],[data-step="3"]) .sim-hd .sim-a1 strong{font-size:33px}}
 /* 段②の細い毎月の棒: 月の数字は1つおき（選んだ月はいつも・その両隣は出さない） */
+@media(min-width:1024px) and (max-width:1199px){html:not([lang="en"]) .dl-rd .hint{letter-spacing:-.045em}}
 @media(min-width:1024px) and (max-width:1439px){html:not([lang="en"]) [data-step="2"] .sim-cols li:not(.on):is(:nth-child(even),:has(+.on),.on+li) em{visibility:hidden}}
 @media(min-width:768px) and (max-width:1279px){.sim-vw svg.ic{display:none!important}}
 @media(min-width:768px) and (max-width:1439px){html[lang="en"] .sim-vw svg.ic{display:none!important}html[lang="en"] :is([data-step="2"],[data-step="3"]) .sim-a1 .n{font-size:20px}html[lang="en"] :is([data-step="2"],[data-step="3"]) .sim-a1 strong{font-size:30px}}
