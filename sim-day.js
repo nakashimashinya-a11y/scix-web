@@ -1,13 +1,12 @@
-/* 売上ラボ「毎日・30分ごと」の道具（2026-12-27・切り替えは 12-28）。/column-bess-earnings-day（日英中）が使う。
-   1つの画面に、切り替えと答え1行・左に地図・右に図1つ。見方: 「30分ごと」＝その日に何をしていくら稼いだか／「毎日」＝その月の日ごとの棒と、していた事の帯／「自分の値段で申し込む」＝日×値段の色の表（左の列の入/切）。
-   「毎月」は別の頁（/column-bess-earnings・sim-earn.js）。3つの切り替え（.sim-vw）は、どの画面でも図の上の同じ場所。棒を押すと選べて、地図と答えがその額に替わるのは、毎月・毎日・30分ごとで同じ（中島さん 2026-12-28「3つの切り替えが本当だよね」）。
-   目盛りは動かさない（中島さん 2026-12-27「グラフのスケールが自動…だとなんか比較できない」「ぜんぶそう」）: 棒・地図・表の色の目盛りは「全部の市場に出した時」の、その月・9つの管区ぜんぶから決める（sc()）。
-     市場・管区・日・値段を替えても動かず、月を替えた時だけ替わる。30分の棒は、飛び抜けた30分（100回に1回くらい）に合わせると普段の棒が読めないので、99%が入る額を枠の端にして、はみ出した棒に ▲ を付ける。
+/* 売上ラボの道具の、日ごとの部品（2026-12-27・2026-12-31 に「地図 → 月 → その月の全部の日」の2段へ）。段・管区・月・市場・地図・毎月の棒は /sim-earn.js が持つ。
+   kit(C)＝描く所。字を返すだけの関数で、頁に焼く時も scripts/sim_day.py が node で同じ物を動かす（焼いた絵＝動いた後の絵）。C＝字と色の設定。
+   view(…)＝動く所: 選んだ月の1日〜末日の一覧（rows()）・行のすぐ下に開く1日の図（chart()）・自分の値段の表（bidGrid()）。
+   中島さん 2026-12-31「選んだ管区のその月の、毎日の売上と３０分ごとのコマをずーと並べて」。
+   目盛りは動かさない（中島さん 2026-12-27「グラフのスケールが自動…だとなんか比較できない」「ぜんぶそう」）: 「全部の市場に出した時」の、その月・9つの管区ぜんぶから決める（sc()・一覧のコマは scC()）。
+     市場・管区・日・値段を替えても動かず、月を替えた時だけ替わる。飛び抜けた30分に合わせると普段の棒が読めないので、枠の端で切って ▲ を付ける。
    数の元は /research/bess-day/<YYYY-MM>.json（毎朝、昨日の分が足される）。ここでは数を作らない: 額はその日の合計（a[2]）と30分ごとの稼ぎ（a[1]）をそのまま出し、足すだけ。
      days[].a[管区] = [48字（していた事: 1〜5 待機の商品・a〜e 充電しながら待機・C 充電・D 放電・- なし）, 30分ごとの稼ぎ（円）48個, その日の売上（円）, 天気の言葉, 天気の種類, [平均,最高,最低], 日照, 雨, 太陽光MWh, …]
-   市場を切った時・ネガポジを「やらない」にした時の数は /research/bess-day/sim/<YYYY-MM>.json（選び方ごとに計算ずみの1日）、自分の値段は <YYYY-MM>-bid.json（まとめた数だけ）、
-   電気の値段の線は <YYYY-MM>-jepx.json。どれも触った時（線は描いた後）に読む。
-   描く所（draw…）は字を返すだけの関数で、頁に焼く時も scripts/sim_day.py が node で同じ物を動かす（焼いた絵＝動いた後の絵）。C＝字と色の設定。 */
+   市場を切った時・ネガポジを「やらない」にした時の数と、売った市場ごとの色分けは /research/bess-day/sim/<YYYY-MM>.json（選び方ごとに計算ずみの1日）、自分の値段は <YYYY-MM>-bid.json（まとめた数だけ）、電気の値段は <YYYY-MM>-jepx.json。 */
 (function () {
   'use strict';
   function kit(C) {
@@ -42,8 +41,6 @@
     function holN(x) { return x.hol ? x.hol[C.li] : ''; }
     function vals(M, j) { return M.days[j].a.map(function (x) { return x[2]; }); }
     function sum(M, a) { var s = 0; M.days.forEach(function (x) { s += x.a[a][2]; }); return s; }
-    // 同じ字で出る額は同じ順位にする
-    function rankOf(v, a, f) { v = v.map(function (x) { return rnd(x / f); }); var n = 1, t = v.filter(function (x) { return x === v[a]; }).length > 1; v.forEach(function (x) { if (x > v[a]) n++; }); return n === 1 && !t ? C.rank_1 : fm(t ? C.rank_t : C.rank, { n: C.lang === 'en' ? C.ord[n - 1] : n }); }
     // その月の目盛り。F＝全部の市場の月。u・d＝30分の棒の上と下の端（稼ぎの99%が入る額・払いの90%が入る額。払いの在る30分は少ないので、はみ出すのは合わせて100回に1回くらい）・day＝1日の額の最大（10万円きざみ）
     function pq(v, q) { v.sort(function (x, y) { return x - y; }); return v.length ? v[Math.floor((v.length - 1) * q)] : 0; }
     function up(v, st) { return Math.ceil(v / st - 1e-3) * st; }
@@ -82,13 +79,6 @@
     }
     // ---------------- 答え1行（管区・額・全部の市場とのちがい・いつの何番目か）
     function ans(a, val, df, w) { return '<b class="n">' + esc(C.N[a]) + '</b> <strong>' + esc(val) + '</strong> ' + df + '<span class="w">' + esc(w) + '</span>'; }
-    function gap(g, f) { return rnd(Math.abs(g) / f) ? '<span class="df' + (g > 0 ? ' up' : '') + '">' + esc(fm(g < 0 ? C.less : C.more, { v: f > 1000 ? moneyMan(rnd(Math.abs(g) / 1e4)) : dayVal(Math.abs(g)) })) + '</span> ' : ''; }
-    // mon＝毎日の画面: 終わりに、その月の合計を添える
-    function ansHTML(M, j, a, last, isY, F, mon) {
-      var x = M.days[j], h = holN(x), v = x.a[a][2], f = F && F !== M ? F.days.filter(function (y) { return y.d === x.d; })[0].a[a][2] : v;
-      return ans(a, dayVal(v), gap(v - f, 1000), [dt(x.d, C.fdate) + (h ? C.lp + h + C.rp : ''), x.d === last ? isY ? C.tag_y : C.tag_l : '', rankOf(vals(M, j), a, 1000), mon ? fm(C.mon_t, mdo(M, { v: moneyMan(rnd(sum(M, a) / 1e4)) })) + (M.complete ? '' : fm(C.upto, mdo(M))) : ''].filter(Boolean).join(C.sep));
-    }
-    function mdo(M, o) { var m = +M.ym.slice(5); o = o || {}; o.m = m; o.MM = C.MM[m - 1]; o.mm = o.MM.slice(0, 3); o.d = +M.upto.slice(8); return o; }
     // 電気の売り買いがマイナスの日に、訳を1行。前の日の値段で同じ時間に売り買いしたら黒字だった日（＝当てが外れた日）だけに出す。ほかの訳の日・前の日の値段が無い日には出さない
     // Y＝前の日の30分ごとの値段。1回の充電で買う電気は、1回に売れる電気の 1.25〜1.27倍（充電と送電で減る分）なので、多い方で見る
     function trade(M, j, a) { var x = M.days[j].a[a], s = 0, k; if (M.bk) return M.bk[j][a][3]; if (hasN(M, j, a)) return 0; for (k = 0; k < 48; k++) if ('CD'.indexOf(x[0].charAt(k)) >= 0) s += x[1][k]; return s; }
@@ -162,29 +152,38 @@
       while (over > 0.5 && n++ < 5) { k = v.indexOf(Math.max.apply(null, v)); c = Math.min(v[k], over); v[k] -= c; over -= c; }
       return v.concat(0);
     }
-    function short(v) { var x = Math.abs(v) / (C.lang === 'en' ? 1e3 : 1e4), s = v < 0 && x >= .05 ? '−' : ''; return s + (x > 0 && x < .95 ? x.toFixed(1) : grp(rnd(x))); }
-    function dayTick(top) { var S = [5e4, 1e5, 2e5, 5e5, 1e6, 2e6], k = 0; while (k < S.length - 1 && top / S[k] > 4) k++; return S[k]; }
-    function daysHTML(M, j, a, F) {
-      F = F || M; var n = M.days.length, top = sc(F).day, st = dayTick(top), z = top * .01, v = M.days.map(function (x) { return x.a[a][2]; }), by = {}, show = [], ax = '', o = '', w = n / 6, k;
-      function pc(x) { return (x / (top * 1.01) * 100).toFixed(2) + '%'; }
-      F.days.forEach(function (x) { by[x.d] = x.a[a][2]; });
-      [j, v.indexOf(Math.max.apply(null, v)), v.indexOf(Math.min.apply(null, v)), n - 1].forEach(function (x) { if (!show.some(function (y) { return Math.abs(y - x) < 4; })) show.push(x); });      // 狭い画面で額の字を出す日
-      for (k = 0; k <= top; k += st) ax += '<i style="bottom:' + pc(z + k) + '"><span>' + grp(k / (C.lang === 'en' ? 1e3 : 1e4)) + '</span></i>';
-      M.days.forEach(function (x, i) {
-        var h = z, t = v[i], f = Math.max(0, by[x.d] || 0) + z, on = i === j, wk = C.wd[wd(x.d)], b = '', q = i < w ? (i + .5) / w * 50 : i > n - 1 - w ? 100 - (n - i - .5) / w * 50 : 50;
-        stack(parts(M, i, a), t).forEach(function (y, c) { b += '<i style="bottom:' + pc(h) + ';height:' + pc(y) + ';background:' + (c < 5 ? C.mc[c] : C.NET) + '"></i>'; h += y; });
-        o += '<li class="' + [on ? 'on' : '', show.indexOf(i) >= 0 ? 'k' : '', t < 0 ? 'mi' : ''].filter(Boolean).join(' ') + '"><button type="button" data-n="' + i + '" tabindex="' + (on ? 0 : -1) + '" aria-pressed="' + on + '" aria-label="' + esc(dt(x.d, C.fdate) + ' ' + dayVal(t)) + '"><span class="p"><b style="bottom:' + pc(F !== M && f > h && f - h < top * .1 ? f : h) + ';transform:translateX(-' + (on ? q.toFixed(1) : 50) + '%)">' + esc(on ? dayVal(t) : short(t)) + '</b><u style="height:' + pc(f - z) + '"></u>' + b + '</span><em class="' + wcls(x.d, x.hol).trim() + '">' + (+x.d.slice(8)) + '</em><small class="' + wcls(x.d, x.hol).trim() + '">' + esc(C.lang === 'en' ? wk.charAt(0) : wk.slice(-1)) + '</small></button></li>';
-      });
-      return '<div class="sim-bars"><div class="sim-ax" aria-hidden="true">' + ax + '</div><ol class="sim-cols' + (F !== M ? ' part' : '') + '">' + o + '</ol></div>';
+    // ---------------- 一覧: 選んだ月の1日〜末日を1行ずつ（日・天気・売上・売った市場の色の横の棒・48コマ）
+    // コマの目盛り: その月・9つの管区の稼ぎの95%が入る額（5,000円きざみ）。管区・日・市場を替えても動かない。はみ出したコマは頭で切って印
+    var CH = 26;
+    function scC(F) { if (!F.cu) { var v = []; F.days.forEach(function (x) { x.a.forEach(function (y) { y[1].forEach(function (e) { if (e > 0) v.push(e); }); }); }); F.cu = Math.max(1e4, up(pq(v, 0.95), 5e3)); } return F.cu; }
+    // 48コマ: 高さ＝その30分の額（稼ぎも払いも同じ物差し・払った額は灰色）・地の薄い色＝していた事。c＝48字（無ければ地の色なし・棒は1色）
+    function cells(c, e, top) {
+      var bg = {}, seg = {}, cut = '', o = '', k, n, q;
+      if (c) for (k = 0; k < 48; k = n) { q = c.charAt(k); n = k + 1; while (n < 48 && c.charAt(n) === q) n++; q = col(q); bg[q] = (bg[q] || '') + 'M' + k * 10 + ' 0h' + (n - k) * 10 + 'v' + CH + 'H' + k * 10; }
+      for (k = 0; k < 48; k++) { if (!rnd(e[k])) continue; q = e[k] < 0 ? C.cc : c ? col(c.charAt(k)) : C.NET; seg[q] = (seg[q] || '') + 'M' + (k * 10 + 5) + ' ' + CH + 'v-' + fx(Math.max(1.2, Math.min(Math.abs(e[k]) / top, 1) * CH)); if (Math.abs(e[k]) > top) cut += 'M' + (k * 10 + 2) + ' 7l3 -5l3 5z'; }
+      for (q in bg) o += '<path class="b" fill="' + q + '" d="' + bg[q] + '"/>';
+      for (q in seg) o += '<path class="s" stroke="' + q + '" d="' + seg[q] + '"/>';
+      return '<span class="ce"><svg viewBox="0 0 480 ' + CH + '" preserveAspectRatio="none" aria-hidden="true">' + o + (cut ? '<path fill="#fff" d="' + cut + '"/>' : '') + '</svg></span>';
     }
-    // していた事の帯: 横＝日・縦＝0時から24時。同じ事が続く間は1つの四角にまとめる
-    function bandHTML(M, j, a) {
-      var n = M.days.length, seg = {}, pat = '', g = '', q;
-      M.days.forEach(function (x, i) {
-        for (var k = 0, e, c, b; k < 48; k = e) { c = x.a[a][0].charAt(k); e = k + 1; while (e < 48 && x.a[a][0].charAt(e) === c) e++; b = 'M' + (i * 10 + 1) + ' ' + k * 10 + 'h8v' + (e - k) * 10 + 'h-8z'; q = col(c); seg[q] = (seg[q] || '') + b; if (neg(c)) pat += b; }
-      });
-      for (q in seg) g += '<path fill="' + q + '" d="' + seg[q] + '"/>';
-      return '<div class="by" aria-hidden="true"><i>' + esc(fm(C.hour, { h: 0 })) + '</i><i>' + esc(fm(C.hour, { h: 12 })) + '</i><i>' + esc(fm(C.hour, { h: 24 })) + '</i></div><div class="bd" role="img" aria-label="' + esc(C.g_aria) + '"><svg viewBox="0 0 ' + n * 10 + ' 480" preserveAspectRatio="none" aria-hidden="true">' + g + (pat ? '<path fill="url(#dy-st)" d="' + pat + '"/>' : '') + '</svg><span class="bc" aria-hidden="true" style="left:' + j / n * 100 + '%;width:' + 100 / n + '%"></span><span class="gc" aria-hidden="true"></span></div>';
+    function hbar(p, t, top) { return '<span class="dl-m">' + stack(p, t).map(function (y, c) { return y > 0 ? '<i style="width:' + (y / top * 100).toFixed(2) + '%;background:' + (c < 5 ? C.mc[c] : C.NET) + '"></i>' : ''; }).join('') + '</span>'; }
+    function row(M, i, a, F) {
+      var x = M.days[i], y = x.a[a], h = holN(x), wx = y[3] ? y[3][C.li] : '';
+      return '<li data-n="' + i + '"><button type="button" class="dr" data-n="' + i + '" aria-expanded="false" aria-label="' + esc(dt(x.d, C.rdate) + (h ? C.lp + h + C.rp : '') + ' ' + dayVal(y[2]) + (wx ? ' ' + wx : '')) + '"><span class="d' + wcls(x.d, x.hol) + '">' + (+x.d.slice(8)) + '<small>' + esc(C.wk[wd(x.d)]) + '</small></span>' +
+        '<span class="wx"' + (wx ? ' title="' + esc(wx) + '"' : '') + '>' + (y[4] ? '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wx-' + y[4] + '"/></svg>' : '') + '</span><span class="y' + (y[2] < 0 ? ' mi' : '') + '">' + tenth(y[2]) + '</span>' + hbar(parts(M, i, a), y[2], sc(F).day) + cells(y[0], y[1], scC(F)) + '</button></li>';
+    }
+    function mean(M, a) { var n = M.days.length, e = Z48.slice(), p = null; M.days.forEach(function (x, i) { x.a[a][1].forEach(function (v, k) { e[k] += v / n; }); var q = parts(M, i, a); if (q) p = (p || [0, 0, 0, 0, 0]).map(function (v, k) { return v + q[k] / n; }); }); return { t: sum(M, a) / n, p: p, e: e }; }
+    // 終わりの2行: 1日の平均（何時に稼ぐ管区か）と、途中の月なら、次の日の分がいつ足されるか
+    function rows(M, a, F) {
+      var m = mean(M, a), d = +M.upto.slice(8), nx = function (n) { return new Date(Date.parse(M.upto) + n * 864e5).toISOString().slice(0, 10); };
+      return M.days.map(function (x, i) { return row(M, i, a, F); }).join('') + '<li class="av"><span class="dr"><span class="d">' + esc(C.avg) + '</span><span class="wx"></span><span class="y">' + tenth(m.t) + '</span>' + hbar(m.p, m.t, sc(F).day) + cells('', m.e, scC(F)) + '</span></li>' +
+        (d < nDays(M.ym) ? '<li class="nx">' + esc(fm(C.next, { d: d + 1, a: dt(nx(1), C.md), b: dt(nx(2), C.md) })) + '</li>' : '');
+    }
+    // 指したコマの中身（一覧の頭の1行）。i＝日の番号（-1＝1日の平均）
+    function readHTML(M, i, a, k, P) {
+      var t = hm(k) + '〜' + hm(k + 1), x, c;
+      if (i < 0) return '<b class="t">' + esc(C.avg_l) + ' ' + t + '</b> <b>' + esc(yen(rnd(mean(M, a).e[k]))) + '</b>';
+      x = M.days[i]; c = x.a[a][0].charAt(k);
+      return '<b class="t">' + esc(dt(x.d, C.dopt)) + ' ' + t + '</b> <span>' + doing(c, x.a[a][1][k]) + '</span> <b>' + esc(yen(x.a[a][1][k])) + '</b>' + (P ? ' <span class="p">' + esc(C.t_price) + ' ' + esc(fm(C.kwh, { v: String(P[k]) })) + '</span>' : '');
     }
     // 選んだ日の中身: 選んだ市場ごとの額（色の見本も兼ねる）。m＝選んだ市場の5桁
     function dmixHTML(M, j, a, m) {
@@ -252,238 +251,135 @@
     function dayOpts(M, j) { return M.days.map(function (x, k) { return '<option value="' + k + '"' + (k === j ? ' selected' : '') + '>' + esc(dt(x.d, C.dopt) ) + '</option>'; }).join(''); }
     function monOpts(ms, ym) { return ms.map(function (m) { return '<option value="' + m + '"' + (m === ym ? ' selected' : '') + '>' + esc(dt(m + '-01', C.mopt)) + '</option>'; }).join(''); }
     function fills(v, top) { return v.map(function (x) { var t = Math.max(0, Math.min(1, (x || 0) / top)); return '#' + [[249, 176], [227, 36], [240, 126]].map(function (c) { return ('0' + rnd(c[0] + (c[1] - c[0]) * t).toString(16)).slice(-2); }).join('').toUpperCase(); }); }
-    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['nb', nb], ['doing', doing], ['dayVal', dayVal], ['moneyMan', moneyMan], ['yen', yen], ['vals', vals], ['sum', sum], ['top', top], ['best', best], ['sc', sc], ['scP', scP], ['scB', scB], ['ansHTML', ansHTML], ['lossHTML', lossHTML], ['lossy', lossy], ['tag', tag], ['curHTML', curHTML], ['chart', chart], ['keyHTML', keyHTML], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
-      ['parts', parts], ['stack', stack], ['daysHTML', daysHTML], ['bandHTML', bandHTML], ['dmixHTML', dmixHTML], ['dayOpts', dayOpts], ['monOpts', monOpts], ['fills', fills], ['conv', conv], ['split', split], ['kn', kn], ['topOf', topOf], ['yn', yn], ['bidDay', bidDay], ['bidVals', bidVals], ['bidAns', bidAns], ['bidGrid', bidGrid], ['bidSum', bidSum], ['bidCell', bidCell]].forEach(function (x) { K[x[0]] = x[1]; });
+    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['nb', nb], ['doing', doing], ['dayVal', dayVal], ['moneyMan', moneyMan], ['yen', yen], ['vals', vals], ['sum', sum], ['top', top], ['best', best], ['sc', sc], ['scP', scP], ['scB', scB], ['lossHTML', lossHTML], ['lossy', lossy], ['tag', tag], ['curHTML', curHTML], ['chart', chart], ['keyHTML', keyHTML], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
+      ['parts', parts], ['stack', stack], ['scC', scC], ['mean', mean], ['rows', rows], ['readHTML', readHTML], ['hours', hours], ['dmixHTML', dmixHTML], ['dayOpts', dayOpts], ['monOpts', monOpts], ['fills', fills], ['conv', conv], ['split', split], ['kn', kn], ['topOf', topOf], ['yn', yn], ['bidDay', bidDay], ['bidVals', bidVals], ['bidAns', bidAns], ['bidGrid', bidGrid], ['bidSum', bidSum], ['bidCell', bidCell]].forEach(function (x) { K[x[0]] = x[1]; });
     return K;
   }
   if (typeof document === 'undefined') { module.exports = kit; return; }      // node（焼く時・試験）
 
-  // ================================================================ 動き
-  function start(R) {
-    var C = JSON.parse(R.querySelector('.sim-text').textContent), K = kit(C), base = R.getAttribute('data-src'), base0 = { ja: '/column-bess-earnings', en: '/en/column-bess-earnings', zh: '/zh-column-bess-earnings' }[C.lang], $ = function (s) { return R.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(R.querySelectorAll(s)); };
-    var PRE = ['11111', '10010', '00010'], MODE = ['', 'month', 'bid'];      // mode 0＝30分ごと・1＝毎日・2＝自分の値段
-    // raw＝全部の市場の月（目盛りの元）・M＝いま描く月（選んだ市場）・B＝自分の値段の月・J＝電気の値段の月
-    var cache = {}, idx = null, raw = null, M = null, B = null, J = null, j = 0, a = 0, k = -1, hov = -1, mode = 0, busy = 0, wd = 0, prev = 0, cell = null, st = { m: PRE[0], ng: true }, bid = { q: 0, x: 0, by: 0, w: 0 };      // wd＝人が選んだ日の番号・prev＝自分の値段に入る前の見方・bid.w＝人が選んだ値段（その月に無い日・上限より高い値段は寄せて出すが、選んだ数は覚えておき、在る月に戻れば元の日・元の値段）
-    var selM = $('.dy-m select'), selD = $('.dy-d select'), selK = $('.dy-gk select'), mP = $('.dy-m .sim-prev'), mN = $('.dy-m .sim-next'), dP = $('.dy-d .sim-prev'), dN = $('.dy-d .sim-next'), two = $('.sim-two'), one = $('.dy-one'), mon = $('.dy-mon'), own = $('.dy-bid'), all = $('details.dy-sum'), slot = $('.dy-slot'), go2 = $('.dy-best'), loss = $('.dy-loss'), more = $('.pk-more'), rng = $('.dy-gx input');
-    function yest() { return new Date(Date.now() + 9 * 3600e3 - 864e5).toISOString().slice(0, 10); }
-    function isY() { return idx.last === yest(); }
-    function get(f) {      // f＝月（2026-12）か、sim/ の下の名前
-      if (!cache[f]) {
-        cache[f] = fetch(base + f + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { if (!d || !d.days || !d.days.length) throw new Error('bad'); return d; });
-        cache[f].catch(function () { delete cache[f]; });
-      }
-      return cache[f];
+  // ================================================================ 動き: 一覧・開いた1日・自分の値段の表（段・管区・月・市場は sim-earn.js が持つ）
+  // S＝いま選んでいる物（sim-earn.js と同じ1つ）: S.M＝描く月（選んだ市場）・S.raw＝全部の市場の月（目盛りの元）・S.J＝電気の値段の月・S.B＝自分の値段の月
+  //   S.day＝開いている日（0＝閉じている）・S.k＝人が押した30分（-1＝まだ）・S.q S.x S.w S.by S.bd＝自分の値段の 商品・出す値段・人が選んだ値段・割合で見る・日
+  // app＝ go(替える物)・step(前後の日)・get(ファイル)・months()
+  function view(R, C, K, S, app) {
+    var V = {}, $ = function (s) { return R.querySelector(s); }, ul = $('.dl-u'), rd = $('.dl-rd'), lc = $('.dl-lc'), one = $('.dy-one'), slot = $('.dy-slot'), go2 = $('.dy-best'), loss = $('.dy-loss'), own = $('.dy-bid'), all = $('.dy-sum'), cell = null, hov = -1, j = -1;
+    function at(e, s) { return e.target.closest ? e.target.closest(s) : null; }
+    function slotOf(x, el, n) { n = n || 48; var r = el.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / r.width * n))); }
+    function price(i) { var J = S.J, p = J && J.ym === S.M.ym && i >= 0 && J.days.filter(function (x) { return x.d === S.M.days[i].d; })[0]; return p ? p.a[S.a] : null; }
+    // ---- 一覧
+    function point(i, k) {      // i＝日の番号（-1＝1日の平均・-2＝指していない）
+      var o = R.querySelector('.dl-u .hv'); if (o) o.classList.remove('hv');
+      lc.style.display = i < -1 ? 'none' : 'block';
+      if (i < -1) { rd.innerHTML = '<span class="hint">' + K.esc(C.l_hint) + '</span>'; return; }
+      o = i < 0 ? ul.querySelector('.av') : ul.querySelector('li[data-n="' + i + '"]'); if (o) o.classList.add('hv');
+      lc.style.setProperty('--k', k); rd.innerHTML = K.readHTML(S.M, i, S.a, k, price(i));
     }
-    function works() { return st.m.charAt(3) === '1' && st.m.slice(0, 3) !== '000'; }
-    function plain() { return st.m === PRE[0] && (st.ng || !works()); }      // 全部の市場・ネガポジをやる＝いちばん軽いファイルだけで描ける
-    function none() { return st.m === '00000' && mode < 2; }
-    function P() { var p = J && J.ym === M.ym && J.days.filter(function (x) { return x.d === M.days[j].d; })[0]; return p ? p.a[a] : null; }
-    function url() { return location.origin + location.pathname + '?d=' + M.days[j].d + '&a=' + window.SIM.AREAS[a] + (mode ? '&view=' + MODE[mode] : '') + '&m=' + st.m + (st.ng ? '' : '&ng=0') + (mode === 2 && B ? '&k=' + B.kinds[bid.q][0] + '&x=' + bid.x + (bid.by ? '&c=p' : '') : !mode && k >= 0 ? '&t=' + k : ''); }
-    function addr() { window.SIM.keep({ day: url().split('?')[1] }); try { history.replaceState(history.state, '', url() + location.hash); } catch (e) { /* 住所を替えられなくても図はそのまま */ } }
+    V.list = function () {
+      var f = document.activeElement, n = f && ul.contains(f) && !one.contains(f) ? f.getAttribute('data-n') : null, keep = one.contains(f) ? f : null;
+      if (one.parentNode !== V.home) V.home.appendChild(one);
+      ul.innerHTML = K.rows(S.M, S.a, S.raw); $('.c3 .lg').innerHTML = K.keyHTML(S.M, -1, S.a) + '<span class="pay">' + K.esc(C.l_pay) + '</span>';
+      point(-2); V.open();
+      if (keep) keep.focus({ preventScroll: true }); else if (n !== null && (n = ul.querySelector('button[data-n="' + n + '"]'))) n.focus({ preventScroll: true });
+    };
+    V.home = one.parentNode;
+    // ---- 開いた1日（その日の行のすぐ下）
+    V.open = function () {
+      var o = ul.querySelector('.op'), li, h; j = -1;
+      if (one.parentNode !== V.home) V.home.appendChild(one);
+      if (o) o.remove();
+      ul.querySelectorAll('.dr[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      if (!S.day) return;
+      S.M.days.forEach(function (x, i) { if (+x.d.slice(8) === S.day) j = i; });
+      if (j < 0) return;
+      li = ul.querySelector('li[data-n="' + j + '"]'); li.firstChild.setAttribute('aria-expanded', 'true');
+      o = document.createElement('li'); o.className = 'op'; li.after(o); o.appendChild(one);
+      h = S.M.days[j].hol; $('.dy-one .dt').textContent = K.dt(S.M.days[j].d, C.h_day) + (h ? C.lp + h[C.li] + C.rp : '');
+      $('.dy-one .dn').disabled = S.M.days[j].d === app.last(); $('.dy-one .dp').disabled = !app.has(-1) && j === 0;
+      $('.dy-one .mix').innerHTML = K.dmixHTML(S.M, j, S.a, S.m); loss.hidden = true; chart(); why();
+    };
+    // 枠（選んだ30分）は、人が動かすまで、その日のいちばん高い所。人が押した後は、日・管区・市場・月を替えても同じ時刻のまま
+    function chart() {
+      var P = price(j), b = K.best(S.M.days[j].a[S.a]);
+      $('.dy-ch').innerHTML = K.chart(S.M, j, S.a, P, S.raw, P ? K.scP(S.J) : 0, S.k >= 0 ? S.k : b); $('.dy-ft .sim-keys').innerHTML = K.keyHTML(S.M, j, S.a, P, S.raw); $('.dy-wx').innerHTML = K.skyHTML(S.M, j, S.a, app.last()); setSlot(-1);
+    }
     function setSlot(n, pin) {
-      var b = K.best(M.days[j].a[a]), pl = $('.dy-ch .pl'), cur = $('.dy-ch .cu');
-      if (pin) { k = n; hov = -1; addr(); } else hov = n;
-      n = hov >= 0 ? hov : k >= 0 ? k : b;
-      cur.innerHTML = K.curHTML(M, j, a, n, raw); slot.innerHTML = K.slotHTML(M, j, a, n, n === b && M.days[j].a[a][1][b] > 0, P());
-      go2.textContent = K.fm(C.best_go, { t: K.hm(b) }); go2.style.visibility = (k >= 0 ? k : b) === b || !(M.days[j].a[a][1][b] > 0) ? 'hidden' : '';      // 場所は取ったまま（図の高さを動かさない）
-      pl.setAttribute('aria-valuenow', n); pl.setAttribute('aria-valuetext', K.hm(n) + '–' + K.hm(n + 1) + ' ' + K.act(M.days[j].a[a][0].charAt(n)) + ' ' + (K.nb(M.days[j].a[a][0].charAt(n), M.days[j].a[a][1][n]) ? C.nb + ' ' : '') + K.yen(M.days[j].a[a][1][n]));
+      var y = S.M.days[j].a[S.a], b = K.best(y), pl = $('.dy-ch .pl');
+      if (pin) { S.k = n; hov = -1; app.addr(); } else hov = n;
+      n = hov >= 0 ? hov : S.k >= 0 ? S.k : b;
+      $('.dy-ch .cu').innerHTML = K.curHTML(S.M, j, S.a, n, S.raw); slot.innerHTML = K.slotHTML(S.M, j, S.a, n, n === b && y[1][b] > 0, price(j));
+      go2.textContent = K.fm(C.best_go, { t: K.hm(b) }); go2.style.visibility = (S.k >= 0 ? S.k : b) === b || !(y[1][b] > 0) ? 'hidden' : '';      // 場所は取ったまま（図の高さを動かさない）
+      pl.setAttribute('aria-valuenow', n); pl.setAttribute('aria-valuetext', K.hm(n) + '–' + K.hm(n + 1) + ' ' + K.act(y[0].charAt(n)) + ' ' + (K.nb(y[0].charAt(n), y[1][n]) ? C.nb + ' ' : '') + K.yen(y[1][n]));
     }
-    // 自分の値段の表の1ます（日×値段。c＝値段−1）
-    function mark(box, r, c, rows, cols, hint, html, sum) {
-      cell = r < 0 ? null : { r: r, c: c };
-      var g = box.querySelector('.gc'), s = box.querySelector('.dy-gslot'); if (!g) return;
-      g.style.display = cell ? 'block' : 'none'; g.nextElementSibling.innerHTML = cell && sum ? K.tag(sum, c, cols, r ? 100 - r / rows * 100 : 100 - 1 / rows * 100) : '';      // 額の札はますのすぐ上（いちばん上の行だけ、すぐ下）
-      if (!cell) { s.textContent = hint; return; }
-      g.style.width = 100 / cols + '%'; g.style.left = c / cols * 100 + '%'; g.style.top = r / rows * 100 + '%'; g.style.height = 100 / rows + '%'; s.innerHTML = html();
-    }
-    // 毎日の帯の1ます（r＝日・c＝30分）。指していない時は、帯の読み方
-    function setCell(r, c) {
-      var g = $('.dy-band .gc'), t = $('.dy-gt'), x, q; if (!g) return; g.style.display = r < 0 ? 'none' : 'block';
-      if (r < 0) { t.textContent = C.d_hint; return; }
-      x = M.days[r]; q = x.a[a][0].charAt(c); g.style.width = 100 / M.days.length + '%'; g.style.left = r / M.days.length * 100 + '%'; g.style.top = c / 48 * 100 + '%'; g.style.height = 100 / 48 + '%';
-      t.innerHTML = '<b>' + K.esc(K.dt(x.d, C.md)) + ' ' + K.hm(c) + '〜' + K.hm(c + 1) + '</b> ' + K.doing(q, x.a[a][1][c]) + ' <b>' + K.esc(K.yen(x.a[a][1][c])) + '</b>';
-    }
-    // 毎日の棒: 日の数が同じなら、今ある棒の高さと字だけを替える（動いて見える・押したボタンも替わらない）
-    function daysDraw() {
-      var box = $('.dy-grid'), tmp = document.createElement('div'), o = box.querySelectorAll('li'), n;
-      tmp.innerHTML = K.daysHTML(M, j, a, raw); n = tmp.querySelectorAll('li');
-      if (!o.length || o.length !== n.length) box.innerHTML = tmp.innerHTML;
-      else {
-        box.querySelector('.sim-ax').innerHTML = tmp.querySelector('.sim-ax').innerHTML; box.querySelector('ol').className = tmp.querySelector('ol').className;
-        n.forEach(function (x, i) {
-          var y = o[i], bx = x.firstChild, by = y.firstChild; y.className = x.className;
-          ['tabindex', 'aria-pressed', 'aria-label'].forEach(function (t) { by.setAttribute(t, bx.getAttribute(t)); });
-          x.querySelectorAll('.p>*').forEach(function (e, q) { var f = y.querySelectorAll('.p>*')[q]; f.style.cssText = e.style.cssText; if (e.tagName === 'B') f.textContent = e.textContent; });
-          ['em', 'small'].forEach(function (t) { y.querySelector(t).className = x.querySelector(t).className; y.querySelector(t).textContent = x.querySelector(t).textContent; });
-        });
-      }
-      $('.dy-mon .mix').innerHTML = K.dmixHTML(M, j, a, st.m) + (raw !== M ? '<span><i class="gr"></i>' + K.esc(C.g_all) + '</span>' : ''); $('.dy-band').innerHTML = K.bandHTML(M, j, a); $('.dy-mon .lg').innerHTML = K.keyHTML(M, -1, a); setCell(-1); fit();
-    }
-    // 額の字は、全部の日に入る幅がある時だけ全部に出す（入らない時は、選んだ日・いちばん多い日・少ない日）。選んだ日の青い札と重なる字は出さない
-    function fit() {
-      var o = $('.dy-grid ol'), w = 0, li, on, cw, H, y, x; if (!o || mon.hidden || !o.offsetWidth) return;
-      li = [].slice.call(o.children); on = li[j].querySelector('b'); cw = li[0].getBoundingClientRect().width; H = li[0].querySelector('.p').offsetHeight;
-      function up(b) { return parseFloat(b.style.bottom) / 100 * H; }
-      li.forEach(function (e, i) { if (i !== j) w = Math.max(w, e.querySelector('b').offsetWidth); }); o.classList.toggle('few', cw < w + 1); o.classList.toggle('nar', cw < 17);
-      x = (j + .5) * cw - parseFloat(on.style.transform.slice(12)) / 100 * on.offsetWidth; y = up(on);
-      li.forEach(function (e, i) { e.classList.toggle('d5', (i === 0 || i % 5 === 4) && Math.abs(i - j) > 1); var b = e.querySelector('b'), h = b.offsetWidth / 2, c = (i + .5) * cw, v = up(b); e.classList.toggle('hid', i !== j && c + h > x && c - h < x + on.offsetWidth && v + 19 > y + 4 && v < y + 27); });
-    }
-    // 指していない時は、いま選んでいる日と値段のます（つまみで来ても、ますを押して来ても、同じ画面）
-    function setBid(r, c) { var on = r < 0, e; if (on) { r = bt(); c = bid.x - 1; } e = K.bidDay(B, r, a, bid.q, c + 1); mark(own, r, c, B.days.length, K.topOf(B, bid.q), C.b_hint, function () { return K.bidCell(B, r, a, bid.q, c + 1) + (on ? '<small>' + K.esc(C.b_hint) + '</small>' : ''); }, !e.st ? K.dayVal(e.y) : ''); }
-    function bt() { var d = M.days[j].d, n = B.days.length - 1; B.days.forEach(function (x, q) { if (x.d === d) n = q; }); return n; }
-    function press(name, i) { $$('[data-seg="' + name + '"] button').forEach(function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); }); }
-    function check(b, on) { b.setAttribute('aria-checked', on ? 'true' : 'false'); }
-    function board() {
-      var mi = idx.months.indexOf(M.ym), w = works(), own_ = mode === 2, T;
-      selM.innerHTML = K.monOpts(idx.months, M.ym); selD.innerHTML = K.dayOpts(M, j);
-      mP.disabled = mi <= 0; mN.disabled = mi >= idx.months.length - 1; dP.disabled = mi <= 0 && j === 0; dN.disabled = M.days[j].d === idx.last;
-      $$('.sim-vw a').forEach(function (x, n) { if (n === [2, 1, -1][mode]) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); check($('.sim-tg.own'), own_);
-      press('preset', st.ng || !w ? PRE.indexOf(st.m) : -1);
-      $$('.sim-tg.mk').forEach(function (b, n) { check(b, st.m.charAt(n) === '1'); b.hidden = own_; });
-      check($('.sim-tg.ng'), st.ng && w); $('.sim-tg.ng').disabled = !w; $('.sim-tg.ng').title = w ? '' : C.ng_why; $('.sim-tg.ng').hidden = own_; check($('.sim-tg.by'), !!bid.by); $('.sim-tg.by').hidden = !own_;
-      $('.dy-gm').hidden = own_; $('.dy-gk').hidden = $('.dy-gx').hidden = !own_;
-      if (own_ && B) { T = K.topOf(B, bid.q); selK.selectedIndex = bid.q; rng.max = T; rng.value = bid.x; rng.setAttribute('aria-valuetext', K.yn(bid.x)); rng.style.setProperty('--p', (T > 1 ? (bid.x - 1) / (T - 1) * 100 : 0) + '%'); $('.dy-gx .px-v').textContent = K.yn(bid.x); $('.dy-gx .mi').disabled = bid.x <= 1; $('.dy-gx .pu').disabled = bid.x >= T; }
-    }
-    // 地図: 毎日・30分ごと＝選んだ日の額・自分の値段＝その日のその値段の額。色の目盛りは、その月の中では動かない
-    function map() {
-      var v = mode === 2 ? K.bidVals(B, bt(), bid.q, bid.x) : K.vals(M, j), f = K.fills(v, mode === 2 ? K.scB(B).y : K.sc(raw).day);
-      $$('.sim-a').forEach(function (g) { var n = +g.getAttribute('data-i'); g.setAttribute('fill', f[n]); g.classList.toggle('on', n === a); g.setAttribute('aria-pressed', n === a ? 'true' : 'false'); });
-      $$('.sim-l').forEach(function (g) { var x = v[+g.getAttribute('data-i')]; g.querySelector('.v').textContent = x === null ? '—' : K.dayVal(x); });
-    }
-    // 枠（選んだ30分）は、人が動かすまで動かない: 初めだけその日のいちばん高い所に置き、日・管区・市場・月を替えても同じ時刻のまま（中島さん 2026-12-28「30分のどこが選ばれているかによって挙動違わない」＝前は、枠を押した後だけ残り、押す前は管区ごとに飛んでいた）
-    function chart() { if (k < 0) k = K.best(M.days[j].a[a]); $('.dy-ch').innerHTML = K.chart(M, j, a, P(), raw, P() ? K.scP(J) : 0, k); $('.dy-one .sim-keys').innerHTML = K.keyHTML(M, j, a, P(), raw); $('.dy-wx').innerHTML = K.skyHTML(M, j, a, idx.last); setSlot(-1); }
-    function draw() {
-      var z = none(), D0 = M.days[j].d, o = { a: C.N[a], d: +D0.slice(8), m: +D0.slice(5, 7), MM: C.MM[+D0.slice(5, 7) - 1], mm: C.MM[+D0.slice(5, 7) - 1].slice(0, 3) }, bk = $('.sim-dayl.bk'), fw = $('.sim-dayl.fw');
-      hov = -1; if (mode === 2 && B) price0();
-      board(); loss.hidden = true;
-      $('.sim-a1').innerHTML = z ? K.esc(C.nomk) : mode === 2 ? K.bidAns(B, bt(), a, bid.q, bid.x) : K.ansHTML(M, j, a, idx.last, isY(), raw, mode === 1);
-      two.hidden = z; one.hidden = mode !== 0; mon.hidden = mode !== 1; own.hidden = all.hidden = mode !== 2; go2.hidden = mode !== 0; R.setAttribute('data-mode', mode);
-      bk.setAttribute('data-view', mode === 1 ? '' : mode === 0 || prev ? 'month' : '30'); bk.setAttribute('href', base0 + (mode === 1 ? '' : '-day')); bk.querySelector('span').textContent = K.fm(C.back, { v: C.vw[mode === 1 ? 0 : mode === 0 || prev ? 1 : 2] });
-      fw.hidden = mode !== 1; fw.querySelector('span').textContent = K.fm(C.to30, o); window.SIM.at = M.ym; window.SIM.links();
-      $('.c2 .t').textContent = K.fm(mode === 2 ? bid.by ? C.h_by : C.h_bid : mode ? C.h_mon : C.h_day, o); $('.sim-foot .t').textContent = mode === 2 ? C.foot_bid : C.foot;
-      if (!z) {
-        map();
-        if (mode === 2) {
-          $('.dy-bid .bg').innerHTML = K.bidGrid(B, bt(), a, bid.q, bid.x, bid.by); $('.dy-sum .bs').innerHTML = K.bidSum(B, bt(), a, bid.q, bid.x);
-          $('.dy-bid .bl i').style.background = bid.by ? 'linear-gradient(90deg,#E3ECFD,#1D4ED8)' : ''; $('.dy-bid .bl .nm').textContent = bid.by ? C.b_lgp : C.b_lgy; setBid(-1);
-        } else if (mode) daysDraw();
-        else chart();
-      }
-      R.setAttribute('data-d', M.days[j].d); R.setAttribute('data-a', a);
-    }
-    // 値段: 選んだ値段が、その月・その商品の上限より高ければ上限へ。開いた時と、待機の種類を替えた時だけ、その月に後から見ていちばん多かった値段に置く（管区・日・月を替えても、値段は動かない＝枠の30分と同じ決まり）
-    function price0() { var T = K.topOf(B, bid.q), m = B.a[a][bid.q].m; if (!bid.w) bid.w = m ? m.b[0] : 5; bid.x = Math.max(1, Math.min(T, bid.w)); }
-    // na＝管区・ym＝月・want＝日の番号（YYYY-MM-DD の日。無い日はその月の最後の日）。先に要るファイルを読み、全部そろってから替える
-    function go(na, ym, want, quiet) {
-      var me = ++busy, md = mode, m = st.m, ng = st.ng, pl = plain(); R.setAttribute('aria-busy', 'true');
-      return get(ym).then(function (d) {
-        return Promise.all([d, !pl ? get('sim/' + ym) : md === 1 ? get('sim/' + ym).catch(function () { return null; }) : null, md === 2 ? get('sim/' + ym + '-bid') : null]);
-      }).then(function (x) {
-        if (me !== busy) return false;      // 後から押した方だけを描く
-        var n, d;
-        if (!M || raw !== x[0] || M.key !== m + ng) { d = pl ? x[0] : K.conv(x[0], x[1], m, ng); d.key = pl ? m + true : m + ng; raw = x[0]; } else d = M;
-        if (md === 1 && !d.bk && x[1]) d.bk = K.split(d, x[1], x[1].sets.indexOf('1111'));      // 毎日の棒の色分け（読めなければ1色）
-        if (md === 2) B = x[2];
-        n = d.days.length - 1; d.days.forEach(function (y, q) { if (+y.d.slice(8) === want) n = q; });
-        M = d; j = n; a = na; if (want !== wd) wd = day(); R.removeAttribute('aria-busy'); draw();
-        if (!quiet) window.SIM.set({ area: a, ym: M.ym }); if (!quiet) addr(); near(); line(); why(); return true;
-      }, function (e) { if (me === busy) { R.removeAttribute('aria-busy'); if (M) $('.sim-a1').textContent = C.err; } if (!M) throw e; return false; });
-    }
-    // 電気の値段の線は、図を描いた後に読む（読めなければ線だけ出ない）
-    function line() { if (J && J.ym === M.ym) return; var ym = M.ym; get('sim/' + ym + '-jepx').then(function (d) { if (M.ym !== ym) return; J = d; J.ym = ym; if (!mode && !none()) { var foc = document.activeElement === $('.dy-ch .pl'); chart(); if (foc) $('.dy-ch .pl').focus({ preventScroll: true }); } }, function () { /* 線だけ出ない */ }); }
-    // 売り買いがマイナスの日の訳（前の日の値段は、月の1日だけ前の月のファイルから。充電しながら待機した日は、内訳を分けるために sim/ も読む）
+    // 電気の値段が後から届いた時: 開いた日の線と、一覧の1行の値段だけ
+    V.line = function () { if (j < 0 || !S.day) return; var f = document.activeElement === $('.dy-ch .pl'); chart(); if (f) $('.dy-ch .pl').focus({ preventScroll: true }); };
+    // 売り買いがマイナスの日の訳（前の日の値段は、月の1日だけ前の月のファイルから）
     function why() {
-      if (mode || none()) return;
-      var M0 = M, j0 = j, a0 = a, c = M.days[j].a[a][0], d = new Date(Date.parse(M.days[j].d) - 864e5).toISOString().slice(0, 10), ym = d.slice(0, 7);
-      if (idx.months.indexOf(ym) < 0 || !/[Ca-e]/.test(c)) return;
-      (!M.bk && /[a-e]/.test(c) ? get('sim/' + M.ym).then(function (S) { M0.bk = K.split(M0, S, S.sets.indexOf('1111')); }) : Promise.resolve()).then(function () {
-        if (!K.lossy(M0, j0, a0)) return; return get('sim/' + ym + '-jepx').then(function (Q) {
-          if (M !== M0 || j !== j0 || a !== a0 || mode || none()) return;
-          var y = Q.days.filter(function (x) { return x.d === d; })[0], t = y ? K.lossHTML(M, j, a, y.a[a]) : ''; loss.innerHTML = t; loss.hidden = !t;
-        });
+      var M0 = S.M, j0 = j, a0 = S.a, d = new Date(Date.parse(M0.days[j].d) - 864e5).toISOString().slice(0, 10), ym = d.slice(0, 7);
+      if (app.months().indexOf(ym) < 0 || !/[Ca-e]/.test(M0.days[j].a[a0][0]) || !K.lossy(M0, j0, a0)) return;
+      app.get('sim/' + ym + '-jepx').then(function (Q) {
+        if (S.M !== M0 || j !== j0 || S.a !== a0) return;
+        var y = Q.days.filter(function (x) { return x.d === d; })[0], t = y ? K.lossHTML(M0, j, a0, y.a[a0]) : ''; loss.innerHTML = t; loss.hidden = !t;
       }).catch(function () { /* 訳の1行だけ出ない */ });
     }
-    function near() { [-1, 1].forEach(function (q) { var m = idx.months[idx.months.indexOf(M.ym) + q]; if (m && (q < 0 || j > M.days.length - 4)) get(m).catch(function () { /* 先読みは、だめでもよい */ }); }); }      // となりの月を先に読む
-    function day() { return +M.days[j].d.slice(8); }
-    function step(d) { var n = j + d; if (n >= 0 && n < M.days.length) return go(a, M.ym, +M.days[n].d.slice(8)); var m = idx.months[idx.months.indexOf(M.ym) + d]; return m ? go(a, m, d > 0 ? 1 : 99) : Promise.resolve(false); }
-    function month(d) { var m = idx.months[idx.months.indexOf(M.ym) + d]; return m ? go(a, m, wd) : Promise.resolve(false); }
-    function area(n) { return go(n, M.ym, wd); }
-    // 選んだ市場は、「どこで、いくら？」と同じ控えに覚える（行き先を行き来しても同じ選びのまま）
-    function keep() { window.SIM.keep({ m: st.m === PRE[0] ? '' : st.m, ng: st.ng ? '' : '0' }); }
-    function set(o) { if (o.m) st.m = o.m; if ('ng' in o) st.ng = o.ng; keep(); return go(a, M.ym, wd); }
-    function setBidTo(o) { for (var x in o) bid[x] = o[x]; draw(); addr(); }
-    function at(e, s) { return e.target.closest ? e.target.closest(s) : null; }
-    function slotOf(e, el, n) { n = n || 48; var r = el.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n))); }
-    function rowOf(e, el) { var r = el.getBoundingClientRect(); return Math.max(0, Math.min(M.days.length - 1, Math.floor((e.clientY - r.top) / r.height * M.days.length))); }
-    // 見方を替える。ブラウザの「戻る」で前の見方に戻れるように、住所の控えを1つ足す
-    function turn(n) { if (n === mode) return; addr(); try { history.pushState(null, '', url() + location.hash); } catch (e) { /* 控えが無くても切り替えはできる */ } if (n === 2) prev = mode; mode = n; return go(a, M.ym, wd); }
-    function pickBid(r, c) { bid.w = c + 1; go(a, M.ym, +B.days[r].d.slice(8)).then(function () { setBid(r, c); }); }
-    // 自分の値段の表の指・マウス・キーの動き: move(行, 列)・pick(行, 列)・day(行)・列の数
-    function table(el, move, pick, open, cols, first) {
-      el.addEventListener('pointermove', function (e) { var p = at(e, '.gp'); if (e.pointerType !== 'mouse') return; if (p) move(rowOf(e, p), slotOf(e, p, cols())); });
-      el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') move(-1); });
-      el.addEventListener('click', function (e) { var p = at(e, '.gp'), q = p || at(e, '.gl,.gb'); if (p) pick(rowOf(e, p), slotOf(e, p, cols())); else if (q) open(rowOf(e, q)); });
-      el.addEventListener('keydown', function (e) {
-        if (!at(e, '.gp')) return;
-        var c = cell || first(), d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
-        if (e.key === 'Enter' && cell) { e.preventDefault(); pick(c.r, c.c); $('.dy-bid .gp').focus({ preventScroll: true }); return; }
-        if (!d) return; e.preventDefault(); move(Math.max(0, Math.min(M.days.length - 1, c.r + d[0])), Math.max(0, Math.min(cols() - 1, c.c + d[1])));
-      });
-      el.addEventListener('focusin', function (e) { if (e.target.matches('.gp:focus-visible')) { var c = cell || first(); move(c.r, c.c); } });
+    V.day = function () { return j; };
+    // ---- 自分の値段で申し込む
+    function mark(r, c, rows, cols, html, sum) {
+      cell = { r: r, c: c }; var g = own.querySelector('.gc'); if (!g) return;
+      g.style.display = 'block'; g.nextElementSibling.innerHTML = sum ? K.tag(sum, c, cols, r ? 100 - r / rows * 100 : 100 - 1 / rows * 100) : '';      // 額の札はますのすぐ上（いちばん上の行だけ、すぐ下）
+      g.style.width = 100 / cols + '%'; g.style.left = c / cols * 100 + '%'; g.style.top = r / rows * 100 + '%'; g.style.height = 100 / rows + '%'; own.querySelector('.dy-gslot').innerHTML = html;
     }
-    function bind() {
-      mP.addEventListener('click', function () { month(-1); }); mN.addEventListener('click', function () { month(1); }); dP.addEventListener('click', function () { step(-1); }); dN.addEventListener('click', function () { step(1); });
-      selM.addEventListener('change', function () { go(a, selM.value, wd); }); selD.addEventListener('change', function () { go(a, M.ym, +M.days[+selD.value].d.slice(8)); });
-      $('[data-seg="preset"]').addEventListener('click', function (e) { var b = at(e, 'button'); if (b) set({ m: PRE[+b.getAttribute('data-v')], ng: true }); });
-      // 切り替えと、図の題の行の「戻る」「見る」: この頁の中の見方は、頁を移らずに替える（毎月は、ただのリンク）
-      R.addEventListener('click', function (e) { var x = at(e, 'a[data-view]'), v = x && x.getAttribute('data-view'); if (!v || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); turn(v === 'month' ? 1 : 0); });
-      $('.sim-tg.own').addEventListener('click', function () { turn(mode === 2 ? prev : 2); });
-      window.addEventListener('popstate', function () { if (location.search.slice(1) === url().split('?')[1]) return; back = ''; var w = read(); go(w.a < 0 ? a : w.a, w.ym, w.d, true); });
-      $$('.sim-tg.mk').forEach(function (b, n) { b.addEventListener('click', function () { var m = st.m.split(''); m[n] = m[n] === '1' ? '0' : '1'; set({ m: m.join('') }); }); });
-      $('.sim-tg.ng').addEventListener('click', function () { set({ ng: !st.ng }); }); $('.sim-tg.by').addEventListener('click', function () { setBidTo({ by: bid.by ? 0 : 1 }); });
-      selK.addEventListener('change', function () { setBidTo({ q: selK.selectedIndex, w: 0 }); });
-      rng.addEventListener('input', function () { bid.w = +rng.value; draw(); }); rng.addEventListener('change', addr);
-      [['.mi', -1], ['.pu', 1]].forEach(function (x) { $('.dy-gx ' + x[0]).addEventListener('click', function () { setBidTo({ w: bid.x + x[1] }); }); });
-      var ch = $('.dy-ch'), mp = $('.sim-map');
-      mp.addEventListener('click', function (e) { var g = at(e, '[data-i]'); if (g) area(+g.getAttribute('data-i')); });
-      mp.addEventListener('keydown', function (e) { var g = e.key === 'Enter' || e.key === ' ' ? at(e, '.sim-a') : null; if (g) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
-      ch.addEventListener('pointermove', function (e) { var p = at(e, '.pl'); if (p && (e.pointerType === 'mouse' || e.buttons)) setSlot(slotOf(e, p)); });
-      ch.addEventListener('pointerleave', function () { setSlot(-1); });
-      ch.addEventListener('click', function (e) { var p = at(e, '.pl'); if (p) setSlot(slotOf(e, p), true); });
-      go2.addEventListener('click', function () { setSlot(K.best(M.days[j].a[a]), true); $('.dy-ch .pl').focus({ preventScroll: true }); });
-      ch.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n = +$('.dy-ch .pl').getAttribute('aria-valuenow'); if (e.key === 'Home') n = 0; else if (e.key === 'End') n = 47; else if (d) n = Math.max(0, Math.min(47, n + d)); else return; hov = -1; setSlot(n, true); e.preventDefault(); });
-      var gr = $('.dy-grid'), ba = $('.dy-band');
-      function pick(n) { return go(a, M.ym, +M.days[n].d.slice(8)); }
-      function bcell(e) { var p = at(e, '.bd'), r = p && p.getBoundingClientRect(); return p && [slotOf(e, p, M.days.length), Math.max(0, Math.min(47, Math.floor((e.clientY - r.top) / r.height * 48)))]; }
-      gr.addEventListener('click', function (e) { var b = at(e, 'button[data-n]'); if (b) pick(+b.getAttribute('data-n')); });
-      gr.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); step(d).then(function () { var b = $('.dy-grid li.on button'); if (b) b.focus({ preventScroll: true }); }); });
-      ba.addEventListener('pointermove', function (e) { var c = e.pointerType === 'mouse' && bcell(e); if (c) setCell(c[0], c[1]); });
-      ba.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') setCell(-1); });
-      ba.addEventListener('click', function (e) { var c = bcell(e); if (c) { k = c[1]; pick(c[0]).then(function () { setCell(c[0], c[1]); }); } });
-      window.addEventListener('resize', fit);
-      table($('.dy-bid .bg'), setBid, pickBid, function (r) { go(a, M.ym, +B.days[r].d.slice(8)); }, function () { return K.topOf(B, bid.q); }, function () { return { r: bt(), c: bid.x - 1 }; });
-      all.addEventListener('click', function (e) { var p = at(e, '.bm'); if (p) setBidTo({ w: slotOf(e, p, +p.getAttribute('data-t')) + 1 }); });
-    }
-    var back = '';      // 住所に日も見方も無い時だけ: この訪問の間に見ていた画面（addr() が覚えた物）
-    function q(n) { var m = String(location.search + back).match(new RegExp('[?&]' + n + '=([^&#]*)')); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
-    // 住所（と、この訪問の控え）から、見る画面を決める → 管区・月・日。
-    // 日: ?d=（無い日は見ない）→ ?ym= か、ほかの札で選んだ月（日の番号は、前に見ていた日のまま。無ければ最後の日）→ いちばん新しい日。管区: ?a= か ?area= → 控え → その日いちばん多い管区。市場: ?m=・?ng= → 控え（「毎月」と同じ）→ 全部
-    function read() {
-      var s = window.SIM.get(), ym = q('ym') || s.ym; if (!q('d')) back = '&' + window.SIM.kept().day.replace(/(^|&)(a|m|ng)=[^&]*/g, '');
-      var d = q('d'), w = 99, o = /^[01]{5}$/.test(q('m')) || q('ng') ? { m: q('m'), ng: q('ng') } : window.SIM.kept(), na = window.SIM.AREAS.indexOf(q('a') || q('area'));
-      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { w = +d.slice(8); if (!back || !ym) ym = d.slice(0, 7); if (ym + d.slice(7) > idx.last) w = 99; }
-      if (idx.months.indexOf(ym) < 0) { ym = idx.last.slice(0, 7); w = 99; }
-      mode = Math.max(0, MODE.indexOf(q('view'))); st.m = /^[01]{5}$/.test(o.m) ? o.m : PRE[0]; st.ng = o.ng !== '0';
-      bid.q = Math.max(0, '15234'.indexOf(q('k') || '1')); bid.by = q('c') === 'p' ? 1 : 0; if (/^\d{1,2}$/.test(q('t')) && +q('t') < 48) k = +q('t'); if (/^\d{1,2}$/.test(q('x')) && +q('x') > 0) bid.w = +q('x');
-      return { a: na < 0 ? s.area : na, ym: ym, d: w };
-    }
-    // 絵は頁に焼いてある。数を読めた時だけ板を動かす（読めない時は焼いた日の絵のまま、板を消す）
-    fetch(base + 'index.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (ix) {
-      if (!ix || !ix.months || !ix.last) throw new Error('bad'); idx = ix;
-      var w = read(), ym = w.ym, na = w.a; keep();
-      return get(ym).then(function (m) { bind(); return go(na < 0 ? K.top(m, w.d > 31 ? m.days.length - 1 : Math.max(0, m.days.findIndex(function (x) { return +x.d.slice(8) === w.d; }))) : na, ym, w.d, true); });
-    }).then(function (ok) { if (!ok) throw new Error('bad'); if (PRE.indexOf(st.m) < 0 || (!st.ng && works()) || (mode === 2 && bid.by)) more.open = true; R.setAttribute('data-ready', '1'); R.__sim = { go: go, step: step, url: url, kit: K, set: set, state: function () { return { a: a, ym: M.ym, d: M.days[j].d, mode: mode, slot: k, last: idx.last, m: st.m, ng: st.ng, kind: B ? B.kinds[bid.q][0] : '', x: bid.x, by: bid.by }; }, month: function () { return M; }, bid: function () { return B; } }; })
-      .catch(function (e) { if (!M) { R.classList.add('sim-off'); R.setAttribute('data-ready', '0'); } if (window.console) console.warn('sim-day', e); });
+    // 指していない時は、いま選んでいる日と値段のます（つまみで来ても、ますを押して来ても、同じ画面）
+    function setBid(r, c) { var on = r < 0, B = S.B, e; if (on) { r = V.bt(); c = S.x - 1; } e = K.bidDay(B, r, S.a, S.q, c + 1); mark(r, c, B.days.length, K.topOf(B, S.q), K.bidCell(B, r, S.a, S.q, c + 1) + (on ? '<small>' + K.esc(C.b_hint) + '</small>' : ''), !e.st ? K.dayVal(e.y) : ''); }
+    V.bt = function () { var n = S.B.days.length - 1; S.B.days.forEach(function (x, q) { if (+x.d.slice(8) === S.bd) n = q; }); return n; };
+    // 値段: 選んだ値段が、その月・その商品の上限より高ければ上限へ。開いた時と、商品を替えた時だけ、その月に後から見ていちばん多かった値段に置く
+    V.price0 = function () { var T = K.topOf(S.B, S.q), m = S.B.a[S.a][S.q].m; if (!S.w) S.w = m ? m.b[0] : 5; S.x = Math.max(1, Math.min(T, S.w)); };
+    V.bid = function () {
+      $('.dy-bid .bg').innerHTML = K.bidGrid(S.B, V.bt(), S.a, S.q, S.x, S.by); $('.dy-sum .bs').innerHTML = K.bidSum(S.B, V.bt(), S.a, S.q, S.x);
+      $('.dy-bid .bl i').style.background = S.by ? 'linear-gradient(90deg,#E3ECFD,#1D4ED8)' : ''; $('.dy-bid .bl .nm').textContent = S.by ? C.b_lgp : C.b_lgy; setBid(-1);
+    };
+    // ---- 指・マウス・キー
+    // 行を押すと、その日が開く。画面の中の行の場所は動かさない（上で開いていた日が閉じても）。開いた図が下にはみ出す時だけ、見える所まで送る
+    function still(el, f) { var t = el.getBoundingClientRect().top; f(); var n = el.isConnected ? el : one; window.scrollBy(0, n.getBoundingClientRect().top - t); }
+    V.see = function () {
+      var li = ul.querySelector('li[data-n="' + j + '"]'), r, t, top = $('.dl-h').offsetHeight + app.top(); if (!li) return;
+      t = li.getBoundingClientRect().top; r = one.getBoundingClientRect().bottom + 12 - window.innerHeight;
+      if (t < top) window.scrollBy(0, t - top - 4); else if (r > 0) window.scrollBy(0, Math.min(r, t - top - 4));
+    };
+    function cellOf(e) { var c = at(e, '.dl-u .ce'), li = c && c.closest('li'); return c && [li.className.indexOf('av') >= 0 ? -1 : +li.getAttribute('data-n'), slotOf(e.clientX, c)]; }
+    ul.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var c = cellOf(e); if (c) point(c[0], c[1]); else point(-2); });
+    ul.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') point(-2); });
+    ul.addEventListener('click', function (e) {
+      var b = at(e, '.dl-u .dr'), c = cellOf(e), d, i; if (!b || !S.M) return;
+      if (c) point(c[0], c[1]); if (!b.hasAttribute('data-n')) return;
+      i = +b.getAttribute('data-n'); d = +S.M.days[i].d.slice(8);
+      if (S.day === d) { still(b, function () { app.go({ day: 0 }); }); return; }      // もう1度押すと閉じる
+      still(b, function () { app.go(c ? { day: d, k: c[1] } : { day: d }); }); V.see();
+    });
+    ul.addEventListener('keydown', function (e) { var d = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = d && at(e, '.dr[data-n]'), n = b && ul.querySelector('button[data-n="' + (+b.getAttribute('data-n') + d) + '"]'); if (n) { e.preventDefault(); n.focus(); } });
+    one.addEventListener('click', function (e) {
+      var b = at(e, 'button'), p = at(e, '.pl'), t; if (p) { setSlot(slotOf(e.clientX, p), true); return; } if (!b) return;
+      if (b === go2) { setSlot(K.best(S.M.days[j].a[S.a]), true); $('.dy-ch .pl').focus({ preventScroll: true }); }
+      else if (b.matches('.dx')) { t = ul.querySelector('li[data-n="' + j + '"] button'); still(t, function () { app.go({ day: 0 }); }); V.vis(t); t.focus({ preventScroll: true }); }
+      else { t = one.getBoundingClientRect().top; app.step(b.matches('.dn') ? 1 : -1).then(function () { window.scrollBy(0, one.getBoundingClientRect().top - t); }); }      // 前の日・次の日: 図は画面の同じ場所のまま
+    });
+    V.vis = function (el) { var t = el.getBoundingClientRect().top, top = $('.dl-h').offsetHeight + app.top(); if (t < top) window.scrollBy(0, t - top - 4); };
+    one.addEventListener('pointermove', function (e) { var p = at(e, '.pl'); if (p && (e.pointerType === 'mouse' || e.buttons)) setSlot(slotOf(e.clientX, p)); });
+    $('.dy-ch').addEventListener('pointerleave', function () { if (j >= 0 && S.day) setSlot(-1); });
+    $('.dy-ch').addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n = +$('.dy-ch .pl').getAttribute('aria-valuenow'); if (e.key === 'Home') n = 0; else if (e.key === 'End') n = 47; else if (d) n = Math.max(0, Math.min(47, n + d)); else return; hov = -1; setSlot(n, true); e.preventDefault(); });
+    var bg = $('.dy-bid .bg');
+    function rowOf(e, el) { var r = el.getBoundingClientRect(), n = S.B.days.length; return Math.max(0, Math.min(n - 1, Math.floor((e.clientY - r.top) / r.height * n))); }
+    function cols() { return K.topOf(S.B, S.q); }
+    function pick(r, c) { S.w = c + 1; app.go({ bd: +S.B.days[r].d.slice(8) }); }
+    bg.addEventListener('pointermove', function (e) { var p = at(e, '.gp'); if (e.pointerType === 'mouse' && p) setBid(rowOf(e, p), slotOf(e.clientX, p, cols())); });
+    bg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') setBid(-1); });
+    bg.addEventListener('click', function (e) { var p = at(e, '.gp'), q = p || at(e, '.gl,.gb'); if (p) pick(rowOf(e, p), slotOf(e.clientX, p, cols())); else if (q) app.go({ bd: +S.B.days[rowOf(e, q)].d.slice(8) }); });
+    bg.addEventListener('keydown', function (e) {
+      if (!at(e, '.gp')) return; var c = cell || { r: V.bt(), c: S.x - 1 }, d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+      if (e.key === 'Enter') { e.preventDefault(); pick(c.r, c.c); $('.dy-bid .gp').focus({ preventScroll: true }); return; }
+      if (!d) return; e.preventDefault(); setBid(Math.max(0, Math.min(S.B.days.length - 1, c.r + d[0])), Math.max(0, Math.min(cols() - 1, c.c + d[1])));
+    });
+    all.addEventListener('click', function (e) { var p = at(e, '.bm'); if (p) { S.w = slotOf(e.clientX, p, +p.getAttribute('data-t')) + 1; app.go({}); } });
+    return V;
   }
-  document.querySelectorAll('[data-sim-day]').forEach(start);
+  window.SIMDAY = { kit: kit, view: view };
 })();

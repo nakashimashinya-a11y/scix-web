@@ -5282,7 +5282,7 @@ def earn_road(lang):
     """なぜの文の下に置く、売上ラボ（1日の頁）への道1本。額も地図も付けない（2026-12-27 役割の分け）。"""
     J = lang == "ja"
     return '<p class="fl-road"><a data-cta="flash-earn-day" data-cta-target="earn-day" data-sim-link href="%s"><span>%s</span><b>%s</b></a></p>' % (
-        EARN_DAY[lang], esc("この値段で、2MW の蓄電所はいくら稼いだ？" if J else "At these prices, how much did a 2MW battery earn?"),
+        EARN_DAY[lang] + "?view=30", esc("この値段で、2MW の蓄電所はいくら稼いだ？" if J else "At these prices, how much did a 2MW battery earn?"),
         esc("昨日の売上を見る →" if J else "See yesterday’s revenue →"))
 
 

@@ -177,20 +177,20 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$BD_TOOL" ] && [ 
   fi
 fi
 
-# 「1日の動き」の頁（/column-bess-earnings-day・日英中）に焼いてある絵を、いちばん新しい日にそろえる（2026-12-30）。前は手で焼いた日が残り、
-# 開いた瞬間だけ前の日の額が出て、台本が動くと新しい日に替わっていた。日が替わっていない回は何も書かない。
-DY_PATHS="column-bess-earnings-day.html en/column-bess-earnings-day.html zh-column-bess-earnings-day.html sitemap.xml"
+# 売上ラボの2頁（/column-bess-earnings と -day・日英中）に焼いてある絵を、いちばん新しい日にそろえる（2026-12-30・今月の途中までの額が毎朝1日ぶん増えるので 2026-12-31 に入口の頁も）。
+# 前は手で焼いた日が残り、開いた瞬間だけ前の日の額が出て、台本が動くと新しい日に替わっていた。日が替わっていない回は何も書かない。
+DY_PATHS="column-bess-earnings.html en/column-bess-earnings.html zh-column-bess-earnings.html column-bess-earnings-day.html en/column-bess-earnings-day.html zh-column-bess-earnings-day.html sitemap.xml"
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] && git diff --quiet -- $DY_PATHS research/bess-day && git diff --cached --quiet; then
   "$HOME/.openclaw/bin/python3" scripts/sim_earn.py day >>/tmp/ai.scix.projects-json.out 2>&1; RC=$?
   if [ "$RC" != "0" ]; then
     git checkout -q -- $DY_PATHS 2>/dev/null
-    log "NG 「1日の動き」の頁を焼き直せなかった（sim_earn.py day rc=${RC}・/tmp/ai.scix.projects-json.out）。頁は前の版のまま"
+    log "NG 売上ラボの頁を焼き直せなかった（sim_earn.py day rc=${RC}・/tmp/ai.scix.projects-json.out）。頁は前の版のまま"
   elif ! git diff --quiet -- $DY_PATHS; then
     git add $DY_PATHS \
       && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
-           commit -q -m "chore(report): 「1日の動き」の頁の絵をいちばん新しい日に（sim_earn.py day による自動発行）" \
-      && git push -q origin main && log "OK 「1日の動き」の頁をいちばん新しい日で出した" \
-      || log "NG 「1日の動き」の頁の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
+           commit -q -m "chore(report): 売上ラボの頁の絵をいちばん新しい日に（sim_earn.py day による自動発行）" \
+      && git push -q origin main && log "OK 売上ラボの頁をいちばん新しい日で出した" \
+      || log "NG 売上ラボの頁の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
   fi
 fi
 
