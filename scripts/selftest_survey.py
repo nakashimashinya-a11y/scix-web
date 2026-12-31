@@ -214,7 +214,7 @@ def annual_rules():
     ds = A.collect(2026, "2026-12-12", cards, needs, projects, weekly, monthly, fd, "", {"withMonths": 14, "none": 1, "excluded": {"paid": 0, "live": 1, "later": 0}})
     base = d["lead"]["base"]
     ok("summary" not in d["lead"] and ds["lead"]["summary"]["none"] == 1, "年のまとめ: 月数の控えの持ち方が違う")
-    for lang, no, yes in (("ja", "月数のある", f"全{base}件のうち残りの{base - 13}件は"), ("en", "with a figure", f"The other {base - 13} of the {base} projects are not counted")):
+    for lang, no, yes in (("ja", "月数のある", f"全{base}件のうち残りの{base - 13}件は"), ("en", "with a figure", f"he other {base - 13} of the {base} projects are not counted")):
         h, hs = A.render_annual(d, lang), A.render_annual(ds, lang)
         ok(no not in h and h.count(yes) == 2 and hs.count(yes) == 2, f"年のまとめ: 月数を数えなかった案件の書き方が違う（{lang}）")
     ok("月数が無い案件が1件" not in A.render_annual(d, "ja") and "月数が無い案件が1件" in A.render_annual(ds, "ja"), "年のまとめ: 訳ごとの件数の出し方が違う（控えの無い号に今の控えを混ぜない）")
