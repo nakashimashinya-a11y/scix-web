@@ -592,13 +592,14 @@ def lead_summary():
 
 def lead_scope(lang):
     """表の題や書き出しに添える、数えた範囲。"""
-    return {"ja": "工事のお金を払い終えた案件などを除いた", "en": "projects already paid for, already connected or planned much later are left out",
+    return {"ja": "工事のお金を払い終えた案件などを除いた", "en": "projects that have already paid the grid construction cost, are already connected or are planned much later are left out",
             "zh": "不含已付清并网工程费等的项目"}[lang]
 
 
-def lead_left_out(n, k, lang):
-    """n 件のうち、月数を数えた k 件のほかの案件が何か。控えが無いか数が合わない時は、件数の内訳を書かない。"""
-    r, d = n - k, lead_summary()
+def lead_left_out(n, k, lang, d=None):
+    """n 件のうち、月数を数えた k 件のほかの案件が何か。控えが無いか数が合わない時は、件数の内訳を書かない。
+    d＝数えた時の控え（書かなければ今の一覧の控え）。日を決めて数えた頁（年の調べ）は、その日の控えか、無ければ {} を渡す（今の控えを混ぜない）。"""
+    r, d = n - k, lead_summary() if d is None else d
     if not r:
         return ""
     e = (d or {}).get("excluded") or {}

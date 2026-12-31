@@ -42,6 +42,7 @@ import re
 import statistics
 import subprocess
 import sys
+import unicodedata
 
 def _resolve_d2_dir():
     """dealroom2 アプリのディレクトリを決める。
@@ -266,25 +267,13 @@ def _pos_int(v):
     return n if 1 <= n <= 120 else None
 
 
-# 「支払済」で始まらない書き方の払い終え（2026-12-31）: 「払込済み…」「払込の手続き済み…」と、「…へ振込（振込の控えあり…」。
-# 最初の句だけを読む。保証金だけ・分割の途中・残りがある物は払い終えにしない。
-_COST_DONE = re.compile(r"^(?:払い?込み?(?:の手続き)?済|[^（(。]*へ振り?込み?[（(]振り?込み?の控えあり)")
-_COST_DONE_NG = re.compile(r"保証金|未|予定")
-_COST_PART = re.compile(r"分割|回目|残額|残り|一部|\d\s*(?:割|[%％])")
-
-
-def grid_cost_paid(p):
-    """工事費負担金の支払状況を内部判定用に3値へ。**案件ごとの値は公開しない**（判断①の範囲外。出すのは lead_summary の件数だけ）。
-    自由記述（「1割入金済み・残額は買主負担」など）は unknown に倒す。"""
-    v = str(p.get("constructionCostStatus") or "").strip()
-    if v.startswith(("支払済", "支払い済", "入金済")):
+def grid_cost_paid(p, today=None):
+    """工事費負担金を払い終えたか（内部判定用の3値）。段の表示と同じ読み（_cost_kind）だけで決める。**案件ごとの値は公開しない**（判断①の範囲外。出すのは lead_summary の件数だけ）。
+    2027-01-01 まで: ここだけ別の読み方で、段の表示（_cost_kind）と食い違う案件があった。
+    分割の途中・一部だけ・割合が分からない物・保証金だけの物は払い終えにしない。"""
+    if _cost_kind(p.get("constructionCostStatus"), p.get("constructionCostDate"), today) == "paid":
         return "paid"
-    m = _COST_DONE.match(v)
-    if m and not _COST_DONE_NG.search(m.group(0)) and not _COST_PART.search(v):
-        return "paid"
-    if v.startswith(("未払", "未納")):
-        return "unpaid"
-    return "unknown"
+    return "unpaid" if _gs_str(p.get("constructionCostStatus")).startswith(("未払", "未納")) else "unknown"
 
 
 def _gs_str(v):
@@ -325,7 +314,7 @@ def connect_wait(p, today=None):
     if not m:
         return False
     plan = (int(m.group(1)), int(m.group(2)))
-    today = today or datetime.date.today()
+    today = today or _jst_today()
     c = _GS_DAY.search(comp)
     comp_ym = (int(c.group(1)), int(c.group(2))) if c else None
     return plan > (today.year, today.month) and (comp_ym is None or plan > comp_ym)
@@ -391,7 +380,7 @@ def cod_info(p, today):
     if ym and ym < this_month:
         ym = None
     months, basis = lead_info(p)
-    paid = grid_cost_paid(p)
+    paid = grid_cost_paid(p, today)
     if paid == "paid":
         return _ym_str(ym), None, None, False
     if ym:
@@ -425,7 +414,7 @@ def lead_summary(items, today):
         by_area.setdefault(rec.get("area") or "確認中", []).append(n)
         if rec.get("leadMonths"):
             continue
-        exc["live" if is_live(p, today) else "paid" if grid_cost_paid(p) == "paid" else "later"] += 1
+        exc["live" if is_live(p, today) else "paid" if grid_cost_paid(p, today) == "paid" else "later"] += 1
     areas = {}
     for a, xs in sorted(by_area.items()):
         if len(xs) >= LEAD_AREA_MIN:
@@ -433,12 +422,30 @@ def lead_summary(items, today):
     return {"withMonths": len(months), "none": len(items) - len(months), "excluded": exc, "byArea": areas}
 
 
-# 電力の手続きの段の読み（DR2 の functions/_lib/grid_stage.ts の depositKind・costKind・gridStage と同じ条件。片方だけ変えると件数が食い違う）
+# 電力の手続きの段の読み（DR2 の functions/_lib/grid_stage.ts の depositKind・costKind・gridStage と同じ条件。片方だけ変えると件数が食い違う。
+#   払ったかの読みは、ここ1か所を段の表示〔derive_status〕と月数の控え〔grid_cost_paid〕の両方が使う）
 _GS_PAID_WORD = re.compile(r"(?:支払い?|払い?込み?|振替払込|振り?込み?|入金|納付)\s*(?:済|完了)")
 _GS_PAID_NEG_BEFORE = re.compile(r"未|まだ|不")
 _GS_PAID_NEG_AFTER = re.compile(r"^\s*み?\s*(?:予定|見込|の?見通し|前|待ち|か(?!ら)|[？?]|では?な|でな|じゃな|になっていな|していな|とな(?:ら|って)な)")
 _GS_CLAUSE = re.compile(r"[・、，,。；;：:（()）\s]")
 _GS_APPROVAL_HINT = re.compile(r"供給承諾|接続承諾|契約申込み?への(?:承諾|回答)|契約申込回答")
+# 「◯円を YYYY-MM-DD に ◯◯ へ振込（振込の控えあり）」「払込の手続き済み（YYYY-MM-DD…控えあり）」＝払った（日付が今日より後＝予約なら違う・日付の無い文は読まない）。DR2 の SLIP_PAID と同じ
+_GS_SLIP_PAID = re.compile(r"^[^。（(]{0,40}円\s*(?:〔[^〕]*〕)?\s*を\s*(20[0-9]{2}-[0-9]{2}-[0-9]{2})\s*に[^。（(]{1,40}へ(?:振込|払込)\s*[（(][^）)]*控えあり"
+                           r"|^払込の手続き済み\s*[（(]\s*(20[0-9]{2}-[0-9]{2}-[0-9]{2})[^）)]*控えあり")
+# 払ったと書いてあっても、全額を払い終えたと読まない文（一部だけ・分割の途中・残りがまだ・残りの年月が先・保証金だけ・予定）。NFKC にそろえ、〔…〕の注を外した字で見る。
+# 決まりの中身は DR2 の PART_*・DEP_USED・PLAN_PAREN と同じ（説明もそちら）。片方だけ変えない
+_GS_PART_HEAD = re.compile(r"一部|[0-9]\s*[割%]")
+_GS_PART_WHOLE = re.compile(r"100\s*%|10\s*割")
+_GS_PART_PAREN = re.compile(r"\(\s*(?:一部|[0-9.]+\s*%\s*(?:分|のみ|だけ|まで))")
+_GS_PART_SPLIT = re.compile(r"分割(?!なし|ではな|せず|払いではな|払いなし)|[0-9一二三四五六]\s*(?:回目|期目|回分|期分)|第\s*[0-9一二三四五六]\s*[回期]|[0-9]/[2-9]\s*回"
+                            r"|初回|半額|半金|内金|着手金|頭金|手付")
+_GS_PART_FULL = re.compile(r"(?<!目は)(?<!目の)(?<!目が)全額(?!では|でな|じゃ)|(?<!未)完済(?!では|でな|じゃ|していな)|回とも|いずれも|すべて|全て|一括")
+_GS_PART_REST = re.compile(r"残(?:額|り|金)(?:(?!(?:に|を)(?:払込|振込|入金|支払)(?!の?予定|み予定|待ち))[^。・、)]){0,40}"
+                           r"(?:未払|未納|未入金|予定|これから|来年|来期|買主負担|買主の負担|買主が負担|譲渡後|期日|期限|請求|待ち)"
+                           r"|残(?:額|り|金)が?あり|増額[^。・、)]{0,15}(?:未払|未納|請求)|割合は確認中")
+_GS_PART_LATER = re.compile(r"(?:残(?:額|り|金)|[2-9二三四五六]\s*(?:回目|期目))[^。、)]{0,30}?(20[0-9]{2})\s*[-/年.]\s*([0-9]{1,2})")
+_GS_DEP_USED = re.compile(r"差し?引|控除|充当|除|引い|残|全額|負担金を")
+_GS_PLAN_PAREN = re.compile(r"\(\s*(?:20[0-9]{2}\s*[-/年.]\s*[0-9]{1,2}(?:\s*[-/月.]\s*[0-9]{1,2}日?)?月?\s*)?(?:に|の)?\s*(?:振込|支払い?|入金|払込)?の?(?:予定|見込)")
 LV_STUDY, LV_APPLY, LV_DEPOSIT, LV_MS, LV_APPROVAL, LV_COST, LV_COMPLETE, LV_MARKET = range(8)
 
 
@@ -452,7 +459,47 @@ def _paid_in(s, other=None):
     return False
 
 
-def _deposit_kind(status, date):
+def _jst_today():
+    """日本の今日（端末の時刻の設定によらない。DR2 と同じ）"""
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+
+
+def _slip_paid(s, today=None):
+    """振込の控えを見て「払った」と書いた文か（DR2 の slipPaidDay）。"""
+    m = _GS_SLIP_PAID.match(unicodedata.normalize("NFKC", s))
+    return bool(m) and (m.group(1) or m.group(2)) <= (today or _jst_today()).isoformat()
+
+
+def _pay_parts(s):
+    """(そろえた字, 頭の句, すぐ後ろの括弧)"""
+    t = re.sub(r"〔[^〕]*〕", "", unicodedata.normalize("NFKC", s))
+    head = re.split(r"[(。]", t)[0]
+    m = re.match(r"\([^)]*\)?", t[len(head):])
+    return t, head, m.group(0) if m else ""
+
+
+def _partly_paid(s, today=None):
+    t, head, paren = _pay_parts(s)
+    if _GS_PART_HEAD.search(_GS_PART_WHOLE.sub("", head)) or _GS_PART_PAREN.match(paren) or _GS_PART_REST.search(t):
+        return True
+    ym = (today or _jst_today()).isoformat()[:7]
+    if any("%s-%02d" % (m.group(1), int(m.group(2))) > ym for m in _GS_PART_LATER.finditer(t)):
+        return True
+    return bool(_GS_PART_SPLIT.search(t)) and not _GS_PART_FULL.search(t)
+
+
+def _deposit_only(s, slip):
+    """払ったのは保証金だけか。slip＝振込の控えの文（振り込んだ物＝日付の前の字と、控えの括弧の中）"""
+    _, head, paren = _pay_parts(s)
+
+    def dep(x):
+        return "保証金" in x and not _GS_DEP_USED.search(x)
+    if slip:
+        return dep(re.split(r"20[0-9]{2}-", head)[0]) or dep(paren)
+    return bool(re.match(r"\(\s*(?:系統連系)?(?:工事費負担金)?保証金", paren)) and dep(paren)
+
+
+def _deposit_kind(status, date, today=None):
     s = _gs_str(status)
     if s.startswith("不要"):
         return "none"
@@ -463,17 +510,19 @@ def _deposit_kind(status, date):
     if s.startswith("請求"):
         return "billed"
     applied = re.search(r"充当(?!\s*(?:予定|見込|前|待ち|でき|され(?:な|ず)|しな))", s) and not re.search(r"未充当|まだ充当", s)
-    if _paid_in(s) or applied or (not s and _GS_DAY.search(_gs_str(date))):
+    if _paid_in(s) or applied or _slip_paid(s, today) or (not s and _GS_DAY.search(_gs_str(date))):
         return "paid"
     return ""
 
 
-def _cost_kind(status, date):
+def _cost_kind(status, date, today=None):
     s = _gs_str(status)
-    if re.search(r"^\d+\s*[%％]\s*支払|分割払い", s):
+    slip = _slip_paid(s, today)
+    said = slip or (not s.startswith(("未", "まだ")) and _paid_in(re.split(r"[（(。]", s)[0], "保証金") and not _GS_PLAN_PAREN.match(_pay_parts(s)[2]))
+    if said and not _deposit_only(s, slip):
+        return "partial" if _partly_paid(s, today) else "paid"
+    if re.search(r"^[0-9]+\s*[%％]\s*支払|分割払い", s):
         return "partial"
-    if not s.startswith(("未", "まだ")) and _paid_in(re.split(r"[（(。]", s)[0], "保証金"):
-        return "paid"
     if re.search(r"請求済|請求書あり", s) and not s.startswith(("概算", "未請求")):
         return "billed"
     if s.startswith(("概算", "未請求")):
@@ -481,14 +530,14 @@ def _cost_kind(status, date):
     return "paid" if not s and _GS_DAY.search(_gs_str(date)) else ""
 
 
-def grid_level(p):
+def grid_level(p, today=None):
     """記録のある、いちばん進んだ手続きの段（0＝接続検討の回答 … 4＝本回答・5＝負担金の支払い・6＝完工・7＝需給調整市場）。記録が1つも無ければ -1。
     蓄電所マーケットのカードの「いま」と同じ決め方（DR2 の gridStage の level）。中の値は公開しない（公開するのは derive_status の言葉だけ）。"""
     def day(k):
         m = _GS_DAY.search(_gs_str(p.get(k)))
         return tuple(int(x) if x else 0 for x in m.groups()) if m else None
     ds, cs, said = _gs_str(p.get("depositStatus")), _gs_str(p.get("constructionCostStatus")), _gs_str(p.get("gridStageSaid"))
-    dep, cost = _deposit_kind(ds, p.get("depositDate")), _cost_kind(cs, p.get("constructionCostDate"))
+    dep, cost = _deposit_kind(ds, p.get("depositDate"), today), _cost_kind(cs, p.get("constructionCostDate"), today)
     approval, conn = day("approvalDate"), day("connectionDate")
     complete, market = grid_done(p)
     own = {
@@ -514,7 +563,7 @@ def derive_status(p, today):
     2026-12-30 まで: 保証金（depositStatus）の支払いを「負担金確定」と読み、段の記録が無い案件も「接続検討回答済」と書いていた。"""
     if is_live(p, today):
         return "連系済"
-    lv = grid_level(p)
+    lv = grid_level(p, today)
     if lv >= LV_APPROVAL:
         return "負担金確定"
     if norm_voltage(p.get("voltage")) == "低圧":
@@ -648,9 +697,9 @@ def selftest():
             "constructionCostStatus": "一部入金済み・残額は別途"}), (None, 12, "payment", False)),
         # 「支払済」で始まらない払い終えの書き方（2026-12-31）。保証金だけ・分割の途中・残りがある物は払い終えにしない
         (c({"operationStartDate": "2026-10", "leadMonthsFromPayment": 12, "constructionCostStatus": "払込済み（控えは取り寄せ中）"}), ("2026-10", None, None, False)),
-        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "払込の手続き済み（領収書は確認中）"}), (None, None, None, False)),
-        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "請求額を電力会社へ振込（振込の控えあり）"}), (None, None, None, False)),
-        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "保証金を電力会社へ振込（振込の控えあり）"}), (None, 12, "payment", False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "払込の手続き済み（2026-09-01 付の振込の控えあり・領収書は確認中）"}), (None, None, None, False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "請求額 1,000円〔税込〕を 2026-09-01 に架空電力へ振込（振込の控えあり）"}), (None, None, None, False)),
+        (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "保証金 1,000円を 2026-09-01 に架空電力へ振込（振込の控えあり）"}), (None, 12, "payment", False)),
         (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "分割払い（1回目 払込済・2回目は来年）"}), (None, 12, "payment", False)),
         (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "払込済み（1回目だけ。2回目は来年）"}), (None, 12, "payment", False)),
         (c({"leadMonthsFromPayment": 12, "constructionCostStatus": "未払込（請求済）"}), (None, 12, "payment", False)),
@@ -728,6 +777,99 @@ def selftest():
         if (r["status"], r["live"]) != want:
             bad += 1
             print(f"NG {src} → {(r['status'], r['live'])}（期待 {want}）", file=sys.stderr)
+    # 払ったかの読み（段の表示と月数の控えが使う1つの読み）。DR2 の tests/grid_stage.test.mjs の COST_CASES・DEPOSIT_CASES と同じ例（片方だけ変えない）
+    t2 = datetime.date(2026, 12, 30)
+    COST_CASES = [
+        ("支払済", "", "paid"),
+        ("払込済み（控えは取り寄せ中）", "", "paid"),
+        ("負担金支払済", "", "paid"),
+        ("確定・払込済み（2026-03-03 請求）", "", "paid"),
+        ("請求額 1,000円〔税込〕を 2026-03-03 に架空電力へ振込（振込の控えあり・領収書は未着）", "", "paid"),
+        ("900円〔税込〕を 2026-04-04 に架空電力へ振込（振込の控えあり）。負担金 1,000円から保証金 100円を差し引いた額", "", "paid"),
+        ("保証金 100円を差し引いた 900円を 2026-04-04 に架空電力へ振込（振込の控えあり）", "", "paid"),
+        ("請求額 900円〔税込・保証金 100円を控除〕を 2026-04-04 に架空電力へ振込（振込の控えあり）", "", "paid"),
+        ("残額 900円を 2026-04-04 に架空電力へ振込（振込の控えあり）", "", "paid"),
+        ("払込の手続き済み（2026-03-03 付の振込の控えあり・領収書は確認中）", "", "paid"),
+        ("支払済（保証金を当てて、残りを 2026-05-05 に払込）", "", "paid"),
+        ("支払済（全額。10% 100円を2026-03-03、残り 900円を2026-05-05に払込・請求書と受領証）", "", "paid"),
+        ("支払済（保証金10%は2025年3月・残り90%は2025年5月）", "", "paid"),
+        ("支払済（分割の2回とも払込済）", "", "paid"),
+        ("支払済（分割払い・全額払込済）", "", "paid"),
+        ("支払済（分割なし・一括）", "", "paid"),
+        ("支払済（保証金を差し引いた残額を買主が払込）", "", "paid"),
+        ("残額支払済", "", "paid"),
+        ("100％入金済", "", "paid"),
+        ("100%支払済", "", "paid"),
+        ("", "2026-03-03", "paid"),
+        ("1,000円を 2027-05-05 に架空電力へ振込（振込の控えあり）", "", ""),
+        ("請求額を架空電力へ振込（振込の控えあり）", "", ""),
+        ("1,000円を 2026-04-04 に架空電力へ振込の予定", "", ""),
+        ("払込の手続き済み（領収書は確認中）", "", ""),
+        ("保証金 100円を 2026-03-03 に架空電力へ振込（振込の控えあり）", "", ""),
+        ("100円を 2026-03-03 に架空電力へ振込（系統連系保証金・振込の控えあり）", "", ""),
+        ("売主負担（価格に含む）・保証金100円は2026-03-03支払済み", "", ""),
+        ("保証金は支払済み・負担金は未払い", "", ""),
+        ("支払済（保証金のみ）", "", ""),
+        ("支払済（系統連系保証金 100円）", "", ""),
+        ("支払済（保証金。負担金の請求は未着）", "", ""),
+        ("未払い（2027年5月に入金の予定）", "", ""),
+        ("入金済かは確認中", "", ""),
+        ("支払済（予定）", "", ""),
+        ("支払済（2027-05-05 に振込予定）", "", ""),
+        ("払込済み（1回目だけ。2回目は来年）", "", "partial"),
+        ("支払済（1回目。2回目は 2027年5月の入金予定）", "", "partial"),
+        ("支払済（1期目。2期目は 2027年5月）", "", "partial"),
+        ("1期目支払済", "", "partial"),
+        ("第一回支払済・第二回は2027年5月", "", "partial"),
+        ("第1回 支払済", "", "partial"),
+        ("初回分支払済", "", "partial"),
+        ("半金入金済", "", "partial"),
+        ("着手金支払済", "", "partial"),
+        ("支払済（1/2回）", "", "partial"),
+        ("一部支払済（売主の提示）", "", "partial"),
+        ("支払済（一部。残りは確認中）", "", "partial"),
+        ("支払済（10%のみ）", "", "partial"),
+        ("支払済（10％分。90％は2027年5月）", "", "partial"),
+        ("1割入金済み・残額は買主負担", "", "partial"),
+        ("支払済（残額は来年度の予定）", "", "partial"),
+        ("支払済（残額 900円〔税込・2026-04-04 請求〕は未払）", "", "partial"),
+        ("支払済（残額 900円は 2027-05-05 期日）", "", "partial"),
+        ("支払済（残りは2027年5月）", "", "partial"),
+        ("支払済（残額の請求書待ち）", "", "partial"),
+        ("支払済（残額あり）", "", "partial"),
+        ("支払済（増額分は未払）", "", "partial"),
+        ("支払済（1回目は全額。2回目は 2027年5月）", "", "partial"),
+        ("1回目支払済・全額ではない", "", "partial"),
+        ("支払済（未完済・1回目のみ）", "", "partial"),
+        ("1回目 1,000円を 2026-03-03 に架空電力へ振込（振込の控えあり）。2回目は来年", "", "partial"),
+        ("100円を 2026-03-03 に架空電力へ振込（振込の控えあり）。残額 900円は 2027-05-05 期日", "", "partial"),
+        ("税込1,000円を支払済（2026-03-03）。総額に対する支払済みの割合は確認中", "", "partial"),
+        ("分割払い（1回目 2026-03-03 払込済・2回目の期日 2027-05-05）", "", "partial"),
+        ("90%支払済", "", "partial"),
+        ("請求済・未払（分割の契約で、1回目の期日 2026-03-03）", "", "billed"),
+        ("未払込（請求済）", "", "billed"),
+        ("概算（接続検討の回答）", "", "estimate"),
+    ]
+    DEPOSIT_CASES = [
+        ("支払済", "", "paid"),
+        ("100円〔税込〕を 2026-03-03 に架空電力へ振込（振込の控えあり）", "", "paid"),
+        ("100円を 2027-05-05 に架空電力へ振込（振込の控えあり）", "", ""),
+        ("負担金に充当（供給承諾 2026-04-04）", "", "paid"),
+        ("充当予定", "", ""),
+        ("請求 2026-03-03（控えは届いていない）", "", "billed"),
+        ("未払", "", "unpaid"),
+        ("不要（少額のため）", "", "none"),
+        ("", "2026-03-03", "paid"),
+    ]
+    for kind, rows in ((_cost_kind, COST_CASES), (_deposit_kind, DEPOSIT_CASES)):
+        for text, day, want in rows:
+            if kind(text, day, t2) != want:
+                bad += 1
+                print(f"NG {kind.__name__} {text}|{day} → {kind(text, day, t2)!r}（期待 {want!r}）", file=sys.stderr)
+    for text, day, want in COST_CASES:
+        if (grid_cost_paid({"constructionCostStatus": text, "constructionCostDate": day}, t2) == "paid") != (want == "paid"):
+            bad += 1
+            print(f"NG 月数の控えの読みが段の読みと違う: {text}", file=sys.stderr)
     # 連系済みを決める材料の欄が、D1 の上書き欄から読む一覧に入っていること（抜けると黙って連系済みが減る）。公開の欄には入れない
     fields = ("completionDate", "marketJoinDate", "operationStartDate", "receivedDate", "studyAnswerDate", "supplyApplyDate", "gridStageSaid",
               "depositDate", "applicationAcceptedDate", "msNo", "approvalDate", "constructionCostDate", "depositStatus", "constructionCostStatus")
@@ -743,7 +885,7 @@ def selftest():
     if (got["withMonths"], got["none"], got["excluded"]) != (5, 1, {"paid": 1, "live": 1, "later": 1}) or "HV-" in json.dumps(got):
         bad += 1
         print(f"NG 月数の控え: {got}", file=sys.stderr)
-    n = len(cases) + 2 + len(st_cases) + len(fields)
+    n = len(cases) + 2 + len(st_cases) + len(fields) + 2 * len(COST_CASES) + len(DEPOSIT_CASES)
     print(f"selftest: {n - bad}/{n} OK", file=sys.stderr)
     return 1 if bad else 0
 
@@ -758,7 +900,7 @@ def main():
     ap.add_argument("--prev", default=None,
                     help="掲載日・更新日を持ち回る元（前回の projects.json）。既定は --out と同じファイル")
     args = ap.parse_args()
-    today = datetime.date.today()
+    today = _jst_today()
 
     if not DEFAULT_D2:
         print("[error] dealroom2 のディレクトリが見つからない。"

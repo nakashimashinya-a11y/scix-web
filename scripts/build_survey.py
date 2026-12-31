@@ -860,8 +860,9 @@ def sync_sitemap(text, issues, annuals=()):
     newest = max(d["asOf"] for d in list(issues) + list(annuals))   # 一覧の行は、いちばん新しい号・年のまとめの時点（lastmod は後ろへ戻さない）
     want = [line("/research/survey", "/en/research/survey", "ja", "0.7", newest), line("/en/research/survey", "/research/survey", "en", "0.6", newest)]
     for d in list(issues) + list(annuals):
-        want.append(line("/research/survey/" + d["issue"], "/en/research/survey/" + d["issue"], "ja", "0.7", d["asOf"]))
-        want.append(line("/en/research/survey/" + d["issue"], "/research/survey/" + d["issue"], "en", "0.6", d["asOf"]))
+        mod = max([d["asOf"]] + [x["d"] for x in d.get("corrections") or []])   # 発行の後に直した号は、直した日
+        want.append(line("/research/survey/" + d["issue"], "/en/research/survey/" + d["issue"], "ja", "0.7", mod))
+        want.append(line("/en/research/survey/" + d["issue"], "/research/survey/" + d["issue"], "en", "0.6", mod))
     for u, ln in want:
         pat = re.compile(r"  <url><loc>" + re.escape(u) + r"</loc>.*?</url>\n")
         if pat.search(text):
