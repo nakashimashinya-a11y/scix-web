@@ -7,7 +7,7 @@ h1_sub: 商品・取引実績・上限価格・飽和を、1ページで
 description: 需給調整市場について当社が書いたコラム27本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
 columns: column-balancing-market, column-balancing-market-primary, column-balancing-market-future, column-balancing-market-penalty, column-eprx, column-area-data, column-day-ahead, column-price-cap, column-bidding-ceiling-market, column-bidding-ceiling, column-bidding-ceiling-law, column-bidding-ceiling-calc, column-bidding-ceiling-monitoring, column-balancing-saturation, column-balancing-saturation-volume, column-balancing-saturation-supply, column-balancing-saturation-floor, column-aggregator-fee, column-aggregators, column-aggregators-roster, column-aggregators-volume, column-aggregators-pricing, column-aggregators-switching, column-aggregators-overseas, column-aggregators-models, column-aggregators-contract, column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-27
+modified: 2027-01-01
 ---
 
 ## @lead
@@ -81,7 +81,7 @@ more: くわしくは: [需給調整市場の上限価格は、いくらか](/co
 
 上限10円の下に、事業者ごとに高さの違う天井がもう一枚あり、需給調整市場ガイドライン（2026年3月13日改定）Ⅲ.2の式「ΔkW価格 ≦ 当該電源等の逸失利益（機会費用）＋ 一定額等」で決まります。一定額は、誰でも使える0.33円（A種）か、固定費をまだ取り戻していない間だけ使える「計算した額」（B種）です。B種は、1年分の固定費からほかの市場の収入を引き、1年に札を入れられる量で割って出します。容量市場に出ていなくても、出ていれば得られた収入は引かれます。
 
-公表されている数字だけで2MW/8MWhの蓄電所（東京）を置くと、一定額は運開1年目1.47円、2年目1.03〜1.71円（容量市場の収入を引く年と引かない年）、18年目から0.33円です。蓄電池は1日48コマのほとんどに札を入れられるので割る量が大きく、一定額は小さく出ます。この天井が関係するのは、ほぼ蓄電池だけです。
+公表されている数字だけで2MW/8MWhの蓄電所（東京）を置くと、一定額は運開1年目1.60円、2年目1.16〜1.84円（容量市場の収入を引く年と引かない年）、18年目から0.33円（容量市場の収入を引く場合。引かない年は18年目でも約0.55円）です。蓄電池は1日48コマのほとんどに札を入れられるので割る量が大きく、一定額は小さく出ます。この天井が関係するのは、ほぼ蓄電池だけです。
 
 条文は「望ましい」で義務ではありません。ただ、不合理に高い札で不当にもうける行為は、業務改善命令の対象になることがあります。2026年度からは事業者が自分で計算して根拠を残します。式は毎年見直され、2026年11月30日の案では、2027年度は、ある管区で割合が20%を超えた17社を事前に確認します。
 
