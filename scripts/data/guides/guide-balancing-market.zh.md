@@ -7,7 +7,7 @@ h1_sub: 商品、成交结果、上限价格与饱和，一页读懂
 description: 一页读懂由EPRX（电力供需调整力交易所）运营的日本辅助服务市场：五项商品、9分区成交结果、上限10日元、另一层天花板“一定额”，以及储能是否饱和。
 columns: zh-column-balancing-market, zh-column-balancing-market-primary, zh-column-balancing-market-future, zh-column-balancing-market-penalty, zh-column-eprx, zh-column-area-data, zh-column-day-ahead, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas, zh-column-aggregators-models, zh-column-aggregators-contract, zh-column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-27
+modified: 2027-01-01
 ---
 
 ## @lead
@@ -81,7 +81,7 @@ more: 详见：[辅助服务市场的上限价格是多少](/zh-column-price-cap
 
 上限10日元之下，还有一层高度因企业而异的天花板：《辅助服务市场指南》（2026年3月13日修订）Ⅲ.2的公式“ΔkW价格 ≦ 该电源等的逸失利益（机会成本）＋ 一定额等”。一定额要么是谁都能用的0.33日元（A类），要么是只有在固定成本尚未收回期间才能使用的“计算出的金额”（B类）：用“从含当年度折旧费等在内的固定成本中，减去在其他市场可得收益后的金额”，除以预计投标量。即使没有参加容量市场，参加了本可得到的收入也会被扣除。
 
-只用公开数字为东京的2MW/8MWh储能电站估算，一定额为投运第1年1.47日元、第2年1.03〜1.71日元（扣除与不扣除容量市场收入的年份）、第18年起0.33日元。储能在1天的大部分时段都能投标，除数大，一定额就算得小。与这层天花板有关的，几乎只有储能。
+只用公开数字为东京的2MW/8MWh储能电站估算，一定额为投运第1年1.60日元、第2年1.16〜1.84日元（扣除与不扣除容量市场收入的年份）、第18年起0.33日元。储能在1天的大部分时段都能投标，除数大，一定额就算得小。与这层天花板有关的，几乎只有储能。
 
 条文写的是“最好”，不是义务。但以不合理的高价报价、不正当获利的行为，可能成为业务改善命令的对象。2026年度起由企业自己计算并保留依据。公式每年修订，2026年11月30日的方案是：2027年度，在某一分区份额超过20%的17家公司接受事前确认。
 

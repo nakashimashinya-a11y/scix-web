@@ -7,7 +7,7 @@ h1_sub: Products, trading results, the price cap and saturation on one page
 description: EPRX and Japan's balancing market on one page: 5 products, area results, the ¥10 cap, the fixed-cost adder, saturation.
 columns: en/column-balancing-market, en/column-balancing-market-primary, en/column-balancing-market-future, en/column-balancing-market-penalty, en/column-eprx, en/column-area-data, en/column-day-ahead, en/column-price-cap, en/column-bidding-ceiling-market, en/column-bidding-ceiling, en/column-bidding-ceiling-law, en/column-bidding-ceiling-calc, en/column-bidding-ceiling-monitoring, en/column-balancing-saturation, en/column-balancing-saturation-volume, en/column-balancing-saturation-supply, en/column-balancing-saturation-floor, en/column-aggregator-fee, en/column-aggregators, en/column-aggregators-roster, en/column-aggregators-volume, en/column-aggregators-pricing, en/column-aggregators-switching, en/column-aggregators-overseas, en/column-aggregators-models, en/column-aggregators-contract, en/column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-27
+modified: 2027-01-01
 ---
 
 ## @lead
@@ -81,7 +81,7 @@ more: Read more: [What is the balancing market's price cap?](/en/column-price-ca
 
 Below the ¥10 cap is a second ceiling whose height differs from operator to operator: Section III.2 of the Balancing Market Guideline (revised 13 March 2026), "ΔkW price ≤ lost profit (opportunity cost) of the resource concerned + fixed-cost adder, etc." The adder is either Type A, ¥0.33 and open to anyone, or Type B, a calculated amount that can be used only while fixed costs have not yet been recovered: a year's fixed costs minus revenue from other markets, divided by the volume you can bid in a year. Even a plant that is not in the capacity market deducts what it would have earned there.
 
-Put in only published figures, a 2 MW / 8 MWh plant in Tokyo gets an adder of ¥1.47 in year 1 of operation, ¥1.03–1.71 in year 2 (depending on whether capacity market income is subtracted that year) and ¥0.33 from year 18. A battery can bid into most slots of the day, so the divisor is large and the adder comes out small. This ceiling concerns almost only batteries.
+Put in only published figures, a 2 MW / 8 MWh plant in Tokyo gets an adder of ¥1.60 in year 1 of operation, ¥1.16–1.84 in year 2 (depending on whether capacity market income is subtracted that year) and ¥0.33 from year 18. A battery can bid into most slots of the day, so the divisor is large and the adder comes out small. This ceiling concerns almost only batteries.
 
 The text says "desirable", not obligatory. But unfairly earning profits through unreasonably high bids can be subject to a business improvement order. From FY2026 operators calculate the adder themselves and keep the basis. The formula is reviewed every year; the proposal of 30 November 2026 is ex-ante checks in FY2027 for the 17 companies whose share exceeded 20% in some area.
 
