@@ -25,7 +25,7 @@ more: Read more: [How capacity market clearing prices have moved — a market th
 
 ## What the LDA (Long-Term Decarbonized Power Source Auction) is
 
-The government created [the LDA](/en/column-lda) in FY2023 as part of the capacity market, and OCCTO manages it. A winner's revenue has two tiers, "defensive" and "offensive." Defensive revenue covers fixed costs such as construction, personnel and maintenance, and is paid at a fixed amount by OCCTO for 20 years, with annual adjustments based on core CPI. Offensive revenue is the profit from JEPX, the balancing market, the non-fossil value market and so on. The auction is multi-price: each winner's bid price becomes its contract price.
+The government created [the LDA](/en/column-lda) in FY2023 as part of the capacity market, and OCCTO manages it. A winner's revenue has two tiers, "defensive" and "offensive." Defensive revenue covers fixed costs such as construction, personnel and maintenance, and is paid at a fixed amount by OCCTO for 20 years, with annual adjustments based on core CPI. Offensive revenue is the profit from JEPX, the balancing market, the non-fossil value market and so on. The auction is multi-price: each winner's contract price is based on its own bid, after a government commission takes out any costs it does not accept.
 
 Market profit is partly refunded. What is known as the "90% refund rule" is actually three tiers, at refund rates of 95%, 90% and 85%. Only market trading profit is subject to refunds; 100% of the LDA fixed income stays with the operator.
 
