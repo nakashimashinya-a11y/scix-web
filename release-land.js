@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
-   リリースから来た人を、題の話の章へ着ける（2027-01-01）
-   読む所: header.js の 7k（住所に utm_campaign=prtimes-… がある時と、/column-world-bess の日・英・中）。
+   リリースから来た人を、題の話の章へ着ける・コラムの終わりを短くする（2027-01-01）
+   読む所: header.js の 7k（住所に utm_campaign=prtimes-… がある時と、コラムの頁の全部〔日・英・中〕）。
            頁の HTML は変えない＝この1本が無くても、頁は今までどおり読める。
 
    なぜ: PR TIMES から読み物に着いた人のうち、読み終わるのは4割・マーケットへ進むのは1割（2026-12-15〜31）。
@@ -11,10 +11,12 @@
         表は、まだ出していない本の名前を公開の置き場に書かないよう、名前を短い番号（h32）にして持つ。章の id の後ろの + は「その後ろで畳んである説明を開いて、そこへ着く」。
      2. 章ごとに開く: 長い頁（CHAPTERED）は、章を「押すと開く」札にする（見た目は theme.css の details.tp-fold と同じ）。
         はじめに開いているのは、1章めと着いた章。目次と図への # は、当たる章を開いてから動く。「全部の章を開く」も置く。印刷では全部開く。
-     3. 終わりを短く: 「数字の扱い」「出典」は頭だけを見せ、残りは押すと出る（リリースから来た人と、2 の頁だけ）。
+     3. 終わりを短く（コラムの全部）: 「数字の扱い」「出典」は頭だけを見せ、残りは押すと出る。
+        携帯でコラムを読み終わる人は14%だけ（2026-12-03〜30）。本文の後ろに、数え方と出典が2〜20画面つづいていた。
+        そこへの # と、中の物への # は、開いてから動く。中に畳みや番号（id）のある頁（COLUMN 56）の「数字の扱い」は、そのまま。
         取引所（EPRX）の出典の行（data-eprx-credit）と、免責の区画（eprx-terms）は、いつも見えるまま。
    宣伝は入れない（案内は今までどおり、中身を全部読み終えた後ろだけ）。
-   GA4: release_land（placement=着いた章）・chapter_open（placement=開いた章）
+   GA4: release_land（placement=着いた章）・chapter_open（placement=開いた章・numbers・sources）
    試験: node scripts/selftest_release_land.mjs
    戻し方: header.js の 7k を外す（この1本は残っていてもよい）
    --------------------------------------------------------------- */
@@ -42,8 +44,12 @@
   function hashId() { try { return decodeURIComponent(window.location.hash.slice(1)); } catch (err) { return ''; } }
   function ev(name, id) { if (typeof window.gtag === 'function') window.gtag('event', name, { page_path: path, placement: id }); }
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; }
-  // 当たる所をふさいでいる札を、外側まで全部開く
-  function reveal(x) { for (var p = x; p; p = p.parentElement) if (p.tagName === 'DETAILS' && !p.open) p.open = true; }
+  var more = [];   // 短くした所 [中身の箱, 見出し, 開く]
+  // 当たる所をふさいでいる札と、短くした所を、外側まで全部開く
+  function reveal(x) {
+    for (var p = x; p; p = p.parentElement) if (p.tagName === 'DETAILS' && !p.open) p.open = true;
+    more.forEach(function (m) { if (m[1] === x || m[0].contains(x)) m[2](); });
+  }
 
   function css() {
     var s = el('style');
@@ -89,24 +95,26 @@
 
   // ---- 3. 終わりを短く ----
   function shorten() {
-    var hn = document.getElementById('numbers'), n, next, box, b;
+    function put(box, head, name, label, open) {
+      var b = el('button', 'rl-btn', label); b.type = 'button'; box.parentNode.insertBefore(b, box.nextSibling);
+      function go() { open(); b.hidden = true; }
+      b.addEventListener('click', function () { go(); ev('chapter_open', name); });
+      more.push([box, head, go]);
+    }
+    var hn = document.getElementById('numbers'), n, next, box;
     if (hn && hn.tagName === 'H2') {
       box = el('div', 'rl-clip'); n = hn.nextSibling;
       hn.parentNode.insertBefore(box, n);
       while (n && !(n.nodeType === 1 && /^(H2|NAV|ASIDE|SECTION|FOOTER)$/.test(n.tagName))) { next = n.nextSibling; box.appendChild(n); n = next; }
-      if (box.scrollHeight < 480 || box.querySelector('[data-eprx-credit]')) box.className = '';
-      else {
-        b = el('button', 'rl-btn', T.num); b.type = 'button'; box.parentNode.insertBefore(b, box.nextSibling);
-        b.addEventListener('click', function () { box.className = ''; b.hidden = true; });
-      }
+      if (box.scrollHeight < 480 || box.querySelector('[data-eprx-credit],details,[id]')) box.className = '';
+      else put(box, hn, 'numbers', T.num, function () { box.className = ''; });
     }
     Array.prototype.forEach.call(document.querySelectorAll('ul.source-list'), function (ul) {
       var rest = Array.prototype.filter.call(ul.children, function (li, i) { return li.tagName === 'LI' && i > 2 && !li.hasAttribute('data-eprx-credit'); });
       if (rest.length < 3) return;
-      rest.forEach(function (li) { li.className += ' rl-rest'; });
+      rest.forEach(function (li) { li.classList.add('rl-rest'); });
       ul.classList.add('rl-few');
-      var m = el('button', 'rl-btn', T.src.replace('{n}', rest.length)); m.type = 'button'; ul.parentNode.insertBefore(m, ul.nextSibling);
-      m.addEventListener('click', function () { ul.classList.remove('rl-few'); m.hidden = true; });
+      put(ul, document.getElementById('sources'), 'sources', T.src.replace('{n}', rest.length), function () { ul.classList.remove('rl-few'); });
     });
   }
 
@@ -141,21 +149,21 @@
   }
 
   function run() {
-    var camp = campaign(), long = CHAPTERED.test(path), hash = hashId(), id = hash || LAND[h32(camp)] || '', body = document.querySelector('.article-body');
-    if (!camp && !long) return;
+    var camp = campaign(), long = CHAPTERED.test(path), hash = hashId(), to = LAND[h32(camp)] || '', id = hash || to, body = document.querySelector('.article-body'), t;
+    if (!camp && !/^\/(?:en\/|zh-)?column-/.test(path)) return;
     css();
     if (long && body) chapters(body);
     shorten();
     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, fresh = !nav || nav.type === 'navigate' || nav.type === 'prerender';
-    if (camp && id && (id === LAND[h32(camp)] || /^s\d/.test(id))) land(id, fresh);
-    else if (hash && document.getElementById(hash)) { reveal(document.getElementById(hash)); if (long && fresh) document.getElementById(hash).scrollIntoView({ block: 'start', behavior: 'instant' }); }
-    if (!long) return;
-    // 目次と、図への # は、当たる章を開いてから動く
+    function at(x) { reveal(x); if (long) x.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    if (camp && id && (id === to || /^s\d/.test(id))) land(id, fresh);
+    else if (hash && (t = document.getElementById(hash))) { if (fresh) at(t); else reveal(t); }
+    // 目次と、図・出典への # は、当たる所を開いてから動く
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]'), t = a && a.getAttribute('href').length > 1 && document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
-      if (t) reveal(t);
+      var a = e.target.closest && e.target.closest('a[href^="#"]'), x = a && a.getAttribute('href').length > 1 && document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+      if (x) reveal(x);
     }, true);
-    window.addEventListener('hashchange', function () { var t = document.getElementById(hashId()); if (t) { reveal(t); t.scrollIntoView({ block: 'start', behavior: 'instant' }); } });
+    window.addEventListener('hashchange', function () { var x = document.getElementById(hashId()); if (x) at(x); });
   }
   window.SCIX_LAND = { h32: h32, land: LAND };   // 確かめ用（試験が読む）
   function start() { try { run(); } catch (err) { /* 失敗しても頁はそのまま */ } }

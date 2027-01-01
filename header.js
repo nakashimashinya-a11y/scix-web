@@ -2019,9 +2019,9 @@
       if (document.readyState === 'complete') loadEarn(); else window.addEventListener('load', loadEarn);
     }
 
-    // ---- 7k. リリースから来た人を、題の話の章へ着ける（/release-land.js・2027-01-01） ----
-    // 住所に utm_campaign=prtimes-… がある時と、長い海外の頁（章ごとに「押すと開く」にする）だけ、部品を読む。中身と決まりは release-land.js の頭。
-    if (/[?&]utm_campaign=prtimes-/i.test(window.location.search) || loc === '/column-world-bess') {
+    // ---- 7k. リリースから来た人を、題の話の章へ着ける・コラムの終わりを短くする（/release-land.js・2027-01-01） ----
+    // 住所に utm_campaign=prtimes-… がある時と、コラムの頁の全部で、部品を読む。中身と決まりは release-land.js の頭。
+    if (/[?&]utm_campaign=prtimes-/i.test(window.location.search) || /^\/column-/.test(loc)) {
       var rl = document.createElement('script'); rl.src = '/release-land.js'; rl.async = true; (document.head || document.documentElement).appendChild(rl);
     }
 
