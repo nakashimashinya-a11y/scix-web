@@ -44,10 +44,10 @@
 - [発電所の停止（これから14日・200MW以上）](https://www.scix.co.jp/research/flash/balancing-outages.csv)
 - [見通し（全国・あす）](https://www.scix.co.jp/research/flash/balancing-outlook.csv)
 - [見通しの幅に入った割合（過去の試し）](https://www.scix.co.jp/research/flash/balancing-outlook-long-accuracy.csv)
-- [売上ラボ｜蓄電所の売上シミュレーション（2MWは、どこで、いくら稼げるか）｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings): 2MW の蓄電所の売上は、管区で月561万〜1,449万円（2026年11月）。いちばん大きい北陸・九州・北海道・関西（月1,400万円前後でほぼ並びます）と、いちばん小さい東京（月561万円）では、約2.6倍ちがいます。
-- [あなたの蓄電所はいくら稼ぐか｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-areas): 管区を選ぶと、2026年11月までの12か月の毎月の売上が出ます。12か月の合計は、管区で約1.4億〜4.7億円でした。待機の値段の上限が2回下がった事も合わせて見ます。
+- [売上ラボ｜蓄電所の売上シミュレーション（2MWは、どこで、いくら稼げるか）｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings): 2MW の蓄電所の売上は、管区で月361万〜2,874万円（2026年12月）。いちばん大きい北海道（月2,874万円）と、いちばん小さい東京（月361万円）では、約8倍ちがいます。
+- [あなたの蓄電所はいくら稼ぐか｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-areas): 管区を選ぶと、2026年12月までの12か月の毎月の売上が出ます。12か月の合計は、管区で約1.5億〜4.3億円でした。待機の値段の上限が2回下がった事も合わせて見ます。
 - [蓄電所の1日（毎日の売上と、その日の天気）｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-day): 蓄電所の売上は、日によって大きく変わります。管区を選ぶと、その月の毎日の売上が、その日の天気と並んで出ます。電池にいつも30分ぶんの電気を残す事も書きました。
-- [蓄電所はどの市場で稼ぐか｜9つの管区の売上の中身｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-sources): 売上の中身は管区でちがい、2026年11月の稼ぎ頭の市場は9管区で3通りでした。需給調整市場・卸電力市場・容量市場の売上の中身を、管区ごとのグラフで見ます。
+- [蓄電所はどの市場で稼ぐか｜9つの管区の売上の中身｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-sources): 売上の中身は管区でちがい、2026年12月の稼ぎ頭の市場は9管区で4通りでした。需給調整市場・卸電力市場・容量市場の売上の中身を、管区ごとのグラフで見ます。
 - [蓄電所の売上の計算の確かめ｜実際に動いた蓄電所と比べる｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-actuals): 動いている4つの蓄電所の実績値を、当社の計算と並べて確かめました。7つの月のうち5つで、実際の売上は当社の計算より低くなりました。数字の扱いと出典も書きました。
 - [蓄電所の稼ぎが変わる予定と、どこに建てるか｜管区ごとの見通し｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-build): 電力広域的運営推進機関のまとめで、今後10年に増える太陽光・風力と電気を使う量を、今の蓄電池と並べて管区ごとに見ました。買う前に確かめる、電線につなぐ条件も書きました。
 - [蓄電所の売上の計算のしくみ｜当社が使う4つの数式｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-skill): 毎日の動きを締め切り前の公表データだけで決め、市場で決まった値段で数え、料金を引いて手元に残る額と年数を出す式。蓄電所の売上の計算のしくみを、当社が使う4つの数式で見せます。
@@ -88,10 +88,10 @@
 - [power plant outages (next 14 days, 200 MW or more)](https://www.scix.co.jp/en/research/flash/balancing-outages.csv)
 - [outlook (national, tomorrow)](https://www.scix.co.jp/en/research/flash/balancing-outlook.csv)
 - [share of actual values inside the outlook range (past tests)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long-accuracy.csv)
-- [Revenue Lab: BESS revenue simulator for Japan (2MW, by area)](https://www.scix.co.jp/en/column-bess-earnings): A 2MW battery storage plant in Japan earns ¥5.61M–¥14.49M a month by area (November 2026, our calculation). Hokuriku, Kyushu, Hokkaido and Kansai are nearly level at the top, Tokyo the smallest.
-- [BESS revenue in Japan: pick your grid area | ScienceX](https://www.scix.co.jp/en/column-bess-earnings-areas): Pick a grid area in Japan to see a 2MW battery's revenue for each of the 12 months to November 2026. The 12-month total was about ¥140M–¥470M by area.
+- [Revenue Lab: BESS revenue simulator for Japan (2MW, by area)](https://www.scix.co.jp/en/column-bess-earnings): A 2MW battery storage plant in Japan earns ¥3.61M–¥28.74M a month by area (December 2026, our calculation). Hokkaido is the largest, Tokyo the smallest.
+- [BESS revenue in Japan: pick your grid area | ScienceX](https://www.scix.co.jp/en/column-bess-earnings-areas): Pick a grid area in Japan to see a 2MW battery's revenue for each of the 12 months to December 2026. The 12-month total was about ¥150M–¥430M by area.
 - [A day at a battery storage plant in Japan: revenue, weather](https://www.scix.co.jp/en/column-bess-earnings-day): Battery storage revenue in Japan changes a lot from day to day. Pick a grid area to see each day of a month beside that day's weather, from published data.
-- [BESS revenue mix in Japan by grid area and market | ScienceX](https://www.scix.co.jp/en/column-bess-earnings-sources): Which markets a battery storage plant earns in differs across Japan. In November 2026 the top-earning market took 3 forms across the 9 grid areas.
+- [BESS revenue mix in Japan by grid area and market | ScienceX](https://www.scix.co.jp/en/column-bess-earnings-sources): Which markets a battery storage plant earns in differs across Japan. In December 2026 the top-earning market took 4 forms across the 9 grid areas.
 - [BESS revenue in Japan: our estimate vs aggregator results](https://www.scix.co.jp/en/column-bess-earnings-actuals): We set the aggregator results of four operating battery storage plants in Japan beside our expected revenue. In 5 of the 7 months, actual revenue was below our figures.
 - [Battery storage in Japan: what is changing, where to build | ScienceX](https://www.scix.co.jp/en/column-bess-earnings-build): Where should a battery storage plant go in Japan? Solar, wind and electricity use expected over the next 10 years, set beside today's batteries, by area.
 - [BESS revenue model for Japan: how we calculate | ScienceX](https://www.scix.co.jp/en/column-bess-earnings-skill): The formulas behind our battery revenue figures for Japan: decide on data published before offers close, count at market-set prices, then get money left and years.
@@ -124,10 +124,10 @@
 
 ### 中文
 
-- [收益实验室｜储能电站收益模拟（2MW在日本能赚多少）｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings): 2MW储能电站月销售额按分区为561万〜1,449万日元（2026年11月）。最大的北陆、九州、北海道、关西（大致相同，每月1,400万日元左右）与最小的东京（每月561万日元），相差约2.6倍。
-- [日本储能电站收益：按分区看每月销售额｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-areas): 选择日本的分区，就会显示2MW储能电站到2026年11月为止12个月每月的销售额。12个月合计，各分区约1.4亿〜4.7亿日元（本公司计算）。
+- [收益实验室｜储能电站收益模拟（2MW在日本能赚多少）｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings): 2MW储能电站月销售额按分区为361万〜2,874万日元（2026年12月）。最大的北海道（每月2,874万日元）与最小的东京（每月361万日元），相差约8倍。
+- [日本储能电站收益：按分区看每月销售额｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-areas): 选择日本的分区，就会显示2MW储能电站到2026年12月为止12个月每月的销售额。12个月合计，各分区约1.5亿〜4.3亿日元（本公司计算）。
 - [日本储能电站的一天：每天的销售额与天气｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-day): 日本储能电站的销售额每天变化很大。选择分区，就会把2MW储能电站该月每天的销售额和当天的天气放在一起显示。数值由本公司用公布数据计算。
-- [日本储能电站在哪些市场赚钱：按分区比较｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-sources): 日本储能电站销售额的构成因分区而异。2026年11月收入最多的市场，9个分区共有3种。本页按分区比较批发电力、辅助服务和容量市场的比例。
+- [日本储能电站在哪些市场赚钱：按分区比较｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-sources): 日本储能电站销售额的构成因分区而异。2026年12月收入最多的市场，9个分区共有4种。本页按分区比较批发电力、辅助服务和容量市场的比例。
 - [日本储能电站收益：预期与聚合商实绩对比｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-actuals): 把日本4座运行中储能电站的聚合商实绩值，与本公司计算的平均预期销售额并列来验证。7个月中有5个月，实际销售额低于本公司的计算。
 - [日本储能电站：今后会改变收益的事项，以及建在哪里｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-build): 日本的储能电站该建在哪个分区？根据电力广域运营推进机构的汇总，把未来10年会增加的太阳能、风电与用电量，和目前已接入的储能，按分区放在一起看。
 - [日本储能电站收益的计算方法与公式｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-skill): 本公司计算日本储能电站收益的公式：只用报价截止前已经公布的数据来决定参加哪些市场和怎样充放电，按市场决定的价格计算，再扣除费用，求出到手金额和回收年数。
@@ -161,7 +161,7 @@
 - [需給調整市場の全体ガイド｜商品・数字・上限・飽和のコラム27本を順に案内｜サイエンスエックス](https://www.scix.co.jp/guide-balancing-market): 需給調整市場について当社が書いたコラム27本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
 - [系統用蓄電池（蓄電所）の売買・買取ガイド｜買い方・価格・進め方｜サイエンスエックス](https://www.scix.co.jp/guide-buy-sell): 系統用蓄電池（蓄電所）の売買・買取を1頁で。売り物の4段、買い方4つ、いくらで買えるか、名義変更までの順番、買う前の確認、現金で買われる理由、回答書を売る選択肢まで、各コラムへ案内します。
 - [蓄電池の長い収入の組み方｜容量市場・LDA・トーリングのコラム8本の全体ガイド｜サイエンスエックス](https://www.scix.co.jp/guide-capacity-lda): 蓄電池の長い収入をどう組むかの全体ガイドです。容量市場メインオークションの約定価格の推移、長期脱炭素電源オークション（LDA）の20年の固定収入と落札率、トーリングとフルマーチャントの意味まで、当社のコラム8本の要点を並べて各コラムへ案内します。
-- [系統用蓄電池の収益と価格の全体ガイド｜収益源・管区・建設費・20年の収支｜サイエンスエックス](https://www.scix.co.jp/guide-revenue-cost): 系統用蓄電池の収益と価格の全体ガイドです。JEPXのアービトラージ・需給調整市場・容量市場を重ねるレベニュースタッキング、管区ごとの1か月の売上（2026年11月・2MW/8MWh）、1kWhあたりの建設費と規模の違い、IRR・DSCRの読み方まで、当社のコラムの要点を並べて各コラムへ案内します。
+- [系統用蓄電池の収益と価格の全体ガイド｜収益源・管区・建設費・20年の収支｜サイエンスエックス](https://www.scix.co.jp/guide-revenue-cost): 系統用蓄電池の収益と価格の全体ガイドです。JEPXのアービトラージ・需給調整市場・容量市場を重ねるレベニュースタッキング、管区ごとの1か月の売上（2026年12月・2MW/8MWh）、1kWhあたりの建設費と規模の違い、IRR・DSCRの読み方まで、当社のコラムの要点を並べて各コラムへ案内します。
 - [蓄電所を売る時にそろえる資料の一覧｜権利・これから建てる・完成品｜サイエンスエックス](https://www.scix.co.jp/guide-sell-documents): 系統用蓄電池（蓄電所）を売る会社が、買い手に出す資料を、売る形ごとに一覧にしました。土地と権利で7つ、これから建てる形で4つを追加、完成品で9つです。どこで手に入るか、買い手が何を見るか、先に来る期限、最初に入れる3つまでを1ページで。
 - [系統用蓄電池の立地リスクの全体ガイド｜騒音・災害・調整区域・保守・保険｜サイエンスエックス](https://www.scix.co.jp/guide-siting-risk): 蓄電所の用地と契約を決める前に確かめる点の全体ガイドです。騒音、浸水などの災害、市街化調整区域と消防の許可、止まったときに誰が直すか、保険の掛け方まで、当社のコラム7本の要点を知りたい順に並べて各コラムへ案内します。
 - [報道資料室｜プレスリリース・会社概要・取材窓口｜サイエンスエックス](https://www.scix.co.jp/newsroom): サイエンスエックスの報道資料室。プレスリリースの一覧（蓄電所の市場ノートなど）、会社概要と代表の略歴、ロゴ・写真と図表・データ（CSV）の使い方、取材・問い合わせの窓口を1か所にまとめています。
