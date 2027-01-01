@@ -7,7 +7,7 @@ h1_sub: Products, trading results, the price cap and saturation on one page
 description: EPRX and Japan's balancing market on one page: 5 products, area results, the ¥10 cap, the fixed-cost adder, saturation.
 columns: en/column-balancing-market, en/column-balancing-market-primary, en/column-balancing-market-future, en/column-balancing-market-penalty, en/column-eprx, en/column-area-data, en/column-day-ahead, en/column-price-cap, en/column-bidding-ceiling-market, en/column-bidding-ceiling, en/column-bidding-ceiling-law, en/column-bidding-ceiling-calc, en/column-bidding-ceiling-monitoring, en/column-balancing-saturation, en/column-balancing-saturation-volume, en/column-balancing-saturation-supply, en/column-balancing-saturation-floor, en/column-aggregator-fee, en/column-aggregators, en/column-aggregators-roster, en/column-aggregators-volume, en/column-aggregators-pricing, en/column-aggregators-switching, en/column-aggregators-overseas, en/column-aggregators-models, en/column-aggregators-contract, en/column-aggregators-self
 published: 2026-11-22
-modified: 2027-01-01
+modified: 2027-01-02
 ---
 
 ## @lead
@@ -18,7 +18,7 @@ The balancing market is one of the main sources of income for a battery in Japan
 
 - The balancing market is where the general transmission and distribution companies buy balancing capacity (ΔkW) to keep frequency stable. It is run by EPRX (Electric Power Reserve Exchange). For batteries, the fast products, Primary Reserve and Secondary Reserve 1, are the most advantageous.
 - From transactions on March 13, 2026, trading moved to day-ahead, 30-minute slots, and the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15; from delivery on September 1, 2026 it is ¥10.00 (per ΔkW·30 min).
-- The offline category (Primary Reserve for batteries without a dedicated line) filled up in autumn 2026. Offers rose from 31% of the category in April to 98% in November, and the national average price fell from ¥12.31 to ¥2.80 (November, preliminary figures).
+- The offline category (Primary Reserve for batteries without a dedicated line) filled up in autumn 2026. Offers rose from 31% of the category in April to 98% in November, and the average price for the 9 areas together fell from ¥12.31 to ¥2.80 (November, final figures). What one plant receives depends on its area: in November it ran from ¥1.13 in Tokyo to ¥6.84 in Kansai.
 
 ## What the balancing market and EPRX are
 
@@ -40,12 +40,12 @@ more: Read more: [What is Japan's balancing market?](/en/column-balancing-market
 
 ## Reading the trading results — prices in the 9 areas
 
-EPRX publishes its trading results, so you can check which product was bought, in which area and at what price (EPRX trading results: https://www.eprx.or.jp/information/results.php ). An area is the territory of one transmission and distribution company; there are 9. These are the average prices for November 2026 as counted by ScienceX (preliminary figures, yen per kW·30 min).
+EPRX publishes its trading results, so you can check which product was bought, in which area and at what price (EPRX trading results: https://www.eprx.or.jp/information/results.php ). An area is the territory of one transmission and distribution company; there are 9. These are the average prices at which each area's own plants sold in November 2026 (final figures, counted by ScienceX, yen per kW·30 min).
 
-- Primary Reserve: ¥2.90 nationwide. Kyushu (¥4.43) and Hokkaido (¥4.07) were higher; Shikoku was ¥1.13.
-- The offline category (Primary Reserve without a dedicated line): ¥2.80 nationwide. Kansai (¥5.96) and Hokkaido (¥5.48) were higher; Tokyo was ¥1.19.
-- Composite products (the total of all awards from Primary to Tertiary 1): ¥2.47 nationwide. Kyushu (¥3.57) and Tohoku (¥3.27) were higher; Shikoku was ¥0.91.
-- Secondary Reserve 1: Kyushu's ¥6.82 was the highest across the 9 areas and 4 products.
+- Primary Reserve: Kyushu (¥4.80) and Hokuriku (¥4.58) were high; Shikoku was ¥0.90.
+- The offline category (Primary Reserve without a dedicated line): Kansai (¥6.84) and Hokuriku (¥6.66) were high; Tokyo was ¥1.13.
+- Composite products (the total of all awards from Primary to Tertiary 1): Tohoku (¥5.00) and Kyushu (¥4.92) were high; Shikoku was ¥0.77.
+- Secondary Reserve 1: Kyushu (¥6.82) and Tohoku (¥5.22) were high; Shikoku was ¥1.26.
 
 The cap for Primary Reserve and composite products is ¥10, and prices in every area were set well below it. Nationwide in November, offers were 134% of the volume to buy for Primary Reserve, 153% for composite products and 98% for the offline category.
 
@@ -69,9 +69,9 @@ more: Read more: [The balancing market's shift to day-ahead trading](/en/column-
 
 The standby payment grid operators made per day for Primary Reserve to Tertiary Reserve 1 in total fell about 20%, from ¥497 million a day in April–August under the ¥15 cap to ¥406 million a day from 1 October to 20 December. In the battery-only category (the offline category of Primary Reserve) it fell about 60%, from ¥98 million to ¥38 million a day (counted by ScienceX from EPRX trading results; preliminary from November). A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.
 
-Prices began to fall before the cap came down. The national monthly average in the battery-only category was ¥11.72 in June, ¥10.27 in July and ¥9.64 in August.
+Prices began to fall before the cap came down. The monthly average in the battery-only category, for the 9 areas together, was ¥11.72 in June, ¥10.27 in July and ¥9.64 in August.
 
-In September 2026, the offline category (part of Primary Reserve) averaged ¥5.80 nationally, down from ¥11.08 in April–August (both final figures). Tohoku at ¥9.51 and Tokyo at ¥8.57 stayed just under the cap; the other seven areas fell to the ¥1–3 range. What split them was the award rate — the share of bids that were awarded: Tohoku 95.4%, Tokyo 84.8%. Where almost every bid gets through, the price leans towards the cap. For 1–20 December the national average was ¥2.22; the high side moved to Hokkaido at ¥8.24 and Hokuriku at ¥7.90, and Tokyo fell to ¥0.50 (preliminary).
+In September 2026, the offline category (part of Primary Reserve) averaged ¥5.80 for the 9 areas together, down from ¥11.08 in April–August (both final figures). Tohoku at ¥9.51 and Tokyo at ¥8.57 stayed just under the cap; the other seven areas fell to the ¥1–3 range. What split them was the award rate — the share of bids that were awarded: Tohoku 95.4%, Tokyo 84.8%. Where almost every bid gets through, the price leans towards the cap. For 1–20 December the average for the 9 areas together was ¥2.22; the high side moved to Hokkaido at ¥8.24 and Hokuriku at ¥7.90, and Tokyo fell to ¥0.50 (preliminary).
 
 Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by Science X Inc.
 
@@ -94,7 +94,7 @@ We re-read the published data of EPRX and JEPX and the government councils' prim
 - Procurement volume did not fall to one third. FY2026 over FY2025, required volume is 0.55, the procurement volume put to the market for Primary Reserve (whole) is 0.71, and the largest product, the combined product, is 0.97. What halved is the batteries' own seat, the offline category (0.45, about 500 MW per slot nationwide); Primary Reserve excluding the offline category is 0.99. The combined product did not rise as far as the outlook (50% higher) because some volume is secured outside the market (bilateral pumped storage contracts total 266 × 10,000 kW).
 - The open share (the part of the volume sought that was not awarded) of the batteries-only frame (the offline category, part of Primary Reserve) went from 67.9% in April–June to 52% in August and 38% in November. Not every offer is awarded, so room remains even with offers at 98% of the category. In November, Tokyo, Chubu and Kyushu drew more offers than the category, while Hokuriku, Hokkaido and Shikoku still had few. Outside the category, in the combined product, batteries compete with thermal and pumped storage on the same bids; batteries were 3.7% of the volume bought there for 1–20 December (12.0% of all composite volume when the category is included).
 - What arrives is part of what is applied for: contract applications are 43.52 million kW and 1.69 million kW is connected and running (both end of September 2026), about 4%. On the developers' own plans it is 6.31 million kW in FY2030 — about 1.5 times the standby volume the market seeks (about 4.1 million kW nationwide for each 30 minutes in November 2026).
-- Where prices will stop is not yet in sight. What a battery earns per discharging half-hour on JEPX is ¥6.11–10.24 depending on the area (1 September to 20 December 2026), but the battery-only category was ¥2–3 nationally in October–December, below that. "Thermal's ¥3" is not a floor either.
+- Where prices will stop is not yet in sight. What a battery earns per discharging half-hour on JEPX is ¥6.11–10.24 depending on the area (1 September to 20 December 2026), but the battery-only category was ¥1.58–5.91 by area in October–December, below that. "Thermal's ¥3" is not a floor either.
 
 Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by Science X Inc.
 
@@ -130,4 +130,4 @@ Five: Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserv
 From delivery on September 1, 2026, the cap for primary reserve (including the offline category), secondary reserve 1 and the composite product is ¥10.00 per ΔkW·30 min (¥15 for delivery from 14 March to 31 August 2026, ¥19.51 before that). Secondary 2 and tertiary 1 stay at ¥7.21; tertiary 2 has no cap. A bid above the cap can still clear but is clipped to ¥10 at settlement.
 
 ### Are batteries saturated in Japan's balancing market?
-On our count, the small seat has begun to fill and the room is still wide. The open share (the volume sought that was not awarded) of the batteries-only frame (the offline category, part of Primary Reserve) fell from 52% in August 2026 to 38% in November, and Tokyo, Chubu and Kyushu drew more offers than the category. Prices fell without waiting for the category to fill: ¥2–3 nationally in October–December (preliminary from November).
+On our count, the small seat has begun to fill and the room is still wide. The open share (the volume sought that was not awarded) of the batteries-only frame (the offline category, part of Primary Reserve) fell from 52% in August 2026 to 38% in November, and Tokyo, Chubu and Kyushu drew more offers than the category. Prices fell without waiting for the category to fill: ¥1.58–5.91 by area in October–December (preliminary from November).
