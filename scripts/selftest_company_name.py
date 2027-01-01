@@ -40,8 +40,9 @@ for keep in ("ScienceX", "© ScienceX Footer", "https://www.linkedin.com/company
 def book(company):
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
-        z.writestr("docProps/app.xml", "<Properties><Company>%s</Company></Properties>" % company)
-        z.writestr("xl/media/a.bin", b"\x00\x01")
+        # 日付を決めて書く（決めないと「いま」が入り、2回作る間に2秒の境をまたぐと「同じ入力」でなくなって落ちる・2027-01-01 の PR 918）
+        z.writestr(zipfile.ZipInfo("docProps/app.xml", (2026, 1, 1, 0, 0, 0)), "<Properties><Company>%s</Company></Properties>" % company)
+        z.writestr(zipfile.ZipInfo("xl/media/a.bin", (2026, 1, 1, 0, 0, 0)), b"\x00\x01")
     return out.getvalue()
 
 
