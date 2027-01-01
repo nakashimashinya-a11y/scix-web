@@ -3,7 +3,8 @@
 //   node scripts/selftest_release_land.mjs     （合わなければ 1）
 //   CHROME_BIN=/path/to/chrome node …          （Chrome が無ければ飛ばす）
 // 見ること:
-//  ・読む頁: 印（utm_campaign=prtimes-…）のある訪問と、海外の頁（日・英・中）だけ。ほかの頁・ほかの印では読まない
+//  ・読む頁: 印（utm_campaign=prtimes-…）のある訪問と、コラムの頁（日・英・中）だけ。ほかの頁では読まない
+//  ・ふつうのコラム: 頭に着き、1行も章の札も出ず、終わりだけが短い。#sources・#numbers では開いてから着く。COLUMN 56 の「数字の扱い」はそのまま
 //  ・着く所: 表の章へ寄り、上の帯（52px）に隠れず、上に1行が1つだけ出る。# があれば # が先。#series と、表に無い名前では寄せない
 //  ・海外の頁: 章が全部「押すと開く」札になり、開いているのは1章めと着いた章だけ。目次・図への # は、閉じた章を開いてから着く。全部開くボタン
 //  ・本文の字が、前と後で1字も減らない（動かすだけ・消さない）。頁は横に広がらない。英語の頁に日本語の字を足さない
@@ -67,7 +68,14 @@ const U = '?utm_source=press_release&utm_medium=pr&utm_campaign=';
 
 await Promise.all([
   (async () => {   // 読まない頁
-    for (const u of ['/column-noise', '/column-noise' + U + 'li_press_x', '/knowledge']) { const p = await open(u), s = await p.ev(ST); ok('読まない ' + u, !s.js && !s.lines && !s.ch && !s.clip, s); await p.close(); }
+    for (const u of ['/knowledge', '/qa', '/market-data' + U + 'li_press_x']) { const p = await open(u), s = await p.ev(ST); ok('読まない ' + u, !s.js && !s.lines && !s.ch && !s.clip, s); await p.close(); }
+    for (const u of ['/column-balancing-market', '/en/column-balancing-market', '/zh-column-balancing-market']) {      // ふつうのコラム
+      const p = await open(u), s = await p.ev(ST), t = await p.ev(SAME);
+      ok(u + ' 終わりだけ短い', s.js && !s.lines && !s.ch && s.y === 0 && s.clip && s.rest > 2 && s.credit && s.terms && s.wide <= 0, s); ok(u + ' 字が減らない', t.in, t);
+      await p.close();
+    }
+    for (const h of ['#sources', '#numbers']) { const p = await open('/column-balancing-market' + h), s = await p.ev(ST); ok('開いてから着く ' + h, (h === '#sources' ? s.rest === 0 && s.clip : !s.clip && s.rest > 2) && s.y > 3000, s); await p.close(); }
+    const k = await open('/column-bess-earnings-day'), ks = await k.ev(ST); ok('COLUMN 56 の数字の扱いはそのまま', !ks.clip && ks.credit && ks.terms, ks); await k.close();
   })(),
   (async () => {   // 海外の頁（日・英・中）・印なし
     for (const u of ['/column-world-bess', '/en/column-world-bess', '/zh-column-world-bess']) {
