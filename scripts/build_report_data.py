@@ -489,6 +489,24 @@ def latest_jepx_sentence(lang, ym, area, avg, s4, unit, source):
     return f'<p class="rd-latest" data-latest="jepx">{esc(t)}</p>'
 
 
+def _spread_ends(rows):
+    """4時間の値差がいちばん大きい管区と小さい管区の名（全国＝システムは除く）。数が無ければ (None, None)。"""
+    a = sorted((k for k in rows if k not in (AREAS_JA[0], "System (nationwide)") and num(rows[k].get("s4")) is not None), key=lambda k: num(rows[k]["s4"]))
+    return (a[-1], a[0]) if a else (None, None)
+
+
+def latest_spread_sentence(lang, ym, hi, lo, unit, source):
+    """市場データの頁の頭の1文。蓄電所が受け取るのは自分の管区の値段なので、全国（システム）でなく、値差の大きい管区と小さい管区を言う（2027-01-02 中島「全国使える人っていなくない？」）。
+    hi・lo は (管区の名, 4時間の値差, 月平均)。数字は表のセルと同じ文字列。"""
+    if not hi or not lo or None in hi + lo:
+        return ""
+    if lang == "ja":
+        t = f"{ym_label(ym)}の卸電力（JEPX）の4時間の値差は、いちばん大きい{hi[0]}が{hi[1]}{unit}、いちばん小さい{lo[0]}が{lo[1]}{unit}でした。月平均は、{hi[0]}が{hi[2]}{unit}、{lo[0]}が{lo[2]}{unit}です（出典: {source}）。"
+    else:
+        t = f"In {ym_label(ym, 'en')}, the JEPX 4-hour spread was widest in {hi[0]} at {hi[1]} {unit} and narrowest in {lo[0]} at {lo[1]} {unit}. The monthly averages were {hi[2]} and {lo[2]} {unit} (source: {source})."
+    return f'<p class="rd-latest" data-latest="jepx">{esc(t)}</p>'
+
+
 def latest_cap_sentence(lang, year, a_hi, v_hi, a_lo, v_lo, unit, source, area_only=None):
     """容量市場のいちばん新しい実需給年度の行から機械で作る1文。"""
     if lang == "ja":
@@ -519,11 +537,10 @@ def jepx_section(data, lang, base, latest_doc, csv_href, area_order, area_names)
     t_spr = find_term(latest_doc, "値差:", "Spread:")
     # 大きな数字（いちばん新しい月）
     big_s4 = max((a for a in area_order[1:] if num(v(last, a, "s4")) is not None), key=lambda a: num(v(last, a, "s4")), default=None)
-    ks = [(v(last, sysn, "avg"), unit, f"{area_names[sysn]} {LB['avg']}（{ym_label(last, lang)}）" if lang == "ja" else f"{area_names[sysn]}, {LB['avg']} ({ym_label(last, lang)})",
-           delta(v(last, sysn, "avg"), v(prev, sysn, "avg") if prev else None, "円" if lang == "ja" else "yen", lang)),
-          (v(last, sysn, "s4"), unit, f"{area_names[sysn]} {LB['s4']}" if lang == "ja" else f"{area_names[sysn]}, {LB['s4']}",
-           delta(v(last, sysn, "s4"), v(prev, sysn, "s4") if prev else None, "円" if lang == "ja" else "yen", lang))]
-    for a in ("東京", "九州") if lang == "ja" else ("Tokyo", "Kyushu"):
+    two = [a for a in (("東京", "九州") if lang == "ja" else ("Tokyo", "Kyushu")) if a in area_order]
+    ks = [(v(last, a, "avg"), unit, f"{area_names[a]} {LB['avg']}（{ym_label(last, lang)}）" if lang == "ja" else f"{area_names[a]}, {LB['avg']} ({ym_label(last, lang)})",
+           delta(v(last, a, "avg"), v(prev, a, "avg") if prev else None, "円" if lang == "ja" else "yen", lang)) for a in two]
+    for a in two:
         if a in area_order:
             ks.append((v(last, a, "s4"), unit, f"{area_names[a]} {LB['s4']}" if lang == "ja" else f"{area_names[a]}, {LB['s4']}",
                        delta(v(last, a, "s4"), v(prev, a, "s4") if prev else None, "円" if lang == "ja" else "yen", lang)))
@@ -571,7 +588,9 @@ def jepx_section(data, lang, base, latest_doc, csv_href, area_order, area_names)
          "en": ("Wholesale electricity (JEPX): monthly averages and spreads by area", "Trend by area", f"Monthly average ({unit})",
                 f"4-hour spread ({unit})", f"2-hour spread ({unit})", f"Figures by area for {ym_label(last, 'en')} ({unit})", "Definitions")}[lang]
     issue_link = f'<a href="{base}/{rec_last["issue"]}#s{rec_last.get("sec") or "17"}">{esc(issue_label(rec_last["issue"], lang))}</a>'
-    latest = latest_jepx_sentence(lang, last, area_names[sysn], v(last, sysn, "avg"), v(last, sysn, "s4"), unit, "JEPX スポット市場" if lang == "ja" else "JEPX spot market")
+    small_s4 = min((a for a in area_order[1:] if num(v(last, a, "s4")) is not None), key=lambda a: num(v(last, a, "s4")), default=None)
+    pick = lambda a: (area_names[a], v(last, a, "s4"), v(last, a, "avg")) if a else None
+    latest = latest_spread_sentence(lang, last, pick(big_s4), pick(small_s4), unit, "JEPX スポット市場" if lang == "ja" else "JEPX spot market")
     return f"""<section class="md" id="jepx"><div class="container rp-body">
   <h2 class="md-h">{esc(h[0])}</h2>
   {latest}
@@ -884,7 +903,7 @@ def render_data(br, data, months, lang, has_en):
         mk = "需給調整市場・卸電気・容量市場" if SHOW_EPRX else "卸電気・容量市場"
         title = "JEPXの価格推移を月別・エリア別に｜蓄電所の市場データ（CSV）｜サイエンスエックス"
         desc = (f"JEPX（卸電力市場）の価格推移を、{ym_label(first)}〜{ym_label(last)}の月別・エリア別に表とグラフで。"
-                f"{ym_label(last)}の{sysn}の月平均は{rows_last[sysn]['avg']}円/kWh、4時間の値差は{rows_last[sysn]['s4']}円/kWh。"
+                + "".join(f"{ym_label(last)}の4時間の値差は{a1}{rows_last[a1]['s4']}円/kWh、{a2}{rows_last[a2]['s4']}円/kWh。" for a1, a2 in [_spread_ends(rows_last)] if a1) +
                 "容量市場のエリアプライスも。出典つき、CSV あり。")
         if SHOW_EPRX:
             desc = "需給調整市場（EPRX）の商品ごとの応札倍率・平均落札価格、" + desc
