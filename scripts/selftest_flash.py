@@ -176,49 +176,76 @@ def head_of(html):
     return h
 
 
-TOPICS = {"ja": [("値段の訳", ""), ("全国と管区の流れ", ""), ("卸電力", ""), ("これからの予定", "schedule"), ("見通しの材料", "inputs"), ("見通しの確かさ", "accuracy"), ("言葉・コラム・出典", "")],
-          "en": [("Why prices moved", ""), ("Trends: Japan and the nine areas", ""), ("Wholesale market", ""), ("Upcoming schedule", "schedule"), ("Inputs to the outlook", "inputs"),
+TOPICS = {"ja": [("値段の訳", ""), ("日ごとの流れ", ""), ("卸電力", ""), ("これからの予定", "schedule"), ("見通しの材料", "inputs"), ("見通しの確かさ", "accuracy"), ("言葉・コラム・出典", "")],
+          "en": [("Why prices moved", ""), ("Day-by-day trends", ""), ("Wholesale market", ""), ("Upcoming schedule", "schedule"), ("Inputs to the outlook", "inputs"),
                  ("How well the outlook holds", "accuracy"), ("Words, columns and sources", "")]}
 
 
+NATWORDS = re.compile("全国|システムプライス|Japan as a whole|National|national|System price|system price|Japan average")
+
+
 def check_top(html, lang, d):
-    """最初の画面: 行き先は3つ・選ぶ所は市場2つと待機の種類・図は2つ・なぜは2文まで・道1本・出典の決まった字。数は入力のまま。目盛りは決まった端。"""
+    """最初の画面（2027-01-02 に作り直し: 大きい3種類の図と、はじめは全部付いたチェック・全国の値段は出さない）:
+    左＝市場のチェック（はじめは全部付き）・右＝地図の並び → なぜの文 → 道1本 → 出典 → 棒の図 → 管区ごとの推移。全部畳まない。全国の値段は1つも無い。数は入力のまま。目盛りは決まった端。"""
     J = lang == "ja"
-    top = html.split('id="easy"')[1].split('id="more"')[0]
+    top = html.split('id="easy"')[1].split('<details class="fl-more"')[0]
     pre = "" if J else "/en"
     nav = html.split('<nav class="sim-rail rs-rail"')[1].split("</nav>")[0]
     assert re.findall(r'href="([^"]+)"', nav) == [pre + "/research/flash", pre + "/research", pre + "/research#tool"] and nav.count("aria-current") == 1 and "data-sim-link" not in nav, nav
-    assert top.count('<svg class="sim-map"') == 1 and top.count('<svg class="fl-line"') == 1 and top.count("<svg") == 2 and "<img" not in top and "<table" not in top, "図は2つまで"
-    assert re.findall(r'data-mk="(.)"', top) == ["e", "j"] and top.count('class="sim-a1"') == 1 and "sim-bd" not in html.split("</style>")[-1], "選ぶ所は左の列だけ"
-    V = page_data(html)["ez"]["v"]
-    assert re.findall(r'data-code="([^"]+)"', top) == V["codes"] and top.count('class="fl-road"') == 1 and b.eprx_credit.credit(lang) in htmllib.unescape(top), "種類・売上ラボへの道1本・出典"
-    assert V["top"] == {c: list(ft.scale(c)) for c in V["codes"] + ["j"]} and V["top"]["j"] == [50, 10] and all(V["top"][c] == ([80, 20] if c == "3-2" else [10, 2]) for c in V["codes"]), "目盛りは種類と管区で動かない"
-    rd, L = d["eprx"]["latest_day"], (d.get("outlook") or {}).get("long") or {}
+    P = page_data(html)
+    V, today = P["ez"]["v"], P["today"]
+    on = V["codes"] + ["j"]
+    # 左の列: 「全部」と市場のチェックだけ。はじめは全部付いている。1つずつ選ぶボタンは無い
+    ck = re.findall(r'<button type="button" role="checkbox" aria-checked="(\w+)" data-on="([^"]+)"', top)
+    assert ck == [("true", c) for c in ["all"] + on], ck
+    assert "data-mk=" not in top and "data-code=" not in top and "sim-a1" not in top and "sim-bd" not in html.split("</style>")[-1], "市場は、左のチェックだけで決める"
+    # 大きい3つの段（畳まない・この順）
+    at = [top.index(k) for k in ('id="maps"', 'class="fl-w"', 'class="fl-road"', 'class="sim-foot"', 'id="bars"', 'id="grid"', 'id="trend"')]
+    assert at == sorted(at) and "<details" not in top and "<img" not in top and "<table" not in top and top.count('class="fl-road"') == 1, at
+    assert re.findall(r'<div class="fl-mc" data-c="([^"]+)"', top) == on and top.count('<svg class="fl-map"') == len(on) and top.count('<div class="fl-tc"></div>') == 9, "地図は市場ごとに1枚・推移は管区ごとに1枚"
+    assert len(re.findall(r'<g id="fl-a\d">', top)) == 9 and top.count("<polygon") < 60 and top.count('<use href="#fl-a') >= 9 * len(on), "管区の形は1回だけ置いて使い回す"
+    assert "".join(re.findall(r'<div class="fl-mp"[^>]*>(.*?)</div><p class="fl-nt">', top, re.S)) == ft.maps_html(lang, V, on, "", today), "焼いた地図"
+    assert b.eprx_credit.credit(lang) in htmllib.unescape(top), "出典"
+    # 頭の3種類の図と札に、全国の値段が1つも無い
+    shown = htmllib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style|noscript)[^>]*>.*?</\1>", "", top)))
+    assert not NATWORDS.search(shown), NATWORDS.search(shown)
+    assert not NATWORDS.search(json.dumps({k: v for k, v in V.items() if k != "why"}, ensure_ascii=False)), "台本に渡す数と字にも、全国は無い"
+    assert set(V["ar"]) == {"all"} | set(b.AREA_SLUG.values()) and set(V["j"]["a"]) == set(b.AREA_SLUG.values()), sorted(V["ar"])
+    assert V["top"] == {c: list(ft.scale(c)) for c in on} and V["top"]["j"] == [50, 10] and all(V["top"][c] == ([80, 20] if c == "3-2" else [10, 2]) for c in V["codes"]), "目盛りは種類と管区で動かない"
+    L = (d.get("outlook") or {}).get("long") or {}
     for c in V["codes"]:
         k = V["e"][c]
-        assert set(k["a"]) == {"all"} | set(b.AREA_SLUG.values()) and all(len(r[0]) == ft.NACT for r in k["a"].values()), c
-        if k["ld"] == rd:                                        # 全国の値は、入力の日ごとの値のまま
-            q = {x["date"]: (x["rows"].get(c) or {}).get("price") for x in d["eprx"]["daily"]}
-            got = k["a"]["all"][0]
-            assert all(got[-1 - i] == round(q[ft.add(rd, -i)], 2) for i in range(ft.NACT) if q.get(ft.add(rd, -i)) is not None), (c, got)
-        for a in [b.NAT] + list(b.AREA_SLUG):                    # 見通しは、出す印の在る物だけ
-            r, sh = k["a"]["all" if a == b.NAT else b.AREA_SLUG[a]], ((L.get("show") or {}).get(c) or {}).get(a) or {}
+        assert set(k["a"]) == set(b.AREA_SLUG.values()) and all(len(r[0]) == ft.NHIS for r in k["a"].values()), c
+        assert any(ft.num(x) for r in k["a"].values() for x in r[0]), (c, "値の1つも無い市場は並べない")
+        for a in b.AREA_SLUG:
+            H = ((L.get("area_hist") or {}).get(c) or {}).get(a) or {}
+            if H.get("from") and k["ld"] == d["eprx"]["latest_day"]:      # 決まった値段は、入力の日ごとの値のまま
+                q = {ft.add(H["from"], i): v for i, v in enumerate(H.get("prices") or [])}
+                got = k["a"][b.AREA_SLUG[a]][0]
+                assert all(got[-1 - i] == round(q[ft.add(k["ld"], -i)], 2) for i in range(ft.NHIS) if ft.num(q.get(ft.add(k["ld"], -i)))), (c, a)
+            r, sh = k["a"][b.AREA_SLUG[a]], ((L.get("show") or {}).get(c) or {}).get(a) or {}      # 見通しは、出す印の在る物だけ
             assert (r[1] is None or sh.get("tomorrow")) and (r[2] is None or (sh.get("weeks") or 0) >= 1), (c, a, r[1:3])
         for t in (V["why"].get(c) or {}).values():               # なぜの文は、束の文の頭の2文まで
             assert len(re.findall("。" if J else r"[.](?=\s|$)", re.sub(r"（[^）]*）", "", t))) <= 2, t
-    today = page_data(html)["today"]
-    for c in V["codes"] + ["j"]:                                 # 地図: 見通しの無い管区も、いちばん新しい決まった値段を灰色の所に書く（値の空いた管区を作らない。2026-12-31 中島「なんで値段ない管区あるの？」）
-        day, h = ft.day_of(V, c, today), htmllib.unescape(ft.map_html(lang, V, c, "all", today))
+    for c in on:                                                 # 地図: 見通しの無い管区も、いちばん新しい決まった値段を灰色の所に書く（値の空いた管区を作らない。2026-12-31 中島「なんで値段ない管区あるの？」）
+        day, h = ft.day_of(V, c, today), htmllib.unescape(ft.card(lang, V, c, "", today, True))
         lab, fil = re.findall(r'<text class="v"[^>]*>([^<]*)</text>', h), re.findall(r'<g class="sim-a[^"]*" data-i="\d" fill="([^"]*)"', h)
         assert len(lab) == len(fil) == 9, c
+        vs = []
         for s_, t, f in zip(ft.SLUGS, lab, fil):
             v, kind = ft.shown(V, c, s_, day)
-            assert t == (V["w"]["yen"].format(v="%.2f" % v) if ft.num(v) else V["w"]["none_m"] if kind else "—") and (f == "#E5E9F0") == (kind == "old" or not ft.num(v)), (c, s_, t, f)
+            vs += [v] if ft.num(v) else []
+            assert t == ("%.2f" % v if ft.num(v) else V["w"]["none_m"] if kind else "—") and (f == "#E5E9F0") == (kind == "old" or not ft.num(v)), (c, s_, t, f)
             assert kind or not any(ft.num(x) for x in ft.cell(V, c, s_)[1][0]), (c, s_, "値段が在るのに空き")
+        big = re.search(r"<strong>([^<]*)</strong>", h).group(1)
+        if not vs:
+            assert big == "—", (c, big)
+            continue
+        # 頭の数は、地図に出ている数の、いちばん安い所〜高い所
+        assert re.findall(r"\d+\.\d", big) == sorted({"%.1f" % min(vs), "%.1f" % max(vs)}, key=float), (c, big)
     jd = {x["date"]: x["areas"] for x in d["jepx"]["daily"]}
-    assert V["j"]["ld"] == d["jepx"]["latest_day"] and all(V["j"]["a"][s][0][-1] == round(jd[V["j"]["ld"]][a]["avg"], 2) for a, s in [("システム", "all")] + list(b.AREA_SLUG.items())), "卸電力"
-    dn = V["j"]["a"]["all"]
-    assert dn[1] is None and dn[2] is None, "卸電力は見通しを出さない"
+    assert V["j"]["ld"] == d["jepx"]["latest_day"] and all(V["j"]["a"][s][0][-1] == round(jd[V["j"]["ld"]][a]["avg"], 2) for a, s in b.AREA_SLUG.items()), "卸電力"
+    assert all(r[1] is None and r[2] is None for r in V["j"]["a"].values()), "卸電力は見通しを出さない"
 
 
 def check_page(html, lang, d, order=None):
@@ -233,7 +260,7 @@ def check_page(html, lang, d, order=None):
     # 2026-12-15 中島「ヘッダーが厚すぎでNotePCではいらない」: ひと目での段がある頁の頭は名前と更新の日時の1段だけ（1文の説明は置かない）
     assert len(re.findall(r'<section class="hero', html)) == 1 and ('class="fl-one"' not in hero if 'id="easy"' in html else 'class="fl-one"' in hero), "頭の形"
     assert 'id="easy"' not in html or '<section class="hero fl-hz" id="flhero">' in html, "ひと目での頁の頭は1段（fl-hz）"
-    # 最初の画面（答え1行・地図・折れ線・なぜの2文）→「くわしく見る」（題だけの目次・押した段だけ開く）。2026-12-27 中島さん「もっとシンプルにして」
+    # 最初の画面（市場のチェック・大きい3種類の図）→「くわしく見る」（題だけの目次・押した段だけ開く）。2026-12-27 中島さん「もっとシンプルにして」
     assert html.count('id="easy"') == 1 and html.count('<details class="fl-more" id="more">') == 1, "最初の画面と、くわしくの畳み"
     assert html.index('<nav class="sim-rail rs-rail"') < html.index('<section class="hero') < html.index('id="easy"') < html.index('id="more"') < html.index('<section class="md" id="'), "左の列→頭→最初の画面→くわしく（節はその中）"
     for k in ('id="ez-tiles"', 'id="ez-chart"', 'id="ez-diff"', 'id="asof-top"', 'id="fl-now"', 'id="fl-kinds"', '<section id="words">'):
@@ -263,27 +290,29 @@ def check_page(html, lang, d, order=None):
     for k in ("lang", "today", "codes", "names", "sn", "slugs", "full", "short", "nat", "act"):
         assert k in P, k
     ez = P.get("ez") or {}
-    assert set(ez) >= {"e", "j", "t", "short"} and len(ez["j"]) == 10 and "None" not in html.split('id="easy"')[1].split('id="more"')[0], "ひと目での数字（全国＋9管区）"
+    assert set(ez) >= {"e", "j", "t", "short"} and len(ez["j"]) == 10 and "None" not in html.split('id="easy"')[1].split('id="more"')[0], "ひと目での数字"
     assert P["lang"] == lang and [a["k"] for a in P["act"]] == ["eprx-price", "eprx-ratio", "jepx-avg", "jepx-s4"], [a.get("k") for a in P["act"]]
     for k in ("eprx-price", "eprx-ratio", "jepx-avg", "jepx-s4"):
         assert html.count('data-k="%s"' % k) == 1, k
-    # 全国の流れの数字は入力の eprx.daily のまま
+    # 毎日の値段の段（#national）: 日付と、全国の合計の申し込み ÷ 買う量は入力の eprx.daily のまま。全国の値段（p・t・w）は頁に渡さない
     for c, v in P["nat"].items():
         m0 = v.get("m0", 0)                                 # 月の初めは、前の月の終わりの日（見通しの直近の実際）が頭に付く。今月の分は入力の eprx.daily と同じ
-        assert v["x"][m0:] == [x["date"] for x in d["eprx"]["daily"]] and v["p"][m0:] == [(x["rows"].get(c) or {}).get("price") for x in d["eprx"]["daily"]], c
-        assert all(q is None for q in v["r"][:m0]) and len(v["x"]) == len(v["p"]) == len(v["r"]), c
+        assert v["x"][m0:] == [x["date"] for x in d["eprx"]["daily"]] and v["r"][m0:] == [(x["rows"].get(c) or {}).get("ratio") for x in d["eprx"]["daily"]] and not set(v) & {"p", "t", "w"}, c
+        assert all(q is None for q in v["r"][:m0]) and len(v["x"]) == len(v["r"]), c
         if m0:
             rec = {q["date"]: q["price"] for q in d["outlook"]["daily"][c]["recent"]}
-            assert d["eprx"]["mtd"]["days"] < b.HIST_MIN and len(v["x"]) <= b.HIST_MIN and v["p"][:m0] == [rec[q] for q in v["x"][:m0]] and v["x"][:m0] == sorted(v["x"][:m0]) and v["x"][m0 - 1] < v["x"][m0], c
+            assert d["eprx"]["mtd"]["days"] < b.HIST_MIN and len(v["x"]) <= b.HIST_MIN and v["x"][0] in rec and v["x"][:m0] == sorted(v["x"][:m0]) and v["x"][m0 - 1] < v["x"][m0], c
     has_o = "schedule" in order
     for k in ("hm", "cmpL", "areas", "sched"):                         # cmpL＝「9管区を並べる」図の札の字（前は色のます目の hmLabel・hmEmpty）
         assert (k in P) == has_o, (k, has_o)
     # 「9管区を並べる」図（押さなくても全部の商品が見える・2026-11-30 中島「クリック多すぎて面倒。みんな管区を比較したい」）: 色のます目と切り替えの札・「幅も見る」は無い
     for old in ("fl-heat", "fl-pm", "fl-rng", "fl-cmp1", "data-mode=", "hmLabel", "hmEmpty", "hmLeg", "heat(", "range1(", "setMode("):
         assert old not in html, old
-    assert html.count('id="grid"') == (1 if has_o else 0), "印 grid は、並べる図の箱に（ナレッジの頁が結んでいる）"
+    assert html.count('id="grid"') == 1 and html.count('<div class="fl-cmp" id="grid">') == 1, "印 grid は、並べる図の箱に（ナレッジの頁が結んでいる）。同じ図を2度出さない"
+    nat = sec(html, "national")
+    assert ("申し込み ÷ 買う量だけは、全国の合計" if J else "the one figure shown as a national total") in nat and nat.count('class="fl-a9"') == 1 and nat.index("fl-natp") < nat.index('id="ratio-why"'), "全国のまま残す図には、訳の1文"
     if has_o:
-        assert html.count('<div class="fl-cmp" id="grid">') == 1 and html.count('class="fl-alg fl-cl"') == 1 and "function cmp()" in html
+        assert html.count('class="fl-alg fl-cl"') == 1 and "function cmp()" in html
         assert html.count('class="md-note fl-abbr"') == (0 if J else 1), "英語の頁にだけ、管区の3字の一覧"
         assert ("qmax" in P) == ("wq" in P) and set(P.get("wq") or {}) <= set(b.SIMPLE_ORDER)
         assert set(P["cmpL"]) >= {"y", "a7", "t", "w", "none", "q", "z", "qh"} and all(isinstance(v, str) and v for v in P["cmpL"].values()), P["cmpL"]
@@ -543,8 +572,8 @@ def market_only_tests(d):
         h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
         assert market_only(h, lang, "render") == [b.EARN_DAY[lang] + "?view=30"], "道は1本・いちばん新しい日（昨日）へ"
         ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
-        order = [ez.index(k) for k in ('class="sim-pk"', 'class="sim-a1"', 'class="sim-map"', 'class="fl-line"', 'class="fl-w"', 'class="fl-road"', 'class="sim-foot"')]
-        assert order == sorted(order), ("最初の画面の並び: 選ぶ所 → 答え → 地図 → 折れ線 → なぜ → 売上への道 → 出典", order)
+        order = [ez.index(k) for k in ('class="sim-pk"', 'class="fl-map"', 'class="fl-w"', 'class="fl-road"', 'class="sim-foot"', 'id="grid"', 'id="trend"')]
+        assert order == sorted(order), ("最初の画面の並び: 選ぶ所 → 地図 → なぜ → 売上への道 → 出典 → 棒の図 → 推移の図", order)
         assert h.count('class="fl-is"') == 1 and ("値段" if J else "price") in h.split('class="fl-is">')[1].split("</p>")[0], "頭のひと言＝市場の値段の頁"
         for k in ("c56map", "fl-c56m", "fl-band"):                       # 昔のリンクの印で開いた人は「1日」へ
             assert re.search(r"\^#\([^)]*\b%s\b[^)]*\)\$/\.test\(location\.hash\)\)location\.replace\('%s'\)" % (k, re.escape(b.EARN_DAY[lang])), h), k
@@ -824,7 +853,7 @@ def movers_tests(d):
         assert vt2.count("出来事はまだ分かっていません" if J else "Cause not yet identified") == 2 and td2.count('<span class="fl-cert">') == td.count('<span class="fl-cert">'), "分かった所までの行は、分からないの札のまま"
         assert "沖縄" not in vt and "Okinawa" not in vt and "売主" not in html and "Sellers" not in vt and "地番" not in html
         assert '<details class="fl-nd">' in td, "値段が動くしくみの説明は、たたんで1回"
-        assert ("全国の平均: 一次調整力" if J else "National averages: primary reserve") in vt and 'href="#national"' in td
+        assert ("9つの管区の値段: 一次調整力" if J else "Prices across the nine areas: primary reserve") in vt and "全国の平均" not in vt and "National average" not in vt and 'href="#national"' in td
         assert ("これから1週間で変わる事" if J else "What changes in the next 7 days") in vt and td.count('<ul class="fl-ahs">') == 1
         assert ("あすの行。" if J else "Tomorrow row.") in vt and ("おそらく、です" if J else "Probably") in vt and ("東北の停止の行。" if J else "Tohoku outage row.") in vt
         assert vt.count("変わることがあります" if J else "can change") == 1, "計画の注は1回"
@@ -925,7 +954,7 @@ def simple_tests(d):
         vt = visible_text(o + sc + ac)
         for bad in ("目安", "※", "80%の幅", "50%の幅", "80% range", "50% range", "見通しの真ん中", "土台", "翌月", "3か月先", "5週先", "rough guide", "Next month"):
             assert bad not in vt, bad                                              # 当たらない物・専門の語を出さない
-        assert 'id="area-pick"' in o and 'id="drivers"' in sc and 'id="grid"' in o, "ナレッジから結んでいる印を残す"
+        assert 'id="area-pick"' in o and 'id="drivers"' in sc and 'id="grid"' in html.split('id="easy"')[1].split('<details class="fl-more"')[0] and 'id="grid"' not in o, "ナレッジから結んでいる印を残す"
         for s_ in (o, sc):
             assert s_.count('<details class="fl-ad"') == 9 and s_.count('<div class="fl-nat">') == 1, "全国＋9管区（見通しと決まっている事）"
         tk = o[o.index('<details class="fl-ad" data-area="tokyo"'):].split("</details>")[0]
@@ -943,10 +972,10 @@ def simple_tests(d):
         assert html.count('<section id="words">') == 1 and html.index('<section id="words">') < html.index('id="columns"'), "このページの言葉は、くわしくの「言葉・コラム・出典」に1回"
         # 2026-12-20 素人の目: 種類の早見7つ（速さは「くわしく」の札と同じ字）・値段の単位・確かさの印の意味・kW と kWh
         kinds = re.findall(r'(?s)<ul class="fl-ez-kinds".*?</ul>', html)
-        n_btn = len(re.findall(r'<button type="button" data-code="', re.search(r'(?s)<div class="sim-ch fl-ez-code".*?</div>', html).group(0)))
+        n_btn = len(re.findall(r' data-on="\d-\d"', html))
         assert len(kinds) == 1 and kinds[0].count("<li>") == n_btn >= 5, "種類のボタンと同じ数の早見が1つ"
         for c_ in ("1-0", "2-1", "2-2", "3-1", "3-2"):
-            if '<button type="button" data-code="%s"' % c_ in html:
+            if ' data-on="%s"' % c_ in html:
                 assert b.esc(b.PROD_HINT[c_][0 if J else 1]) in kinds[0], "速さの説明は、くわしくの札と同じ字: %s" % c_
         assert html.count('id="ez-unit"') == 1 and ("<small>円/kW・30分</small>" if J else "<small> yen/kW·30 min</small>") in html, "先頭の値段のカードに単位"
         assert htmllib.unescape(html).count("その理由がどれだけ確かかを示します" if J else "show how sure each explanation is") == 1, "確かさの印の意味は「きょうの要点」の頭に1回"
@@ -955,8 +984,8 @@ def simple_tests(d):
         # 2026-12-20 素人の目・第2便: 先頭の図の前の言葉と3つの市場・値段の幅の意味・図の説明の言葉をほどく・同じ注を繰り返さない
         fw = re.search(r'<p class="fl-key fl-first">(.*?)</p>', html)
         assert fw and html.index('id="fl-kinds"') < fw.start() < html.index('id="columns"'), "言葉と3つの市場の2行は、くわしくの「言葉・コラム・出典」に"
-        # 種類の選び直し（くわしくの中・.cd）は、左の列の無いスマホだけ。管区は、くわしくの中では箱で選べる
-        assert html.count('class="sim-panel fl-pn cd"') in (1, 2) and html.count('class="sim-panel fl-pn"') == 3 and "<!--zone" not in html and "<!--pn" not in html and "sim-w sim-page" not in html, "くわしくの中の選ぶ所"
+        # くわしくの中の選ぶ所: 種類（どの幅でも出す。左のチェックは複数なので、1種類ずつの図はここで選ぶ）と、管区
+        assert html.count('class="sim-panel fl-pn cd"') in (1, 2) and html.count('class="sim-panel fl-pn"') == 4 and ".fl-pn.cd" not in open(os.path.join(b.ROOT, "research.css"), encoding="utf-8").read() and "<!--zone" not in html and "<!--pn" not in html and "sim-w sim-page" not in html, "くわしくの中の選ぶ所"
         assert ('href="%s"' % b.sim_earn.ver("research.css")) in html and ('src="%s"' % b.sim_earn.ver("flash.js")) in html and ('href="%s"' % b.sim_earn.ver("sim.css")) in html and ('src="%s"' % b.sim_earn.ver("sim.js")) in html, "sim.css・sim.js は中身の印つきの住所で読む"
         assert ('href="#words"' in fw.group(1)) and ("待機＝頼まれたらすぐ出力を変えられる状態で待つこと" if J else "standby = being ready to change output") in htmllib.unescape(fw.group(1)), "待機・MW・管区・速報値と、くわしくの行き先"
         assert ("容量市場は4年先の電気の供給力を前もって買う市場" if J else "capacity market buys electricity supply capacity four years ahead") in htmllib.unescape(fw.group(1)), "3つの市場"
@@ -1006,14 +1035,13 @@ def simple_tests(d):
         assert P["hm"]["1-1"]["shikoku"]["t"] is None and P["hm"]["1-1"]["shikoku"]["w"] is None and P["areas"]["shikoku"]["1-1"]["t"] is None \
             and P["areas"]["shikoku"]["1-1"]["w"] == [], "出さない商品は図の数字にも入れない"
         for c, v in P["nat"].items():
-            tom, nw = b._sh(L, c, b.NAT)
-            assert ("t" in v) == tom and ("w" in v) == (nw > 0), c
+            assert set(v) <= {"x", "r", "m0"}, (c, "全国の値段と見通しは、頁に渡さない", sorted(v))
         # 見せる管区と種類は頁の住所だけで決める（ブラウザに覚えさせない＝記事のリンクから来た人が前に押した別の図を見ない・2026-12-03 中島「誤解しないように」）
         assert "URLSearchParams" in html and "replaceState" in html and "qp('code')" in html and "qp('area')" in html, "住所の ?area= と ?code= で決める"
         assert not re.search(r"localStorage\.(setItem|getItem)\(", b.AREA_JS) and "sessionStorage" not in b.AREA_JS, "管区と種類をブラウザに覚えさせない"
-        assert "setq('code',c,DEFC)" in html and "setq('area',slug,'all')" in html, "押した物は住所に書く"
+        assert "code='+(cur.on.join(',')||'none')" in html and "if(keep&&!D.ez)setq('code',c,DEFC)" in html and "setq('area',slug,'all')" in html, "チェックと管区は住所に書く"
         assert 'class="fl-cn fl-cnh"' in html, "見出しの本体に種類の名前"
-        assert o.index('id="grid"') < o.index('class="fl-sm"') < o.index('id="area-pick"'), "並べる図 → 管区ごとの推移 → 選んだ管区"
+        assert html.index('id="grid"') < html.index('id="trend"') < html.index('id="more"') < html.index('id="outlook"') and o.index('class="fl-sm"') < o.index('id="area-pick"'), "並べる図 → 管区ごとの推移 → 選んだ管区"
         assert [k for k in P["slugs"]] == list(b.AREA_SLUG.values()) == ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu"], "管区は決まった順（北海道→九州）"
         assert "sort(" not in html[html.index("function cmp()"):html.index("function cmpSel()")], "並べる図は、値段で並べ替えない"
         # 押した物が、押した後も画面の同じ高さに在る: 選び口は全部 keepAt を通す（その間だけブラウザ自身の位置合わせ〔overflow-anchor〕を止めて、台本だけで合わせる。
@@ -1050,7 +1078,7 @@ def simple_tests(d):
         h = b.render(y, lang, "2026-11-24", "2026-11", allf)[0]
         P = check_page(h, lang, y, ORDER_S)
         assert all(v["t"] is None and v["w"] is None for v in P["hm"]["1-1"].values()) and all(P["areas"][s]["1-1"]["t"] is None and P["areas"][s]["1-1"]["w"] == [] for s in P["areas"])
-        assert "t" not in P["nat"]["1-1"] and "w" not in P["nat"]["1-1"]
+        assert all(r[1] is None and r[2] is None for r in P["ez"]["v"]["e"]["1-1"]["a"].values())
         assert ('<div class="n">%s</div>' % b.esc(b.PROD_JA["1-1"] if J else b.PROD_EN["1-1"])) not in sec(h, "outlook")
         assert (b.PROD_JA["1-1"] + "は、あす") not in sec(h, "today") if J else "battery category is expected" not in sec(h, "today").lower()
     lc = b.simple_csv(y, "ja", "long").decode("utf-8")
@@ -1121,7 +1149,7 @@ def why_tests(x, lang, html, o, J_):
     assert J_["areas"]["tokyo"]["1-0"]["pk"] == "line" and J_["areas"]["tokyo"]["1-0"]["p"][0] == 1.4
     assert "p" not in J_["areas"]["tokyo"]["3-1"], "あすを出していない商品（週だけ）には過去の「あす」を重ねない"
     assert ("その前の日に出した見通し（その日までのデータだけで計算し直した過去の試し）" if J else "outlook published the day before (past tests, recalculated from data up to each day)") in htmllib.unescape(ac)
-    assert "fl-pb" in html and "fl-pl" in html and 'id="track"' not in html, "台本が帯と点線を描く・成績の1文は数がそろうまで出さない"
+    assert "fl-pb" not in html and "fl-pl" in html and 'id="track"' not in html, "台本が、前の日に出した見通しを点線で描く（全国の帯は無い）・成績の1文は数がそろうまで出さない"
 
 
 def material_tests(d):
@@ -1331,12 +1359,12 @@ def area_why_tests(d):
             assert o.count('<h3 id="why">') == 1 and h.count('id="why"') == 1
             Pw = page_data(h)
             if simple:                                   # 「9管区を並べる」図のすぐ下・9管区の小さな図の前
-                assert o.index('id="grid"') < o.index('id="why"') < o.index('class="fl-sm"'), "段の置き場"
+                assert h.index('id="grid"') < h.index('id="outlook"') and o.index('id="why"') < o.index('class="fl-sm"'), "段の置き場"
                 # 並べる図がある日: 値段と「売りの札÷買う量」の棒は図の下の段（頁の中の数字 wq）に全部の商品ぶん。訳の段は文と型の札だけ（同じ棒を2回出さない）
                 assert "fl-wb" not in o and 'class="fl-wh"' not in o and o.count('<ol class="fl-wl fl-wt"') == 2, "訳の段は文だけ"
                 assert Pw["qmax"] == b.WHY_BAR_MAX and Pw["wq"]["1-0"]["hokuriku"] == {"r": 0.1, "a": 0.858, "s": "0.10", "l": "0.10倍" if J else "0.10×", "p": "86"}, Pw["wq"]["1-0"]["hokuriku"]
                 assert list(Pw["wq"]["1-0"]) == list(b.AREA_SLUG.values()) and Pw["wq"]["3-2"] == {"tokyo": {"z": 1}, "hokuriku": {"r": 0.07, "a": 0.0, "s": "0.07", "l": "0.07倍" if J else "0.07×", "p": "0"}}, Pw["wq"]["3-2"]
-                assert ("▲＝5倍を超える" if J else "▲ = above 5×") in o and ("—＝買う量がほぼ0" if J else "— = the grid company in that area seeks almost no volume") in htmllib.unescape(o), "下の段の印の読み方は凡例に"
+                assert ("▲＝5倍を超える" if J else "▲ = above 5×") in h and ("—＝買う量がほぼ0" if J else "— = the grid company in that area seeks almost no volume") in htmllib.unescape(h), "下の段の印の読み方は凡例に"
                 # 上の図の棒（日ごとの平均の7日平均）と、ここの数え方（落札量で重み）は違う、と注に1文（同じ「直近7日」で数字が違って見える訳）
                 assert ("上の図の棒（直近7日の平均）は、日ごとの値段（平均）を" if J else "The bars in the panels above (last 7 days, average)") in o, "数え方の違いの注"
                 ma = re.search(r'<a href="#accuracy">([^<]+)</a>', o)            # 図の下の文から「見通しの決め方」への結びの字は、その節の見出しと同じ
@@ -1344,7 +1372,7 @@ def area_why_tests(d):
                     h2a = re.search(r"<h2[^>]*>(.*?)</h2>", sec(h, "accuracy"), re.S)
                     assert h2a and htmllib.unescape(ma.group(1)) in htmllib.unescape(re.sub(r"<[^>]+>", "", h2a.group(1))), (ma.group(1), h2a and h2a.group(1))
             else:                                        # 見通しの無い日（並べる図が無い）: 前のまま、値段と売りの札÷買う量の横棒つき
-                assert "fl-wb" in o and 'class="fl-wh"' in o and 'class="fl-cmp"' not in h and 'id="grid"' not in h and "wq" not in Pw and "fl-wt" not in o, "見通しの無い日は棒つきの段"
+                assert "fl-wb" in o and 'class="fl-wh"' in o and 'class="fl-alg fl-cl"' not in h and "hm" not in Pw and "wq" not in Pw and "fl-wt" not in o, "見通しの無い日は棒つきの段"
                 assert "上の図の棒" not in o and "The bars in the panels above" not in o, "並べる図の無い日は、数え方の違いの注を出さない"
             blk = o[o.index('class="fl-wc" data-code="1-0"'):]
             blk = blk[:blk.index("</ol>")]
@@ -1701,7 +1729,7 @@ def area_why_v2_tests(d):
         h5 = b.render(y5, lang, "2026-11-24", "2026-11", figs())[0]
         o5 = h5.split('id="why"')[1].split("<h3")[0]
         assert 'class="fl-wb fl-wp"' in o5 and "fl-wnum" in o5 and 'class="fl-wu"' in o5 and ("揚水が計画停止中" if lang == "ja" else "Contracted pumped storage out") in o5, lang
-        assert ("すぐ上の図にあります" if lang == "ja" else "in the panels just above") not in o5, lang
+        assert ("頭の「9つの管区を並べる」にあります" if lang == "ja" else "on the first screen. Below") not in o5, lang
     W4 = copy.deepcopy(W2)                                                                                     # 印が true 以外（"true"・1）は v2 にしない
     for v in ("true", 1, False):
         W4["events"]["v2"] = v
@@ -1895,9 +1923,9 @@ def late_tests():
             # 頭の札: どこまで届いたかを、遅れた種類の名前と日付つきで
             v = visible_text(h)
             assert ("11月25日の分まで（%sは11月24日まで）" % "・".join(names["ja"][c] for c in b.SIMPLE_ORDER if c in late) if J else "up to Nov 25 (") in v, w
-            # 1行の注は、初めに出る種類（一次調整力）が遅れた日だけ見える。ほかの種類の注は、選んだ時に台本が出す
+            # 1行の注は、遅れた種類が1つでもあれば見える（はじめは全部の市場を出しているため）。チェックを外した種類の注は、台本が消す
             m = re.search(r'<p class="fl-ez-late" id="ez-late"[^>]*?( hidden)?>([^<]*)</p>', h)
-            assert m and bool(m.group(1)) == ("1-0" not in late) and bool(m.group(2)) == ("1-0" in late), (w, m and m.groups())
+            assert m and not m.group(1) and all(b.late_note(x, c, lang) in htmllib.unescape(m.group(2)) for c in late), (w, m and m.groups())
             for c, _ in CODES:
                 n = b.late_note(x, c, lang)
                 assert bool(n) == (c in late) and (not n or ("11月25日の分は、まだ取引所から届いていません" if J else "for Nov 25") in n), (w, c, n)
@@ -1909,7 +1937,9 @@ def late_tests():
                     assert D["eprx"]["mtd"] == x["eprx"]["mtd"], "月の集計は、そろう日のまま"
             if "1-0" not in late:
                 t = h.split('id="ez-tiles"')[1].split("<h3>")[0]
-                assert "7.77" in t and ("11月25日" if J else "Nov 25") in t and ("11月26日" if J else "Nov 26") in t, (w, visible_text(t)[:300])
+                V = page_data(h)["ez"]["v"]                              # 先に届いた種類は、地図も線も、その日の管区ごとの値段（by_area）まで
+                assert V["e"]["1-0"]["ld"] == "2026-11-25" and all(r[0][-1] == 8.88 for r in V["e"]["1-0"]["a"].values()) and all(V["e"][c]["ld"] == "2026-11-24" for c in late), w
+                assert "8.88" in t and ("11月25日" if J else "Nov 25") in t and ("11月26日" if J else "Nov 26") in t, (w, visible_text(t)[:300])
             assert not b.safety([h.split("<footer")[0].split("</head>")[1]], None if J else b.brp.FORBIDDEN_EN), w
         emb = b.embed_pages(x, figs())
         for n, c in b.EMBED_AREAS:
@@ -1918,7 +1948,7 @@ def late_tests():
     x = make_late(["4-0"], outlook=False)
     for lang in ("ja", "en"):
         t = R(x, lang).split('id="ez-tiles"')[1].split("<h3>")[0]
-        assert "7.77" in t and ("先の見通しを、まだ作り直せていません" if lang == "ja" else "The outlook has not been rebuilt yet") in t, lang
+        assert "8.88" in t and ("先の見通しを、まだ作り直せていません" if lang == "ja" else "The outlook has not been rebuilt yet") in t, lang
     # 足した鍵の形がこわれた束: 鍵の無い時と1字も違わない頁
     for spoil in ({"latest": None}, {"days": "x"}, {"to": "x"}, {"to": "2026-11-24"}):
         y = make_late(["4-0"])
