@@ -2019,6 +2019,12 @@
       if (document.readyState === 'complete') loadEarn(); else window.addEventListener('load', loadEarn);
     }
 
+    // ---- 7k. リリースから来た人を、題の話の章へ着ける（/release-land.js・2027-01-01） ----
+    // 住所に utm_campaign=prtimes-… がある時と、長い海外の頁（章ごとに「押すと開く」にする）だけ、部品を読む。中身と決まりは release-land.js の頭。
+    if (/[?&]utm_campaign=prtimes-/i.test(window.location.search) || loc === '/column-world-bess') {
+      var rl = document.createElement('script'); rl.src = '/release-land.js'; rl.async = true; (document.head || document.documentElement).appendChild(rl);
+    }
+
     var stripNow = isJa ? stripKind(path.replace(/\/index$/, '')) : (isEn ? stripKindEn(loc.replace(/\/index$/, '') || '/') : '');   // 中国語の頁は出さない
     if (stripNow) {
       window.SCIX_STRIP = { mark: STRIP_MARK, kind: stripNow, lang: isEn ? 'en' : 'ja' };
