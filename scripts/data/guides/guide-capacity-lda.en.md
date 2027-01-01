@@ -6,7 +6,7 @@ h1: Capacity Market, LDA, Tolling and Full Merchant — How a Battery's Long-Ter
 description: Japan capacity market prices, LTDA (LDA) 20-year income and award rates, tolling and full merchant contracts for grid batteries, in one guide.
 columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-capacity-market-rules, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
 published: 2026-11-22
-modified: 2026-12-30
+modified: 2027-01-01
 ---
 
 ## @tldr
@@ -25,7 +25,7 @@ more: Read more: [How capacity market clearing prices have moved — a market th
 
 ## What the LDA (Long-Term Decarbonized Power Source Auction) is
 
-The government created [the LDA](/en/column-lda) in FY2023 as part of the capacity market, and OCCTO manages it. A winner's revenue has two tiers, "defensive" and "offensive." Defensive revenue covers fixed costs such as construction, personnel and maintenance, and is paid at a fixed amount by OCCTO for 20 years, with annual adjustments based on core CPI. Offensive revenue is the profit from JEPX, the balancing market, the non-fossil value market and so on. The auction is multi-price: each winner's contract price is based on its own bid, after a government commission takes out any costs it does not accept.
+The government created [the LDA](/en/column-lda) in FY2023 as part of the capacity market, and OCCTO manages it. A winner's revenue has two tiers, "defensive" and "offensive." Defensive revenue covers fixed costs such as construction, personnel and maintenance, and is paid at a fixed amount by OCCTO for 20 years, with annual adjustments based on core CPI. Offensive revenue is the profit from JEPX, the balancing market, the non-fossil value market and so on. The auction is multi-price: the price each winner is paid is based on its own bid, after a government commission takes out any costs it does not accept.
 
 Market profit is partly refunded. What is known as the "90% refund rule" is actually three tiers, at refund rates of 95%, 90% and 85%. Only market trading profit is subject to refunds; 100% of the LDA fixed income stays with the operator.
 
@@ -121,7 +121,7 @@ While both fall under the "capacity market" framework, the main auction and the 
 | Item | Main auction | LDA |
 |---|---|---|
 | Contract period | 1 year (annual) | 20 years in principle |
-| Price received | The auction price (most winners in an area get the same) | Your own bid |
+| Price received | The auction price (most winners in an area get the same) | Based on your own bid (costs not accepted are taken out) |
 | Eligible sources | All sources, existing and new | New construction, replacement, renovation only |
 | Battery entry conditions | Expected capacity 1,000kW+, 3 hours+ | 30,000kW+, 6 hours+ (from Round 3) |
 | Revenue from other markets | No restrictions (all of it retained) | Obligation to refund ~90% |
