@@ -1525,7 +1525,7 @@ html:has(.rp-fig) section.md .rp-body > .fl-pn{max-width:none!important}
   function natp(host,c,N){
     var K=pc(c),W=320,H=238,L=40,R=10,T=28,B=20,RB=44,GAP=20,x=N.x||[],r=N.r||[],A=D.areas||{},S=cur.area==='all'?null:(A[cur.area]||{})[c]||{},weeks=(S&&S.w)||[],tom=S&&S.t,mw=0,anyT=false;if(!x.length)return;
     D.slugs.forEach(function(k){var q=(A[k]||{})[c]||{};mw=Math.max(mw,(q.w||[]).length);if(q.t)anyT=true;});
-    var t0=dnum(x[0]),o=Math.max(x.length,dnum(D.anchor||D.today)-t0+1),F=mw?7*mw:(anyT?4:0),n=o+F,PB=B+RB+GAP;      // 横の長さは、どの管区を選んでも同じ
+    var t0=dnum(x[0]),o=Math.max(x.length,dnum(D.anchor||D.today)-t0+1),F=!S?0:mw?7*mw:(anyT?4:0),n=o+F,PB=B+RB+GAP;      // 横の長さは、どの管区を選んでも同じ。選んでいない時は見通しを描かないので、最新の日まで
     var svg=svgBox(W,H,D.names[c]+' '+nine(cur.area));tx(svg,8,18,D.names[c],{fs:13.5,fw:700});
     var nt=fixed(c),top=nt[0],cw=(W-L-R)/n;
     function X(i){return L+(i+0.5)*cw;} function Y(v){return T+(H-T-PB)*(1-Math.min(v,top)/top);}
