@@ -101,6 +101,11 @@ await Promise.all([
       if (s.ch) ok(`${u} ${w}: 開いているのは1章めと着いた章`, s.open.length === 2 && s.open[1] === (id === 's16-1' ? 's16' : id), s.open);
       await p.close();
     }
+    // 連載の一覧（#series）へのリンクは、海外の本の全部に入っている: 箱の頭（連載の名前）が、上の帯の裏に隠れない（2027-01-01）
+    await Promise.all(['/column-world-bess', '/en/column-world-bess', '/zh-column-world-bess'].flatMap((u) => [375, 1280].map(async (w) => {
+      const p = await open(u + '?utm_source=press_release#series', { w, h: 800 }), s = await p.ev(`(() => { const b = document.getElementById('series').getBoundingClientRect(), h = document.querySelector('.scix-header').getBoundingClientRect(); return { top: Math.round(b.top), head: Math.round(h.bottom) }; })()`);
+      ok('#series の頭が帯に隠れない ' + u + ' ' + w, s.top >= s.head + 8 && s.top < s.head + 90, s); await p.close();
+    })));
     for (const u of ['/column-world-bess' + U + 'prtimes-selftest#series', '/column-price-by-area' + U + 'prtimes-none']) { const p = await open(u), s = await p.ev(ST); ok('寄せない ' + u, s.lines === 0 && s.credit && s.terms && (u.includes('#') ? s.y < 6000 : s.y === 0), s); await p.close(); }
     // 頁の字が届いている途中で指が触れた（部品が動く前）・着いた後に自分で戻した
     const q = await open('/column-world-bess' + U + 'prtimes-selftest', { before: `new MutationObserver(() => { if (window.SCIX_LAND && !window.__t) { window.__t = 1; dispatchEvent(new Event('touchstart')); } }).observe(document, { childList: true, subtree: true });` });
