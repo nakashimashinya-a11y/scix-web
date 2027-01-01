@@ -595,6 +595,8 @@ def notes(lang, F1, E, Jx):
         else:
             n["1"] = "%s: the latest day for which both prices and electricity use have been published. " % F1["day"] + (
                 "“Usual” is the middle price at the same time of day on the %d %s in the 14 days before. " % (F1["un"], kind) if F1["un"] else "") + "1 GW is roughly the electricity 2.2 million average homes in Japan use, spread evenly over the year (our calculation from Ministry of the Environment statistics)."
+        n["1a"] = ("%sの分です。値段と、電気を使う量の両方が公表された、いちばん新しい日を出しています。色の付いた2本が、1日の平均でいちばん高い管区と、いちばん安い管区です。管区を選ぶと、ふだんの値段との差も出ます。" % F1["day"]) if J else \
+            "%s: the latest day for which both prices and electricity use have been published. The two coloured lines are the areas with the highest and lowest average for the day. Choose an area to see how it compares with its usual price." % F1["day"]
     for k, F in (("e", E), ("j", Jx)):
         if not F:
             continue
@@ -650,7 +652,7 @@ def section(d, lang, codes, shorts):
     c0 = "1-0" if "1-0" in codes else codes[0]
     f1, e = M["f1"], M["e"]
     t = {"1": ((f1 or {}).get("t", {}).get(c0) or {}).get("all", ""), "2": ((e or {}).get("A", {}).get(c0) or {}).get("t2", ""), "3": ((e or {}).get("A", {}).get(c0) or {}).get("t3", "")}
-    nt = {"1": M["n"].get("1", ""), "2": M["n"].get("2e", ""), "3": M["n"].get("3ae", "")}
+    nt = {"1": M["n"].get("1a", ""), "2": M["n"].get("2e", ""), "3": M["n"].get("3ae", "")}
     fig = lambda k, inner: '<figure class="mg mg%s" id="mid-f%s"%s><figcaption class="mt" id="mid-t%s">%s</figcaption>%s<div class="ml" id="mid-l%s"></div><p class="mn" id="mid-n%s">%s</p></figure>' % (  # noqa: E731
         k, k, "" if t[k] else " hidden", k, esc(t[k]), inner, k, k, esc(nt[k]))
     js = json.dumps(M, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
@@ -793,7 +795,7 @@ JS = r"""
   // 図1: 1日を、同じ時間の目盛りで縦に3段
   var g1=null;
   function f1(){var F=M.f1,A=F&&F.a[cur.area],all9=cur.area==='all',fig=id('mid-f1'),h=id('mid-c1');fig.hidden=!A;if(!A)return;
-    id('mid-t1').textContent=(F.t[cur.code]||{})[cur.area]||'';
+    id('mid-t1').textContent=(F.t[cur.code]||{})[cur.area]||'';id('mid-n1').textContent=M.n[all9?'1a':'1']||'';
     var sb=(F.s[cur.code]||{})[cur.area]||null,S9=all9?nine(function(s){return (F.s[cur.code]||{})[s];}):null,P9=all9?nine(function(s){return (F.a[s]||{}).p;}):null,w=wid(h),n=w<520,LM=n?34:44,RM=8,pwid=w-LM-RM,P1=n?130:158,P2=n?74:88,P3=n?92:108,cap=20,gap=10,hasM=!!A.m,y1=cap,y2=y1+P1+gap+cap,y3=y2+P2+gap+cap,bot=hasM?y3+P3:y2+P2,H=bot+22,s=svg(h,w,H),k,i;
     function X(t){return LM+t/24*pwid;}
     function KX(k){return X(k/2+0.25);}

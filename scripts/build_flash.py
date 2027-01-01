@@ -1186,7 +1186,7 @@ AREA_JS = r"""
       el('line',{x1:L,x2:W-R,y1:y0,y2:y0,stroke:'#C9CDD3','stroke-width':0.8},svg);
       r.forEach(function(v,i){if(v==null)return;tip(el('rect',{x:X(i)-cw*0.36,y:YR(v),width:cw*0.72,height:Math.max(0.6,y0-YR(v)),fill:K.c,'fill-opacity':v>=100?1:0.36,'class':'fl-rb'},svg),md(x[i])+(JA?' 買う量100に対して、申し込みは ':' offers per 100 sought: ')+(Math.round(v*10)/10)+'');});
       el('line',{x1:L,x2:X(o-1)+cw/2,y1:YR(100),y2:YR(100),stroke:'#222B3A','stroke-dasharray':'3 3','stroke-width':0.8},svg);}
-    if(N.m0>0){var xm=X(N.m0)-cw/2;el('line',{x1:xm,x2:xm,y1:T,y2:H-B,stroke:'#B9BFCA','stroke-width':0.9,'class':'fl-m0'},svg);tx(svg,xm-2,T+9,md(x[N.m0]),{fs:9.5,fill:'#6B7280',a:'end'});}
+    if(N.m0>0){var xm=X(N.m0)-cw/2;el('line',{x1:xm,x2:xm,y1:T,y2:H-B,stroke:'#B9BFCA','stroke-width':0.9,'class':'fl-m0'},svg);tx(svg,xm-2,H-PB+11,md(x[N.m0]),{fs:9.5,fill:'#6B7280',a:'end'});}      // 札は値段の段と棒の段の間（上だと、いちばん高い管区の字に重なる）
     var xtd=F?X(o)-cw/2:0;if(!F||xtd-L>46)tx(svg,L,H-6,md(x[0]),{fs:11});if(F)tx(svg,Math.max(xtd,L+14),H-6,md(D.anchor||D.today),{fs:11,a:'middle'});if(mw)tx(svg,W-R,H-6,md(addDays(D.anchor||D.today,F)),{fs:11,a:'end'});else if(!F)tx(svg,W-R,H-6,md(x[x.length-1]),{fs:11,a:'end'});
     host.appendChild(svg);
   }
@@ -1426,6 +1426,10 @@ def simple_block(d, L, lang, a):
         for (q, n), t9 in zip(o9.get(c) or (), (tj if J else te, ("これから1週間" if J else "Next 7 days") + tk)):      # 管区を選んでいない時: 9つの管区の、真ん中の値の幅
             if q:
                 (x0, v0), (x1, v1) = q
+                if n == 1 or _r(v0) == _r(v1):              # 出している管区が1つだけ・どこも同じ値: 「北海道〜北海道」と書かない
+                    w1 = ("%sだけ" % x0 if n == 1 else "出している%dつの管区とも同じ" % n if n < 9 else "どの管区も同じ") if J else ("%s only" % AREA_EN[x0] if n == 1 else "the same in all %d areas%s" % (n, " shown" if n < 9 else ""))
+                    rows.append(('<div class="r">%s <b>%s円</b>（%s）</div>' if J else '<div class="r">%s <b>%s yen</b> (%s)</div>') % (esc(t9), _r(v0), w1))
+                    continue
                 rows.append(('<div class="r">%s <b>%s〜%s円</b>（%s〜%s%s）</div>' % (esc(t9), _r(v0), _r(v1), x0, x1, "" if n == 9 else "・%dつの管区" % n)) if J else
                             '<div class="r">%s <b>%s–%s yen</b> (%s to %s%s)</div>' % (esc(t9), _r(v0), _r(v1), AREA_EN[x0], AREA_EN[x1], "" if n == 9 else "; %d areas" % n))
         if s["tom"] and a != NAT:
@@ -1832,6 +1836,14 @@ def table_switch(L, c, a, per):
     return None
 
 
+def nat_ev(t, lang):
+    """予定の文から、全国の平均の値段の差を言う所より後を外し、管区を選べば出ると書く。その話の無い文はそのまま。"""
+    m = re.search(r"(?:これまで、)?全国(?:では、休みの日の|の)[^。]*?\d[\d.〜]*円" if lang == "ja" else r"(?:In Japan as a whole|[Nn]ationwide),.*?\d[\d.–]* yen", t)
+    if not m:
+        return t
+    return (t[:m.start()].strip() + (" " if lang == "en" else "") + ("休みの日に値段がどれだけ違ったかは、管区を選ぶと、確かめてある所だけ出ます。" if lang == "ja" else "Choose an area to see how prices differed on such days, where we have checked it.")).strip()
+
+
 def why_card(d, L, lang, c, a, S):
     """1つの札の理由（決まった型）。返り: (HTML, {その札に出た「気をつける予定」の種類})。式に入っている物（決め方）と、式に入れていない予定を分けて書く。"""
     J = lang == "ja"
@@ -1960,6 +1972,8 @@ def why_card(d, L, lang, c, a, S):
     h = ['<div class="fl-why">']
     if evs:                                          # 決まっている予定（出来事）と、過去に確かめた大きさ。札の理由の頭に出す
         rows = [((smd(r["when"], lang, today) if is_day(r.get("when")) else ("予定" if J else "Event")), r[lang].strip()) for r in evs]
+        if a == NAT:                                 # 管区を選んでいない時は、全国の平均の値段の差を書かない（管区ごとに違う・2027-01-02）
+            rows = [(k, nat_ev(t, lang)) for k, t in rows]
         h.append('<p class="h">%s <small>%s</small></p><ul>%s</ul>' % (esc("理由（決まっている予定）" if J else "Why (what is already scheduled)"),
                                                                       esc("（過去の日で確かめた大きさつき。先の値段は言い切れません）" if J else "(with what past data showed; not a price call)"), li(rows)))
     if ins:
@@ -2805,8 +2819,8 @@ def lead9(d, L, lang):
             continue
         with tw_kind(*kview(d, L, c), c):
             tj = tw_day(lang, not J)
-        few = lambda n: "" if n == 9 else ("（見通しを出している%dつの管区）" % n) if J else " (%d area%s with an outlook)" % (n, "" if n == 1 else "s")  # noqa: E731
-        p = [(x + few(n) + ("は、" if J else ": ") + ends_words(q, lang, nd=1)) for x, q, n in ((tj, t, nt), ("これから1週間" if J else "next 7 days", w, nw)) if q]
+        few = lambda n: "" if n in (1, 9) else ("（見通しを出している%dつの管区）" % n) if J else " (%d area%s with an outlook)" % (n, "" if n == 1 else "s")  # noqa: E731
+        p = [(x + few(n) + ("は、" if J else ": ") + (ends_words(q, lang, nd=1) if n > 1 else "%sだけで、%s円" % (q[0][0], f(q[0][1], 1)) if J else "%s yen in %s only" % (f(q[0][1], 1), AREA_EN[q[0][0]]))) for x, q, n in ((tj, t, nt), ("これから1週間" if J else "next 7 days", w, nw)) if q]
         out.append(("%sの見通し。%sです。" % (PROD_JA[c], "。".join(p))) if J else "%s outlook. %s." % (PROD_EN[c], "; ".join(p)))
         if len(out) == 2:
             break

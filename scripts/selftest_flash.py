@@ -4,7 +4,7 @@
 見る事（2026-11-24 中島「グラフにしてくれないと読まない。先週じゃなくて、当月の動きを１日から全部出して。月報と同じく、需給調整が先頭だよね。」・
 2026-11-29 中島「表は使わない。全部グラフ（形は任せる）にして」）:
   節の並びが きょうの要点 → 管区を並べて見る → 全国の流れ → 卸電気 →（見通しの段がある日）予定と材料 → 見通しの決め方 → コラム → データの時点／
-  番号の札と目次が節と同じ順／表は0／頁に出す作ってある図は4枚（e4・e5・e6・j4。卸電気の毎日の動きは、頁の台本が10エリアの小さな図で描く）／報道発表の道具が「今月の動き3つ」を読める／
+  番号の札と目次が節と同じ順／表は0／頁に出す作ってある図は3枚（e5・e6・j4。卸電気の毎日の動きは、頁の台本が10エリアの小さな図で描く）／報道発表の道具が「今月の動き3つ」を読める／
   台本に渡す数字（fl-area-data）が入力のまま・出していない見通しは入れない／月の初め・前月なし・一次オフラインなし・材料の欠けた日でも落ちない／
   図や日ごとの数字の無い入力は焼かない／「1日と今月の動き」の段（flash_mid・棚が無い日・管区の実績が遅れた日・月の初め）。"""
 from __future__ import annotations  # launchd の python3 は 3.9
@@ -31,7 +31,7 @@ CODES = [("1-0", "一次調整力"), ("1-1", "一次調整力（オフライン�
          ("3-1", "三次調整力①"), ("3-2", "三次調整力②"), ("4-0", "複合商品")]
 ORDER = ["today", "outlook", "national", "jepx", "columns", "asof"]                                  # 見通しの段の無い日
 ORDER_S = ["today", "outlook", "national", "jepx", "schedule", "inputs", "accuracy", "columns", "asof"]       # 見通しの段がある日
-SHOWN_FIGS = ["e4", "e5", "e6", "j4"]                                   # 頁に <img> で出す作ってある図（ほかの7枚は数字の1文だけ使う）
+SHOWN_FIGS = ["e5", "e6", "j4"]                                         # 頁に <img> で出す作ってある図（ほかの8枚は数字の1文だけ使う。e4＝全国の平均の時刻の線は、9つの管区×24時間の図に替えた・2027-01-02）
 TITLES = {  # 題・説明・h1（render の中の文字列と同じ＝変えたら試験も直す）
     ("ja", "old"): ("市場ノート 見通し｜需給調整市場・卸電気を毎朝更新｜サイエンスエックス",
                     "需給調整市場（EPRX）と卸電気（JEPX）の最新の数字を、公表データを毎朝取り直して出します。今月1日からの毎日の動きを月号と同じ図で、"
@@ -325,12 +325,24 @@ def check_page(html, lang, d, order=None):
     if J:   # 「需給調整市場の見通し」は見通しの段がある日の頁の字にだけ（<head> の題は除く）
         assert ("需給調整市場の見通し" in visible_text(body_of(html))) == has_o, has_o
     no_none(html, (lang, order))
+    no_nat_price(html, lang)
     check_jp(html, d)
     return P
 
 
+NAT_PRICE = {"ja": re.compile(r"全国(?:の平均|で|では|は|の値段)?[^。\n]{0,24}?(?<![\d.])\d[\d.,]*円(?!以上|くらい(?:高|低|安))"),
+             "en": re.compile(r"(?:[Nn]ationwide|Japan as a whole|[Nn]ational average|Japan average)[^.\n]{0,40}?\d[\d.]* yen")}
+
+
+def no_nat_price(html, lang):
+    """「くわしく見る」まで含めた頁の字に、全国の平均の値段（◯円）を書かない（2027-01-02 中島「調整力の全国って意味あるの？」）。申し込み ÷ 買う量・量・電源ごとの平均は、値段の水準ではないので数えない。"""
+    t = htmllib.unescape(visible_text(body_of(html)))
+    hit = [m.group(0) for m in NAT_PRICE[lang].finditer(t) if not re.search("火力|蓄電池が|より|thermal|than", m.group(0))]
+    assert not hit, (lang, hit[:3])
+
+
 def check_jp(html, d):
-    """卸電気の小さな図（全国と9エリア・今月1日から）の数字が、入力の jepx.daily と同じ。作ってある絵 j1・j2 の代わり（頁の台本が描く）。"""
+    """卸電気の小さな図（9エリア・今月1日から。全国の枚は無い）の数字が、入力の jepx.daily と同じ。作ってある絵 j1・j2 の代わり（頁の台本が描く）。"""
     D = page_data(html)
     cur = [x for x in d["jepx"]["daily"] if x["date"] >= d["jepx"]["mtd"]["from"]]
     assert len(cur) == d["jepx"]["mtd"]["days"]
@@ -341,8 +353,9 @@ def check_jp(html, d):
     else:
         assert D["jp"]["m0"] == 0
     assert D["jp"]["x"] == [x["date"] for x in cur], D["jp"]["x"][:3]
-    for a in b.AREAS:
-        slug = "all" if a == "システム" else b.AREA_SLUG[a]
+    assert set(D["jp"]["a"]) == set(D["jp"]["s"]) == set(b.AREA_SLUG.values()), "全国の枚は渡さない"
+    for a in b.AREAS9:
+        slug = b.AREA_SLUG[a]
         assert D["jp"]["a"][slug] == [x["areas"][a]["avg"] for x in cur] and D["jp"]["s"][slug] == [x["areas"][a]["s4"] for x in cur], a
     assert html.count('class="fl-sm fl-jsm"') == 1 and 'class="fl-sm fl-jsm"' in sec(html, "jepx")
 
@@ -756,6 +769,8 @@ def embed_tests(d):
                     assert "function cmp(" in h and "function setArea" not in h and "scixEmbed" in h and 'class="fl-cmp"' in h, rel
                 else:
                     assert "fl-area-data" not in h and "<script" not in h, rel
+            elif rel.endswith("balancing-hours.html"):       # 9つの管区×24時間の図（2027-01-02 に、全国の平均の線の絵 e4 から替えた）
+                assert 'class="fl-hrs"' not in h and ("この図を出せていません" if lang == "ja" else "not available") in h and not re.search(r"/e\d\.svg", h), (rel, "棚の無い日は、全国の平均の古い絵に戻さず、出せていないと言う")
             else:
                 assert ("%s/%s.svg" % (b.PATH if lang == "ja" else b.PATH_EN, dict(b.EMBED_STATIC)[rel.split("/")[-1][:-5]])) in h, rel
         for lang in ("ja", "en"):
@@ -764,6 +779,18 @@ def embed_tests(d):
             for n in names:
                 assert 'id="%s"' % n in how and htmllib.escape(b.embed_url(lang, n), quote=True) in how and 'src="%s"' % b.embed_url(lang, n, False) in how, (lang, n)
             assert how.count("<iframe") >= len(names) and "nofollow" not in how and "scixEmbed" in how, lang
+    with tempfile.TemporaryDirectory() as t:                # 棚の在る日: 9つの管区の名前と、種類ごとの図
+        keep, fm.SHELF = fm.SHELF, os.path.join(t, "s.sqlite")
+        try:
+            fm._CACHE.clear()
+            mid_shelf(fm.SHELF, last="2026-11-24", start="2026-10-20")
+            emb = b.embed_pages(x, figs())
+            for lang in ("ja", "en"):
+                h = emb[b.embed_rel(lang, "balancing-hours")].decode("utf-8")
+                assert h.count('<div class="fl-hc" data-c="') >= 2 and all(h.count(">%s</text>" % htmllib.escape(b.area_name(q, lang))) >= 2 for q in b.AREA_SLUG) and "e4.svg" not in h and "全国" not in h and "ational" not in h, lang
+        finally:
+            fm.SHELF = keep
+            fm._CACHE.clear()
     # 貼り方の頁は日付や数字で毎日変わらない（見通しのある日とない日で同じ）
     assert b.embed_howto(x, figs(), "ja")[0] == b.embed_howto(d, figs(), "ja")[0]
     # iframe を許すのは /embed/・/en/embed/ の下だけ
@@ -861,7 +888,7 @@ def movers_tests(d):
         assert ("ほかの管区と待機は、日による上がり下がりを過去のデータでは読めません。そこで、いまの値段が続くとした見通しと幅を、図に出しています。" if J else
                 "For other areas and products, past data cannot tell whether the next day will be higher or lower") in vt
         assert td.count('<span class="fl-nat">') == 1 and len(re.findall(r'<span class="fl-ao" data-area="([a-z]+)" hidden>', td)) == 9
-        assert htmllib.unescape(td.split('<span class="fl-nat">')[1].split("</span>")[0]) == b.lead_text(y, y["outlook"]["long"], lang, b.NAT)[0], "日による上がり下がりが無い日は、全国の水準と幅"
+        assert htmllib.unescape(td.split('<span class="fl-nat">')[1].split("</span>")[0]) == b.lead_text(y, y["outlook"]["long"], lang, b.NAT)[0], "日による上がり下がりが無い日は、9つの管区の見通しの端"
         assert ("これから7日" if J else "Next 7 days") not in vt and "#schedule" in td and "#outlook" in td
         assert ("管区を並べると" if J else "Across areas") in vt
         assert ".fl-mvs" in html and ".fl-mvs" not in base[lang], "新しい頭の飾りは、新しい頭の日だけ"
@@ -956,7 +983,7 @@ def simple_tests(d):
             assert bad not in vt, bad                                              # 当たらない物・専門の語を出さない
         assert 'id="area-pick"' in o and 'id="drivers"' in sc and 'id="grid"' in html.split('id="easy"')[1].split('<details class="fl-more"')[0] and 'id="grid"' not in o, "ナレッジから結んでいる印を残す"
         for s_ in (o, sc):
-            assert s_.count('<details class="fl-ad"') == 9 and s_.count('<div class="fl-nat">') == 1, "全国＋9管区（見通しと決まっている事）"
+            assert s_.count('<details class="fl-ad"') == 9 and s_.count('<div class="fl-nat">') == 1, "9つの管区ぜんぶ＋管区ごと（見通しと決まっている事）"
         tk = o[o.index('<details class="fl-ad" data-area="tokyo"'):].split("</details>")[0]
         c10 = tk[tk.index('<div class="n">%s</div>' % b.esc(b.PROD_JA["1-0"] if J else b.PROD_EN["1-0"])):].split('<div class="fl-card">')[0]
         assert ("あす" if J else "Tomorrow") in c10 and ("これから1週間" if J else "Next 7 days") not in c10.split('class="fl-why"')[0], "東京の一次調整力はあすだけ"
@@ -1102,13 +1129,17 @@ def why_tests(x, lang, html, o, J_):
     td, ac, sc = sec(html, "today"), sec(html, "accuracy"), sec(html, "schedule") + sec(html, "inputs")
     assert nat.count('class="fl-why"') == 7 and "fl-leadw" not in o and "fl-spark" not in o, "札ごとに理由（ひとことはきょうの要点に）"
     c10 = card_of(nat, pn("1-0"))
-    assert ("直近7日の平均（2.00円）くらいが、これからも続くと見ています。" if J else "We expect prices to stay around the average of the last 7 days (2.00 yen).") in c10, "いまの水準（全国は見通しの計算が出す値）"
-    assert ("あすの見通しは、50回の試しのうち約8割が幅の中に入りました。1週間の見通しは、重ならない20回分の試しのうち約8割が幅の中に入りました。" if J else "For tomorrow’s outlook, about 8 in 10 of 50 past tests fell inside the range. For the one-week outlook, about 8 in 10 of 20 non-overlapping 7-day periods fell inside the range.") in c10, "幅の理由（件数と割合は入力のまま）"
+    assert ("直近7日の平均くらいが、これからも続くと見ています。" if J else "We expect prices to stay around the average of the last 7 days.") in c10 and "2.00" not in c10.split('class="fl-why"')[1], "いまの水準（管区を選んでいない札には、値を書かない）"
+    assert ("管区を選ぶと、その管区の幅と、試しで幅に入った割合が出ます。" if J else "Choose an area") in c10, "管区を選んでいない札は、幅の件数を管区の札に任せる"
+    want50 = ("あすの見通しは、50回の試しのうち約8割が幅の中に入りました。" if J else "about 8 in 10 of 50 past tests fell inside the range")
+    assert want50 in card_of(area("tokyo"), pn("1-0")) and want50 not in c10, "幅の理由（件数と割合は入力のまま）は、管区の札に"
+    want20 = ("1週間の見通しは、重ならない20回分の試しのうち約8割が幅の中に入りました。" if J else "about 8 in 10 of 20 non-overlapping 7-day periods fell inside the range")
+    assert want20 in card_of(area("kansai"), pn("1-0")), "1週間の幅の理由も、管区の札に"
+    assert ("どの管区も同じ" if J else "the same in all 9 areas") in c10.split('class="fl-why"')[0] and "北海道〜北海道" not in o and "Hokkaido to Hokkaido" not in o, "どこも同じ値の日に、同じ管区の名前を2つ並べない"
     assert ("12月1日に必要量が替わります。全国のこの待機の種類の変わり幅は −25MW です。" if J else "The required volume changes on Dec 1. For this type of standby in Japan, the change is −25 MW.") in c10, "出している期間に入る表の月替わり"
     assert c10.index("fl-why") < c10.index('class="w"') and ("式には入れていません" if J else "not in the formula") in c10, "式に入っている物と入れていない予定を分ける"
     c32 = card_of(nat, pn("3-2"))
-    assert ("土日・祝日は平日より約1.0円低く見ています。三次調整力②は、休日に売り手の申し込みが多くなって安くなる動きが続いています。" if J else
-            "Weekends and holidays are set about 1.0 yen lower than weekdays. For tertiary reserve 2, more has kept being offered on holidays, so prices have kept falling.") in c32, "休日の足し引き（日ごとの見通しの数字から）"
+    assert ("土日・祝日の分を足し引きしています。" if J else "Weekends and holidays are adjusted for.") in c32 and "1.0" not in c32.split('class="fl-why"')[1], "管区を選んでいない札は、全国の平均の値段の差を書かない"
     assert ("11月27日に、必要量が新しい版に替わります（11月22日公表）。" if J else "On Nov 27 the required volume switches to a new version (published Nov 22).") in c32, "三次②の表の新しい版"
     assert ("休日" if J else "Holidays") not in card_of(nat, pn("2-1")), "足し引きの無い商品に足し引きの理由を書かない"
     ks, tk, sk = area("kansai"), area("tokyo"), area("shikoku")
@@ -1814,6 +1845,9 @@ def mid_tests():
             M = mid_data(h)
             F = M["f1"]
             assert F["iso"] == "2026-12-23" and set(F["a"]) == set(["all"] + fm.SLUGS) and F["un"] == 10 and not F["off"], (F["iso"], F["un"])
+            assert not set(F["a"]["all"]) & {"p", "u"} and "all" not in F["s"]["1-0"] and not any("all" in q for g_ in (M["e"], M["j"]) for k_ in ("v", "r", "c") for q in (g_.get(k_) or {}).values() if isinstance(q, dict)), "全国の値段の列は渡さない"
+            mt = visible_text(ez.split('id="mid"')[1].split("<script")[0])
+            assert ("北海道" if J else "Hokkaido") in mt and not re.search("全国の平均|システムプライス|[Nn]ational|[Ss]ystem price", mt.split("数の出し方" if J else "How the numbers")[0]), "図の題と札に全国の値段が無い"
             assert F["a"]["tokyo"]["p"][35] == 22.0 and F["a"]["tokyo"]["u"] == [13.0] * 48 and F["a"]["tokyo"]["i"] == 35, "ふだん＝前の14日の平日の真ん中"
             assert F["a"]["tokyo"]["m"] == [3000] * 48 and F["a"]["tokyo"]["o"][20] == 150, "MW → 万kW"
             assert "m" not in F["a"]["hokkaido"] and F["a"]["hokkaido"]["n"]
