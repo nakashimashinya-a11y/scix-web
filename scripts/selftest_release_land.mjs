@@ -94,8 +94,11 @@ await Promise.all([
       await p.close();
     }
     for (const u of ['/column-world-bess' + U + 'prtimes-selftest#series', '/column-price-by-area' + U + 'prtimes-none']) { const p = await open(u), s = await p.ev(ST); ok('寄せない ' + u, s.lines === 0 && s.credit && s.terms && (u.includes('#') ? s.y < 6000 : s.y === 0), s); await p.close(); }
-    const q = await open('/column-world-bess' + U + 'prtimes-selftest', { before: `document.addEventListener('DOMContentLoaded', () => { dispatchEvent(new Event('wheel')); });` });
-    await q.ev(`dispatchEvent(new Event('wheel')); scrollTo(0, 50)`); await sleep(700); ok('読む人が動かした後は動かさない', await q.ev('scrollY') < 80, String(await q.ev('scrollY'))); await q.close();
+    // 頁の字が届いている途中で指が触れた（部品が動く前）・着いた後に自分で戻した
+    const q = await open('/column-world-bess' + U + 'prtimes-selftest', { before: `new MutationObserver(() => { if (window.SCIX_LAND && !window.__t) { window.__t = 1; dispatchEvent(new Event('touchstart')); } }).observe(document, { childList: true, subtree: true });` });
+    const q1 = await q.ev(`({ y: scrollY, t: window.__t, lines: document.querySelectorAll('.rl-here').length })`); ok('先に触れた人は動かさない', q1.lines === 1 && (!q1.t || q1.y < 80), q1); await q.close();
+    const r = await open('/column-world-bess' + U + 'prtimes-selftest');
+    await r.ev(`dispatchEvent(new Event('wheel')); scrollTo(0, 50)`); await sleep(700); ok('着いた後に戻した人は動かさない', await r.ev('scrollY') < 80, String(await r.ev('scrollY'))); await r.close();
   })(),
 ]);
 console.log(`${pass}/${pass + fails.length} 通過`);

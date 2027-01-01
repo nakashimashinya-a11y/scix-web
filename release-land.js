@@ -48,7 +48,7 @@
   function css() {
     var s = el('style');
     s.textContent = [
-      '.rl-here{scroll-margin-top:112px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:28px 0 12px;padding:8px 14px;border-left:5px solid #C2560A;border-radius:0 10px 10px 0;background:#FFF4EC;color:#0B1530;font-size:15px;font-weight:700;line-height:1.6}',
+      '.rl-here{scroll-margin-top:124px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:28px 0 12px;padding:8px 14px;border-left:5px solid #C2560A;border-radius:0 10px 10px 0;background:#FFF4EC;color:#0B1530;font-size:15px;font-weight:700;line-height:1.6}',
       '.rl-here a{display:inline-flex;align-items:center;min-height:36px;color:#1D4ED8;font-weight:700;text-decoration:underline;text-underline-offset:3px}',
       'html body details.rl-ch{margin:0 0 12px;scroll-margin-top:112px}',
       'html body details.rl-ch[open]{margin-bottom:34px}',
@@ -111,6 +111,9 @@
   }
 
   // ---- 1. 着く所 ----
+  // 読む人が自分で動かし始めたか（頁の字が全部届く前から見る）
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (k) { window.addEventListener(k, function () { moved = true; }, { passive: true, capture: true, once: true }); });
   function land(id, scroll) {
     var t = document.getElementById(id.replace(/\+$/, '')), f; if (!t) return;
     if (/\+$/.test(id)) {
@@ -125,9 +128,8 @@
     a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo(0, 0); });
     at.parentNode.insertBefore(line, at);
     ev('release_land', id);
-    if (!scroll) return;
-    var moved = false, last = -1;
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (k) { window.addEventListener(k, function () { moved = true; }, { passive: true, capture: true, once: true }); });
+    if (!scroll || moved) return;
+    var last = -1;
     function go(force) {
       if (moved || (!force && Math.abs(window.scrollY - last) > 2)) return;   // 読む人が動かした後は、動かさない
       line.scrollIntoView({ block: 'start', behavior: 'instant' }); last = window.scrollY;
