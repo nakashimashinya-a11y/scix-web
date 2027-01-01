@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2027-01-01",
+  "generatedAt": "2027-01-02",
   "schema": 3,
   "source": "dealroom2 (auto-export / public-safe subset)",
   "projectCount": 284,
   "leadSummary": {
-    "withMonths": 245,
-    "none": 39,
+    "withMonths": 246,
+    "none": 38,
     "excluded": {
       "paid": 90,
-      "live": 7,
+      "live": 8,
       "later": 9
     },
     "byArea": {
@@ -37,10 +37,10 @@
         "median": 8
       },
       "東北": {
-        "n": 25,
-        "within12": 11,
+        "n": 26,
+        "within12": 12,
         "over24": 3,
-        "median": 17
+        "median": 15.5
       },
       "関西": {
         "n": 18,
