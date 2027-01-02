@@ -17,6 +17,7 @@ from __future__ import annotations  # launchd の python3 は 3.9
 
 import datetime
 import html
+import decimal
 import json
 import os
 import re
@@ -184,6 +185,11 @@ def kind_word(lang, D, code, slug, today):
     return w["k_out" if "out" in ks else "k_set1" if gap(today, d) == 1 else "k_day"].format(w=word(lang, d, today))
 
 
+def f1(v):
+    """小数1桁の字。/flash.js の toFixed(1) と同じ丸め（ちょうど真ん中は上へ。"%.1f" は 1.25 を 1.2 にして、焼いた字と台本の字がずれる）。"""
+    return str(decimal.Decimal(v).quantize(decimal.Decimal("0.1"), decimal.ROUND_HALF_UP))
+
+
 def span(D, code, day):
     """いちばん安い所といちばん高い所: [(値, 管区), (値, 管区)] か []。頭の小さい字（あすの見通し など）と同じ種類の数だけで取る。灰色の数（きょうの値段）は、ほかに数が無い時だけ。"""
     z = [shown(D, code, s, day) for s in SLUGS]
@@ -200,7 +206,7 @@ def span_text(D, code, slug, day):
     q = span(D, code, day)
     if not q:
         return "—", ""
-    a, b = "%.1f" % q[0][0], "%.1f" % q[1][0]
+    a, b = f1(q[0][0]), f1(q[1][0])
     return w["yen"].format(v=a) if a == b else w["yen2"].format(a=a, b=b), w["ab"].format(a=D["ar"][q[0][1]], b=D["ar"][q[1][1]])
 
 

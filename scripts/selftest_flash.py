@@ -245,7 +245,7 @@ def check_top(html, lang, d):
             assert big == "—", (c, big)
             continue
         # 頭の数は、その種類の数の、いちばん安い所〜高い所
-        assert re.findall(r"\d+\.\d", big) == sorted({"%.1f" % min(vs), "%.1f" % max(vs)}, key=float), (c, big)
+        assert re.findall(r"\d+\.\d", big) == sorted({ft.f1(min(vs)), ft.f1(max(vs))}, key=float), (c, big)
     jd = {x["date"]: x["areas"] for x in d["jepx"]["daily"]}
     assert V["j"]["ld"] == d["jepx"]["latest_day"] and all(V["j"]["a"][s][0][-1] == round(jd[V["j"]["ld"]][a]["avg"], 2) for a, s in b.AREA_SLUG.items()), "卸電力"
     assert all(r[1] is None and r[2] is None for r in V["j"]["a"].values()), "卸電力は見通しを出さない"
