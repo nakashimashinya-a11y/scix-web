@@ -4,11 +4,11 @@
   "source": "dealroom2 (auto-export / public-safe subset)",
   "projectCount": 285,
   "leadSummary": {
-    "withMonths": 246,
-    "none": 39,
+    "withMonths": 247,
+    "none": 38,
     "excluded": {
       "paid": 90,
-      "live": 8,
+      "live": 9,
       "later": 9
     },
     "byArea": {
@@ -25,10 +25,10 @@
         "median": 18.0
       },
       "九州": {
-        "n": 67,
+        "n": 68,
         "within12": 22,
-        "over24": 31,
-        "median": 23
+        "over24": 32,
+        "median": 23.5
       },
       "東京": {
         "n": 71,
@@ -56,17 +56,17 @@
       "area": "九州",
       "pref": "福岡県",
       "voltage": "高圧",
-      "mw": null,
+      "mw": 2.0,
       "mwh": 8.1,
       "cod": null,
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "負担金確定",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2027-01-02",
-      "updatedAt": null
+      "updatedAt": "2027-01-02"
     },
     {
       "id": "HV-825",
@@ -1148,13 +1148,13 @@
       "mwh": 7.6,
       "cod": null,
       "codYm": null,
-      "leadMonths": 30,
-      "leadBasis": "unspecified",
+      "leadMonths": 24,
+      "leadBasis": "payment",
       "live": false,
       "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-17",
-      "updatedAt": null
+      "updatedAt": "2027-01-02"
     },
     {
       "id": "HV-734",
@@ -2899,13 +2899,13 @@
       "mwh": 364.5,
       "cod": null,
       "codYm": null,
-      "leadMonths": 32,
-      "leadBasis": "unspecified",
+      "leadMonths": 27,
+      "leadBasis": "payment",
       "live": false,
       "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-17",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2027-01-02"
     },
     {
       "id": "SHV-569",
