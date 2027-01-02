@@ -3,7 +3,7 @@
       管区の控えの鍵は earn-road.js（頁の終わりの帯）と同じ scix-earn-area。無い管区・無い月は、黙って図の今の形のまま。
    2. 市場リサーチの頁の条件の板（.sim-bd）: スマホ（横767以下）では、下の帯「条件を変える」で下から出す。売上ラボの頁は使わない。
    3. 過ぎた予定を隠す。
-   図の台本は替えない: 図の「管区の札」「月の選ぶ所」を外から押すだけ。①と③の道具（sim-earn.js・sim-day.js）は window.SIM を使う。 */
+   図の台本は替えない: 図の「管区の札」「月の選ぶ所」を外から押すだけ。売上の道具（sim-earn.js・sim-day.js）は window.SIM を使う。 */
 (function () {
   'use strict';
   var AREAS = ['hokkaido', 'tohoku', 'tokyo', 'chubu', 'hokuriku', 'kansai', 'chugoku', 'shikoku', 'kyushu'];
@@ -18,26 +18,25 @@
   var qa = okA(q('area')) || okA(q('a')), qm = okM(q('ym')) || okM(String(q('d')).slice(0, 7));
   if (qa) store('area', qa);
   if (qm) store('ym', qm);
-  // 「毎月・毎日・30分ごと」のリンク（data-view）は、いま画面に出ている月（SIM.at）へ行く。ほかの行き先は、人が選んだ月だけを渡す
+  // 行き先のリンクに、人が選んだ管区と月を渡す
   function links() {
     var a = okA(read('area')), m = okM(read('ym'));
     document.querySelectorAll('a[data-sim-link]').forEach(function (x) {
-      var h = x.getAttribute('href').split('?')[0], w = x.hasAttribute('data-view'), v = w && x.getAttribute('data-view'), y = (w && okM(SIM.at || '')) || m;
-      var s = [v && 'view=' + v, a && 'area=' + a, y && 'ym=' + y].filter(Boolean).join('&');
+      var o = x.getAttribute('href'), d = /[?&]view=30\b/.test(o), h = o.split('?')[0], s = [d && 'view=30', a && 'area=' + a, !d && m && 'ym=' + m].filter(Boolean).join('&');      // view=30＝いちばん新しい日へ行くリンク（前に見た月は渡さない）
       x.setAttribute('href', s ? h + '?' + s : h);
     });
   }
   var SIM = window.SIM = {
-    AREAS: AREAS, at: '',
+    AREAS: AREAS,
     get: function () { return { area: AREAS.indexOf(okA(read('area'))), ym: okM(read('ym')) }; },
     set: function (o) {
       if ('area' in o) store('area', o.area >= 0 ? AREAS[o.area] : '');
       if ('ym' in o) store('ym', okM(o.ym || ''));
       links();
     },
-    // 選んだ市場（m＝5桁の入切）・ネガポジ（ng）・見る額（v）も、この訪問の間 覚える（①と③が使う。空の字＝はじめの形）。day＝③で見ていた日・見方・30分・値段（住所の印の形のまま。ほかの札へ行って戻っても、同じ画面）
+    // 選んだ市場（m＝5桁の入切）・ネガポジ（ng）・見る額（v）も、この訪問の間 覚える（売上の道具が使う。空の字＝はじめの形）。day＝見ていた30分と、自分の値段の商品・値段（住所の印の形のまま。ほかの札へ行って戻っても、同じ画面）
     keep: function (o) { for (var k in o) store(k, o[k]); },
-    kept: function () { return { m: read('m'), ng: read('ng'), v: read('v'), day: read('day') }; },
+    kept: function () { return { m: read('m'), ng: read('ng'), v: read('v'), y: read('y'), day: read('day') }; },
     links: links
   };
   links();
@@ -71,7 +70,7 @@
     var s = fig.querySelector(':is(.sim-panel,.sim-bd,.sim-pk) select.sa');
     if (s && s.options.length === 9 && s.selectedIndex !== a) { s.selectedIndex = a; s.dispatchEvent(new Event('change', { bubbles: true })); }
   }
-  function figs() { return document.querySelectorAll('figure.c56fig:not([data-sim-tool],[data-sim-day])'); }
+  function figs() { return document.querySelectorAll('figure.c56fig:not([data-sim-tool])'); }
   function apply() {
     var st = SIM.get();
     applying = true;
@@ -87,7 +86,7 @@
   document.addEventListener('click', function (e) {
     if (applying) return;
     var t = e.target.closest ? e.target.closest(':is(.sim-panel,.sim-bd,.sim-pk) button') : null;
-    var f = t && t.closest('figure.c56fig:not([data-sim-tool],[data-sim-day])');
+    var f = t && t.closest('figure.c56fig:not([data-sim-tool])');
     if (!f) return;
     var b = areaBtns(f), i = b ? Array.prototype.indexOf.call(b, t) : -1;
     if (i >= 0 && i < 9) SIM.set({ area: i });
@@ -95,7 +94,7 @@
   });
   document.addEventListener('change', function (e) {
     if (applying || !e.target.closest) return;
-    var f = e.target.closest('figure.c56fig:not([data-sim-tool],[data-sim-day])');
+    var f = e.target.closest('figure.c56fig:not([data-sim-tool])');
     if (!f || !e.target.closest('.sim-panel,.sim-bd,.sim-pk')) return;
     if (e.target === monthSel(f)) SIM.set({ ym: ymOf(e.target.options[e.target.selectedIndex]) });
     if (e.target.matches('select.sa') && e.target.options.length === 9) SIM.set({ area: e.target.selectedIndex });

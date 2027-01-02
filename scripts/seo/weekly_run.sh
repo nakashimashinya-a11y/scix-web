@@ -61,7 +61,7 @@ REPO="${SCIX_WEB_REPO:-$HOME/projects/scix-web}"
 LEDGER="${SCIX_WEB_LEDGER:-$HOME/マイドライブ/9_システム/scix-web解析}"
 STATE="${SCIX_WEB_STATE:-$HOME/.openclaw/workspace/state}"
 MODEL="${SCIX_WEB_MODEL:-claude-opus-5-6}"        # 2026-12-22〜 全ジョブ Opus 5.6（model_policy.json と同じ）
-EFFORT="${SCIX_WEB_EFFORT:-max}"                  # 思考の強さ（2026-09-25〜 Opus のジョブは high。対外の本文は Fable max）
+EFFORT="${SCIX_WEB_EFFORT:-max}"                  # 思考の強さ（作業域の model_policy.json の jobs.web-weekly.effort と同じ値・起こし係が入れる）
 MAX_TURNS="${SCIX_WEB_MAX_TURNS:-250}"
 TIMEOUT_SEC="${SCIX_WEB_TIMEOUT:-5400}"
 DRY_RUN="${DRY_RUN:-0}"
@@ -85,6 +85,14 @@ BASE_REF="${SCIX_WEB_BASE_REF:-origin/main}"       # 試験のときだけ別ブ
 LOCK="$STATE/web_weekly.lock"                      # 週次と構成レビューで共用（同じリポジトリの worktree と fetch を同時に触らせない）
 
 log() { echo "$(date '+%F %T') $*"; }
+# 鍵を取る。落ちた・殺された回の鍵が残ると、以後の回が全部「前回の実行が残っている」で止まり続ける。1回の走行は長くても6時間
+# （起こし係 cc_job_run の打ち切り）なので、それより古い鍵は残りとして外して進む。
+take_lock() {
+  mkdir "$LOCK" 2>/dev/null && return 0
+  [ -n "$(find "$LOCK" -maxdepth 0 -mmin +360 2>/dev/null)" ] || return 1
+  log "6時間より古い鍵が残っていた（${LOCK}）。落ちた回の残りとして外して進む。"
+  rmdir "$LOCK" 2>/dev/null; mkdir "$LOCK" 2>/dev/null
+}
 # 月の第1日曜か（launchd は日曜にしか起こさないが、手で回した日にも続けて走らないよう曜日も見る）
 structure_due() {
   [ "${NO_STRUCTURE:-0}" = "1" ] && return 1
@@ -303,7 +311,7 @@ run_structure() {
   MONTH="$(date +%Y-%m)"
   BRANCH="${SCIX_WEB_STRUCTURE_BRANCH:-auto/structure-$MONTH}"   # PR の経路の枝
   TAG="auto/structure-$MONTH"                                    # 自動公開の経路のタグ（1か月に1回の目印も兼ねる）
-  mkdir "$LOCK" 2>/dev/null || { log "前回の実行が残っている（${LOCK}）。構成レビューは見送る。"; exit 1; }
+  take_lock || { log "前回の実行が残っている（${LOCK}）。構成レビューは見送る。"; exit 1; }
   mkdir -p "$RUN_DIR"
   cd "$REPO" || fail "リポジトリが無い: $REPO"
   pick_claude_dir
@@ -492,7 +500,7 @@ EOF3
 
 if [ "$MODE" = "structure" ]; then run_structure; exit 0; fi
 
-mkdir "$LOCK" 2>/dev/null || { log "前回の実行が残っている（${LOCK}）。止める。"; exit 1; }
+take_lock || { log "前回の実行が残っている（${LOCK}）。止める。"; exit 1; }
 # 毎日の回は 1 日 1 回だけ公開する（1 日 2 件・3 頁の上限＝O16-36）。今日のタグが origin にあれば、台帳もブリーフも触らずに終える
 #   （先に置き場を作るとブリーフ・マニフェストを上書きして、公開した回の記録が消える）
 if [ "$MODE" = "daily" ] && [ "$DRY_RUN" != "1" ] && git -C "$REPO" ls-remote --exit-code --tags origin "refs/tags/${TAG_PREFIX}-${TODAY}" >/dev/null 2>&1; then

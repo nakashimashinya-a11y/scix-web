@@ -36,7 +36,7 @@
       pick: 'おすすめ', neu: '新着', locked: '個別にご案内する案件', photo: '完成時の写真', aerial: '航空写真',
       out: '出力', cap: '容量', run: '運転中', op: '運転', cod: '運転開始', completed: '完工', now: 'いま', procNone: '電力の手続き —',
       seen: function (n) { return '見た人 累計 ' + n + '人'; }, seenT: 'これまでにこの案件のページを開いた方の人数です',
-      fresh0: '今日、売主に販売中と確かめてあります', freshN: function (n) { return '売主に' + n + '日前に販売中と確かめてあります'; },
+      fresh0: '今日、売主に販売中と確認しました', freshN: function (n) { return n + '日前に、売主に販売中と確認しました'; },
       confirmed: function (md) { return '売主確認 ' + md; },
       volt: { '低圧': '低圧', '高圧': '高圧', '特別高圧': '特別高圧' },
       sale: { '完成渡し': '完成渡し', '権利渡し': '権利渡し', '権利譲渡': '権利渡し' },
@@ -341,7 +341,7 @@
   }
 
   function loadCards() {
-    // ready=1＝価格・時期・規模・電力の手続き・写真のそろった案件だけ（2026-12-17 中島「中途半端な材料が揃ってない…は広告として逆にベスマの価値を下げる」）
+    // ready=1＝価格と、運転開始か連系の時期が分かる案件だけ（O16-72）（2026-12-17 中島「中途半端な材料が揃ってない…は広告として逆にベスマの価値を下げる」）
     var url = MARKET + '/api/open/cards?ready=1&limit=' + LIMIT + '&lang=' + dataLang;
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, TIMEOUT_MS);

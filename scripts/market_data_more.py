@@ -37,7 +37,7 @@ MARKET = "https://dealroom.scix.co.jp/"
 MIN_GROUP = 5
 OTHER = "その他"
 NONE_LAND = "判定なし"
-NONE_STAGE = "段の表示なし"
+NONE_STAGE = "段階の表示なし"
 
 # 段の名前（公開のカードの「いまの段」の字）と英語の名前。並びは手続きの進んだ順（先頭がいちばん進んだ段）。
 # 着工済み＝工事負担金まで済んで着工した案件。受付番号あり＝MS番号ありと同じ段の、別の呼び名。
@@ -235,7 +235,7 @@ def project_stats(ps, today):
     mcx["med"] = {r: (_B()._med(mgrp[r]) if len(mgrp[r]) >= MIN_GROUP else None) for r in mcx["rows"]}
     mcx["all_med"] = _B()._med([p["leadMonths"] for p in lead_ps]) if len(lead_ps) >= MIN_GROUP else None
     mcx["unspec"] = sum(1 for p in lead_ps if (p.get("leadBasis") or "unspecified") == "unspecified")
-    return {"asof": today.isoformat(), "n_lead": len(lead_ps), "area_months": mcx, "n": len(ps), "n_mw": len(mw_ps), "n_cod": len(cod_ps),
+    return {"asof": today.isoformat(), "n_lead": len(lead_ps), "lead_ps": lead_ps, "area_months": mcx, "n": len(ps), "n_mw": len(mw_ps), "n_cod": len(cod_ps),
             "area_size": cross(mw_ps, lambda p: p.get("area") or "確認中", lambda p: _size_bin(p["mw"]), SIZE_BINS),
             "scheme_size": cross(mw_ps, lambda p: p.get("scheme") if p.get("scheme") in ("権利譲渡", "完成渡し") else "確認中",
                                  lambda p: _size_bin(p["mw"]), SIZE_BINS),
@@ -285,11 +285,11 @@ def section_grid_stage(cs, J):
     if J:
         pairs = merged_pairs(Counter(cs["stage"]), STAGE_ORDER)
         return f"""<section class="md" id="grid-stage"><div class="container">
-  <div class="section-label">電力の手続きの段</div>
-  <h2 class="md-h">案件のカードに出ている電力の手続きの段（{n}件）</h2>
-  <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所マーケット</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段を1つ出しています。その段ごとに{n}件を数えました。段は、進んだ順（需給調整市場に参加済み → 完工 → 着工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
+  <div class="section-label">電力の手続きの段階</div>
+  <h2 class="md-h">案件のカードに出ている電力の手続きの段階（{n}件）</h2>
+  <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所マーケット</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段階を1つ出しています。その段階ごとに{n}件を数えました。段階は、進んだ順（需給調整市場に参加済み → 完工 → 着工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
   <div class="md-grid"><div>{B.bar_rows(pairs, n)}</div></div>
-  <p class="md-note">段はカードの表示をそのまま数えたもので、上の「進み具合」とは数え方が違うため、件数は合いません（<time datetime="{asof}">{asof}</time> 時点）。</p>
+  <p class="md-note">段階はカードの表示をそのまま数えたものです。上の「進み具合」は、この段階を大きくまとめた物で、本回答から先（連系の前まで）を「負担金確定」、接続検討の回答からMS番号までを「接続検討回答済」に入れています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
 """
     # 英語の名前がまだ無い段は「Other」に入れる（日本語のまま出さない）。入れた時は注に1文足し、生成の記録にも出す
@@ -305,7 +305,7 @@ def section_grid_stage(cs, J):
   <h2 class="md-h">Grid-process stage shown on the project cards ({n} projects)</h2>
   <p class="md-lead">Each project card on <a href="{MARKET}en" target="_top">Chikudensho Market</a> (visible without registering) shows the grid-process stage reached so far. The {n} cards are counted by that stage, from the furthest along.</p>
   <div class="md-grid"><div>{B.bar_rows(pe, n, lang="en")}</div></div>
-  <p class="md-note">This counts the stage shown on the cards. It is counted differently from the &ldquo;Status&rdquo; figures above, so the numbers do not match.{also} As of <time datetime="{asof}">{asof}</time>.</p>
+  <p class="md-note">This counts the stage shown on the cards. The &ldquo;Status&rdquo; figures above group these stages: from the final reply up to connection as &ldquo;Grid cost confirmed&rdquo;, and from the study answer to the MS number as &ldquo;Grid connection study answered&rdquo;.{also} As of <time datetime="{asof}">{asof}</time>.</p>
 </div></section>
 """
 
@@ -326,7 +326,7 @@ def section_land(cs, J):
         return f"""<section class="md" id="land"><div class="container">
   <div class="section-label">土地の区分</div>
   <h2 class="md-h">土地の区分ごとの件数（{n}件）</h2>
-  <p class="md-lead">蓄電所マーケットの案件の頁に出している土地の区分（市街化の区分・地形・地目の中心）ごとに、{n}件を数えました。市街化の区分と地形は、案件の一覧の「こだわり」にある絞り込み（「調整区域でない」「ほぼ平ら・ゆるい」）にも使っています。区分は決まった言葉だけで、数値と根拠は出していません。</p>
+  <p class="md-lead">蓄電所マーケットの案件のページに出している土地の区分（市街化の区分・地形・地目の中心）ごとに、{n}件を数えました。市街化の区分と地形は、案件の一覧の「こだわり」にある絞り込み（「調整区域でない」「ほぼ平ら・ゆるい」）にも使っています。区分は決まった言葉だけで、数値と根拠は出していません。</p>
   <div class="md-grid">{"".join(blocks)}</div>
   <p class="md-note">「{NONE_LAND}」は、その区分をまだ出していない案件です。区分は当社が公表の地図などから判定したおおよその物で、現地の確認に代わるものではありません。件数が{MIN_GROUP}件未満の区分は「その他」にまとめました。割合は{n}件に対する割合です。毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
@@ -377,7 +377,7 @@ def section_views(cs, J):
   <h2 class="md-h">見た人の数で見る、関心の集まり方</h2>
   <p class="md-lead">蓄電所マーケットの案件のカードには「見た人の数」を出しています。その数を、取得の形・電圧・管内ごとに、カード1件あたりの中央値と平均で並べました。{va['n']}件のカード全体では、中央値が{_fmt(va['median'])}人です。</p>
   <div class="md-grid">{"".join(tables)}</div>
-  <p class="md-note">見た人の数は、カードに出している数をそのまま使っています（案件の頁を見た人の数で、売れ行きを表すものではありません）。載った日が新しいカードほど数が少なくなります。区分はカードの表示で分けているので、上の集計の件数と少し違います。{note_small}毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
+  <p class="md-note">見た人の数は、カードに出している数をそのまま使っています（案件のページを見た人の数で、売れ行きを表すものではありません）。載った日が新しいカードほど数が少なくなります。区分はカードの表示で分けているので、上の集計の件数と少し違います。{note_small}毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
 """
     note_small = f" Groups with fewer than {MIN_GROUP} cards are combined as &ldquo;Other&rdquo;, and not shown if still fewer than {MIN_GROUP}, so the rows may add up to less than {va['n']}." if smalls else ""
@@ -448,11 +448,11 @@ def _months_table(cx, J, k):
     if J:
         head = ["管内"] + cols + ["計", "中央値（月）"]
         u, mu = "件", "か月"
-        cap = f"管内ごとの、回答書の連系までの月数（区分ごとの件数と中央値・月数のある{k}件）"
+        cap = f"管内ごとの、回答書の連系までの月数（区分ごとの件数と中央値・{B.lead_scope('ja')}{k}件）"
     else:
         head = ["Grid area"] + [dict(B.LEAD_BANDS)[c] for c in cols] + ["Total", "Median (months)"]
         u, mu = "", " months"
-        cap = f"Months to grid connection stated in the utility's answer, by grid area (counts per band and median, {k} projects with a figure)"
+        cap = f"Months to grid connection stated in the utility's answer, by grid area (counts per band and median, {k} projects; {B.lead_scope('en')})"
 
     def med(v):
         return "—" if v is None else f"{B._g(v)}{mu}"
@@ -476,7 +476,7 @@ def section_months_area(pst, J):
         return f"""<section class="md" id="grid-months-area"><div class="container">
   <div class="section-label">連系までの月数×管内</div>
   <h2 class="md-h">連系までの月数を、管内ごとに</h2>
-  <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」がある{k}件を、管内ごとに数えました。どの管内で、回答書の月数がどのくらいの案件が多いかの見当付けにお使いください。</p>
+  <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」を、{_B().lead_scope("ja")}{k}件で、管内ごとに数えました。どの管内で、回答書の月数がどのくらいの案件が多いかの見当付けにお使いください。{_B().lead_with_excluded(pst["lead_ps"], "ja")}</p>
   {_months_table(cx, True, k)}
   <p class="md-note">起点の違う月数が混ざっており、運転開始の予定日から数えた月数ではありません。{_small_note(cx, J=True)}中央値は、その行の件数が{MIN_GROUP}件以上のときだけ出しています。毎朝、公開の一覧（projects.json）から数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
@@ -484,7 +484,7 @@ def section_months_area(pst, J):
     return f"""<section class="md" id="grid-months-area"><div class="container">
   <div class="section-label">Months to connection &times; grid area</div>
   <h2 class="md-h">Months to grid connection, by grid area</h2>
-  <p class="md-lead">The {k} projects whose grid connection study answer states the months needed to connect, counted by grid area.</p>
+  <p class="md-lead">The {k} projects whose grid connection study answer states the months needed to connect, counted by grid area ({_B().lead_scope("en")}).{_B().lead_with_excluded(pst["lead_ps"], "en")}</p>
   {_months_table(cx, False, k)}
   <p class="md-note">Figures with different start points are mixed; these are not months from the planned commercial operation date.{_small_note(cx, J=False)} A median is shown only for rows with {MIN_GROUP} or more projects. Recounted every morning from the public project list (as of <time datetime="{asof}">{asof}</time>).</p>
 </div></section>
@@ -526,7 +526,7 @@ def section_needs_supply(ps, nd, J):
   <h2 class="md-h">買主のリクエストが求めるエリアと、売り物の並び</h2>
   <p class="md-lead">いま載っている買主のリクエスト{n}件が求めるエリア（1件で複数を選べる・延べ）ごとに、そのエリアで販売中の売り案件の件数を並べました。{n}件のうち{rights}件は、買い方に権利渡しだけを選んでいます。</p>
   {tbl}
-  <p class="md-note">リクエストの件数が{_B().NEEDS_MIN}件未満のエリアは、上の「買主のリクエストの条件」と同じく「その他の選択肢」にまとめ、この表には出していません。販売中の件数は、この頁の集計と同じ一覧（projects.json）から数えています。リクエストの件数が最後に変わった日: <time datetime="{asof}">{asof}</time>。</p>
+  <p class="md-note">リクエストの件数が{_B().NEEDS_MIN}件未満のエリアは、上の「買主のリクエストの条件」と同じく「その他の選択肢」にまとめ、この表には出していません。販売中の件数は、このページの集計と同じ一覧（projects.json）から数えています。リクエストの件数が最後に変わった日: <time datetime="{asof}">{asof}</time>。</p>
 </div></section>
 """
     return f"""<section class="md" id="needs-supply"><div class="container">

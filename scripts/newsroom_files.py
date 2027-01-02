@@ -12,21 +12,24 @@
     xlsx: 全部のシートの字と数・式の中の字・数の見せ方（¥ や 円）・コメント・名前の定義・表の列の名前・図の題・リンクの行き先・ファイルの題。
     pdf: 全部の頁の字と、ファイルの題。pdftotext（poppler）で読む。無い所（CI）では「見ていない」と1行出す（NOTES）。
   - xlsx: 隠したシート・マクロ・外への接続・この台本が中身を読めない部品（画像・埋め込み・プリンターの設定 など）が無い
-  - どちらも: 手元の道（/Users/・file: など）が無い・作成者 Dr. Shinya Nakashima・会社 ScienceX Inc.
+  - どちらも: 手元の道（/Users/・file: など）が無い・作成者 Dr. Shinya Nakashima・会社 Science X Inc.
 "allow"（人が確かめた言い回し）は、本文だけの物で、ファイルの中の字には効かない。
 """
 from __future__ import annotations  # launchd の python3 は 3.9
 
+import atexit
 import html
 import os
 import re
 import shutil
 import subprocess
+import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
 
+import company_name
 import newsroom_pages as NP
 
 DIR = "newsroom/files"                       # 置き場（リポジトリの根から）
@@ -34,7 +37,7 @@ KINDS = ("xlsx", "pdf")
 MAX_BYTES = 3 * 1024 * 1024
 MAX_FILES = 4
 MAX_UNZIP = 60 * 1024 * 1024                 # 広げた大きさの上限（小さく見せた大きなファイルを読み込まない）
-AUTHOR, COMPANY = "Dr. Shinya Nakashima", "ScienceX Inc."
+AUTHOR, COMPANY = "Dr. Shinya Nakashima", "Science X Inc."
 NAME_RX = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.(?:xlsx|pdf)")
 FILE_KEYS = {"href", "kind", "label"}
 NOTES = []                                   # 見られなかった事（build_newsroom.py が画面に出す）
@@ -368,12 +371,33 @@ def digest(body: dict, root: str) -> list:
     return out
 
 
+def _with_company_name(src: str) -> str:
+    """社名の前の綴りが入っていたら、直した写し（同じ名前・一時の置き場）の道を返す。直す物が無ければ元の道。元のファイルは変えない。"""
+    if not (os.path.isfile(src) and src.lower().endswith((".xlsx", ".pdf")) and os.path.getsize(src) <= MAX_BYTES):
+        return src
+    with open(src, "rb") as fh:
+        body = fh.read()
+    try:
+        new = company_name.data_of(src, body)
+    except Exception:   # 開けないファイルは、このあとの検査が訳を出して落とす
+        return src
+    if new == body:
+        return src
+    d = tempfile.mkdtemp(prefix="scix-company-")
+    atexit.register(shutil.rmtree, d, True)
+    out = os.path.join(d, os.path.basename(src))
+    with open(out, "wb") as fh:
+        fh.write(new)
+    return out
+
+
 def attach(body: dict, slug: str, paths, root: str, lg: str):
     """手元のファイルを検査して置き場へ写し、body["files"] に足す（同じ名前は置き替える）。(足した住所, [(名前, 訳)])。"""
     done, bad = [], []
     for src in paths:
         src = os.path.expanduser(src)
         name, files = web_name(src), list(body.get("files") or [])
+        src = _with_company_name(src)                          # 社名の前の綴りで作ってあった物は、直した写しを検査して置く
         href = f"/{DIR}/{slug}/{name}"
         old = next((f for f in files if f["href"] == href), None)
         why = file_problems(src)

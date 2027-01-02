@@ -1011,7 +1011,7 @@
   // （資料を頼む売る方へメールで渡す /sell-form には、頁の HTML にも画面にも市場の名前と行き先を出さない＝SELLER_VIEW）。
   function selfSell() {
     var p = SELLER_VIEW ? null : document.getElementById('selfSell');
-    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所を出す（無料・約5分）→</a><br>ご自身で蓄電所の頁を作り、蓄電所マーケットに載せる形です。下のフォームは、当社が資料を読んでお返事する査定です。';
+    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所を出す（無料・約5分）→</a><br>ご自身で蓄電所のページを作り、蓄電所マーケットに載せる形です。下のフォームは、当社が資料を読んでお返事する査定です。';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selfSell); else selfSell();
 
@@ -1053,7 +1053,7 @@
 
   // --------------- 2b. 新しい記事と月の市場ノートをメールで受け取る（JAのみ・2026-09-17 追加・2026-11-25 文と市場ノートの頁の置き場。入力はなるべく簡単に） ---------------
   // 入力はメールアドレスだけ（お名前は任意）。受け口は scix-dealroom2 の /api/newsletter（D1に積む→毎朝
-  // blastmail_sync.py がブラストメールへ登録）。置き場所: <div data-scix-newsletter> があればそこ、
+  // 名簿に入れ、火曜の blastmail_newid.py がブラストメールへ足す）。置き場所: <div data-scix-newsletter> があればそこ、
   // 無ければ JA コラムの末尾（関連記事の下・フッターの上）。コラムの1記事1CTA（案件/フォーム）とは別物＝更新通知。
   var NL_API = 'https://dealroom.scix.co.jp/api/newsletter';
   var NL_SKIP = /^\/(contact|request|sell-form|sourcing|thanks|privacy)$/;
@@ -1112,8 +1112,8 @@
         '<div class="scix-nl-label">メールのお知らせ</div>',
         '<h3>' + (isRp ? '月の市場ノートを、メールで受け取る' : '新しい記事と月の市場ノートを、メールで受け取る') + '</h3>',
         '<p>' + (isRp
-          ? '月号（需給調整市場・卸電気・容量市場の前月の数字）の要点と、新しい記事の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。'
-          : '新しい記事の要点と、月の市場ノート（需給調整市場・卸電気・容量市場の数字）の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。') + '</p>',
+          ? '月号（需給調整市場・卸電力・容量市場の前月の数字）の要点と、新しい記事の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。'
+          : '新しい記事の要点と、月の市場ノート（需給調整市場・卸電力・容量市場の数字）の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。') + '</p>',
         '<form novalidate>',
         mail,
         '  <input type="text" name="name" class="scix-nl-name" placeholder="お名前（任意）" autocomplete="name" aria-label="お名前（任意）">',
@@ -1169,7 +1169,7 @@
             done.setAttribute('role', 'status');
             done.setAttribute('tabindex', '-1');
             // 2026-12-27: 登録の後に「いつ・何が届くか」を言う。前に止めた人は、ボタンを押すと宛先と文の入ったメールが開く
-            var what = '新しい記事と月の市場ノートの案内を、まとめてお送りします。送る日は決めていません（不定期）。登録の確認メールは出ません。';
+            var what = '新しい記事と月の市場ノートの案内を、まとめてお送りします。送る日は決めていません（不定期）。登録の確認メールはお送りしていません。';
             if (res.j.unsubscribed) {
               done.innerHTML = '<p>このアドレスは、前に配信を止めています。まだ登録していません。もう一度受け取るには、下のボタンを押し、開いたメールをそのまま送ってください。</p>' +
                 '<a class="scix-nl-again" href="mailto:s@scix.co.jp?subject=' + encodeURIComponent('更新メール再開希望') + '&body=' + encodeURIComponent('更新メールをもう一度受け取りたいです。\n届け先: ' + email) + '">再開のメールを開く →</a>' +
@@ -1575,7 +1575,7 @@
   //  7d. 問い合わせの出所: 最初に着いた頁・その前のサイト（ホスト名だけ）・直前に見ていた頁・出所の印（src・utm）を sessionStorage に覚え、
   //      /api/contact へ送るフォームに隠し欄（_entry_page・_entry_ref・_prev_page・_src・_utm）で渡す。受け口（web-contact.ts）は「_」で始まる欄を
   //      断らずに本文から外すので、今は届いても残らない（受け口に記録の行を足せば残る）。頁の住所は path だけ（問い合わせの引数は持たない）。
-  //  7e. 記事 → 市場ノート: 需給調整市場・卸電気・容量市場の記事に、/research/latest.json（build_reports.py が焼く）の「最新の数字」の札を出す。
+  //  7e. 記事 → 市場ノート: 需給調整市場・卸電力・容量市場の記事に、/research/latest.json（build_reports.py が焼く）の「最新の数字」の札を出す。
   //      JSON が読めなければ出さない。札の文は号の頁の「今月の動き」の文そのまま（言い直さない）。
   //  7f. 導線の押下: a[data-cta] が押されたら cta_click（placement・target・src_mark）を1回（2026-11-22）。
   try { (function () {
@@ -1829,7 +1829,7 @@
     }
 
     // ---- 7e. 記事 → 市場ノートの「最新の数字」の札 ----
-    // 需給調整市場・卸電気・容量市場を扱う記事（2026-11-21 に選んだ11本。英語は英語版のある物）
+    // 需給調整市場・卸電力・容量市場を扱う記事（2026-11-21 に選んだ11本。英語は英語版のある物）
     var RP_COLS = ['/column-balancing-market', '/column-eprx', '/column-area-data', '/column-price-cap', '/column-balancing-saturation',
       '/column-bidding-ceiling-market', '/column-day-ahead', '/column-revenue', '/column-regional-revenue', '/column-merchant', '/column-capacity-market'];
     var RP_JA_ONLY = [];   // 英語版の無い記事（容量市場・前日取引化は英語版ができたので外した）
@@ -1925,7 +1925,7 @@
     // 出す頁かどうかはこの stripWanted だけで決める（式は market-strip.js の頭の説明にも書く）。出す頁のときだけ、load の後に /market-strip.js を読む。
     // 帯のリンクの GA4 market_click は placement=strip・出所の印は頁の印（STRIP_MARK＝7a の上）。
     // 2026-12-17: 帯は中身を読み終えた後ろに1つだけ（早い位置の2つ目の帯 strip-mid と、/market-data の冒頭の帯をやめた・中島「ナレッジの価値をなくしてまで広告しない」）。
-    //   カードは、価格・時期・規模・電力の手続き・写真のそろった案件だけ（口の ?ready=1・中島「中途半端な材料が揃ってない…は広告として逆にベスマの価値を下げる」）。
+    //   カードは、価格と、運転開始か連系の時期が分かる案件だけ（口の ?ready=1・中島「中途半端な材料が揃ってない…は広告として逆にベスマの価値を下げる」）。
     //   毎朝の頁 /research/flash には出さない（頁の終わりに 7i の帯がある＝同じ案件の帯を2つ並べない）。
     // 2026-11-25（2）: GA4（日本・直近7日）で、表示が多いのにマーケットへ送れていない帯の無い頁へ広げた（コラムの半分の比べは変えない）。
     //   ・会社案内 /company（表示はトップの次・読み終わりまで送る人が6割）… 「3つの入口」のすぐ後に案件の帯
@@ -2017,6 +2017,12 @@
         try { var se = document.createElement('script'); se.src = '/earn-road.js'; se.async = true; document.body.appendChild(se); } catch (err) { /* 帯が無くても頁はそのまま */ }
       };
       if (document.readyState === 'complete') loadEarn(); else window.addEventListener('load', loadEarn);
+    }
+
+    // ---- 7k. リリースから来た人を、題の話の章へ着ける・コラムの終わりを短くする（/release-land.js・2027-01-01） ----
+    // 住所に utm_campaign=prtimes-… がある時と、コラムの頁の全部で、部品を読む。中身と決まりは release-land.js の頭。
+    if (/[?&]utm_campaign=prtimes-/i.test(window.location.search) || /^\/column-/.test(loc)) {
+      var rl = document.createElement('script'); rl.src = '/release-land.js'; rl.async = true; (document.head || document.documentElement).appendChild(rl);
     }
 
     var stripNow = isJa ? stripKind(path.replace(/\/index$/, '')) : (isEn ? stripKindEn(loc.replace(/\/index$/, '') || '/') : '');   // 中国語の頁は出さない
@@ -2131,7 +2137,7 @@
       }
       var cp = ft.querySelector('.copy');
       if (!cp) { for (var c2 = ft.children.length - 1; c2 >= 0; c2--) if (/©/.test(ft.children[c2].textContent)) { cp = ft.children[c2]; break; } }
-      if (cp) copyHtml = cp.innerHTML;
+      if (cp) copyHtml = cp.innerHTML.replace(/(2025[–-])20\d\d/, function (m, h) { return h + Math.max(2026, new Date().getFullYear()); });   // 年は開いた日の年（頁の字は手で替えない・2026-12-30）
       if (!name || !lines.length || !copyHtml) return null;
       var company = document.createElement('div');
       company.innerHTML = '<div class="company-name">' + name + '</div>' + lines.join('<br>') + (rep ? '<div class="representative">' + rep + '</div>' : '');

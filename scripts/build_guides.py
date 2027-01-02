@@ -54,7 +54,7 @@ L = {
     "ja": dict(
         html_lang="ja", in_lang="ja", hreflang="ja", og_locale="ja_JP", og_img="/img/ogp-m.png", font=FONT_JA,
         family="'Noto Sans JP',sans-serif", home=("ホーム", "/"), kn=("ナレッジ", "/knowledge"),
-        back="← ナレッジ一覧に戻る", tag="ガイド", date_label="作成", upd_label="更新", tldr="3行で言うと", toc="この頁の目次",
+        back="← ナレッジ一覧に戻る", tag="ガイド", date_label="作成", upd_label="更新", tldr="3行で言うと", toc="このページの目次",
         faq="よくある質問", cols="このテーマのコラム（{n}本）", next="次にすること", logo_alt="ScienceX",
         contact=("ご質問・個別のご相談は", "お問い合わせ", "/contact", "から。"),
         cols_note="各コラムに、数字の集計の窓と出典があります。", more="もっと読む（読む順・{n}本）",

@@ -14,8 +14,8 @@
   var T = {
     ja: {
       req: '*', opt: '（任意）',
-      price: '希望の価格', priceUnit: '万円', pricePh: '例）12000', taxEx: '税抜', taxIn: '税込',
-      priceBad: '希望の価格は、数字（万円）で入れてください。',
+      price: '御社の希望販売価格', priceUnit: '万円', pricePh: '例）12000', taxEx: '税抜', taxIn: '税込',
+      priceBad: '希望販売価格は、数字（万円）で入れてください。',
       stage: '渡し方と時期',
       groups: ['これから建てる', 'もう建っている'],
       stages: { land: '土地と権利で売る', build: '建てて渡す', built: '完工済み', running: '需給調整市場 参加済み' },
@@ -27,19 +27,19 @@
       show: '蓄電所の名前に、会社の名前を付ける', nmRec: 'おすすめ',
       nmWhen: '査定のあと、当社のサイトに載せて買い手を探す時の名前です。',
       nmWhy: ['「御社の社名＋◯◯蓄電所」の名前で載ります', 'だれの蓄電所か分かるので、買い手が安心して検討できます'],
-      nmFx: '社名のある蓄電所は、無い蓄電所の<b>約{r}倍</b> 見られています', nmFxNote: '{from}〜{to}・高圧の建てて渡す蓄電所どうし、{a}件と{b}件の1件あたりの平均。場所や時期の違いも入っています。',
+      nmFx: '社名のある蓄電所は、無い蓄電所の<b>約{r}倍</b> 見られています', nmFxNote: '{from}〜{to}・高圧の「建てて渡す」蓄電所だけで比べた、{a}件と{b}件の1件あたりの平均。場所や時期の違いも入っています。',
       nmPick: '社名を付けるかを選んでください', nmOn: '社名を付ける', nmOff: '社名を付けない', nmCo: '御社名', nmSite: '◯◯蓄電所', nmSpec: '◯◯県◯◯市　2MW・8MWh',
       nmSee: '社名が見えるのは、登録した買い手だけです。ほかの会社の蓄電所の時は、持ち主の了解を確かめてから付けます。',
       nmNoNow: '買い手には「◯◯蓄電所」とだけ出ます。社名は出ません。',
-      addrNote: '番地と地番が見えるのは、登録してログインした人だけです。ログイン前の頁に出るのは、町の名前までです。',
+      addrNote: '番地と地番が見えるのは、登録してログインした人だけです。ログイン前のページに出るのは、市区町村までです。',
       showCompany: '社名を付ける', showAddress: '住所・地番',
-      grid: '電力の手続き', gridPh: '選んでください', gridHint: 'いま済んでいる、いちばん先の段を選んでください。', gridAuto: '電力の手続き: {g}（自動で入りました）',
+      grid: '電力の手続き', gridPh: '選んでください', gridHint: '済んでいる手続きのうち、いちばん進んだものを選んでください。', gridAuto: '電力の手続き: {g}（自動で入りました）',
       grids: ['接続検討の回答はまだ', '接続検討の回答あり', '保証金 支払済', '本回答あり', '工事費負担金 支払済', '完工済み', '需給調整市場 参加済み'],
       files: '資料',
-      filesLoading: '資料の箱を読み込んでいます…',
-      filesDown: 'いま資料の箱を開けません。お手数ですが、資料は <a href="mailto:s@scix.co.jp">s@scix.co.jp</a> へお送りください。',
-      waiting: '上げ終わったら送ります…',
-      failed: '上がっていないファイルがあります。上の一覧を確かめてください。このまま送る時は、もう一度「送る」のボタンを押してください。',
+      filesLoading: 'アップロード欄を読み込んでいます…',
+      filesDown: 'いまアップロード欄を使えません。お手数ですが、資料は <a href="mailto:s@scix.co.jp">s@scix.co.jp</a> へお送りください。',
+      waiting: 'アップロードが終わったら送ります…',
+      failed: 'アップロードできていないファイルがあります。上の一覧をご確認ください。このまま送る時は、もう一度「送る」のボタンを押してください。',
       more: 'システム構成と場所（資料にあれば不要）', message: 'ひとこと', messagePh: ''
     },
     en: {
@@ -61,7 +61,7 @@
       nmPick: 'Choose whether to add your company name', nmOn: 'Add the name', nmOff: 'Do not add it', nmCo: 'Your company', nmSite: 'XX Battery Storage', nmSpec: 'XX City, XX Prefecture · 2MW / 8MWh',
       nmSee: 'Only registered buyers see the name. If the site belongs to another company, we add the name after we check that the owner agrees.',
       nmNoNow: 'Buyers see “XX Battery Storage” only. Your company name is not shown.',
-      addrNote: 'Only registered users who are logged in see the street and lot number. Public pages show only the town name.',
+      addrNote: 'Only registered users who are logged in see the street and lot number. Public pages show only the city, town or village.',
       showCompany: 'Company name on the listing', showAddress: 'Address and lot number',
       grid: 'Grid procedure', gridPh: 'Please choose', gridHint: 'Choose the furthest step already completed.', gridAuto: 'Grid procedure: {g} (filled in for you)',
       grids: ['No grid study reply yet', 'Grid study reply received', 'Deposit paid', 'Final reply received', 'Grid connection cost paid', 'Construction completed', 'In the balancing market'],
@@ -91,7 +91,7 @@
       nmPick: '请选择是否加上公司名称', nmOn: '加上公司名称', nmOff: '不加公司名称', nmCo: '贵公司名称', nmSite: '◯◯储能电站', nmSpec: '◯◯县◯◯市　2MW・8MWh',
       nmSee: '只有已注册的买方才能看到公司名称。如果是其他公司的储能电站，我们会先确认所有者同意，再加上名称。',
       nmNoNow: '买方只会看到“◯◯储能电站”，不显示公司名称。',
-      addrNote: '只有注册并登录的人才能看到门牌号和地号。登录前的页面只显示到町名。',
+      addrNote: '只有注册并登录的人才能看到门牌号和地号。登录前的页面只显示到市区町村。',
       showCompany: '加上公司名称', showAddress: '地址与地号',
       grid: '电力手续', gridPh: '请选择', gridHint: '请选择目前已完成的最后一步。', gridAuto: '电力手续：{g}（已自动填写）',
       grids: ['尚未取得接入系统研究答复', '已取得接入系统研究答复', '保证金已支付', '已取得正式答复', '并网工程费分摊已支付', '已完工', '已参加辅助服务市场'],
@@ -272,13 +272,16 @@
       '</fieldset>';
   }
 
-  /* 「12,000」「１億2000万円」→ 万円の数（受け口の読み方と同じ）。読めなければ null */
+  /* 「12,000」「１億2000万円」「1億2千万」「5百万円」「120,000,000円」→ 万円の数（受け口の読み方と同じ）。読めなければ null */
   function priceMan(v) {
     var s = String(v || '');
     if (s.normalize) s = s.normalize('NFKC');
-    var m = /^(?:(\d+(?:\.\d+)?)億)?(?:(\d+(?:\.\d+)?)万?)?$/.exec(s.replace(/[,\s、]/g, '').replace(/円$/, ''));
-    if (!m || (m[1] == null && m[2] == null)) return null;
-    var n = Math.round((Number(m[1] || 0) * 10000 + Number(m[2] || 0)) * 100) / 100;
+    s = s.replace(/[,\s、]/g, '');
+    if (/^\d{7,}円$/.test(s)) s = String(Number(s.slice(0, -1)) / 10000);   // 円で書いた額（100万円以上）。万円の欄の「12000円」は、これまでどおり12,000万円と読む
+    var d = '(\\d+(?:\\.\\d+)?)';
+    var m = new RegExp('^(?:' + d + '億)?(?:(?:' + d + '千)?(?:' + d + '百)?' + d + '?万|' + d + ')?$').exec(s.replace(/円$/, ''));
+    if (!m || m.slice(1).every(function (x) { return x == null; }) || (/万$/.test(s.replace(/円$/, '')) && m.slice(2, 5).every(function (x) { return x == null; }))) return null;
+    var n = Math.round((Number(m[1] || 0) * 10000 + Number(m[2] || 0) * 1000 + Number(m[3] || 0) * 100 + Number(m[4] || m[5] || 0)) * 100) / 100;
     return n > 0 && n <= 100000000 ? n : null;
   }
 

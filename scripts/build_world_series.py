@@ -99,8 +99,9 @@ def line(r: dict, data: dict, lang: str, has_page) -> str:
 
 def block(releases: list, data: dict, lang: str, has_page) -> str:
     t, rows = TXT[lang], [line(r, data, lang, has_page) for r in series(releases)]
+    # scroll-margin-top: 海外の本の全部が「連載の一覧」で #series へ飛ばす。箱の頭が、上の帯（52px）の裏に隠れないように下げる
     ul = '<ul style="list-style:none;margin:0;padding:0">{}</ul>'
-    s = ('<section id="series" class="wb-series" aria-label="{h}" style="margin:0 0 26px;padding:16px 18px;border:1px solid var(--border);'
+    s = ('<section id="series" class="wb-series" aria-label="{h}" style="scroll-margin-top:72px;margin:0 0 26px;padding:16px 18px;border:1px solid var(--border);'
          'border-radius:10px;line-height:1.75"><p style="margin:0 0 6px;font-weight:700">{h}</p><p style="margin:0">{a}</p>').format(h=html.escape(t["h"]), a=t["about"])
     if rows:
         s += '<p style="margin:12px 0 6px;font-weight:700">%s</p>' % t["sub"] + ul.format("".join(rows[:OPEN]))
@@ -162,6 +163,7 @@ def selftest() -> int:
     ok('href="https://prtimes.jp/' in block([a], data, "ja", no), "全文の頁が無い本は配信先へ")
     none = block([x], data, "ja", yes)
     ok("<li" not in none and "近日" not in none and "最近の回" not in none, "0本の時は説明だけ")
+    ok(all("scroll-margin-top:72px" in block([], data, lg, yes) for lg in PAGES), "#series へ飛んだ時、箱の頭が上の帯に隠れない")
     many = block([mk(i, "2027-02-%02d" % i, HEAD + "英国の%d番目の話" % i) for i in range(1, 12)], data, "ja", yes)
     ok(many.count("<li") == 11 and "前の回（6本）" in many, "5本より前はたたむ")
     p1 = put("あ\n" + TOC + "\nい", ja)

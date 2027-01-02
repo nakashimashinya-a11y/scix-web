@@ -689,6 +689,7 @@
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="売りたい（案件・権利）" data-intent="seller" required>売りたい（案件・権利）</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="買いたい" data-intent="buyer">買いたい</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="その他（投資・取材・業者・協業・ご紹介）" data-intent="other">その他（投資・取材・業者・協業・ご紹介）</span>
+            <p data-not-seller style="margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--text-secondary)">運用保守（O&amp;M）・保険・アグリゲーターのご相談は、「その他」を選んでお送りください。</p>
             <p class="inquiry-error" id="inquiryError" role="alert" hidden>ご用件を1つ選んでください。</p>
           </div>
 
@@ -906,7 +907,7 @@
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>オンラインまたは対面での<strong style="color:var(--navy);">個別ご説明</strong>も承ります</span>
+              <span>オンラインまたは対面での<strong style="color:var(--navy);">個別のご説明</strong>も承ります</span>
             </li>
           </ul>
         </div>
@@ -960,6 +961,7 @@
 <script>
 var intake = window.ScixIntake.mount({ lang: 'ja', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
 
+var askedInsurance = false;   // ?intent=insurance で来たか
 function toggleChip(el) {
   var chips = document.querySelectorAll('.chip');
   for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
@@ -968,7 +970,7 @@ function toggleChip(el) {
   input.checked = true;
   var intent = input.getAttribute('data-intent') || '';
   var intentField = document.getElementById('intentField');
-  if (intentField) intentField.value = intent;
+  if (intentField) intentField.value = (askedInsurance && intent === 'other') ? 'insurance' : intent;
   syncConditionalFields(intent);
   intake.choose(intent);
   setInquiryMissing(false);
@@ -1038,7 +1040,7 @@ function syncConditionalFields(intent) {
   if (window.ScixIntake.wantsSell()) intent = 'seller';
   if (intent) {
     // 旧い ?intent= は、いまの3つの選択肢に寄せる（送る intent は元の値のまま）
-    var alias = { investor: 'other', proposal: 'other', vendor: 'other', media: 'other', partner: 'other', land: 'other', owner: 'buyer', dealroom: 'buyer', buy: 'buyer', sell: 'seller' };
+    var alias = { investor: 'other', proposal: 'other', vendor: 'other', media: 'other', partner: 'other', land: 'other', insurance: 'other', owner: 'buyer', dealroom: 'buyer', buy: 'buyer', sell: 'seller' };
     var key = intent.replace(/[^a-z]/g, '');
     var chipInput = document.querySelector('.chip input[data-intent="' + key + '"]') ||
       (alias[key] ? document.querySelector('.chip input[data-intent="' + alias[key] + '"]') : null);
@@ -1050,6 +1052,11 @@ function syncConditionalFields(intent) {
       if (key === 'investor') {   // 「投資の相談をする」から来た方: 何を書けばよいかを、ひとことの欄に出す
         var im = document.querySelector('textarea[name="message"]');
         if (im) im.setAttribute('placeholder', '分かる範囲でお書きください。\n（例：決算月は3月。蓄電所を1棟、自社で持つことを考えています。予算は◯億円まで）');
+      }
+      if (key === 'insurance') {   // 保険のコラムの「無料で相談する」から来た方。用件の「その他」を押し直しても、保険の相談として数える
+        askedInsurance = true;
+        var hm = document.querySelector('textarea[name="message"]');
+        if (hm) hm.setAttribute('placeholder', '分かる範囲でお書きください。\n（例：2MW・8MWh、千葉県、これから建てる。火災保険の見積もりを取りたい）');
       }
     }
     else { syncConditionalFields(intent); }
@@ -1351,7 +1358,7 @@ function showMailFallback(form, data) {
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
       <div class="scix-footer-copyright">
-        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+        &copy; 2025–2027 Science X Inc. All Rights Reserved.
       </div>
     </div>
 

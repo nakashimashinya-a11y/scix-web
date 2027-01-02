@@ -289,12 +289,12 @@ def jst_time(iso):
 
 
 STEP_JA = {"all": "売り案件の全部", "grid_area": "エリアが合う", "voltage": "＋電圧も合う", "sale_type": "＋渡し方も合う",
-           "grid_stage": "＋電力の手続きの段も合う", "cod": "＋運転開始の期限も合う"}
+           "grid_stage": "＋電力の手続きの段階も合う", "cod": "＋運転開始の期限も合う"}
 STEP_EN = {"all": "All listings", "grid_area": "Grid area matches", "voltage": "+ voltage class", "sale_type": "+ deal type",
            "grid_stage": "+ grid-procedure stage", "cod": "+ start-of-operation deadline"}
 BUCKET_JA = {"lt5": "5件未満", "5to9": "5〜9件", "10to49": "10〜49件", "ge50": "50件以上"}
 BUCKET_EN = {"lt5": "Fewer than 5", "5to9": "5 to 9", "10to49": "10 to 49", "ge50": "50 or more"}
-SET_JA = {"grid_area": "エリア", "voltage": "電圧", "sale_type": "渡し方", "grid_stage": "電力の手続きの段", "cod": "運転開始の期限"}
+SET_JA = {"grid_area": "エリア", "voltage": "電圧", "sale_type": "渡し方", "grid_stage": "電力の手続きの段階", "cod": "運転開始の期限"}
 SET_EN = {"grid_area": "grid area", "voltage": "voltage class", "sale_type": "deal type", "grid_stage": "grid-procedure stage",
           "cod": "start-of-operation deadline"}
 
@@ -408,7 +408,7 @@ def fig_stage(d, lang):
         is_all = r["area"] == "__all__"
         name = ("全国" if J else "All areas") if is_all else area_name(r["area"], lang)
         sub = f'{r["n"]}件' if J else f'{r["n"]} listings'
-        tip = (f'{name}（{r["n"]}件）: 支払済と分かる {r["paid"]}件・それより前の段 {r["before"]}件・段の表示なし {r["none"]}件' if J else
+        tip = (f'{name}（{r["n"]}件）: 支払済と分かる {r["paid"]}件・それより前の段階 {r["before"]}件・段階の表示なし {r["none"]}件' if J else
                f'{name} ({r["n"]} listings): paid {r["paid"]}, earlier stage {r["before"]}, no stage shown {r["none"]}')
         seg = "".join(f'<i style="flex:{v} 0 0;background:{c}"></i>' for v, c in ((r["paid"], C_PAID), (r["before"], C_BEFORE), (r["none"], C_NONE)) if v)
         rows.append(f'<div class="sv-row{" is-key" if r["area"] == "東京" else ""}" title="{_esc(tip)}"><span class="sv-l">{_esc(name)}<small>{sub}</small></span>'
@@ -417,11 +417,11 @@ def fig_stage(d, lang):
     label = ((f'管区ごとの、工事費負担金を支払済と分かる案件の割合。' + (f'東京は{tk["n"]}件のうち{tk["paid"]}件（{pct(tk["paid"], tk["n"])}%）。' if tk else "")) if J else
              ('Share of listings shown as having paid the grid connection cost, by grid area.' + (f' Tokyo: {tk["paid"]} of {tk["n"]} ({pct(tk["paid"], tk["n"])}%).' if tk else "")))
     legend = (f'<ul class="sv-legend"><li><i style="background:{C_PAID}"></i>工事費負担金を支払済と分かる（完工・需給調整市場に参加済みを含む）</li>'
-              f'<li><i style="background:{C_BEFORE}"></i>それより前の段と分かる</li><li><i style="background:{C_NONE}"></i>段の表示なし</li></ul>' if J else
+              f'<li><i style="background:{C_BEFORE}"></i>それより前の段階と分かる</li><li><i style="background:{C_NONE}"></i>段階の表示なし</li></ul>' if J else
               f'<ul class="sv-legend"><li><i style="background:{C_PAID}"></i>Grid connection cost shown as paid (incl. built / in the balancing market)</li>'
               f'<li><i style="background:{C_BEFORE}"></i>Shown at an earlier stage</li><li><i style="background:{C_NONE}"></i>No stage shown</li></ul>')
     has_other = any(r["area"] == OTHER for r in sa["rows"])
-    cap = (("右の数は、その管区の売り案件のうち、支払済と分かる案件の割合です。段の表示のない案件は「支払っていない」という意味ではありません。"
+    cap = (("右の数は、その管区の売り案件のうち、支払済と分かる案件の割合です。段階の表示のない案件は「支払っていない」という意味ではありません。"
             + (f"売り案件が{MIN_AREA}件未満の管区は「{OTHER}」にまとめました。" if has_other else "")) if J else
            ("The figure on the right is the share of that area's listings shown as paid. A listing with no stage shown is not necessarily unpaid."
             + (f" Areas with fewer than {MIN_AREA} listings are grouped as “Other areas”." if has_other else "")))
@@ -482,7 +482,7 @@ def issue_csv(d, lang):
     for r in sa["rows"] + [dict(area="全国" if J else "All areas", **sa["all"])]:
         name = area_name(r["area"], lang)
         for k, item in (("paid", "支払済と分かる（完工・需給調整市場に参加済みを含む）" if J else "shown as paid (incl. built / in the balancing market)"),
-                        ("before", "それより前の段と分かる" if J else "shown at an earlier stage"), ("none", "段の表示なし" if J else "no stage shown")):
+                        ("before", "それより前の段階と分かる" if J else "shown at an earlier stage"), ("none", "段階の表示なし" if J else "no stage shown")):
             rows.append([f3, name, item, r[k], "件" if J else "listings", f'{r["n"]}' + ("件" if J else " listings"), as_of])
         rows.append([f3, name, "支払済と分かる案件の割合" if J else "share shown as paid", pct(r["paid"], r["n"]), "%", f'{r["n"]}' + ("件" if J else " listings"), as_of])
     hv = d["hvCompleted"]
@@ -534,7 +534,7 @@ def texts(d, lang):
         desc = (f"{ja_day(d['asOf'])}時点の定点。系統用蓄電池（蓄電所）の売り案件{nl}件のうち、買主のリクエスト1件の条件を全部満たすのは中央値で{all_med}件。"
                 f"{top['area']}の管区で工事費負担金を支払済と分かる案件は{pct(top['paid'], top['n'])}%。運営 サイエンスエックス。図と CSV つき。")
         three = [
-            f"売り案件<b>{nl}件</b>のうち、買主のリクエスト1件が書いた条件（エリア・電圧・渡し方・電力の手続きの段・運転開始の期限）を全部満たす案件は、"
+            f"売り案件<b>{nl}件</b>のうち、買主のリクエスト1件が書いた条件（エリア・電圧・渡し方・電力の手続きの段階・運転開始の期限）を全部満たす案件は、"
             f"中央値で<b>{all_med}件</b>でした。エリアだけなら{area_med}件です。リクエスト{nreq}件のうち{d['funnel']['lt10']}件は、合う案件が10件未満でした。",
             f"売り案件がいちばん多い{top['area']}の管区（{top['n']}件）で、工事費負担金を支払済と分かる案件は<b>{top['paid']}件（{pct(top['paid'], top['n'])}%）</b>でした。"
             + "ほかの管区は、" + "、".join(f"{r['area']}{pct(r['paid'], r['n'])}%" for r in hi) + "です。",
@@ -574,20 +574,20 @@ def overview(d, lang):
   <dt>調べた者</dt><dd>サイエンスエックス株式会社（蓄電所マーケットの運営会社）</dd>
   <dt>対象</dt><dd>蓄電所マーケット（<a href="{MARKET}/">dealroom.scix.co.jp</a>）に、時点で販売中として公開されていた系統用蓄電池（蓄電所）の売り案件 {nl}件と、公開されていた買主のリクエスト {nreq}件。</dd>
   <dt>時点</dt><dd><time datetime="{_esc(d['asOf'])}">{when}</time></dd>
-  <dt>方法</dt><dd>蓄電所マーケットの、登録なしで読める公開の一覧を、機械で数えました。使った項目は、売り案件の管区・電圧・渡し方・電力の手続きの段・運転開始の見込みと、買主のリクエストに書かれた条件（エリア・電圧・渡し方・電力の手続きの段・運転開始の期限）です。価格・案件名・所在地は使っていません。</dd>
-  <dt>母数</dt><dd>売り案件 {nl}件（電力の手続きの段の表示があるもの {ls['withStage']}件・運転開始の見込みがあるもの {ls['withCod']}件。うち運転中 {ls['running']}件）。買主のリクエスト {nreq}件（条件を書いている数: {setline}）。</dd>
+  <dt>方法</dt><dd>蓄電所マーケットの、登録なしで読める公開の一覧を、機械で数えました。使った項目は、売り案件の管区・電圧・渡し方・電力の手続きの段階・運転開始の見込みと、買主のリクエストに書かれた条件（エリア・電圧・渡し方・電力の手続きの段階・運転開始の期限）です。価格・案件名・所在地は使っていません。</dd>
+  <dt>母数</dt><dd>売り案件 {nl}件（電力の手続きの段階の表示があるもの {ls['withStage']}件・運転開始の見込みがあるもの {ls['withCod']}件。うち運転中 {ls['running']}件）。買主のリクエスト {nreq}件（条件を書いている数: {setline}）。</dd>
   <dt>数え方</dt><dd><ul>
-    <li>図1・図2: リクエスト1件ごとに、書いてある条件に合う売り案件を数えました。条件は、エリア、電圧、渡し方、電力の手続きの段、運転開始の期限の順に足しています。書いていない条件は、絞り込みに使っていません。「必須」と「あれば」の区別はせず、書いてある条件は全部当てました。</li>
-    <li>電力の手続きの段の条件（たとえば「工事負担金支払済（またはその先）」）は、売り案件の段がそこまで進んでいると分かる時だけ、合うと数えました。段の順は、接続検討の回答、発電調整の申込、保証金、受付番号（MS番号）、本回答、工事費負担金、完工、需給調整市場への参加です。段の表示のない売り案件は、合わない扱いです。</li>
+    <li>図1・図2: リクエスト1件ごとに、書いてある条件に合う売り案件を数えました。条件は、エリア、電圧、渡し方、電力の手続きの段階、運転開始の期限の順に足しています。書いていない条件は、絞り込みに使っていません。「必須」と「あれば」の区別はせず、書いてある条件は全部当てました。</li>
+    <li>電力の手続きの段階の条件（たとえば「工事負担金支払済（またはその先）」）は、売り案件の段階がそこまで進んでいると分かる時だけ、合うと数えました。段階の順は、接続検討の回答、発電調整の申込、保証金、受付番号（MS番号）、本回答、工事費負担金、完工、需給調整市場への参加です。段階の表示のない売り案件は、合わない扱いです。</li>
     <li>運転開始の期限の条件（たとえば「2028年3月まで」）は、売り案件の運転開始の見込みの月がその月まで（その月を含みます）の時と、運転中の時に、合うと数えました。見込みが日付まである時は、月で比べています。見込みのない売り案件は、合わない扱いです。</li>
     <li>渡し方が「両方」（完成渡しでも権利渡しでもよい）の売り案件は、どちらの渡し方の条件にも合う扱いです。渡し方の表示のない売り案件は、渡し方の条件に合わない扱いです。</li>
-    <li>図3: 「支払済と分かる」は、電力の手続きの段が「工事負担金 支払済」「完工済み」「需給調整参加済み」のどれかの売り案件です。</li>
-    <li>図4: 高圧の完成渡し（{"渡し方が「両方」のものは含めません。蓄電所マーケットの「高圧・完成渡し」の頁と同じ数え方です" if hv.get("excludesBoth") else "渡し方が「両方」のものを含む"}）のうち、上の「支払済と分かる」に当たり、かつ運転開始の見込みが{ja_ym(lim)}まで（時点の月の12か月先まで）か運転中の売り案件です。このうち運転中は{hv['bothRunning']}件、見込みの月が時点より前のままのものは{hv['bothPastDue']}件です。</li>
+    <li>図3: 「支払済と分かる」は、電力の手続きの段階が「工事負担金 支払済」「完工済み」「需給調整参加済み」のどれかの売り案件です。</li>
+    <li>図4: 高圧の完成渡し（{"渡し方が「両方」のものは含めません。蓄電所マーケットの「高圧・完成渡し」のページと同じ数え方です" if hv.get("excludesBoth") else "渡し方が「両方」のものを含む"}）のうち、上の「支払済と分かる」に当たり、かつ運転開始の見込みが{ja_ym(lim)}まで（時点の月の12か月先まで）か運転中の売り案件です。このうち運転中は{hv['bothRunning']}件、見込みの月が時点より前のままのものは{hv['bothPastDue']}件です。</li>
     <li>中央値は、リクエストを合う売り案件の少ない順に並べた時の、真ん中の値です（偶数の時は真ん中の2つの平均）。</li>
   </ul></dd>
   <dt>読む時の注意</dt><dd><ul>
     <li>日本の市場全体の統計ではありません。蓄電所マーケットに載っている売り案件とリクエストだけを数えた、当社の観測です。</li>
-    <li>電力の手続きの段の表示のない売り案件は、「支払っていない」という意味ではありません（資料から段が読み取れていない案件です）。このため本文では「支払済と分かる案件」と書いています。</li>
+    <li>電力の手続きの段階の表示のない売り案件は、「支払っていない」という意味ではありません（資料から段階が読み取れていない案件です）。このため本文では「支払済と分かる案件」と書いています。</li>
     <li>リクエストには、住宅からの距離や浸水の深さなど、土地の条件を書いたものもあります。この調べでは当てていません。当てると、合う売り案件は同じか、さらに少なくなります。</li>
     <li>同じ買主が、条件の違うリクエストを複数載せている場合があります。</li>
     <li>件数が{MIN_AREA}件未満の管区は、「{OTHER}」にまとめています。</li>
@@ -685,7 +685,7 @@ def render_issue(d, lang):
 <section class="md" id="match"><div class="container">
   <h2 class="md-h">図1　条件を足すごとに、合う売り案件はいくつ残るか</h2>
   <p class="md-lead">買主のリクエストには、エリア・電圧・渡し方などの条件が書いてあります。条件を1つずつ足していくと、合う売り案件は、エリアだけの{n_(f[1]['median'])}件から、5つ全部で{n_(f[-1]['median'])}件まで減りました。減り方が大きいのは、渡し方を足した所（{n_(f[2]['median'])}件から{n_(f[3]['median'])}件）です。</p>
-  <p class="md-note">言葉の説明: 「渡し方」には、蓄電所を建てて引き渡す「完成渡し」と、土地と電力の接続の権利を引き渡す「権利渡し」があります。「電力の手続きの段」は、送配電会社との接続の手続きがどこまで進んだかです。</p>
+  <p class="md-note">言葉の説明: 「渡し方」には、蓄電所を建てて引き渡す「完成渡し」と、土地と電力の接続の権利を引き渡す「権利渡し」があります。「電力の手続きの段階」は、送配電会社との接続の手続きがどこまで進んだかです。</p>
   {fig_funnel(d, 'ja')}
 </div></section>
 <section class="md" id="requests"><div class="container">
@@ -860,8 +860,9 @@ def sync_sitemap(text, issues, annuals=()):
     newest = max(d["asOf"] for d in list(issues) + list(annuals))   # 一覧の行は、いちばん新しい号・年のまとめの時点（lastmod は後ろへ戻さない）
     want = [line("/research/survey", "/en/research/survey", "ja", "0.7", newest), line("/en/research/survey", "/research/survey", "en", "0.6", newest)]
     for d in list(issues) + list(annuals):
-        want.append(line("/research/survey/" + d["issue"], "/en/research/survey/" + d["issue"], "ja", "0.7", d["asOf"]))
-        want.append(line("/en/research/survey/" + d["issue"], "/research/survey/" + d["issue"], "en", "0.6", d["asOf"]))
+        mod = max([d["asOf"]] + [x["d"] for x in d.get("corrections") or []])   # 発行の後に直した号は、直した日
+        want.append(line("/research/survey/" + d["issue"], "/en/research/survey/" + d["issue"], "ja", "0.7", mod))
+        want.append(line("/en/research/survey/" + d["issue"], "/research/survey/" + d["issue"], "en", "0.6", mod))
     for u, ln in want:
         pat = re.compile(r"  <url><loc>" + re.escape(u) + r"</loc>.*?</url>\n")
         if pat.search(text):

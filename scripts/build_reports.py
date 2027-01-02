@@ -73,6 +73,7 @@ import sim_earn  # noqa: E402  見た目と台本の住所の印（ver）
 import research_tool  # noqa: E402  入口の「過去の月を選んで見る」（図は作業域の c56build.py が毎月 scripts/data/research_tool.json に書く）
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import shrink_png  # noqa: E402  月報の図を、住所と寸法を変えずに軽くする
+import company_name  # noqa: E402  当社の英語の社名の綴りを1つにする（2026-12-31）
 import build_report_data as brd  # noqa: E402  市場データ（/research/data）とエリアの頁（/research/area/<slug>）
 
 HOME = os.path.expanduser("~")
@@ -83,13 +84,30 @@ DR2_REGISTER = "https://dealroom.scix.co.jp/register"
 # 題と説明に数字の月を書くのは、この号から（出ている号の題は変えない＝同じ頁を14日以内に2度変えない決まり・O16-37）
 TITLE_V2_FROM = "2026-12"
 DR2_REGISTER_EN = "https://dealroom.scix.co.jp/en/register"
+# 当社の言い方は「卸電力」（JEPX の正式な言い方）。10月〜11月に作った号の md は「卸電気」のままなので、md は直さず、出す時に本文だけ言い替える
+# （2026-12-30）。<head>（title・検索の説明・構造化データ）は変えない。別の語（卸電気事業・卸電気通信）には当てない。
+TERM_OLD_RE = re.compile("卸電気(?!事業|通信)")
+
+
+def term_body(rel, data):
+    """出す bytes の本文の「卸電気」を「卸電力」にする。頁は </head> より後ろだけ・research/latest.json（記事の札が読む）は全部。"""
+    if rel == "research/latest.json":
+        return TERM_OLD_RE.sub("卸電力", data.decode("utf-8")).encode("utf-8")
+    i = data.find(b"</head>") if rel.endswith(".html") else -1
+    if i < 0:
+        return data
+    return data[:i] + TERM_OLD_RE.sub("卸電力", data[i:].decode("utf-8")).encode("utf-8")
+
+
 # 号の頁に台本が書く決まった字を、やさしい言葉（9_システム/市場の理論/やさしい言葉の決まり.md・毎朝の頁 build_flash.py の字）にするのは、この号から
 # （2026-12-01 中島「相手は素人。電気も統計も数学も知らない」。前に出した号の頁は1字も変えない）。一覧・トップ・latest.json は今の1枚なので常に新しい字。
 PLAIN_FROM = "2026-12"
 PLAIN_WORDS = [("エリアの卸電気の", "の卸電力市場の"), ("、エリアの公開案件", "、管区の公開案件"), ("卸電気（JEPX）", "卸電力市場（JEPX）"), ("卸電気 JEPX", "卸電力市場 JEPX"), ("卸電気", "卸電力市場"),
                ("系統につなぐ", "送電網につなぐ"), ("エリア別に", "管区ごとに"),
                ("Wholesale power (JEPX)", "Wholesale electricity market (JEPX)"), ("JEPX wholesale power", "JEPX wholesale electricity market"),
-               ("この頁の数字", "このページの数字"), ("頁の住所:", "ページの住所:")]   # 終わりの2つ＝引用の箱（build_market_data.cite_html は他の頁と共用なので、号の頁でだけ言い換える）
+               ("この頁の数字", "このページの数字"), ("頁の住所:", "ページのURL:")]
+# 引用の箱（build_market_data.cite_html・他の頁と共用）の字は 2026-12-30 に替えた。PLAIN_FROM より前に出した号は、出した時の字のままにする
+CITE_BEFORE = [("このページの数字・図表の引用", "この頁の数字・図表の引用"), ("ページのURL:", "頁の住所:")]
 
 
 # 「コマ」は当社の中の呼び名なので、文の中では「30分」にする（2026-12-20 素人の目）。正式名の対応表の「30分ごとの区切り＝コマ」（＝の後ろ）の1回だけ残す。
@@ -125,6 +143,8 @@ MONTH_PLAIN_JA = [
     (re.compile(r"「システム（全国）」は、日本全体を1つの市場とみなしたときの値段です（システムプライス）。管区の間の送電線が混み合うと、北海道から九州までの管区ごとの値段が分かれます（エリアプライス）。"),
      "電気の値段は、2つで見ます。日本全体を1つの市場とみなした「全国の値段」（システムプライス）と、管区の間の送電線が混み合って、北海道から九州までの管区ごとに分かれた「管区の値段」（エリアプライス）です。"),
     (re.compile(r"システム（全国）"), "全国"),
+    (re.compile(r"今の数は市場データの頁で見られます"), "今の数は市場データのページで見られます"),
+    (re.compile(r"「買主のリクエスト」の頁（"), "「買主のリクエスト」のページ（"),
 ]
 MONTH_PLAIN_EN = [
     (re.compile(r'The words in parentheses \(certain, probable, not known\) show how sure each explanation is\.'),
@@ -155,6 +175,8 @@ def month_plain(text, lang):
 def plain(text, key=None):
     """key が PLAIN_FROM より前の号なら text のまま（前の号の頁を変えない）。key=None は一覧・トップ（今の1枚）＝常に言い換える。"""
     if key is not None and key < PLAIN_FROM:
+        for new, old in CITE_BEFORE:
+            text = text.replace(new, old)
         return text
     for a, b in PLAIN_WORDS:
         text = text.replace(a, b)
@@ -177,7 +199,7 @@ def csv_bytes(rows, src, key, lang="ja"):
     buf = _io.StringIO()
     w = _csv.writer(buf, lineterminator="\n")
     w.writerow([("# 出典: %s（%s 号・サイエンスエックス株式会社 蓄電所の市場ノート）" if lang == "ja" else "# Source: %s (%s issue, Science X Inc. Battery Storage Market Notes)")
-                % ((src.split(":", 1)[-1].strip() if src else ("公表データの当社集計" if lang == "ja" else "our tally of published data")), key)])
+                % ((eprx_credit.with_origin(src.split(":", 1)[-1].strip()) if src else ("公表データの当社集計" if lang == "ja" else "our tally of published data")), key)])
     for r in rows:
         w.writerow(r)
     return ("\ufeff" + buf.getvalue()).encode("utf-8")
@@ -515,7 +537,7 @@ def latest_json(m, doc, md_text, en_doc=None, en_md=""):
         mt = re.search(month_re, text)
         return {"eprx": eprx, "jepx": jepx, "eprx_month": mt.group(1) if mt else ""}, moves
     y, mo = m["key"].split("-")
-    ja, _ = pick(doc, "出典:", r"需給調整市場（EPRX）.*(?:応札倍率|買う量100に対して)", r"卸(?:電気|電力市場)（JEPX）",   # 2026-12-01 やさしい言葉の版も
+    ja, _ = pick(doc, "出典:", r"需給調整市場（EPRX）.*(?:応札倍率|買う量100に対して)", r"卸(?:電気|電力(?:市場)?)（JEPX）",   # 2026-12-01 やさしい言葉の版も・2026-12-30 から md は「卸電力」
                  r"対象の月: 需給調整市場（EPRX）は\s*(\d{4}年\d{1,2}月)", md_text)
     out = {"key": m["key"], "issued": doc["issued"], "title": f"{NAME} {y}年{int(mo)}月号", "url": f"/research/{m['key']}", **ja}
     if en_doc:
@@ -650,7 +672,7 @@ def move_partial(doc, lang="ja"):
 
 # 「これから」の節（月報の今月の見通し・先月の見通しの振り返り・新しい発表と論文＝bin/market_outlook_report.py・2026-11-29）だけ、本文の URL をリンクにする。
 # ほかの節の URL は今までどおり文字のまま（前に出した号の頁を変えない）。英語の見出しは bin/monthly_report.py の EN_OUTLOOK のとおり。
-OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers|^必要量の表の月ごとの値｜需給調整市場$|^Outlook for the next three months|^Outlook by area|^Monthly values in the requirement tables|見通し｜需給調整市場（管区ごと）$|に決まっている(?:事|こと)｜需給調整市場$|^Outlook for the next one to two weeks|^Already set for this month|^これからの見通しは、毎朝の頁で$|^For the outlook, see the daily page$|管区ごとに値段が違った(?:訳|理由)｜需給調整市場$|^Why prices differed by grid area ")   # 2026-11-29 夜: これから1〜2週間（管区ごと）と今月決まっている事の節も
+OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers|^必要量の表の月ごとの値｜需給調整市場$|^Outlook for the next three months|^Outlook by area|^Monthly values in the requirement tables|見通し｜需給調整市場（管区ごと）$|に決まっている(?:事|こと)｜需給調整市場$|^Outlook for the next one to two weeks|^Already set for this month|^これからの見通しは、毎朝の(?:頁|ページ)で$|^For the outlook, see the daily page$|管区ごとに値段が違った(?:訳|理由)｜需給調整市場$|^Why prices differed by grid area ")   # 2026-11-29 夜: これから1〜2週間（管区ごと）と今月決まっている事の節も
 URL_IN_TEXT = re.compile(r"https?://[A-Za-z0-9._~:/?#\[\]@!$&;=%+,*'-]+")
 
 
@@ -681,8 +703,19 @@ EARN_GO_FROM = "2027-01"
 EARN_URL_RE = re.compile(r"https://www\.scix\.co\.jp/(?:en/)?column-bess-earnings(?![\w-])")
 
 
+EARN_ROAD = {
+    "ja": '  <p class="rs-road"><a data-cta="report-earn" href="/column-bess-earnings"><span>この値段で、蓄電所はいくら稼ぐ？</span><b>売上ラボで試算する &rarr;</b></a></p>',
+    "en": '  <p class="rs-road"><a data-cta="report-earn" href="/en/column-bess-earnings"><span>How much does a battery plant earn at these prices?</span><b>Try it in the Revenue Lab &rarr;</b></a></p>'}
+ROAD_CSS = ('.rp-body .rs-road{margin:18px 0 0;max-width:1100px}\n'
+            '.rp-body .rs-road a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;min-height:48px;box-sizing:border-box;padding:9px 10px 9px 16px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1F2A48;font-size:.98rem;font-weight:700;line-height:1.5;text-decoration:none!important;box-shadow:0 3px 0 rgba(29,78,216,.16)}\n'
+            '.rp-body .rs-road a:hover{background:#EAF1FF}\n'
+            '.rp-body .rs-road b{padding:8px 14px;border-radius:9px;background:#1D4ED8;color:#fff;font-size:.92rem;font-weight:800;line-height:1.4;white-space:nowrap}\n'
+            '.rp-body .rs-road a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}\n'
+            '@media(max-width:600px){.rp-body .rs-road a{padding:12px}.rp-body .rs-road b{flex:1 1 100%;text-align:center}}\n')
+
+
 def earn_go(lang):
-    return "<style>%s</style>%s" % (ROAD_CSS.replace("\n", ""), EARN_ROAD[lang].strip().replace("hub-earn", "report-earn"))
+    return "<style>%s</style>%s" % (ROAD_CSS.replace("\n", ""), EARN_ROAD[lang].strip())
 
 
 def render_section(sec, figs, month_key, used, lang="ja"):
@@ -1285,6 +1318,8 @@ def main():
         changed = []
         for rel, data in sorted(files.items()):
             data = eprx_credit.with_terms_file(rel, data)   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
+            data = term_body(rel, data)
+            data = company_name.data_of(rel, data)          # 前の号の md・PDF に残る社名の前の綴りを直して出す（Drive の元は変えない）
             p = os.path.join(ROOT, rel)
             old = open(p, "rb").read() if os.path.isfile(p) else None
             if old != data:

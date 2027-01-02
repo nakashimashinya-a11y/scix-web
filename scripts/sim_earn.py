@@ -11,12 +11,12 @@
   tabs(lang, cur)      売上ラボの行き先7つ（元は GO）。check_link()＝数式の頁から「計算の確かめ」へ
   formula_cta(lang)    図の下の大きい入口（計算の数式へ）
   picks(inner)         左の列の、行き先の下に置く選ぶ所。choose()＝縦に並ぶ1つだけ選ぶ札・more()＝「細かく選ぶ ＋」・toggle()＝入/切
-  tool(lang, d, ...)   ①「どこで、いくら？」。最新の月・全部の市場の数で焼く（JavaScript が動かない時はこの絵がそのまま見える）
+  tool(lang, d, step)  売上の道具（入口と「1日」の2頁で同じ物）。step＝はじめの段（1＝地図と毎月・2＝毎日の一覧）。JavaScript が動かない時は、焼いた絵がそのまま見える
   about(lang, d)       ①の数え方と但し書き（畳んだ説明の中に置く）
-  day_tool(lang)・day_about(lang)  「1日の動き」と、その数え方（中身は scripts/sim_day.py と /sim-day.js）
+  day_about(lang)      日ごとの数え方（日ごとの部品は scripts/sim_day.py と /sim-day.js）
   plan(lang, day)      「これからどうなる？」の予定（元は scripts/data/sim_plan.json）
   board()・panel()・seg()・month_box()  市場リサーチの頁の条件の板と、読む頁の図の操作盤（build_flash.py・research_tool.py も使う）
-見た目は /sim.css。動きは /sim.js（管区と月の引き継ぎ）・/sim-earn.js（①・data.json を後から読む）・/sim-day.js（③）。
+見た目は /sim.css。動きは /sim.js（管区と月の引き継ぎ）・/sim-earn.js（売上の道具の段・地図・毎月の棒）・/sim-day.js（同じ道具の、日ごとの所）。
 頁からは、どれも中身の印（?v=…）を付けた住所で読む（ver()）。見た目か台本を直したら `python3 scripts/sim_earn.py stamp` で24頁と市場リサーチの頁の印を打ち直す（selftest_sim_pages.mjs が、印と中身が同じかを見る）。
 数の元は research/earnings/data.json だけ（形は版3: c・cap・combos_ng0・net・net_ng0・cap_net）。
 守る線（公開リポジトリ・O16-19）: 公表データの集計だけ。
@@ -52,26 +52,25 @@ MN = ["January", "February", "March", "April", "May", "June", "July", "August", 
 # 中島さん 2026-12-28「30分ごととか、需給調整とか卸とか仕組みとか、今まであったの全部亡くなってるけど。ちゃんと詳細も見られるのがめりっと。ボタンを配置して。シンプルに」「これが押せると気付けない」
 # ＝どの頁からも全部が見える・押せる形（絵と枠）にする。畳んだ所や字だけの1段に隠さない。
 GO = [
-    ("", "map", ("売上を見る", "See the sales", "查看销售额"), ("毎月・毎日・30分ごと", "Monthly, daily, 30-min", "每月・每天・每30分钟"), ("売上", "Sales", "销售额")),
+    ("", "jp", ("地図のトップ", "Map (top)", "地图首页"), ("どこで、いくら？", "Where, how much?", "在哪里赚多少？"), ("地図のトップ", "Map (top)", "地图首页")),
     ("-sources", "pie", ("市場ごとの内訳", "By market", "各市场的构成"), ("一次・複合・卸・容量", "Share of each market", "一次・批发・容量等"), ("市場ごと", "Markets", "各市场")),
     ("-areas", "bars", ("毎月の内訳", "Month by month", "每月的构成"), ("管区ごとに12か月", "12 months per area", "各分区12个月"), ("管区ごと", "By area", "各分区")),
     ("-build", "next", ("これからどうなる？", "What comes next?", "今后会怎样？"), ("制度の予定と建てる所", "Rule changes ahead", "制度变更和选址"), ("これから", "Next", "今后")),
     ("-markets", "book", ("市場のしくみ", "Market basics", "市场的原理"), ("卸電力・需給調整・容量", "What each market buys", "批发・辅助服务・容量"), ("しくみ", "Basics", "原理")),
     ("-skill", "fx", ("計算の数式", "The formulas", "计算公式"), ("4つの式を全部公開", "All four, in full", "4个公式全部公开"), ("数式", "Formulas", "公式")),
 ]
-# 売上の画面の3つの切り替え（図の上・どの画面でも同じ場所）。中島さん 2026-12-28「30分ごとにいったあと戻るボタンがない。…月の売上、日々の売上って3つの切り替えが本当だよね。知りたいのは 毎月 毎日 30分ごと」
-# (住所の終わり, 見方の印〔?view=〕, 絵, 名前 日英中)。毎日と30分ごとは同じ頁（-day）で、台本が頁を移らずに切り替える。台本が無くても、ただのリンクとして動く
+# 売上の画面の2つの段の切り替え（図の上・どの画面でも同じ場所）。中島さん 2026-12-31「最初は 左：日本地図、右：選んだ管区の毎月。毎月を選ぶと 左：その管区の毎月グラフ 右 左で選んだ月の３０分ごとのグラフと１日の売上を１日〜３１日まで」
+# (住所の終わり, 絵, 名前 日英中)。台本が頁を移らずに切り替える。台本が無くても、ただのリンクとして動く
 VIEWS = [
-    ("", "", "bars", ("毎月", "Monthly", "每月")),
-    ("-day", "month", "cal", ("毎日", "Daily", "每天")),
-    ("-day", "30", "clock", ("30分ごと", "30 min", "每30分钟")),
+    ("", "jp", ("地図と毎月", "Map and months", "地图和每月")),
+    ("-day", "cal", ("毎日と30分ごと", "Days and 30 min", "每天和每30分钟")),
 ]
 VIEW_ARIA = ("売上の見方", "Time scale", "查看方式")
+HOME_T = ("地図のトップへ", "Back to the map", "回到地图")      # 中島さん 2026-12-31「いきなり地図のトップに戻るボタンも欲しい」
 CHECK = ("-actuals", ("計算の確かめ", "Accuracy check", "计算验证"))      # 左の列の外（中島さん 2026-12-27「実績は目立たない感じで」）。数式の頁と、説明の中から行ける
-TABS = [(GO[0][0], GO[0][2]), ("-day", ("毎日・30分ごとの売上", "Daily and 30-min sales", "每天・每30分钟的销售额"))] + [(g[0], g[2]) for g in GO[1:]] + [CHECK]      # (住所の終わり, 名前 日英中)＝全部の頁（パンくずも使う）
+TABS = [("", ("売上を見る", "See the sales", "查看销售额")), ("-day", ("毎日・30分ごとの売上", "Daily and 30-min sales", "每天・每30分钟的销售额"))] + [(g[0], g[2]) for g in GO[1:]] + [CHECK]      # (住所の終わり, 名前 日英中)＝全部の頁（パンくずも使う）
 ICON = {
-    "map": '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/>',
+    "jp": '<path d="M15.5 3.2l5 2-1.6 3.2-3.6.6-1.4-2.3zM14.6 10.6l1.9 1.9-1.2 4.6-3.4 1.7-5.6.5-1.2-1.7 4.4-1.6 2.5-1.6zM8 20.3l2.6-.4-.5 1.5-1.9.3zM3.4 18.3l2 .5-.2 2.6-1.6.4z"/>',      # 日本の形（北海道・本州・四国・九州）
     "cal": '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h2.5M13.5 14H16M8 17.2h2.5"/>',
     "pie": '<path d="M12 3.5A8.5 8.5 0 1 0 20.5 12H12z"/><path d="M15.5 3.8a8.5 8.5 0 0 1 4.7 4.7h-4.7z"/>',
     "bars": '<path d="M4 20.5h16M6.5 17v-5M12 17V5M17.5 17V9"/>',
@@ -113,32 +112,34 @@ W = {
     "ja": dict(
         # 部品（市場リサーチの頁・読む頁の操作盤も使う）
         panel="操作盤", hint="押すと、下の図がその場で変わります", bd="条件", dk="条件を変える", cp="リンクを写す", rs="戻す", x="閉じる", month="月", area="管区", prev="前の月", next="次の月", on="入", off="切", open="開く", close="閉じる",
-        reset="はじめに戻す", copy="この選び方のリンクを写す", copied="写しました", more="細かく選ぶ", day="{m}月の毎日を見る", late="{m}の合計は、月が終わると出ます。", mix="{m}の中身", nil="0円", zero="0円の市場は、この月は入れても売上が増えないので、使わない計算です。", same="全部の市場に出した時と同じ額",
+        reset="はじめに戻す", copy="この選び方のリンクを写す", copied="写しました", more="細かく選ぶ", go2="{m}の毎日を見る", bar_1="押すと、この月の額が出ます", bar_go="もう1度押すと、この月の毎日へ", upto="{m}・{d}日まで", pt="{d}日まで", list_h="{a}の、{m}の毎日", net_why="毎日の額は、料金を引く前だけです。", net_part="途中の月は、料金を引く前だけです。", ar="管区を替える", mix="{m}の中身", nil="0円", zero="0円の市場は、この月は入れても売上が増えないので、使わない計算です。", same="全部の市場に出した時と同じ額",
         # 選ぶ物
         g_mkt="電気を売る市場", presets=["全部", "一次＋卸だけ", "卸だけ"], mk=["一次調整力", "複合商品", "二次・三次調整力", "卸電力市場", "容量市場"],
         s_ng="充電しながら待機も売る（ネガポジ）", s_net="料金を引いた後の額で見る", ng_why="卸と待機の市場を両方入れた時だけ選べます",
         # 答えの1行・図の題・下の1行
-        v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_1="9つの管区で1番", r_n="9つの管区で{n}番目", r_tie="（{a}も、ほぼ同じ額）", sep="・", sep2="・", all_h="この図は、市場を全部入れた、料金を引く前の額です。",
+        v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_1="9つの管区で1番", r_n="9つの管区で{n}番目", r_tie="（{a}も、ほぼ同じ額）", r_ties="（ほか{n}つとほぼ並ぶ）", all_h="この図は、市場を全部入れた、料金を引く前の額です。",
+        yv="年 {v}", yw="{d}までの1年・{r}", yc="{a}〜\n{b}の合計", ycn="{a}〜\n{b}の\n手元に残る額の合計", ymc="{m}の売上", ymn="{m}の手元に残る額", yt=("月の額", "年の額"), yg="地図に出す額",
         map_h="場所を選ぶ", bars_h="{a}の、毎月の売上（万円）", bars_net="{a}の、毎月の手元に残る額（万円）", less="全部の市場より {v} 少ない", more_v="全部の市場より {v} 多い", g_all="全部の市場に出した時", g_net="全部の市場に出した時の、料金を引く前の額", none="市場を1つ以上入れてください。",
         foot="2MW・8MWh の蓄電所1基が、毎日休まず動いた時の売上の計算です（税抜・送電の料金などを引く前）。", foot_net="2MW・8MWh の蓄電所1基の、送電の料金や止まる日の分を引いて、手元に残る額の計算です（税抜）。", read="この計算の説明を読む",
-        aria="日本地図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。頁を開き直してください。",
+        aria="日本地図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。ページを開き直してください。",
         # 畳んだ説明
         how="数え方（この額の決まりと出どころ）",
         ws="需給調整市場に参加するまでは、「卸だけ」の額が目安です。前もって申し込んであっても、電気が来た後に約3〜6か月かかります（審査だけが残る時で約3か月〔当社の目安〕、契約の話し合いも残る時は約6か月）。動き始めの1〜3週間は、ほとんど稼げません。",
-        real="当社の計算は、毎日休まず動いた形で数えています。点検や故障で止まった日の分は、実際の売上の方が低くなります。動いている蓄電所とくらべた記録は「計算の確かめ」の頁にあります。くらべたのは、一次調整力と卸電力市場だけに出している数か所です。全部の市場に出した計算が、実際とどれくらい合うかは、まだ確かめていません。",
+        real="当社の計算は、毎日休まず動いた形で数えています。点検や故障で止まった日の分は、実際の売上の方が低くなります。動いている蓄電所とくらべた記録は「計算の確かめ」のページにあります。くらべたのは、一次調整力と卸電力市場だけに出している数か所です。全部の市場に出した計算が、実際とどれくらい合うかは、まだ確かめていません。",
         shikoku="四国では、二次調整力②と三次調整力①・②に蓄電池がすぐには参加できず、電力会社の準備が済むまで待つ事があります。その間は、この額より低くなります。",
-        few="市場を足しても、額が変わらない月があります。その月は、足した市場を使わない方が多く稼げたためです（決め方は「計算の数式」の頁）。",
+        few="市場を足しても、額が変わらない月があります。その月は、足した市場を使わない方が多く稼げたためです（決め方は「計算の数式」のページ）。",
         note="市場は、一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場・容量市場です。待機（電気が足りない時や余る時に備えて、すぐ動ける状態で待つこと）を売るだけで、待機中は電気を出さなかった場合の額です（卸電力市場の充電と放電は入っています）。"
              "容量市場は、その月の年度の値段で落札した場合の額（月{c0}〜{c1}万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。選んだ市場の中の組み合わせを月ごとに全部くらべ、その月にいちばん多く稼げた組み合わせの額を出しています。組み合わせは月が終わった後に選ぶので、前もって決める時より少し高めです。毎日の動かし方は、前の日までの値段だけで決めています。",
         src="出典: " + credit("ja") + "。日本卸電力取引所・電力広域的運営推進機関の公表データも合わせて集計",
     ),
     "en": dict(
         panel="Controls", hint="Tap to change the chart below", bd="Settings", dk="Change settings", cp="Copy link", rs="Reset", x="Close", month="Month", area="Area", prev="Previous month", next="Next month", on="On", off="Off", open="Open", close="Close",
-        reset="Reset", copy="Copy a link to this view", copied="Copied", more="More options", day="See each day of {MM}", late="The {m} total appears once the month ends.", mix="{m}", nil="¥0", zero="¥0 = adding that market would not raise sales that month, so the calculation leaves it out.", same="Same as selling in all markets",
+        reset="Reset", copy="Copy a link to this view", copied="Copied", more="More options", go2="See the days of {m}", bar_1="Tap to see this month", bar_go="Tap again to see its days", upto="{m} (to day {d})", pt="to {d}", list_h="{a}: each day of {m}", net_why="Daily amounts are before charges only.", net_part="A month in progress is shown before charges only.", ar="Change area", mix="{m}", nil="¥0", zero="¥0 = adding that market would not raise sales that month, so the calculation leaves it out.", same="Same as selling in all markets",
         g_mkt="Markets to sell in", presets=["All", "Primary + wholesale", "Wholesale only"], mk=["Primary reserve", "Composite product", "Secondary / tertiary", "Wholesale market", "Capacity market"],
         s_ng="Sell standby while charging (nega-posi)", s_net="Show what is left after charges", ng_why="Needs wholesale + a standby market",
-        v="{v} a month", when="{m} · {r}", net="after charges", r_1="1st of the 9 areas", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", sep=", ", sep2=" and ", all_h="This chart uses all markets, before charges.",
-        map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", less="{v} less than all markets", more_v="{v} more than all markets", g_all="Selling in all markets", g_net="All markets, before charges", none="Turn on at least one market.",
+        v="Month {v}", when="{m} · {r}", net="after charges", r_1="1st of the 9 areas", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", r_ties=" ({n} others nearly equal)", all_h="This chart uses all markets, before charges.",
+        yv="Year {v}", yw="Year to {d} · {r}", yc="Total, {a}\n– {b}", ycn="After charges,\n{a}\n– {b}", ymc="Sales in {m}", ymn="After charges,\n{m}", yt=("Month", "Year"), yg="Amount shown on the map",
+        map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", less="{v} less than all markets", more_v="{v} more than all markets", g_all="Selling in all markets", g_net="All markets, before charges", none="Turn on at least one market.",
         foot="Our calculation of sales for one 2MW / 8MWh battery running every day (excluding tax, before grid charges).", foot_net="Our calculation of what one 2MW / 8MWh battery keeps after grid charges and stopped days (excluding tax).", read="Read how this is calculated",
         aria="Map of Japan with the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.",
         how="How this is counted, and sources",
@@ -152,10 +153,11 @@ W = {
     ),
     "zh": dict(
         panel="操作面板", hint="点一下，下面的图马上变化", bd="条件", dk="更改条件", cp="复制链接", rs="恢复", x="收起", month="月份", area="分区", prev="上个月", next="下个月", on="开", off="关", open="展开", close="收起",
-        reset="恢复初始", copy="复制这个选择的链接", copied="已复制", more="详细选择", day="查看{m}月的每一天", late="{m}的合计在月底之后显示。", mix="{m}的构成", nil="0", zero="金额为0的市场，是因为当月即使加入也不会增加销售额，所以计算中没有使用。", same="与在全部市场出售时相同",
+        reset="恢复初始", copy="复制这个选择的链接", copied="已复制", more="详细选择", go2="查看{m}的每一天", bar_1="点击显示该月金额", bar_go="再点一次，查看该月的每一天", upto="{m}・至{d}日", pt="至{d}日", list_h="{a}{m}的每一天", net_why="每天的金额只有扣除费用之前的。", net_part="未结束的月份只有扣除费用之前的金额。", ar="切换分区", mix="{m}的构成", nil="0", zero="金额为0的市场，是因为当月即使加入也不会增加销售额，所以计算中没有使用。", same="与在全部市场出售时相同",
         g_mkt="卖电的市场", presets=["全部", "只有一次＋批发", "只有批发"], mk=["一次调频", "复合商品", "二次・三次备用", "批发电力市场", "容量市场"],
         s_ng="充电时也出售待命（负正交易）", s_net="查看扣除费用后的金额", ng_why="批发和待命的市场都打开时才能选择",
-        v="每月 {v}", when="{m}・{r}", net="扣除费用后", r_1="9个分区中第1", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", sep="、", sep2="、", all_h="此图为全部市场、扣除费用前的金额。",
+        v="当月 {v}", when="{m}・{r}", net="扣除费用后", r_1="9个分区中第1", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", r_ties="（另有{n}个几乎相同）", all_h="此图为全部市场、扣除费用前的金额。",
+        yv="一年 {v}", yw="截至{d}的一年・{r}", yc="{a}至\n{b}的合计", ycn="{a}至\n{b}的\n到手金额合计", ymc="{m}的销售额", ymn="{m}的到手金额", yt=("月金额", "年金额"), yg="地图上显示的金额",
         map_h="选择地点", bars_h="{a}每个月的销售额（万日元）", bars_net="{a}每个月的到手金额（万日元）", less="比全部市场少 {v}", more_v="比全部市场多 {v}", g_all="在全部市场出售时", g_net="在全部市场出售、扣除费用前", none="请至少打开一个市场。",
         foot="这是2MW・8MWh储能电站1座每天不停运行时的销售额计算值（不含税・扣除输电费用等之前）。", foot_net="这是2MW・8MWh储能电站1座扣除输电费用和停机日之后的到手金额计算值（不含税）。", read="阅读计算说明",
         aria="日本地图。按分区表示{m}1个月的金额。{vals}。", err="无法读取数字，请重新打开页面。",
@@ -193,6 +195,26 @@ def money(v, lang):
     return "%s%s%s" % (s, format(n, ","), "万円" if lang == "ja" else "万日元")
 
 
+def big(v, lang, short=False):
+    """1年の額（1億円を超える）の書き方。short＝地図の中の短い字。sim-earn.js の big と同じ。"""
+    n = rnd(v)
+    s, n = "−" if n < 0 else "", abs(n)
+    if lang == "en":
+        return "%s¥%.1fM" % (s, n / 100.0)
+    if n < 10000:
+        return money(v, lang)
+    oku, yen = ("億", "円") if lang == "ja" else ("亿", "日元")
+    if short:
+        return "%s%.2f%s%s" % (s, n / 10000.0, oku, yen)
+    return "%s%d%s%s%s" % (s, n // 10000, oku, format(n % 10000, ",") + "万" if n % 10000 else "", yen)
+
+
+def day_label(d, lang):
+    """2026-12-31 → その言葉の日付（sim-earn.js の dayL と同じ）。"""
+    y, m, x = int(d[:4]), int(d[5:7]), int(d[8:10])
+    return "%s %d, %d" % (MN[m - 1][:3], x, y) if lang == "en" else "%d年%d月%d日" % (y, m, x)
+
+
 def ym_label(ym, lang, short=False):
     y, m = int(ym[:4]), int(ym[5:7])
     if lang == "en":
@@ -213,17 +235,22 @@ def rail(label, items, cur):
 
 
 def tabs(lang, cur=""):
-    """売上ラボの行き先（6つ）。cur＝いまの頁の住所の終わり。「毎日・30分ごと」の頁では「売上を見る」を、「計算の確かめ」の頁では数式を選んだ見え方。"""
+    """売上ラボの行き先（6つ）。cur＝いまの頁の住所の終わり。「計算の確かめ」の頁では数式を選んだ見え方。毎日の頁（段②）では、どれも選んでいない見え方（地図のトップは、押せるボタンのまま）。"""
     j = LI[lang] - 1
-    return rail(NAME[lang], [(BASE_PATH[lang] + g[0], g[2][j], g[1], g[3][j], g[4][j]) for g in GO], BASE_PATH[lang] + {CHECK[0]: "-skill", "-day": ""}.get(cur, cur))
+    return rail(NAME[lang], [(BASE_PATH[lang] + g[0], g[2][j], g[1], g[3][j], g[4][j]) for g in GO], BASE_PATH[lang] + {CHECK[0]: "-skill"}.get(cur, cur))
 
 
 def views(lang, cur):
-    """毎月・毎日・30分ごと の切り替え（cur＝0・1・2）。選んだ場所・月・日は、台本が引き継ぐ（sim.js の links()）。"""
+    """段の切り替え（cur＝1・2）。選んだ場所・月・市場は、台本が引き継ぐ。"""
     j = LI[lang] - 1
     return '<nav class="sim-vw" aria-label="%s">%s</nav>' % (attr(VIEW_ARIA[j]), "".join(
-        '<a target="_top" href="%s%s%s" data-sim-link data-view="%s"%s>%s<span>%s</span></a>'
-        % (BASE_PATH[lang], u, "?view=" + v if v else "", v, ' aria-current="page"' if n == cur else "", icon(k), esc(t[j])) for n, (u, v, k, t) in enumerate(VIEWS)))
+        '<a target="_top" href="%s%s" data-sim-link data-step="%d"%s><b class="no" aria-hidden="true">%d</b>%s<span>%s</span></a>'
+        % (BASE_PATH[lang], u, n, ' aria-current="page"' if n == cur else "", n, icon(k), esc(t[j])) for n, (u, k, t) in enumerate(VIEWS, 1)))
+
+
+def home_btn(lang):
+    """「地図のトップへ」。段②・1日を開いた時・自分の値段の画面で出る。"""
+    return '<a class="sim-home" target="_top" href="%s" data-sim-link data-step="1">%s<span>%s</span></a>' % (BASE_PATH[lang], icon("jp"), esc(HOME_T[LI[lang] - 1]))
 
 
 def check_link(lang):
@@ -300,8 +327,12 @@ def seg(name, labels, on=0, subs=None, cls=""):      # subs: 小さい字（無�
 def month_box(lang, months, cur):
     w = W[lang]
     opts = "".join('<option value="%s"%s>%s</option>' % (m, " selected" if m == cur else "", esc(ym_label(m, lang, True))) for m in months)
-    return ('<div class="sim-month"><button type="button" class="sim-prev" aria-label="%s">◀</button><select class="sim-ym" aria-label="%s">%s</select>'
-            '<button type="button" class="sim-next" aria-label="%s"%s>▶</button></div>' % (attr(w["prev"]), attr(w["month"]), opts, attr(w["next"]), " disabled" if cur == months[-1] else ""))
+    return ('<div class="sim-month">%s<select class="sim-ym" aria-label="%s">%s</select>%s</div>' % (step_btn(lang, -1), attr(w["month"]), opts, step_btn(lang, 1, cur == months[-1])))
+
+
+def step_btn(lang, d, off=False):
+    w = W[lang]
+    return '<button type="button" class="%s m" aria-label="%s"%s>%s</button>' % ("sim-prev" if d < 0 else "sim-next", attr(w["prev"] if d < 0 else w["next"]), " disabled" if off else "", "◀" if d < 0 else "▶")
 
 
 # ---------------------------------------------------------------- 数（sim-earn.js の calc と同じ式）
@@ -317,6 +348,53 @@ def calc(r, key, cap, ng=True, view=0):
     s = [0, 0, 0, 0] if key == "0000" else ((r["combos_ng0"] if (not ng and works) else r["c"])[key])
     s = list(s) + [r["cap"] if cap else 0]
     return s, sum(s)
+
+
+def merge(d, now):
+    """終わった月（data.json）に、まだ入っていない月（research/bess-day/now.json）を足す → (足した物, 途中の月の {月: 中身})。同じ月が両方に在れば data.json。sim-earn.js の始めと同じ。"""
+    add = {m: x for m, x in ((now or {}).get("months") or {}).items() if m not in d["data"] and x.get("days") and len(x.get("rows") or []) == 9}
+    return dict(d, months=sorted(d["months"] + list(add)), data=dict(d["data"], **{m: x["rows"] for m, x in add.items()})), {m: x for m, x in add.items() if not x["complete"]}
+
+
+def divmod_ym(m):
+    """次の月（年, 月）。"""
+    y, k = divmod(int(m[:4]) * 12 + int(m[5:]), 12)
+    return y, k + 1
+
+
+def year(d, part):
+    """今日までの1年（中島さん 2027-01-01「今日までの年間売上も欲しい」）→ (始めの日, 終わりの日, 足す行の並び〔1つ＝9つの管区の行〕) か None。
+    終わった月で終わる時は、続いた12か月。途中の月がある時は、途中の月＋間の11か月＋1年前の同じ月の残りの日（now.json の ago）。ago が読めない時は、終わった12か月。sim-earn.js の year() と同じ。"""
+    ms, last = d["months"], d["months"][-1]
+    ago = (part.get(last) or {}).get("ago")
+    run12 = lambda u: len(u) == 12 and all(b == "%d-%02d" % divmod_ym(a) for a, b in zip(u, u[1:]))      # 12か月が続いていなければ、1年の額は出さない
+    if last in part and ago and run12(ms[-12:]) and len(ago["rows"]) == (9 if ago["days"] else 0):
+        use = ms[-12:]
+        return ago["from"] or use[0] + "-01", part[last]["upto"], [d["data"][m] for m in use] + ([ago["rows"]] if ago["days"] else [])
+    use = [m for m in ms if m not in part][-12:]
+    return (use[0] + "-01", baked_to(dict(d, months=use), {}), [d["data"][m] for m in use]) if run12(use) else None
+
+
+def year_vals(Y, key=None):
+    """今日までの1年の、9つの管区の額（全部の市場・売上）。"""
+    return [sum(calc(rows[i], key or ALL, True)[1] for rows in Y[2]) for i in range(9)]
+
+
+def year_line(lang, Y, i):
+    """答えの2つ目（1年の額）の HTML。"""
+    w, v = W[lang], year_vals(Y)
+    return '<strong>%s</strong> <span class="w">%s</span>' % (esc(w["yv"].format(v=big(v[i], lang))), esc(w["yw"].format(d=day_label(Y[1], lang), r=rank(lang, v, i))))
+
+
+def baked_to(d, part):
+    """焼いた数の、いちばん新しい日。"""
+    import calendar
+    m = d["months"][-1]
+    return part[m]["upto"] if m in part else "%s-%02d" % (m, calendar.monthrange(int(m[:4]), int(m[5:]))[1])
+
+
+def upto_label(ym, lang, part):
+    return W[lang]["upto"].format(m=ym_label(ym, lang), d=int(part[ym]["upto"][8:])) if ym in part else ym_label(ym, lang)
 
 
 def fill(v, lo, hi):
@@ -344,24 +422,24 @@ def lead(v):
 
 
 def rank(lang, v, i):
-    """「9つの管区で◯番」。ほぼ並ぶ組の中の管区は、並ぶ相手を名前で添える（1つの管区だけを言い切らない）。"""
+    """「9つの管区で◯番」。ほぼ並ぶ組の中の管区は、並ぶ相手を添える（1つなら名前・2つからは数。1つの管区だけを言い切らない）。"""
     w, g = W[lang], lead(v)
     k = sorted(range(len(v)), key=lambda j: (-v[j], j)).index(i)
     t = w["r_n"].format(n=ORD[k] if lang == "en" else k + 1) if k else w["r_1"]
     if g and i in g:
         a = [AREAS[j][LI[lang]] for j in g if j != i]
-        t += w["r_tie"].format(a=w["sep"].join(a[:-1]) + (w["sep2"] if len(a) > 1 else "") + a[-1])
+        t += w["r_ties"].format(n=len(a)) if len(a) > 1 else w["r_tie"].format(a=a[0])
     return t
 
 
 ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"]
 
 
-def answer(lang, ym, v, i):
-    """答えの1行（HTML）。v＝9つの管区の額・i＝選んでいる管区。"""
+def answer(lang, ym, v, i, part=()):
+    """答えの1行（HTML）。v＝9つの管区の額・i＝選んでいる管区。途中の月は「月◯万円」と言い切らない。"""
     w = W[lang]
     return '<b class="n">%s</b> <strong>%s</strong> <span class="w">%s</span>' % (
-        esc(AREAS[i][LI[lang]]), esc(w["v"].format(v=money(v[i], lang))), esc(w["when"].format(m=ym_label(ym, lang), r=rank(lang, v, i))))
+        esc(AREAS[i][LI[lang]]), esc(money(v[i], lang) if ym in part else w["v"].format(v=money(v[i], lang))), esc(w["when"].format(m=upto_label(ym, lang, part), r=rank(lang, v, i))))
 
 
 def note(lang, d):
@@ -375,7 +453,7 @@ HOW = {
     "ja": ["待機の代金は、待機を売るだけの額です。待機中に指示で電気を出すと、この額より少なくなります。",
            "一次調整力は、専用線が無くても出せる「オフライン」の枠です。複合商品は、一次調整力・二次調整力②・三次調整力①の3つに、1つの値段でまとめて申し込む形です。二次・三次調整力は、二次調整力②・三次調整力①・三次調整力②を別々に出した分の合計です。どれも、アグリゲーター（電池をまとめて動かす会社）の「簡易指令」というしくみが要ります。",
            "卸電力市場を外すと、毎日すべての時間を待機に出したとして数えます。卸電力市場だけにすると、毎日1回、安い時間に充電し、高い時間に放電したとして数えます（待機を売らないので、4時間ぶんを使い切ります）。",
-           "待機のための電気代は、待機に出した日は毎日引いています。棒の中では、選んだ市場のうち、その月にいちばん大きい色から引いています。量と単価は「数式」の頁にあります。",
+           "待機のための電気代は、待機に出した日は毎日引いています。棒の中では、選んだ市場のうち、その月にいちばん大きい色から引いています。量と単価は「数式」のページにあります。",
            "一次調整力は、その管区に申し込みが1つも無い時間もあります。その時も、前もって見えていた値段で申し込み、一緒に買われる地域で通る時だけ、その値段で数えます。",
            "「充電しながら待機も売る」を「やらない」にすると、充電している時間は待機に出さない形で数え直した額になります。卸電力市場と、待機の市場を両方入れた時だけ変わります。",
            "「手元に残る額」は、売上から、送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）の分・待機のための電気代を引いた額です。アグリゲーターへの手数料・保守・保険・土地代・税・建てるお金は引いていません。容量市場からは何も引いていません。送電の料金は、市場に出さなくても毎月かかるので、選ぶ市場が少ないと、0より小さくなる月や管区があります。"],
@@ -441,13 +519,13 @@ def map_svg(lang, vals, fmt=None, on=-1, top=None):
     return "".join(o)
 
 
-def cols(lang, d, ym, i):
-    """毎月の棒（12か月・全部の市場）→ HTML。台本は、この同じ棒の高さだけを替える（sim-earn.js の bars()）。
+def cols(lang, d, ym, i, part=()):
+    """毎月の棒（続いた12か月と、途中の月・全部の市場）→ HTML。台本は、この同じ棒の高さだけを替える（sim-earn.js の bars()）。
     1つの月の中: u＝全部の市場に出した時の高さ（点線の枠・全部でない時だけ見える）・i が5つの市場と、手元に残る額の順。"""
     ms = d["months"]
-    n, mi = len(ms), ms.index(ym)
-    st = n - 12 if mi >= n - 12 else max(0, mi - 11)      # いつも12か月（数のある初めの月に近い時は、初めの12か月）
-    ms = ms[st:st + 12]
+    n, mi, wd = len(ms), ms.index(ym), min(len(ms), 12 + (ms[-1] in part))
+    st = n - wd if mi >= n - wd else max(0, mi - wd + 1)      # いつも同じ本数（数のある初めの月に近い時は、初めの月から）
+    ms = ms[st:st + wd]
     X = [calc(d["data"][m][i], ALL, True) for m in ms]
     T = [x[1] for x in X]
     top, step = axis(d)
@@ -469,17 +547,17 @@ def cols(lang, d, ym, i):
         num = ("−" if rnd(t) < 0 else "") + ("%.1f" % (abs(rnd(t)) / 100.0) if lang == "en" else format(abs(rnd(t)), ","))
         on = ms[k] == ym
         out.append('<li class="%s"><button type="button" data-ym="%s" aria-pressed="%s" aria-label="%s %s"><span class="p"><b style="bottom:%s%%">%s</b>%s</span><em>%s</em><small>%s</small></button></li>'
-                   % (" ".join(c for c, f in (("on", on), ("k", k in show), ("j", m == 1)) if f), ms[k], "true" if on else "false", ym_label(ms[k], lang), money(t, lang),
-                      pc(pos), num, h, MN[m - 1][:3] if lang == "en" else "%d<span>月</span>" % m, y if k == 0 or m == 1 else ""))
+                   % (" ".join(c for c, f in (("on", on), ("k", k in show), ("j", m == 1), ("pt", ms[k] in part)) if f), ms[k], "true" if on else "false", upto_label(ms[k], lang, part), money(t, lang),
+                      pc(pos), num, h, MN[m - 1][0] + '<span class="x">%s</span>' % MN[m - 1][1:3] if lang == "en" else "%d<span>月</span>" % m, W[lang]["pt"].format(d=int(part[ms[k]]["upto"][8:])) if ms[k] in part else y if k == 0 or m == 1 else ""))
     ax = "".join('<i style="bottom:%s%%"><span>%s</span></i>' % (pc(z + v), "%d" % (v / 100) if lang == "en" else format(v, ",")) for v in range(0, top + 1, step))
     return '<div class="sim-bars"><div class="sim-ax" aria-hidden="true">%s</div><ol class="sim-cols">%s</ol></div>' % (ax, "".join(out))
 
 
-def mix(lang, ym, segs):
+def mix(lang, ym, segs, part=()):
     """選んだ月の中身: 選んだ市場ごとの額（色の見本も兼ねる）。0の市場が在る時だけ、訳を1行（中島さん 2026-12-28「1次＋卸だけなのに全市場だよね」＝全部を選んでも一次だけの月がある）。sim-earn.js の mix() と同じ。"""
     w = W[lang]
     v = [rnd(x) for x in segs]
-    h = '<b>%s</b>' % esc(w["mix"].format(m=ym_label(ym, lang))) + "".join('<span%s><i style="background:%s"></i>%s <em>%s</em></span>' % ("" if x else ' class="z"', COL[k], esc(w["mk"][k]), esc(money(segs[k], lang) if x else W[lang]["nil"])) for k, x in enumerate(v))
+    h = '<b>%s</b>' % esc(w["mix"].format(m=upto_label(ym, lang, part))) + "".join('<span%s><i style="background:%s"></i>%s <em>%s</em></span>' % ("" if x else ' class="z"', COL[k], esc(w["mk"][k]), esc(money(segs[k], lang) if x else W[lang]["nil"])) for k, x in enumerate(v))
     return h + ('<small>%s</small>' % esc(w["zero"]) if 0 in v else "")
 
 
@@ -497,28 +575,51 @@ def about(lang, d):
     return link_check(lang, h)
 
 
-def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
-    """①の道具。d＝data.json。最新の月（ym を渡せばその月）・いちばん多い管区・全部の市場・売上で焼く。"""
-    w, j = W[lang], LI[lang]
-    ym = ym if ym in d["months"] else d["months"][-1]
+def now_data(base=None):
+    f = os.path.join(base or os.path.join(ROOT, "research/bess-day"), "now.json")
+    if not os.path.exists(f):
+        return None
+    with open(f, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def tool(lang, d, step=1, base=None):
+    """売上ラボの道具（2つの頁で同じ物）。step＝焼く段。①＝終わった月のいちばん新しい月の地図と毎月の棒／②＝昨日までの今月の、毎月の棒と一覧。いちばん多い管区・全部の市場・売上で焼く。
+    d＝research/earnings/data.json・base＝日ごとの数の置き場。日ごとの部品（一覧・自分の値段）は scripts/sim_day.py。"""
+    w, j, dy = W[lang], LI[lang], _day()
+    d, part = merge(d, now_data(base))
+    done = [m for m in d["months"] if m not in part]
+    ym = d["months"][-1] if step == 2 else done[-1]
     vals = [calc(r, ALL, True)[1] for r in d["data"][ym]]
     a = max(range(9), key=lambda i: vals[i])
+    Y = year(d, part)
     vals_t = ("; " if lang == "en" else "、").join("%s %s" % (AREAS[i][j], money(vals[i], lang)) for i in range(9))
-    text = {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "less", "more_v", "g_all", "g_net", "sep", "sep2", "bars_h", "bars_net", "mix", "nil", "zero", "same", "none", "foot", "foot_net", "ng_why", "aria", "err", "day", "late")}
+    me = sys.modules.get(__name__) or _self()
+    p = dy.parts(me, lang, ym if step == 2 else None, a, base)
+    text = {"t": {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "r_ties", "less", "more_v", "g_all", "g_net", "bars_h", "bars_net", "mix", "nil", "zero", "same", "none", "foot", "foot_net", "ng_why", "aria", "err",
+                                    "go2", "bar_1", "bar_go", "upto", "pt", "list_h", "net_why", "net_part", "yv", "yw", "yc", "ycn", "ymc", "ymn")}, "c": p["C"]}
     # 「料金を引いた後」は額が全部替わるので、畳む所の外でいつも見せる（12/28 中島さん「ボタンの押し方によって数字が変わる」＝閉じた所に隠れたまま効いていた）
-    pick = picks(pk(w["month"], month_box(lang, d["months"], ym) + '<p class="sim-late" hidden></p>', "pk-m") + pk(w["g_mkt"], choose("preset", w["presets"]))
-                 + '<div class="pk pk-net">%s</div>' % toggle("net", w["s_net"], on=False)
-                 + more(lang, "".join(toggle("mk", w["mk"][k], COL[k], data='data-k="%d"' % k) for k in range(5)) + toggle("ng", w["s_ng"])))
+    pick = picks(pk(w["month"], month_box(lang, d["months"], ym) + p["day"], "pk-m") + p["bid"] + pk(w["g_mkt"], choose("preset", w["presets"]), "dy-gm")
+                 + '<div class="pk pk-net">%s<p class="net-n" hidden></p></div>' % toggle("net", w["s_net"], on=False)
+                 + more(lang, "".join(toggle("mk", w["mk"][k], COL[k], data='data-k="%d"' % k) for k in range(5)) + toggle("ng", w["s_ng"]) + p["by"]) + p["own"])
     return "\n".join([
-        '<figure class="c56fig sim-v" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
-        pick,
-        '<div class="sim-hd">%s<p class="sim-a1" role="status">%s</p></div>' % (views(lang, 0), answer(lang, ym, vals, a)),
-        '<div class="sim-two"><div class="sim-card c1"><p class="h">%s</p>%s</div>' % (esc(w["map_h"]), map_svg(lang, vals, on=a)),
-        '<div class="sim-card c2"><p class="h"><span class="t">%s</span><a class="sim-dayl" target="_top" href="%s-day?view=month" data-sim-link data-view="month"><span>%s</span><i aria-hidden="true">→</i></a></p><p class="sim-keys mix">%s</p>%s</div></div>'
-        % (esc(w["bars_h"].format(a=AREAS[a][j])), BASE_PATH[lang], esc(w["day"].format(m=int(ym[5:]), MM=MN[int(ym[5:]) - 1])), mix(lang, ym, calc(d["data"][ym][a], ALL, True)[0]), cols(lang, d, ym, a)),
-        '<p class="sim-foot"><span class="t">%s</span> <span class="sim-upd"></span></p>' % esc(w["foot"]),
-        formula_cta(lang),
-        '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
+        '<figure class="c56fig sim-v sim-dy" id="%s" data-sim-tool data-lang="%s" data-step="%d" data-src="/research/earnings/data.json" data-day="/research/bess-day/" data-baked="%s" data-a="%d">'
+        % ("f56-day" if step == 2 else "f56-map", lang, step, baked_to(d, part), a),
+        dy.DEFS, pick,
+        '<div class="sim-band" inert>%s<p><b class="n"></b> <span class="m"></span> <strong class="v"></strong></p>%s%s</div>' % (home_btn(lang), step_btn(lang, -1), step_btn(lang, 1)),
+        '<div class="sim-hd">%s%s<div class="sim-an"><p class="sim-a1" role="status">%s</p><p class="sim-yr"%s>%s</p></div></div>'
+        % (views(lang, step), home_btn(lang), answer(lang, ym, vals, a, part), "" if Y else " hidden", year_line(lang, Y, a) if Y else ""),
+        '<div class="sim-ar" role="group" aria-label="%s">%s</div>' % (attr(w["ar"]), "".join('<button type="button" data-n="%d" aria-pressed="%s"><span>%s</span><em>%s</em></button>' % (i, "true" if i == a else "false", esc(AREAS[i][j]), esc(money(vals[i], lang))) for i in range(9))),
+        '<div class="sim-two"><div class="sim-card c1"><p class="h"><span class="t">%s</span><span class="sim-mt" role="group" aria-label="%s"%s>%s</span></p><p class="sim-mc">%s</p>%s</div>'
+        % (esc(w["map_h"]), attr(w["yg"]), "" if Y else " hidden", "".join('<button type="button" data-y="%d" aria-pressed="%s">%s</button>' % (k, "false" if k else "true", esc(t)) for k, t in enumerate(w["yt"])),
+           esc(w["ymc"].format(m=upto_label(ym, lang, part))), map_svg(lang, vals, on=a)),
+        '<div class="sim-card c2"><p class="h"><span class="t">%s</span><a class="sim-dayl" target="_top" href="%s-day" data-sim-link data-step="2"><span>%s</span><i aria-hidden="true">→</i></a></p><p class="sim-keys mix mm">%s</p>%s</div>'
+        % (esc(w["bars_h"].format(a=AREAS[a][j])), BASE_PATH[lang], esc(w["go2"].format(m=ym_label(ym, lang))), mix(lang, ym, calc(d["data"][ym][a], ALL, True)[0], part), cols(lang, d, ym, a, part)),
+        '<div class="sim-card c3"><p class="h"><span class="t">%s</span></p>%s</div>' % (esc(w["list_h"].format(a=AREAS[a][j], m=ym_label(ym, lang))), p["list"]),
+        p["table"] + "</div>",
+        '<p class="sim-foot"><span class="t">%s</span> <span class="sim-upd"></span>%s</p>' % (esc(w["foot"]), ' <span class="dy-free">%s</span>' % esc(dy.free(lang)) if step == 2 else ""),
+        formula_cta(lang), p["sum"],
+        '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=upto_label(ym, lang, part), vals=vals_t)),
         '<script type="application/json" class="sim-text">%s</script>' % json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "</figure>"])
 
@@ -610,8 +711,8 @@ def head():
 
 
 def scripts(suf):
-    """頁の終わりの台本。suf＝住所の終わり（""＝試算する・"-day"＝1日）。"""
-    fs = ["sim.js"] + {"": ["sim-earn.js"], "-day": ["sim-day.js"]}.get(suf, [])
+    """頁の終わりの台本。suf＝住所の終わり（""・"-day" の2頁は、同じ道具）。"""
+    fs = ["sim.js"] + (["sim-day.js", "sim-earn.js"] if suf in ("", "-day") else [])
     return "\n".join('<script src="%s" defer></script>' % ver(f) for f in fs)
 
 
@@ -649,11 +750,6 @@ def _day():
     return m
 
 
-def day_tool(lang, base=None):
-    """「1日の動き」（scripts/sim_day.py）。"""
-    return _day().tool(sys.modules.get(__name__) or _self(), lang, base)
-
-
 def day_about(lang):
     """「1日の動き」の数え方と出どころ（「この計算の説明を読む」の中に置く）。"""
     return _day().about(sys.modules.get(__name__) or _self(), lang)
@@ -673,7 +769,49 @@ def load():
         return json.load(fh)
 
 
+def day_pages(today=None):
+    """売上ラボの2つの頁（日英中）に焼いてある絵を、いちばん新しい日で焼き直す（段①の今月の棒と、段②の一覧が毎日替わる）。絵が替わった頁だけ書き、更新の日と sitemap の日も同じ日にする。→ 書いた頁。
+    前は焼いた日が手で直すまで残り、開いた瞬間だけ前の日の額が出て、台本が動くと新しい日に替わっていた（2026-12-30）。"""
+    import datetime
+    t0, out, sm = today or datetime.date.today(), [], os.path.join(ROOT, "sitemap.xml")
+    iso, fig = t0.isoformat(), re.compile(r'<figure class="[^"]*" id="f56-(?:map|day)".*?</figure>', re.S)
+    say = {"ja": "%d.%02d.%02d" % (t0.year, t0.month, t0.day), "zh": "%d.%02d.%02d" % (t0.year, t0.month, t0.day),
+           "en": "%s %d, %d" % (["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][t0.month - 1], t0.day, t0.year)}
+    baked = re.compile(r'data-baked="([^"]*)"')
+    for step, lang, p in [(n, g, x % u) for n, u in ((1, ""), (2, "-day")) for g, x in (("ja", "column-bess-earnings%s.html"), ("en", "en/column-bess-earnings%s.html"), ("zh", "zh-column-bess-earnings%s.html"))]:
+        f = os.path.join(ROOT, p)
+        with open(f, encoding="utf-8") as fh:
+            s = fh.read()
+        old, new = fig.findall(s), tool(lang, load(), step=step).strip()
+        if len(old) != 1 or not fig.fullmatch(new):
+            raise SystemExit("NG %s: 絵の所が1つに決まらない（書かない）" % p)
+        a, b = baked.search(old[0]).group(1), baked.search(new).group(1)
+        upd = re.search(r'<span class="sim-upd">.*?</span>', old[0], re.S)   # 図の下の「更新」は、頁を組む時に入れた物を持ち越す（日は下で今日に替える）
+        new = new.replace('<span class="sim-upd"></span>', upd.group(0)) if upd else new
+        if b < a or new == old[0]:
+            continue
+        s = s.replace(old[0], new)
+        s = re.sub(r'(?<="dateModified": ")\d{4}-\d\d-\d\d(?=")', iso, s)
+        s = re.sub(r'<time datetime="[^"]*" data-c56-last>[^<]*</time>', '<time datetime="%s" data-c56-last>%s</time>' % (iso, say[lang]), s)
+        with open(f, "w", encoding="utf-8") as fh:
+            fh.write(s)
+        out.append(p)
+    if out:
+        with open(sm, encoding="utf-8") as fh:
+            x = fh.read()
+        for p in out:
+            loc = re.escape("<loc>https://www.scix.co.jp/%s</loc>" % p[:-5])
+            x = re.sub(r"(%s(?:(?!</url>).)*?<lastmod>)[^<]*" % loc, lambda m: m.group(1) + iso, x, flags=re.S)
+        with open(sm, "w", encoding="utf-8") as fh:
+            fh.write(x)
+    return out
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["day"]:
+        x = day_pages()
+        print("売上ラボの頁を焼き直した: %d %s" % (len(x), " ".join(x)))
+        sys.exit(0)
     if sys.argv[1:2] == ["stamp"]:
         x = stamp("--check" not in sys.argv)
         print(("印が違う頁" if "--check" in sys.argv else "印を打ち直した頁") + ": %d %s" % (len(x), " ".join(x)))

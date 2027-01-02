@@ -4,7 +4,7 @@
 
 scripts/build_newsroom.py が使う（この台本だけを走らせる事はない）。受け持ちは3つ:
   1. 取り出し  extract(outlet, html)   配信先の公開の頁（PR TIMES・ValuePress!）から、当社が配信した本の本文を段の並びにする。
-  2. 検査      body_problems(body)     本文に、公開の倉に載せない物が入っていないかを見る（1つでもあれば頁にしない＝一覧の行だけ）。
+  2. 検査      body_problems(body, page)  本文に、公開の倉に載せない物が入っていないかを見る（1つでもあれば頁にしない＝一覧の行だけ）。
   3. 頁        render_page(...)        動かない自社の頁（全文・出典の書き方・データの住所・配信先・蓄電所マーケットの入口・窓口・NewsArticle）。
 
 本文は配信した本の字のまま（言い直さない）。変えるのは形だけ:
@@ -14,7 +14,7 @@ scripts/build_newsroom.py が使う（この台本だけを走らせる事はな
 
 載せない物（O16-19・O16-7・O07-60）: 価格・単価・手数料・工事費負担金の額・利回り・区分ごとの相場・売主や窓口や関係者の名前と連絡先・
 住所・地番・座標・案件の番号と個別の案件名・社内メモ・取引の実績（成約件数・取扱高・取引先名）・先行買取・NDA の相手の名前。
-市場の公表価格（落札価格・上限価格・エリアプライスなど）は書いてよい。機械で見切れない物（個別の案件名・人の名前）は、頁にする前に人の目でも読む。
+市場の公表価格（落札価格・上限価格・エリアプライスなど）は書いてよい。売上ラボの頁を指す本の、当社が計算した売上の額（○万円）だけは通す（狭い例外＝下の LAB_*）。機械で見切れない物（個別の案件名・人の名前）は、頁にする前に人の目でも読む。
 名前そのものを公開の倉に書けない語（NDA の相手の名前など）は、倉の外のファイルを環境変数 SCIX_NG_WORDS_FILE で渡して見る（private_words）。
 """
 from __future__ import annotations  # launchd の python3 は 3.9
@@ -24,6 +24,7 @@ import html
 import json
 import os
 import re
+import unicodedata
 import urllib.parse
 from html.parser import HTMLParser
 
@@ -323,11 +324,12 @@ ORG_RX = re.compile(r"(?:[一-龥ァ-ヶーA-Za-zＡ-Ｚａ-ｚ0-9&＆・]{1,24}
                     r"|(?:株式会社|合同会社|有限会社|合資会社)(?:[一-龥ァ-ヶーA-Za-zＡ-Ｚａ-ｚ0-9&＆・ ]{1,24})"
                     r"|（株）|\(株\)|㈱|㈲")
 NUM = r"[0-9０-９][0-9０-９,，.．]*"
+PRICE = "価格・単価・相場"                      # この決まりにだけ、下の LAB_* の狭い例外がある
 RULES = [
     ("手数料・利回り", re.compile(r"手数料|仲介料|紹介料|利回り|IRR|収益率|commission|brokerage fee|\byield", re.I)),
     ("取引の実績", re.compile(r"成約|取扱高|取扱件数|取引先|売却実績|販売実績|仲介実績|track record", re.I)),
     ("先行買取", re.compile(r"先行買取|先行取得")),
-    ("価格・単価・相場", re.compile(r"仕入|販売価格|売値|売価|希望価格|売買価格|買取価格|譲渡価格|坪単価|相場"
+    (PRICE, re.compile(r"仕入|販売価格|売値|売価|希望価格|売買価格|買取価格|譲渡価格|坪単価|相場"
                               r"|%s\s*(?:兆|億|万)\s*(?:%s)?\s*(?:万\s*)?円|万円\s*[/／]|[¥￥$＄]\s*%s|%s\s*(?:million|billion)\s*(?:yen|JPY)" % (NUM, NUM, NUM, NUM), re.I)),
     ("工事費負担金の額", re.compile(r"負担金[^。\n]{0,24}?%s\s*(?:億|万|千)?\s*円" % NUM)),
     ("住所・地番・座標", re.compile(r"地番|番地|丁目|%s\s*番\s*%s|字[一-龥]{1,6}%s|[23]\d\.\d{3,}\s*[,、，]\s*1[234]\d\.\d{3,}" % (NUM, NUM, NUM))),
@@ -338,6 +340,19 @@ RULES = [
     ("社内の語", re.compile(r"社内メモ|内部参考|仕入値|owner限定|売主名|元付")),
 ]
 NG_FILE_ENV = "SCIX_NG_WORDS_FILE"
+
+# 狭い例外（2026-12-30）: 公表データから当社が計算した「2MW の蓄電所1基の売上」は、売上ラボの頁に毎日だれでも見られる形で出ている。その額の字だけを通す
+# （案件の価格・土地代・負担金・手数料は今までどおり止める。PRICE のほかの決まりは1つも変わらない）。下の全部が揃った額だけで、迷う形は止める側に倒す。
+#   本    … 関係する頁（releases.json の page）が LAB_PAGES に在る／題に「売上」か「稼」が在る／題か本文に「当社の計算」か「当社が計算」が在る
+#   額    … 形が「数字＋万円」だけで1億円より小さい（億・円・千円・¥・幅の「〜」・後ろの「/」・間の空いた字は止まる）／すぐ前が、地域・日・月・売上の字（LAB_LEAD）
+#   まわり … 額の在る段・その章の見出し【…】・すぐ上の札の行（「。」で終わらない短い行）に、値段や払うお金・よその蓄電所の語（LAB_STOP）が無い／その章に「売上」か「稼」が在る
+# page を渡さない所（計算の元の Excel・PDF＝newsroom_files.py、媒体の記事の題＝build_newsroom.media_text_problems）には、例外は無い。
+LAB_PAGES = tuple("/column-bess-earnings" + x for x in ("", "-day", "-areas", "-markets", "-skill", "-sources"))   # -build（建てる所と売り案件の本）・-actuals（よその実績）は入れない
+LAB_SALES = re.compile(r"売上|稼")
+LAB_CALC = re.compile(r"当社の計算|当社が計算")
+LAB_LEAD = re.compile(r"(?:北海道|東北|東京|中部|北陸|関西|中国|四国|九州|[0-9][日月]|[次前]の[日月]|売上|稼ぎ)(?:は|が|で|では|の|も)?、?(?:月|1日)?約?$")
+LAB_STOP = re.compile(r"[価値費税賃金坪払借貸譲損罰]|(?<![無資])料|代(?!表)|地(?!域)|資(?![料源])|買(?!われ)|売(?!上|り上)|[あ当]たり|につき|k[Ww]|m2"
+                      r"|工事|建設|設備|撤去|造成|案件|物件|権利|契約|見積|査定|落札|入札|購入|取得|仕入|補助|予算|保[険証]|報酬|利(?!用)|客|他社|よそ|事業者|所有|実際|実績(?!データ)")
 
 
 def private_words() -> list:
@@ -357,8 +372,38 @@ MAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 TEL_RX = re.compile(r"(?<![\d.])0\d{1,4}[-‐ー－ ]\d{1,4}[-‐ー－ ]\d{3,4}(?!\d)")
 
 
-def body_problems(body: dict) -> list:
+def _flat(s: str) -> str:
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s))
+
+
+def lab_release(body: dict, page: str | None, text: str) -> bool:
+    """売上ラボの売上の額を通してよい本か（LAB_* の「本」の条件）。"""
+    at = (page or "").split("#")[0].split("?")[0].rstrip("/")
+    return at in LAB_PAGES and bool(LAB_SALES.search(body.get("title", "")) and LAB_CALC.search(text))
+
+
+def lab_amount(text: str, m) -> bool:
+    """PRICE に当たった1か所が、売上ラボの売上の額として通してよい物か（LAB_* の「額」と「まわり」の条件）。"""
+    if not re.fullmatch(NUM + "万円", m.group(0)) or re.match(r"\s*[/／]", text[m.end():]):
+        return False
+    try:
+        if float(_flat(m.group(0)[:-2]).replace(",", "")) >= 10000:
+            return False
+    except ValueError:
+        return False
+    if not LAB_LEAD.search(_flat(text[text.rfind("\n", 0, m.start()) + 1:m.start()])):
+        return False
+    lines, i = [_flat(x) for x in text.split("\n")], text.count("\n", 0, m.start())
+    heads = [k for k, x in enumerate(lines) if re.fullmatch(r"【.+】", x)]
+    top, end = max([k for k in heads if k <= i], default=0), min([k for k in heads if k > i], default=len(lines))
+    label = next((x for x in reversed(lines[:i]) if x and not re.match(r"[a-z]+:|/", x)), "")   # リンクの行き先の行は飛ばす
+    near = [lines[i], lines[top] if top in heads else "", label if len(label) <= 60 and not label.endswith("。") else ""]
+    return bool(LAB_SALES.search("".join(lines[top:end]))) and not any(LAB_STOP.search(x) for x in near)
+
+
+def body_problems(body: dict, page: str | None = None) -> list:
     """本文に載せない物が入っていないか。入っていれば訳の並び（空なら頁にしてよい）。
+    page＝その本の関係する頁（releases.json の page）。渡した時だけ、売上ラボの売上の額の狭い例外（LAB_*）を見る。
     body["allow"]＝[{"text": 本文の中の字, "why": 訳}] は、人が読んで「載せない物ではない」と確かめた言い回し（その字だけ検査から外す）。"""
     text = body_text(body)
     for a in body.get("allow", []):
@@ -369,9 +414,9 @@ def body_problems(body: dict) -> list:
         text = text.replace(a["text"], " ")
     for s in OWN_ADDR + PUBLIC_ORGS:
         text = text.replace(s, " ")
-    out = []
+    out, lab = [], lab_release(body, page, text)
     for name, rx in RULES:
-        m = rx.search(text)
+        m = next((x for x in rx.finditer(text) if not (lab and name == PRICE and lab_amount(text, x))), None)
         if m:
             out.append(f"{name}: 「{_near(text, m)}」")
     for m in MAIL_RX.finditer(text):

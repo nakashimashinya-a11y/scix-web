@@ -35,6 +35,7 @@
 from __future__ import annotations  # launchd の python3 は 3.9
 
 import datetime
+import functools
 import json
 import os
 import re
@@ -48,6 +49,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from inject_stats import BAND_EVERY, NEW_DAYS, _esc, cod_bucket, cod_sort_key, cod_text, is_new  # noqa: E402
 import market_data_more as more  # noqa: E402  2026-11-25 足した集計の段（カードの段・土地・見た人の数・管内×規模・管内×運転開始・リクエストと売り物）
+import ogp_cards  # noqa: E402  頁を渡した時の絵（市場ノート・市場データ・売上ラボ。表に無い頁は共通の1枚）
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 from build_ga_tag import TAGS as GA_BLOCK  # noqa: E402  全頁と同じ GA の区画（本番以外・自動操作は送らない・社内の印）と LinkedIn のタグ（入力のフォームの無い頁）
 
@@ -90,6 +92,9 @@ def fiscal_half(ym: str) -> str:
     return f"{fy}年度{'上期' if 4 <= m <= 9 else '下期'}"
 
 
+NO_STAGE = "段階の記録なし"   # projects.json の status が null の案件（電力の手続きの段の記録が1つも無い・2026-12-30）
+
+
 def stats(ps, today):
     today_ym = today.strftime("%Y-%m")
     mws = [p["mw"] for p in ps if isinstance(p.get("mw"), (int, float))]
@@ -112,7 +117,7 @@ def stats(ps, today):
                     for a in {p.get("area") for p in ps if p.get("area")}},
         "pref": Counter(p.get("pref") for p in ps if p.get("pref")),
         "scheme": Counter(p.get("scheme") or "確認中" for p in ps),
-        "status": Counter(p.get("status") or "確認中" for p in ps),
+        "status": Counter(p.get("status") or NO_STAGE for p in ps),
         "live": sum(1 for p in ps if p.get("live")),
         "ym_known": len(ym), "half": half,
         # 中央値は表（管内ごと・取得の形別・電圧別）と同じ決め方＝_med（偶数個なら真ん中2つの平均）。頁に出すときは _g を通す（16.5・16 の形）
@@ -450,7 +455,7 @@ FOOTER = """<footer class="scix-footer">
         <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
-      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+      <div class="scix-footer-copyright">&copy; 2025–2027 Science X Inc. All Rights Reserved.</div>
     </div>
   </div>
 </footer>"""
@@ -480,11 +485,11 @@ def head(title, desc, path, jsonld, robots="index,follow,max-image-preview:large
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="ScienceX">
-<meta property="og:image" content="{BASE}/img/ogp-m.png">
+<meta property="og:image" content="{BASE}{ogp_cards.image(path)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{_esc(title)}">
 <meta name="twitter:description" content="{_esc(desc)}">
-<meta name="twitter:image" content="{BASE}/img/ogp-m.png">
+<meta name="twitter:image" content="{BASE}{ogp_cards.image(path)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'">
@@ -528,7 +533,7 @@ EN_ORG = {"@type": "Organization", "@id": BASE + "/#organization", "name": "Scie
 
 CTA = """<section class="cta"><div class="container">
   <h2>案件そのものは、蓄電所マーケットでご覧いただけます</h2>
-  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、必須は連絡先と、希望の価格・渡し方・時期だけです。</p>
+  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、必須は連絡先と、希望販売価格・渡し方・時期だけです。</p>
   <a class="btn-primary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る →</a>
   <a class="btn-secondary" href="/sourcing">無料で売却査定を依頼する</a>
 </div></section>
@@ -571,6 +576,63 @@ def _med(xs):
 
 def _g(v):
     return f"{v:g}" if _num(v) else "—"
+
+
+# ---------------------------------------------------------------- 連系までの月数を数えた範囲（2026-12-31）
+# 一覧の leadMonths は、工事費負担金を払い終えた・もうつながっている・予定がずっと先の案件では空にしてある（build_projects_json.py の cod_info）。
+# 「月数が無い」のではないので、除いた件数を生成器の控え（projects.json の leadSummary・件数だけ）から書く。
+@functools.lru_cache(maxsize=1)
+def lead_summary():
+    try:
+        with open(os.path.join(ROOT, "projects.json"), encoding="utf-8") as f:
+            return json.load(f).get("leadSummary")
+    except (OSError, ValueError):
+        return None
+
+
+def lead_scope(lang):
+    """表の題や書き出しに添える、数えた範囲。"""
+    return {"ja": "工事のお金を払い終えた案件などを除いた", "en": "projects that have already paid the grid construction cost, are already connected or are planned much later are left out",
+            "zh": "不含已付清并网工程费等的项目"}[lang]
+
+
+def lead_left_out(n, k, lang, d=None):
+    """n 件のうち、月数を数えた k 件のほかの案件が何か。控えが無いか数が合わない時は、件数の内訳を書かない。
+    d＝数えた時の控え（書かなければ今の一覧の控え）。日を決めて数えた頁（年の調べ）は、その日の控えか、無ければ {} を渡す（今の控えを混ぜない）。"""
+    r, d = n - k, lead_summary() if d is None else d
+    if not r:
+        return ""
+    e = (d or {}).get("excluded") or {}
+    if d and d["withMonths"] - sum(e.values()) == k and d["none"] + sum(e.values()) == r:
+        a, p, c, f = d["none"], e["paid"], e["live"], e["later"]
+        return {"ja": (f"全{n}件のうち残りの{r}件は数えていません。月数が無い案件が{a}件、工事のお金を払い終えた案件が{p}件、もうつながっている案件が{c}件、"
+                       f"運転開始の予定が、いまから月数を足した月より1年を超えて先の案件が{f}件です。払い終えた案件を除くのは、月数がもう進んでいるからです。"),
+                "en": (f"The other {r} of the {n} projects are not counted: {a} have no figure, {p} have already paid the grid construction cost (their months are already running), "
+                       f"{c} are already connected, and {f} are planned to start operating more than a year later than the months suggest."),
+                "zh": (f"全部{n}个项目中，其余{r}个未计入：没有月数的{a}个，已付清并网工程费的{p}个（月数已开始计算），已经并网的{c}个，"
+                       f"预计投运时间比按月数推算的时间晚一年以上的{f}个。")}[lang]
+    return {"ja": f"全{n}件のうち残りの{r}件は、月数が無いか、工事のお金を払い終えた案件・もうつながっている案件・運転開始の予定がずっと先の案件なので、数えていません。",
+            "en": f"The other {r} of the {n} projects are not counted: they have no figure, have already paid the grid construction cost, are already connected, or are planned much later.",
+            "zh": f"全部{n}个项目中，其余{r}个没有月数，或已付清并网工程费、已经并网、预计投运时间晚很多，因此未计入。"}[lang]
+
+
+def lead_with_excluded(lead_ps, lang):
+    """除いた案件も入れると割合がどう変わるか（九州の2年超・東京の1年以内）。控えが無い・件数が少ない管区は書かない。"""
+    by = (lead_summary() or {}).get("byArea") or {}
+    out = []
+    for area, en, key, hit in (("九州", "Kyushu", "over24", lambda m: m > 24), ("東京", "Tokyo", "within12", lambda m: m <= 12)):
+        a, xs = by.get(area), [p["leadMonths"] for p in lead_ps if p.get("area") == area]
+        if not a or len(xs) < MIN_GROUP or a["n"] <= len(xs):
+            continue
+        h, k = sum(1 for m in xs if hit(m)), len(xs)
+        pa, pk = f"{100 * a[key] / a['n']:.0f}", f"{100 * h / k:.0f}"
+        if lang == "ja":
+            what = "2年を超える" if key == "over24" else "1年以内の"
+            out.append(f"{area}で{what}案件は、除いた案件も入れると{a['n']}件のうち{a[key]}件（{pa}%）、除くと{k}件のうち{h}件（{pk}%）です。")
+        else:
+            what = "over two years" if key == "over24" else "within one year"
+            out.append(f" In {en}, {a[key]} of {a['n']} projects ({pa}%) are {what} with the left-out projects included, and {h} of {k} ({pk}%) without them.")
+    return "".join(out)
 
 
 def extra_stats(ps):
@@ -775,9 +837,9 @@ def cite_html(lang, name, url, updated, extra=""):
     t = f'<time datetime="{_esc(updated)}">{_esc(updated)}</time>'
     if lang == "ja":
         return (f'<div class="cite" id="cite"><div class="cite-h">引用のしかた</div>'
-                f'<p>この頁の数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p>'
+                f'<p>このページの数字・図表の引用を歓迎します。記事・資料・社内の検討にお使いいただくときは、出典として次の1行をお書きください。</p>'
                 f'<p class="cite-line">出典: サイエンスエックス株式会社『{_esc(name)}』（{_esc(updated)} 更新） {_esc(url)}</p>'
-                f'<p class="cite-meta">頁の住所: <a href="{_esc(url)}">{_esc(url)}</a>　更新日: {t}</p>{extra}</div>')
+                f'<p class="cite-meta">ページのURL: <a href="{_esc(url)}">{_esc(url)}</a>　更新日: {t}</p>{extra}</div>')
     if lang == "zh":
         return (f'<div class="cite" id="cite"><div class="cite-h">引用方法</div>'
                 f'<p>欢迎引用本页的数字与图表。在文章、资料或内部研讨中使用时，请按下面的格式注明出处。</p>'
@@ -850,7 +912,7 @@ def summary_rows(ps, s, x, generated, today):
             (f"上位10の外の{k}都道府県（と所在県が確認中の案件）", f"The other {k} prefectures (and projects whose prefecture is under review)"))
     for kind, key, lab in (("電圧区分", "voltage", "By voltage class"), ("取得の形", "scheme", "By structure"), ("進み具合", "status", "By status")):
         lk = {"voltage": "volt", "scheme": "scheme", "status": "status"}[key]
-        for k, c in Counter(p.get(key) or "確認中" for p in ps).most_common():
+        for k, c in Counter(p.get(key) or (NO_STAGE if key == "status" else "確認中") for p in ps).most_common():
             add((kind, lab), (k, _en_label(lk, k)), ("", ""), c, U, n)
     for v in x["vrows"]:
         for sc in x["scols"]:
@@ -864,12 +926,13 @@ def summary_rows(ps, s, x, generated, today):
         add(("規模の中央値（電圧別）", "Median size by voltage class"), (v, _en_label("volt", v)), ("", ""), _g(med), ("MW（中央値）", "MW (median)"), k)
     for ja, en in LEAD_BANDS:
         add(("連系までの月数の区分", "Months to grid connection (bands)"), (ja, en), ("", ""), s["bands"].get(ja, 0), U, len(s["lead"]),
-            (f"月数の無い{n - len(s['lead'])}件は除く・起点は回答書の記載のまま", f"Excludes {n - len(s['lead'])} projects without a figure; start point as written in the utility's answer"))
+            (f"月数の無い案件と、工事のお金を払い終えた・もうつながっている・予定がずっと先の案件、あわせて{n - len(s['lead'])}件は除く。起点は回答書の記載のまま",
+             f"Excludes {n - len(s['lead'])} projects that have no figure, have already paid the grid construction cost, are already connected or are planned much later; start point as written in the utility's answer"))
     for kind, rws, other, lk in ((("連系までの月数（取得の形別）", "Months to grid connection by structure"), x["lead_s"], x["lead_s_other"], "scheme"),
                                  (("連系までの月数（電圧別）", "Months to grid connection by voltage class"), x["lead_v"], x["lead_v_other"], "volt")):
         for r in rws:
             add(kind, (r["k"], _en_label(lk, r["k"])), ("中央値", "median"), _g(r["med"]), ("か月", "months"), r["n"],
-                ((f"月数のある{MIN_GROUP}件未満の区分（{other}件）は除く" if other else ""), (f"Groups with fewer than {MIN_GROUP} figures ({other} projects) excluded" if other else "")))
+                ((f"数えた案件が{MIN_GROUP}件未満の区分（{other}件）は除く" if other else ""), (f"Groups with fewer than {MIN_GROUP} figures ({other} projects) excluded" if other else "")))
             for ja, en in LEAD_BANDS:
                 add(kind, (r["k"], _en_label(lk, r["k"])), (ja, en), r["bands"].get(ja, 0), U, r["n"])
     for h, c in sorted(s["half"].items()):
@@ -1083,15 +1146,15 @@ def section_year(ps, s, today, lang):
     if ja:
         head_, h2 = "動き出す年", f"{y}年に動き出す予定の売り案件は{n}件"
         txt = (f"運転開始の予定の月が決まっている{s['ym_known']}件のうち、{y}年の1月から12月までに動き出す予定の案件です。"
-               + (f"県では、{_esc(top[0][0])}が{top[0][1]}件でいちばん多くなっています。" if lead else "") + "予定の月は、売りに出している会社の資料にある日付です。")
+               + (f"県では、{_esc(top[0][0])}が{top[0][1]}件でいちばん多くなっています。" if lead else "") + "予定の月は、売りに出している会社の資料や連絡などをもとに、当社が一覧に載せた月です。当社が約束するものではありません。")
         names = ("3か月ごと", "管内ごと", "取得の形")
-        note = f"上の図の「年度」は4月はじまりですが、ここは1月から12月までの1年で数えています。{YEAR_KEEP}件より少ない管内は「その他」にまとめました。当社の観測で、市場全体の数ではありません。"
+        note = f"上の図の「年度」は4月はじまりですが、ここは1月から12月までの1年で数えています。{YEAR_KEEP}件より少ない管内は「その他」にまとめました。電線につながる月だけが分かっている案件は、その月で数えました。同じ土地を完成渡しと権利譲渡の両方で売りに出している所は、取得の形ごとに1件と数えています。当社の観測で、市場全体の数ではありません。"
     else:
         head_, h2 = "Start year", f"{n} listed projects plan to start operating in {y}"
         txt = (f"Of the {s['ym_known']} projects with a planned operation month, these plan to start between January and December {y}. "
-               + (f"By prefecture, {_esc(_en_label('pref', top[0][0]))} has the most, with {top[0][1]}. " if lead else "") + "The planned months come from the sellers&rsquo; documents.")
+               + (f"By prefecture, {_esc(_en_label('pref', top[0][0]))} has the most, with {top[0][1]}. " if lead else "") + "Each planned month is the one ScienceX shows in its listings, based on documents and messages from the seller. It is not a promise by ScienceX.")
         names = ("By quarter", "By grid area", "By structure")
-        note = f"The chart above uses Japanese fiscal years, which start in April; this one uses the calendar year. Grid areas with fewer than {YEAR_KEEP} projects are grouped as &ldquo;Other&rdquo;. These are ScienceX&rsquo;s own listings, not the whole Japanese market."
+        note = f"The chart above uses Japanese fiscal years, which start in April; this one uses the calendar year. Grid areas with fewer than {YEAR_KEEP} projects are grouped as &ldquo;Other&rdquo;. Where only the grid-connection month is known, the project is counted by that month. A site listed both as a completed plant and as a rights transfer counts as two listings. These are ScienceX&rsquo;s own listings, not the whole Japanese market."
     ent = YEAR_ENTRY.get(y)
     link = ("" if not ent else
             f'  <p style="margin-top:12px;font-weight:700"><a class="bt-go" href="https://dealroom.scix.co.jp/catalog/cod/{ent}" target="_top">{y + 1}年3月までに動き出す見込みの案件を、1件ずつ見る →</a></p>\n' if ja else
@@ -1115,8 +1178,8 @@ def section_lead_by_scheme(x, s, lang):
     n, k = x["n"], x["n_lead"]
     if not x["lead_s"]:
         return ""
-    h1_, h2_, h3_ = {"ja": ("取得の形", "月数のある件", "中央値"), "en": ("Structure", "Projects with a figure", "Median"),
-                     "zh": ("取得方式", "有月数的项目", "中位数")}[lang]
+    h1_, h2_, h3_ = {"ja": ("取得の形", "数えた件", "中央値"), "en": ("Structure", "Projects counted", "Median"),
+                     "zh": ("取得方式", "计入的项目", "中位数")}[lang]
     head = [h1_, h2_, h3_] + [(ja if J else (_zh_label("band", ja) if lang == "zh" else en)) for ja, en in LEAD_BANDS]
     unit_m = {"ja": "か月", "en": " months", "zh": "个月"}[lang]
     body = "".join(
@@ -1124,23 +1187,23 @@ def section_lead_by_scheme(x, s, lang):
         + "".join(f'<td class="n">{r["bands"].get(ja, 0)}</td>' for ja, _ in LEAD_BANDS) + "</tr>" for r in x["lead_s"])
     if J:
         vmed = "、".join(f"{_vl(r['k'], lang)}が{_g(r['med'])}か月（{r['n']}件）" for r in x["lead_v"])
-        other = f"月数のある件が{MIN_GROUP}件未満の取得の形（{x['lead_s_other']}件）は表に出していません。" if x["lead_s_other"] else ""
+        other = f"数えた案件が{MIN_GROUP}件未満の取得の形（{x['lead_s_other']}件）は表に出していません。" if x["lead_s_other"] else ""
         return f"""<section class="md" id="lead-structure"><div class="container">
   <div class="section-label">連系までの月数×取得の形</div>
   <h2 class="md-h">連系までの月数を、取得の形ごとに</h2>
-  <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」がある{k}件を、取得の形ごとに数えました（全{n}件のうち{n - k}件は月数が無く、数えていません）。{f"電圧で分けると、中央値は{vmed}です。" if vmed else ""}</p>
-  <div class="md-scroll"><table class="md-t"><caption>取得の形ごとの、回答書の連系までの月数（中央値と区分ごとの件数・月数のある{k}件）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
+  <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」を、{lead_scope("ja")}{k}件で、取得の形ごとに数えました。{lead_left_out(n, k, "ja")}{f"電圧で分けると、中央値は{vmed}です。" if vmed else ""}</p>
+  <div class="md-scroll"><table class="md-t"><caption>取得の形ごとの、回答書の連系までの月数（中央値と区分ごとの件数・{lead_scope("ja")}{k}件）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
   <p class="md-note">運転開始の予定日から数えた月数ではありません。{other}</p>
 </div></section>
 """
     if lang == "zh":
         vmed = "；".join(f"{_vl(r['k'], lang)}为{_g(r['med'])}个月（{r['n']}个）" for r in x["lead_v"])
-        other = f"有月数的项目不足{MIN_GROUP}个的取得方式（{x['lead_s_other']}个）未列入表中。" if x["lead_s_other"] else ""
+        other = f"计入的项目不足{MIN_GROUP}个的取得方式（{x['lead_s_other']}个）未列入表中。" if x["lead_s_other"] else ""
         return f"""<section class="md" id="lead-structure"><div class="container">
   <div class="section-label">并网所需月数×取得方式</div>
   <h2 class="md-h">按取得方式看并网所需月数</h2>
-  <p class="md-lead">将接入系统研究答复书中写明“并网所需月数”的{k}个项目，按取得方式统计（全部{n}个项目中有{n - k}个没有月数，未计入）。{f"按电压区分，中位数为：{vmed}。" if vmed else ""}</p>
-  <div class="md-scroll"><table class="md-t"><caption>答复书所载并网所需月数，按取得方式统计（中位数与各区间项目数，有月数的{k}个项目）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
+  <p class="md-lead">将接入系统研究答复书中写明“并网所需月数”的项目中的{k}个，按取得方式统计。{lead_left_out(n, k, "zh")}{f"按电压区分，中位数为：{vmed}。" if vmed else ""}</p>
+  <div class="md-scroll"><table class="md-t"><caption>答复书所载并网所需月数，按取得方式统计（中位数与各区间项目数，{k}个项目，{lead_scope("zh")}）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
   <p class="md-note">这不是自预计投运日起算的月数。{other}</p>
 </div></section>
 """
@@ -1150,8 +1213,8 @@ def section_lead_by_scheme(x, s, lang):
     return f"""<section class="md" id="lead-structure"><div class="container">
   <div class="section-label">Months to connection × structure</div>
   <h2 class="md-h">Months to grid connection, by structure</h2>
-  <p class="md-lead">The {k} projects whose grid connection study answer states the months needed to connect, counted by structure ({n - k} of the {n} projects have no figure and are not counted).{f" By voltage class, the median is {vmed}." if vmed else ""}</p>
-  <div class="md-scroll"><table class="md-t"><caption>Months to grid connection stated in the utility&rsquo;s answer, by structure (median and counts per band, {k} projects with a figure)</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
+  <p class="md-lead">{k} projects whose grid connection study answer states the months needed to connect, counted by structure. {lead_left_out(n, k, "en")}{f" By voltage class, the median is {vmed}." if vmed else ""}</p>
+  <div class="md-scroll"><table class="md-t"><caption>Months to grid connection stated in the utility&rsquo;s answer, by structure (median and counts per band, {k} projects; {lead_scope("en")})</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
   <p class="md-note">These are not months from the planned commercial operation date.{other}</p>
 </div></section>
 """
@@ -1226,7 +1289,7 @@ def section_download(lang, generated, has_weekly, has_needs, name, url, extra=""
         return f"""<section class="md" id="download"><div class="container">
   <div class="section-label">ダウンロード・引用</div>
   <h2 class="md-h">データのダウンロードと、引用のしかた</h2>
-  <p class="md-lead">この頁の集計は CSV でも取れます（UTF-8・BOM 付き）。毎朝、頁と同じデータから作り直しています。価格・案件名・所在地は入っていません。</p>
+  <p class="md-lead">このページの集計は CSV でも取れます（UTF-8・BOM 付き）。毎朝、ページと同じデータから作り直しています。価格・案件名・所在地は入っていません。</p>
   <ul class="md-dl">{lis}</ul>
   {cite_html("ja", name, url, generated, extra)}
 </div></section>
@@ -1267,7 +1330,7 @@ def section_download(lang, generated, has_weekly, has_needs, name, url, extra=""
 def variables_ja():
     P = lambda n, u=None: {"@type": "PropertyValue", "name": n, **({"unitText": u} if u else {})}  # noqa: E731
     return [P("販売中の案件の件数", "件"), P("合計出力", "MW"), P("合計容量", "MWh"), P("管内（一般送配電事業者の供給区域）"), P("都道府県"),
-            P("電圧区分（高圧・特別高圧・低圧）"), P("取得の形（権利譲渡・完成渡し）"), P("進み具合（接続検討回答済・負担金確定・連系済。低圧は接続検討なし）"),
+            P("電圧区分（高圧・特別高圧・低圧）"), P("取得の形（権利譲渡・完成渡し）"), P("進み具合（接続検討回答済・負担金確定・連系済・段の記録なし。低圧は接続検討なし）"),
             P("規模の区分", "MW"), P("連系までの月数（接続検討回答書の記載・中央値と区分）", "か月"), P("運転開始の予定（年度・半期）"),
             P("掲載月"), P("週ごとの件数と合計出力", "件・MW")]
 
@@ -1399,7 +1462,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">電圧・買い方・手続き</div>
   <h2 class="md-h">電圧区分・取得の形・進み具合</h2>
-  <p class="md-lead">高圧は2MW級が中心で、特別高圧はおおむね10MW以上です。取得の形は、権利で買って自分で建てる「権利譲渡」と、建った状態で受け取る「完成渡し」に分かれます。進み具合は、接続検討の回答までか、契約申込みの本回答まで進んで工事費負担金が確定しているか、連系済みかです。</p>
+  <p class="md-lead">高圧は2MW級が中心で、特別高圧はおおむね10MW以上です。取得の形は、権利で買って自分で建てる「権利譲渡」と、建った状態で受け取る「完成渡し」に分かれます。進み具合は、接続検討の回答までか、契約申込みの本回答まで進んで工事費負担金が確定しているか、連系済みかです。保証金を払っただけの案件は「接続検討回答済」に数えます。「段階の記録なし」は、手続きがどこまで進んだかの記録が当社に無い案件です。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">電圧区分</h3>{bar_rows(s['volt'].most_common(), s['n'])}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">取得の形</h3>{bar_rows(s['scheme'].most_common(), s['n'])}</div>
@@ -1410,7 +1473,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">連系の時期</div>
   <h2 class="md-h">連系の見込み</h2>
-  <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないが月数が分かるのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。回答書に月数が書かれているのは、予定の決まっている件も合わせて{len(s['lead'])}件で、「回答書の工期」の図はこの{len(s['lead'])}件を数えています。月数は回答書の記載のままです。数え始め（工事費負担金の入金からなど）まで当社のデータに入っているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。残りは当社のデータに数え始めが無いだけで、回答書に書かれていないという意味ではありません。</p>
+  <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないので月数で数えたのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。「回答書の工期」の図は、予定の決まっている件も合わせて{len(s['lead'])}件を数えています。{lead_left_out(s['n'], len(s['lead']), 'ja')}月数は回答書の記載のままです。数え始め（工事費負担金の入金からなど）まで当社のデータに入っているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。数えた案件の残りは、当社のデータに数え始めが無いだけで、回答書に書かれていないという意味ではありません。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">運転開始の予定（年度・半期）</h3>{bar_rows(half_pairs, s['ym_known'])}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">回答書の工期（連系までの月数）{f'　中央値 {_g(s["lead_median"])}か月' if s['lead_median'] else ''}</h3>{bar_rows(band_pairs, len(s['lead']))}
@@ -1497,7 +1560,7 @@ def render_area(ps_all, area, slug, operator, today, generated):
 <section class="md"><div class="container">
   <div class="section-label">案件</div>
   <h2 class="md-h">{_esc(operator)}管内の案件一覧（{n}件・{_esc(generated)} 更新）</h2>
-  <p class="md-lead">連系が早い順です。案件番号を押すと、蓄電所マーケットのその案件の頁（登録なしで見られる公開の項目）が開きます。価格と資料は、<a href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケット</a>で無料登録のあとに見られます。</p>
+  <p class="md-lead">連系が早い順です。案件番号を押すと、蓄電所マーケットのその案件のページ（登録なしで見られる公開の項目）が開きます。価格と資料は、<a href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケット</a>で無料登録のあとに見られます。</p>
   {list_html}
   <p class="md-note" style="margin-top:16px">ほかの管内: {others}</p>
 </div></section>
@@ -1524,7 +1587,7 @@ EN_PREF = {
     "沖縄県": "Okinawa",
 }
 EN_VOLT = {"高圧": "High voltage", "特別高圧": "Extra-high voltage", "低圧": "Low voltage"}
-EN_STATUS = {"接続検討なし（低圧）": "No grid study needed (low voltage)", "接続検討回答済": "Grid connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}
+EN_STATUS = {NO_STAGE: "No stage on record", "接続検討なし（低圧）": "No grid study needed (low voltage)", "接続検討回答済": "Grid connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}
 EN_SCHEME = {"完成渡し": "Completed-build handover", "権利譲渡": "Transfer of rights"}
 EN_LEAD = {"payment": "about {n} months after grid cost payment", "apply": "about {n} months after connection application",
            "contract": "about {n} months after contract", "unspecified": "about {n} months of grid work"}
@@ -1618,7 +1681,7 @@ EN_FOOTER = """<footer class="scix-footer">
         <!-- scix-ft-dest:end -->
         <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
       </div>
-      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+      <div class="scix-footer-copyright">&copy; 2025–2027 Science X Inc. All Rights Reserved.</div>
     </div>
   </div>
 </footer>"""
@@ -1915,7 +1978,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">Voltage, structure, status</div>
   <h2 class="md-h">Voltage class, structure and status</h2>
-  <p class="md-lead">High-voltage projects are mostly around 2 MW; extra-high-voltage projects are roughly 10 MW and above. A project is sold either as development rights that the buyer builds out (transfer of rights) or as a completed-build handover. Status shows whether the utility has answered the grid connection study, whether the grid construction cost has been fixed, or whether the project is already connected.</p>
+  <p class="md-lead">High-voltage projects are mostly around 2 MW; extra-high-voltage projects are roughly 10 MW and above. A project is sold either as development rights that the buyer builds out (transfer of rights) or as a completed-build handover. Status shows whether the utility has answered the grid connection study, whether the grid construction cost has been fixed in the final reply, or whether the project is already connected. Projects that have only paid the deposit count as &ldquo;Grid connection study answered&rdquo;. &ldquo;No stage on record&rdquo; means we hold no record of how far the procedure has gone.</p>
   <div class="md-grid">
     <div>{H3}Voltage class</h3>{bar_rows(volt_pairs, n, lang="en")}</div>
     <div>{H3}Structure</h3>{bar_rows(scheme_pairs, n, lang="en")}</div>
@@ -1926,7 +1989,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">Grid connection timing</div>
   <h2 class="md-h">Expected grid connection</h2>
-  <p class="md-lead">Projects with a planned operation date are counted by Japanese fiscal half-year (the fiscal year starts in April); the others by the months to connection stated in the grid connection study answer. {s['ym_known']} projects have a planned date, {s['lead_only']} have no planned date but a stated number of months, and {undated} are under review. In all, {len(s['lead'])} projects (including some with a planned date) have a stated number of months; the &ldquo;Months to connection&rdquo; chart counts these {len(s['lead'])}.</p>
+  <p class="md-lead">Projects with a planned operation date are counted by Japanese fiscal half-year (the fiscal year starts in April); the others by the months to connection stated in the grid connection study answer. {s['ym_known']} projects have a planned date, {s['lead_only']} have no planned date and are counted by the stated months, and {undated} are under review. The &ldquo;Months to connection&rdquo; chart counts {len(s['lead'])} projects, including some with a planned date. {lead_left_out(s['n'], len(s['lead']), 'en')}</p>
   <div class="md-grid">
     <div>{H3}Planned operation (fiscal half-year)</h3>{bar_rows(half_pairs, s['ym_known'], lang="en")}</div>
     <div>{H3}Months to connection in the answer{f" &middot; median {_g(s['lead_median'])} months" if s['lead_median'] else ""}</h3>{bar_rows(band_pairs, len(s['lead']), lang="en")}
@@ -1970,7 +2033,7 @@ ZH_PREF = {
 }
 ZH_VOLT = {"高圧": "高压", "特別高圧": "特别高压", "低圧": "低压"}
 ZH_SCHEME = {"権利譲渡": "权利转让", "完成渡し": "完工交付"}
-ZH_STATUS = {"接続検討なし（低圧）": "低压无需接入系统研究", "接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
+ZH_STATUS = {NO_STAGE: "无阶段记录", "接続検討なし（低圧）": "低压无需接入系统研究", "接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
 ZH_SIZE = {"2MW未満": "不足2MW", "2〜10MW未満": "2MW以上、不足10MW", "10〜30MW未満": "10MW以上、不足30MW", "30MW以上": "30MW以上"}
 ZH_BAND = {"6か月以内": "6个月以内", "7〜12か月": "7–12个月", "13〜24か月": "13–24个月", "25か月以上": "25个月以上"}
 ZH_BASIS = {"payment": "自并网工程费分摊款支付起", "apply": "自提出并网申请起", "contract": "自签约起", "unspecified": "本公司数据中没有起算点"}
@@ -2085,7 +2148,7 @@ ZH_FOOTER = """<footer class="scix-footer">
         <!-- scix-ft-dest:end -->
         <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
       </div>
-      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+      <div class="scix-footer-copyright">&copy; 2025–2027 Science X Inc. All Rights Reserved.</div>
     </div>
   </div>
 </footer>"""
@@ -2100,6 +2163,7 @@ def zh_head(title, desc, path, jsonld):
                   f'<link rel="alternate" hreflang="zh-CN" href="{url}">\n<link rel="alternate" hreflang="ja" href="{BASE}/market-data">\n'
                   f'<link rel="alternate" hreflang="en" href="{BASE}/en/market-data">')
          .replace('content="ja_JP"', 'content="zh_CN"')
+         .replace(f'{BASE}/img/ogp-m.png', f'{BASE}/img/ogp-m-zh.png')
          .replace(FONTS, FONTS_ZH))
     return h.replace("'Noto Sans JP',sans-serif", "'Noto Sans SC','Noto Sans JP',sans-serif")
 
@@ -2187,7 +2251,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 <section class="md"><div class="container">
   <div class="section-label">电压、取得方式、进展</div>
   <h2 class="md-h">电压类别、取得方式与进展</h2>
-  <p class="md-lead">高压（日本的电压分类）项目以2MW左右为主；特别高压（日本的电压分类，并非中国800kV级的特高压）大致为10MW以上。取得方式分为两种：通过权利取得并由买方自行建设（权利转让），或以建成状态交付（完工交付）。进展表示：是否已取得接入系统研究（接続検討）的答复、并网工程费分摊（工事費負担金）是否已确定，或是否已并网。</p>
+  <p class="md-lead">高压（日本的电压分类）项目以2MW左右为主；特别高压（日本的电压分类，并非中国800kV级的特高压）大致为10MW以上。取得方式分为两种：通过权利取得并由买方自行建设（权利转让），或以建成状态交付（完工交付）。进展表示：是否已取得接入系统研究（接続検討）的答复、并网工程费分摊（工事費負担金）是否已确定，或是否已并网。仅支付了保证金的项目计入“已取得接入系统研究答复”。“无阶段记录”是指本公司没有手续进展记录的项目。</p>
   <div class="md-grid">
     <div>{H3}电压类别</h3>{bar_rows(volt_pairs, n, lang="zh")}</div>
     <div>{H3}取得方式</h3>{bar_rows(scheme_pairs, n, lang="zh")}</div>
@@ -2198,7 +2262,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 <section class="md"><div class="container">
   <div class="section-label">并网时间</div>
   <h2 class="md-h">预计并网</h2>
-  <p class="md-lead">已定预计投运日的项目按财年（日本的财年自4月起）上、下半期统计；其余项目按接入系统研究答复书中写明的“并网所需月数”统计。已定预计日期的有{s['ym_known']}个，没有预计日期但写明月数的有{s['lead_only']}个，时间待确认的有{undated}个。答复书中写明月数的项目（含已定预计日期的）共{len(s['lead'])}个，“答复书所载并网所需月数”的图统计的就是这{len(s['lead'])}个。月数以答复书的记载为准。连起算点（如自并网工程费分摊款支付起算）也录入本公司数据的有{len(s['lead']) - s['basis'].get('unspecified', 0)}个。其余只是本公司数据中没有起算点，并不表示答复书没有写明。</p>
+  <p class="md-lead">已定预计投运日的项目按财年（日本的财年自4月起）上、下半期统计；其余项目按接入系统研究答复书中写明的“并网所需月数”统计。已定预计日期的有{s['ym_known']}个，没有预计日期、按月数统计的有{s['lead_only']}个，时间待确认的有{undated}个。“答复书所载并网所需月数”的图统计了{len(s['lead'])}个项目（含已定预计日期的）。{lead_left_out(s['n'], len(s['lead']), 'zh')}月数以答复书的记载为准。连起算点（如自并网工程费分摊款支付起算）也录入本公司数据的有{len(s['lead']) - s['basis'].get('unspecified', 0)}个。计入的其余项目只是本公司数据中没有起算点，并不表示答复书没有写明。</p>
   <div class="md-grid">
     <div>{H3}预计投运（财年上、下半期）</h3>{bar_rows(half_pairs, s['ym_known'], lang="zh")}</div>
     <div>{H3}答复书所载并网所需月数{median}</h3>{bar_rows(band_pairs, len(s['lead']), lang="zh")}

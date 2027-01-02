@@ -370,7 +370,7 @@ SERIES = [
 
 LANGS = {
     # 言葉: (頁のファイル, 頁の住所, タブの名札の字)
-    "ja": (lambda s: f"column-{s}.html", lambda s: f"/column-{s}", lambda n: f"{n} の頁"),
+    "ja": (lambda s: f"column-{s}.html", lambda s: f"/column-{s}", lambda n: f"{n} のページ"),
     "en": (lambda s: f"en/column-{s}.html", lambda s: f"/en/column-{s}", lambda n: f"{n} pages"),
     "zh": (lambda s: f"zh-column-{s}.html", lambda s: f"/zh-column-{s}", lambda n: f"{n} 各页"),
 }
@@ -465,7 +465,7 @@ NUM_AS = {
     "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
     "COLUMN 32": ["COLUMN 32", "32-6", "32-7", "COLUMN 26", "COLUMN 42", "32-5", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-7", "44-4", "44-5"],
-    "COLUMN 46": ["COLUMN 46", "COLUMN 08", "COLUMN 07", "COLUMN 39", "COLUMN 39-2", "COLUMN 39-3", "COLUMN 39-4", "COLUMN 37", "COLUMN 37-2", "COLUMN 37-3", "COLUMN 37-4", "COLUMN 24", "COLUMN 24-2", "COLUMN 24-3"],
+    "COLUMN 46": ["COLUMN 46", "46-2", "46-3", "COLUMN 39", "COLUMN 39-2", "COLUMN 39-3", "COLUMN 39-4", "COLUMN 37", "COLUMN 37-2", "COLUMN 37-3", "COLUMN 37-4", "COLUMN 24", "COLUMN 24-2", "COLUMN 24-3"],
     "COLUMN 04": ["COLUMN 04", "04-2", "04-3", "COLUMN 09", "COLUMN 11", "COLUMN 06", "COLUMN 51", "COLUMN 51-2", "COLUMN 51-3", "COLUMN 51-4"],
 }
 
@@ -479,7 +479,7 @@ def num_label(name, idx):
 
 
 FOOT_WORDS = {
-    "ja": dict(lb="この連載は{n}本です。いま読んだのは{k}本目です。", nx="次に読む", back="連載の入口へ戻る", here="いまの頁"),
+    "ja": dict(lb="この連載は{n}本です。いま読んだのは{k}本目です。", nx="次に読む", back="連載の入口へ戻る", here="いまのページ"),
     "en": dict(lb="This series has {n} parts. You have just read part {k}.", nx="Read next", back="Back to the overview", here="You are here"),
     "zh": dict(lb="本系列共{n}篇，您刚读完第{k}篇。", nx="接着读", back="返回本系列导读", here="当前页"),
 }

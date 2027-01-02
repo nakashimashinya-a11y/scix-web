@@ -69,5 +69,7 @@ with tempfile.TemporaryDirectory() as td:
     ok(B.en_fig_by_number(files) == {1: "p12", 2: "p9"}, "figs.json の号は号の並び")
     B.set_fig_map({})
 ok(B.FIG_ACTIVE == B.FIG_FILE, "figs.json の無い号は FIG_FILE")
+# 1月号（2027-01）から使う「売上ラボへの道」の行。定義だけが消えて、1月号を焼く時に初めて NameError で落ちる形だった（2026-12-31）
+ok(all('class="rs-road"' in B.earn_go(l) and 'data-cta="report-earn"' in B.earn_go(l) and "hub-earn" not in B.earn_go(l) for l in ("ja", "en")), "earn_go（2027-01 の号から）")
 print("\n".join("NG " + str(f) for f in fails) if fails else "OK report_en")
 sys.exit(1 if fails else 0)

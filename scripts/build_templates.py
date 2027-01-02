@@ -12,7 +12,7 @@
   ## @files
   ### 説明する前 | 市の窓口に聞いた後、家を回る前に      ← 場面の組（1つの組は7点まで）
   - files/forms/a.docx | 名前.docx | 何に使うか | 必須 | 訳や条件   ← 重みは 必須・できれば・場合による の3つだけ。場合による には条件が要る（「農地がある時だけ」）
-  ## @mazu     頭の帯「急ぐ人は、この○点だけ」。- files/forms/a.docx | なぜ要るか1行（4点まで・@files に在る物だけ）
+  ## @mazu     頭の帯「急ぐ人は、この○点だけ」。- files/forms/a.docx | なぜ要るか1行（5点まで・@files に在る物だけ）
   ## @omomi    3つの言葉の意味は重みがあれば決まり文で出る。この頁だけの一言を足す時に書く（無くてよい）
 契約書の類（_hub.json の quiet に書いた頁）は、頭の注意書きを枠で出し、当社の宣伝を出さない:
   ## @lead     「はじめに読んでください。」より前＝題の下の1行（無ければ card の文）、後ろ＝頁の頭の枠に1文ずつ出る。この言葉が無ければ --check が止める
@@ -468,7 +468,7 @@ def load() -> tuple[dict, list]:
         d["weighted"] = any(f["omomi"] in OMOMI for f in d["files"])
         if d.get("zip"):
             z = read_file_line(d["zip"])
-            z["what"] = f"{len(d['files'])}点をまとめて落とす"
+            z["what"] = f"{len(d['files'])}点をまとめてダウンロード"
             d["zip"] = z
         items.append(d)
     items.sort(key=lambda d: (d["order"], d["slug"]))
@@ -546,7 +546,7 @@ def dl_html(d: dict) -> str:
         name = re.sub(r"\.[a-z]+$", "", f["name"]).replace("_", " ")
         p = '<span class="tp-pg tp-zip" aria-hidden="true">🗂️</span>' if f["ext"] == ".zip" else re.sub(r"<u.*?</u>", "", pic(f, not first))
         rows.append(f'<li><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{mark(f)}">{p}'
-                    f'<span class="tp-kind{cls}">{kind}</span><span><b>{e(name)}</b><small>{e(f["what"])}</small></span><span class="tp-go">落とす ↓</span></a></li>')
+                    f'<span class="tp-kind{cls}">{kind}</span><span><b>{e(name)}</b><small>{e(f["what"])}</small></span><span class="tp-go">ダウンロード ↓</span></a></li>')
     return '<ul class="tp-dl">\n' + "\n".join(rows) + "\n</ul>"
 
 
@@ -573,7 +573,7 @@ def mazu_html(d: dict) -> str:
         return ""
     lis = "\n".join(
         f'<li>{a_dl(m["f"], "download-first")}{pic(m["f"], False)}<span class="tp-mz"><b>{e(no_ext(m["f"]))}</b><small>{e(m["why"])}</small></span>'
-        f'<span class="tp-btn">{KIND.get(m["f"]["ext"], "")} を落とす ↓</span></a></li>' for m in ms)
+        f'<span class="tp-btn">{KIND.get(m["f"]["ext"], "")} をダウンロード ↓</span></a></li>' for m in ms)
     return f'<div class="tp-mazu n{min(len(ms), MAZU_MAX)}" role="region" aria-labelledby="mazu">\n<h2 id="mazu">急ぐ人は、この<b>{len(ms)}点</b>だけ</h2>\n<ul>\n{lis}\n</ul>\n</div>\n\n'
 
 
@@ -588,15 +588,15 @@ def kumi_html(d: dict, note: str) -> str:
             t = f'<span class="tp-tags">{t}</span>' if t else ""
             x = " " + KCLS[f["ext"]] if f["ext"] in KCLS else ""
             rows.append(f'{li}{a_dl(f)}{re.sub("<u.*?</u>", "", pic(f))}<span>{t}<b>{e(no_ext(f))}</b><small>{e(f["what"])}</small></span>'
-                        f'<span class="tp-go"><span class="tp-kind{x}">{KIND.get(f["ext"], "")}</span>落とす ↓</span></a></li>')
+                        f'<span class="tp-go"><span class="tp-kind{x}">{KIND.get(f["ext"], "")}</span>ダウンロード ↓</span></a></li>')
         h = (f'<h3>{e(k["name"])}<span>{len(k["files"])}点</span></h3>\n' if k["name"] else "") + (f'<p>{e(k["when"])}</p>\n' if k["when"] else "")
         out.append(f'<div class="tp-gr">\n{h}<ul class="tp-dl">\n' + "\n".join(rows) + "\n</ul>\n</div>")
     z = d.get("zip")
-    zp = f'{a_dl(z)}🗂️ {len(d["files"])}点をまとめて落とす ↓</a>' if z else ""
+    zp = f'{a_dl(z)}🗂️ {len(d["files"])}点をまとめてダウンロード ↓</a>' if z else ""
     title = "使う場面から選ぶ" if any(k["name"] for k in d["kumi"]) else "全部の書式"
     imi = ""
     if d["weighted"]:
-        imi = '<div class="tp-omomi">\n<dl>\n' + "\n".join(f"<div><dt>{tag(w)}</dt><dd>{v[3]}</dd></div>" for w, v in OMOMI.items()) + "\n</dl>\n" + ("<p>まとめて落とすと、この印ごとのフォルダに分かれています。</p>\n" if z else "") + (note + "\n" if note else "") + "</div>\n\n"
+        imi = '<div class="tp-omomi">\n<dl>\n' + "\n".join(f"<div><dt>{tag(w)}</dt><dd>{v[3]}</dd></div>" for w, v in OMOMI.items()) + "\n</dl>\n" + ("<p>まとめてダウンロードすると、この印ごとのフォルダに分かれています。</p>\n" if z else "") + (note + "\n" if note else "") + "</div>\n\n"
     return f'<div class="tp-bar"><h2 id="zenbu">{title}</h2>{zp}</div>\n{imi}' + "\n".join(out)
 
 
@@ -761,7 +761,7 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
             wide = " wide" if len(ds) % 2 and j == 0 else ""
             cards.append(f'<a class="tp-set{wide}" href="/{d["slug"]}" target="_top" data-who="{" ".join(gid[w] for w in d["who"])}" data-n="{len(d["files"])}">'
                          f'<span class="tp-top"><b>{e(name)}</b><em><strong>{len(d["files"])}</strong>点</em></span>{once}<span class="tp-pics">{pics}</span>'
-                         f'<span class="tp-foot"><span>使う人: {e("、".join(say[w] for w in d["who"]))}</span><strong>中を見て落とす →</strong></span></a>')
+                         f'<span class="tp-foot"><span>使う人: {e("、".join(say[w] for w in d["who"]))}</span><strong>中を見てダウンロード →</strong></span></a>')
             links.append("/" + d["slug"])
             listed.append(("/" + d["slug"], d["h1"]))
         yomu = [x for x in hub["links"] if x["stage"] == i]   # 落とす物でない頁は、札と分けて1行で置く
@@ -786,7 +786,7 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
             f'<div class="tp-find"><input id="tp-kw" type="search" autocomplete="off" aria-label="書式の名前で探す" placeholder="名前で探す（例: 同意書、工程表、見積もり）"><p class="tp-now" id="tp-now" aria-live="polite">全部で {num}点</p><button type="button" class="tp-clear" id="tp-clear" hidden>全部を見る</button></div>\n'
             '<p class="tp-none" id="tp-none" hidden>その名前の書式は、まだありません。短い言葉で探し直すか、お問い合わせから教えてください。</p>\n'
             '<ol class="tp-road">\n' + "\n".join(road) + "\n</ol>\n\n"
-            f'<details class="tp-names" id="zenbu"><summary>名前の一覧から、すぐ落とす（{num}点）</summary>\n{mk}<div class="tp-all">\n{zen}\n</div>\n</details>')
+            f'<details class="tp-names" id="zenbu"><summary>名前の一覧から、すぐダウンロード（{num}点）</summary>\n{mk}<div class="tp-all">\n{zen}\n</div>\n</details>')
     trail = [("ホーム", "/"), (hub["h1"], "")]
     lds = ld_common(hub["title"], hub["description"], HUB, hub, trail, "CollectionPage")
     lds[0]["mainEntity"] = {"@id": BASE + HUB + "#itemlist"}

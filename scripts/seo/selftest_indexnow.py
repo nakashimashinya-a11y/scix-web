@@ -73,6 +73,17 @@ def main():
     check(ip.KEY_RX.match(key) is not None, "鍵の形")
     check((ip.ROOT / f"{key}.txt").read_text(encoding="utf-8").strip() == key, "鍵ファイルの中身")
 
+    # push のたびに送る住所（scripts/ping_indexnow.py）は、ディレクトリの頁でも正規の住所（/…/index は 308）
+    sys.path.insert(0, str(ip.ROOT / "scripts"))
+    import ping_indexnow as pi
+    import common
+    for rel, url in (("index.html", "/"), ("en/index.html", "/en"), ("research/index.html", "/research"),
+                     ("en/research/flash/index.html", "/en/research/flash")):
+        check(pi.file_to_url(rel) == pi.BASE + url, f"push の通知の住所 {rel}: {pi.file_to_url(rel)}")
+    bad = [r for r in (str(q.relative_to(ip.ROOT)) for q in ip.ROOT.rglob("*.html"))
+           if not r.startswith(".") and pi.file_to_url(r) != common.file_to_url(r)]
+    check(not bad, f"push の通知と seo/common.py で住所が違う頁 {len(bad)} 件: {bad[:3]}")
+
     for f in FAILS:
         print("NG", f)
     print("selftest_indexnow:", "ok" if not FAILS else f"{len(FAILS)} 件 NG")

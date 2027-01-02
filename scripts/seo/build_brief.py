@@ -16,7 +16,9 @@
 （中身は structure.py）。通常の週次のブリーフ（weekly/<今日>/brief.md）は上書きしない。
 """
 from __future__ import annotations  # launchd の python3 は 3.9
+import collections
 import datetime
+import difflib
 import json
 import os
 import re
@@ -26,12 +28,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (COMMERCIAL, HOST, LEDGER, REPO, bot_reason, d, daterange, file_to_url, jload,  # noqa: E402
-                    page_own_content, path_of, read_jsonl, safe_d, today)
+                    page_own_content, page_text_blocks, path_of, read_jsonl, safe_d, today)
 import newpages as npg  # noqa: E402
 
 LEAD = "keyEvents:generate_lead"
 COMMERCIAL_RE = re.compile(r"買(い|う|取|収)|売(り|る|買|却)|案件|物件|投資|ファンド|譲渡|価格|利回り|相場|完成渡し|権利|仲介|for sale|invest|acqui")
 COOLDOWN_DAYS = 14
+# 一斉の言い替えは凍結に数えない（2026-12-31）。言葉・社名の綴り・下の道の字を全頁でそろえる直しは、効き目を測る変更ではない。
+# 次の全部を満たす頁だけを外す。題・説明・canonical・robots・画像が違う頁、40 字を超える文や段落を足した・消した・書き直した頁は数える。
+BULK_MIN_PAGES = 20      # 1 つのコミットで、その頁だけの中身が変わった頁がこの数以上＝一斉の直し
+BULK_MAX_RATIO = 0.03    # 本文の見える字の「足した字＋消した字」が、前の本文のこの割合以下
+BULK_MIN_ROOM = 30       # 短い頁は割合が小さすぎるので、この字数までは同じに扱う
+BULK_MAX_RUN = 40        # 一続きに足した・消した・書き直した字がこれを超える頁は数える（長い頁では 1 段落が 3% に収まるため）
 NEW_DAYS = 60            # 「新規ページ」= 公開からこの日数以内
 NEW_GRACE_DAYS = 14      # 公開からこの日数を超えて表示ゼロなら旗
 ZERO_WINDOW = 90         # sitemap にあるのに表示ゼロ、を見る窓
@@ -287,13 +295,67 @@ def is_auto_title(e: dict) -> bool:
     return e.get("source") == "manual-auto" and e.get("class") == "title"
 
 
+_OWN_HEAD = ("title ", "meta ", "canonical ")    # page_own_content の行の頭（題・説明・robots・canonical）
+_OWN_MEDIA_RE = re.compile(r"\[(?:img|source|iframe|video|audio|object|embed) ([^\]]*)\]")
+
+
+def _own_media(own: str) -> list:
+    """page_own_content の中の画像と埋め込み（焼き直しの番号 ?v=… は外す）。"""
+    return sorted(re.sub(r"\?[^\s,]*", "", x) for x in _OWN_MEDIA_RE.findall(own))
+
+
+def _text_change(a: list, b: list) -> tuple:
+    """本文の区切りの並び 2 つから（足した字＋消した字, 一続きに変わった字の最大）。区切りで合わせてから、違う所を字で比べる。
+    間に挟まる 3 字以下の一致は一続きに含める（書き直した文が「の」「は」で細切れに数えられないように）。"""
+    total = longest = 0
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        x, y = "".join(a[i1:i2]), "".join(b[j1:j2])
+        if not x or not y or len(x) * len(y) > 1_000_000:    # 片側だけ・大きな入れ替え
+            total += len(x) + len(y)
+            longest = max(longest, len(x), len(y))
+            continue
+        gone = came = 0
+        for o2, a1, a2, b1, b2 in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
+            if o2 == "equal":
+                if a2 - a1 > 3:
+                    gone = came = 0
+                elif gone or came:
+                    gone, came = gone + a2 - a1, came + a2 - a1
+                continue
+            total += (a2 - a1) + (b2 - b1)
+            gone, came = gone + a2 - a1, came + b2 - b1
+            longest = max(longest, gone, came)
+    return total, longest
+
+
+def is_rewording(old_text: str, new_text: str, old_own: str, new_own: str) -> bool:
+    """1 頁の前後の違いが言い替えだけか: 題・説明・canonical・robots・画像が同じで、本文の見える字の違いが小さい。
+    old_own／new_own＝common.page_own_content の結果。"""
+    def head(own):
+        return [x for x in own.split("\n") if x.startswith(_OWN_HEAD)]
+    if head(old_own) != head(new_own) or _own_media(old_own) != _own_media(new_own):
+        return False
+    a, b = page_text_blocks(old_text), page_text_blocks(new_text)
+    room = max(BULK_MAX_RATIO * sum(map(len, a)), BULK_MIN_ROOM)
+    ca, cb = collections.Counter("".join(a)), collections.Counter("".join(b))
+    if sum((ca - cb).values()) + sum((cb - ca).values()) > room:    # 字の種類ごとの増減だけで超える＝細かく比べない
+        return False
+    total, longest = _text_change(a, b)
+    return total <= room and longest <= BULK_MAX_RUN
+
+
 def cooldown_pages(structure=False, strict=False):
     """直近14日に、その頁だけの中身を人か自動が変えたページ（案件一覧の自動同期などの chore( は除く）。今週は触らない。
 
     git の履歴は、コミットの前後で common.page_own_content（title・meta の description／robots・canonical・本文の見える文字と
     リンクの行き先・画像。下の帯・パンくず・全頁共通の区画・同期の区画・CSS と script は除く）が変わった時だけ数える＝
     下の帯に 1 行足しただけのコミットで全頁を凍結しない（2026-12-16）。前後を比べられない時（足した・消したファイル・マージ・
-    読めない blob）は変えた側に数える。変更台帳（ledger/changes.jsonl）の変更は、今までどおり中身を見ずに全部数える。
+    読めない blob）は変えた側に数える。
+    例外は一斉の言い替え（2026-12-31）: 1 つのコミットで中身の変わった頁が BULK_MIN_PAGES 以上で、その頁の違いが言い替えだけ
+    （is_rewording）なら数えない。マージのコミットには当てない。
+    変更台帳（ledger/changes.jsonl）の変更は、今までどおり中身を見ずに全部数える。
     ただし題の変更の自動の記帳（register_title_changes.py の行）は数えない: 同じコミットを上の git の履歴で数えている。台帳は日の単位・
     git は時刻の単位なので、両方で数えると凍結が最長 1 日伸び、数えないと決めた chore( のコミットまで凍結になる。
 
@@ -309,14 +371,32 @@ def cooldown_pages(structure=False, strict=False):
     st = None
     if structure:
         import structure as st  # noqa: PLC0415
-    blobs, norm = None, {}
+    blobs, norm, bulk = None, {}, {}
+
+    def read(oid):
+        nonlocal blobs
+        if blobs is None:
+            blobs = _Blobs(REPO)
+        return blobs.read(oid)
 
     def own(oid):
         if oid not in norm:
-            norm[oid] = page_own_content(blobs.read(oid))
+            norm[oid] = page_own_content(read(oid))
         return norm[oid]
+
+    def is_bulk(sha, files):
+        """このコミットで、その頁だけの中身が変わった頁（足した・消した頁を含む）が BULK_MIN_PAGES 以上か。"""
+        if sha not in bulk:
+            n = 0
+            for f, old, new in files:
+                if file_to_url(f) and (_is_null_oid(old) or _is_null_oid(new) or own(old) != own(new)):
+                    n += 1
+                    if n >= BULK_MIN_PAGES:
+                        break
+            bulk[sha] = n >= BULK_MIN_PAGES
+        return bulk[sha]
     try:
-        for _sha, date, subj, merge, files in _git_window(strict):
+        for sha, date, subj, merge, files in _git_window(strict):
             if subj.startswith("chore("):   # chore(projects)=毎朝の同期、chore(copy)=表現の一括直し。どちらも内容の変更ではない
                 continue
             for f, old, new in files:
@@ -330,10 +410,10 @@ def cooldown_pages(structure=False, strict=False):
                     continue   # 新しい順に見ている＝もっと新しい変更で凍結済み
                 changed = True
                 if not merge and not _is_null_oid(old) and not _is_null_oid(new):
-                    if blobs is None:
-                        blobs = _Blobs(REPO)
                     try:
                         changed = own(old) != own(new)
+                        if changed and len(files) >= BULK_MIN_PAGES and is_bulk(sha, files):
+                            changed = not is_rewording(read(old), read(new), own(old), own(new))
                     except Exception:  # noqa: BLE001
                         if strict:
                             raise
@@ -841,7 +921,9 @@ def render(days=28, for_latest=False, structure=False):
         cd = cooldown_pages(structure=structure)
         L.append("## 9. 今週触らないページ（14日以内に変更済み・効果測定中）\n")
         L.append("数え方: 直近14日のコミットのうち、その頁だけの中身（title・description・見出し・本文の見える文字・リンク・dateModified）を"
-                 "変えたものと、変更台帳の変更。下の帯・パンくず・全頁共通の区画・同期の区画・CSS と script だけの差は数えない。\n")
+                 "変えたものと、変更台帳の変更。下の帯・パンくず・全頁共通の区画・同期の区画・CSS と script だけの差は数えない。"
+                 f"{BULK_MIN_PAGES}ページ以上を一度に直したコミットの中の言い替えだけのページ（題・説明・canonical・robots・画像が同じで、"
+                 "本文の字の違いがわずか）も数えない。\n")
         L.append("・".join(f"{p}（{dt}）" for p, (dt, _) in sorted(cd.items())) or "なし")
         if structure:
             L.extend(hub_top_freeze_lines(cd))

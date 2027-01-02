@@ -124,7 +124,7 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 // ---- Chrome を DevTools の口で動かす ----
 const port = 9800 + SHARD_I * 500 + Math.floor(Math.random() * 500);   // 組ごとに口の幅を分ける
 const udir = fs.mkdtempSync(path.join(os.tmpdir(), 'scix-earn-test-'));
-const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--use-mock-keychain', '--password-store=basic', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(chromeBin, ['--headless=new', '--disable-features=MacAppCodeSignClone', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--use-mock-keychain', '--password-store=basic', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 closeWithMe(chrome, udir);
 let wsUrl = '';
 for (let i = 0; i < 80 && !wsUrl; i++) { await sleep(250); try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl; } catch { /* まだ */ } }
@@ -336,7 +336,7 @@ for (const [url, lang, kind, slug] of PAGES) {
   if (!mine()) continue;
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   const dl = lang === 'ja' ? 'ja' : 'en';
-  // 図2（-areas）は北海道が押されている。図（-day）はいちばん新しい日にいちばん多い管区＝日ごとに替わるので、図の板で押されている札を読む
+  // 図2（-areas）は北海道が押されている。図（-day）は選ばれている管区が替わるので、図の印を読む
   const on = slug === 'column-bess-earnings-areas' ? 0 : slug === 'column-bess-earnings-day' ? await p.eval(`+document.querySelector('#f56-day').getAttribute('data-a')`) : -1;
   if (slug === 'column-bess-earnings-day') ok(at + '図に管区が1つ出ている', on >= 0 && on < 9, String(on));
   ok(at + '帯が1つ・印は earn-area', s.n === 1 && s.placement === 'earn-area', JSON.stringify(s));
@@ -435,10 +435,10 @@ if (mine()) {
 for (const url of ['/research/flash', '/en/research/flash']) {
   if (!mine()) continue;
   const p = await page(); await p.go(BASE + url);
-  let s = await after(p, `document.querySelector('.sim-map .sim-a[data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  let s = await after(p, `document.querySelector('.fl-map .sim-a[data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   ok(`[${url}] 最初の画面の地図で九州を押すと、帯も九州`, s.area === 'kyushu', s.area);
   s = await after(p, `document.querySelector('.fl-ez-area button[data-area="all"]').click()`);
-  ok(`[${url}] 地図の横の「全国」を押すと、帯も全国`, s.area === 'all', s.area);
+  ok(`[${url}] 地図の上の「9管区ぜんぶ」を押すと、帯は全国`, s.area === 'all', s.area);
   await p.close();
 }
 
@@ -452,16 +452,19 @@ for (const [url, lang] of [['/column-bess-earnings-day', 'ja'], ['/en/column-bes
   const p = await page(); await p.go(BASE + url);
   let first = -1; for (let i = 0; i < 40 && first < 0; i++) { first = await p.eval(DAY_A); if (first < 0) await sleep(150); }
   let s = await dayIs(p, first);
-  ok(`[${url}] 最初は図に出ている管区（いちばん新しい日にいちばん多い管区・見出しに件数）`, first >= 0 && s.area === SLUG[first] && s.head === HEAD[lang](ALL[lang][first + 1], N(DATA.normal, dl, first)) && (first === 0 ? /catalog\/pref\/hokkaido$/ : new RegExp('catalog/area/' + SLUG[first] + '$')).test(s.goHref), JSON.stringify([first, s.area, s.head, s.goHref]));
+  ok(`[${url}] 最初は図に出ている管区（選ばれている管区・見出しに件数）`, first >= 0 && s.area === SLUG[first] && s.head === HEAD[lang](ALL[lang][first + 1], N(DATA.normal, dl, first)) && (first === 0 ? /catalog\/pref\/hokkaido$/ : new RegExp('catalog/area/' + SLUG[first] + '$')).test(s.goHref), JSON.stringify([first, s.area, s.head, s.goHref]));
   await p.eval(`document.querySelector('#f56-day .sim-map .sim-a[data-i="3"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   s = await dayIs(p, 3);
   ok(`[${url}] 図の地図で中部を押すと、帯も中部`, s.area === 'chubu', s.area);
   await p.eval(`(() => { document.querySelector('#f56-day .sim-map .sim-a[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); })()`);
   s = await dayIs(p, 5);
   ok(`[${url}] 図の地図で関西を押すと、帯も関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)) && /catalog\/area\/kansai$/.test(s.goHref) && s.go === AREA_GO[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head, s.go, s.goHref]));
+  s = await after(p, `document.querySelector('#f56-day .sim-ar button[data-n="2"]').click()`); s = await dayIs(p, 2);
+  ok(`[${url}] 図の上の管区の札で東京を押しても、帯も東京`, s.area === 'tokyo', s.area);
+  await p.eval(`document.querySelector('#f56-day .sim-ar button[data-n="5"]').click()`); s = await dayIs(p, 5);
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
   ok(`[${url}] 帯の札で九州（図は関西のまま）`, s.area === 'kyushu' && (await p.eval(DAY_A)) === 5, s.area);
-  await p.eval(`document.querySelector('#f56-day .dy-m .sim-prev').click()`);   // 前の月へ（図が描き直され、押されている札は関西のまま書き直される）
+  await p.eval(`document.querySelector('#f56-day .sim-pk .sim-prev').click()`);   // 前の月へ（図が描き直され、押されている札は関西のまま書き直される）
   for (let i = 0; i < 40; i++) { await sleep(150); if ((await p.eval(DAY_A)) === 5) break; }
   await sleep(300); s = await p.eval(STATE);
   ok(`[${url}] 図の月を替えても、帯の札で選んだ九州のまま`, s.area === 'kyushu', s.area);
@@ -486,15 +489,15 @@ for (const [url, lang] of [['/research/flash', 'ja'], ['/en/research/flash', 'en
   ok(`[${url}] 「くわしく見る」の9つの管区の図で東京の枠を押すと、帯も東京（見出しに件数）`, s.area === 'tokyo' && s.head === HEAD[lang](ALL[lang][3], N(DATA.normal, dl, 2)) && /catalog\/area\/tokyo$/.test(s.goHref), JSON.stringify([s.area, s.head, s.goHref]));
   s = await after(p, `document.querySelector('#ez-chart [data-area="tokyo"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   ok(`[${url}] 同じ枠をもう1度押しても、その管区のまま（売上ラボの地図と同じ・2026-12-28）`, s.area === 'tokyo' && s.head === HEAD[lang](ALL[lang][3], N(DATA.normal, dl, 2)), s.area);
-  s = await after(p, `document.querySelector('#fl-top .sim-map [data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); document.querySelector('#fl-top .sim-map [data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  s = await after(p, `document.querySelector('#fl-top .fl-map .sim-a[data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); document.querySelector('#fl-top .fl-map .sim-a[data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   ok(`[${url}] 最初の画面の地図を2度押しても、その管区のまま`, s.area === 'kyushu', s.area);
   s = await after(p, `document.querySelector('.fl-ez-area [data-area="all"]').click()`);
-  ok(`[${url}] 「全国」のボタンで全国に戻り、帯も全国`, s.area === 'all' && s.head === HEAD_ALL[lang](N(DATA.normal, dl, -1)), s.area);
+  ok(`[${url}] 「9管区ぜんぶ」のボタンで戻ると、帯は全国`, s.area === 'all' && s.head === HEAD_ALL[lang](N(DATA.normal, dl, -1)), s.area);
   s = await after(p, `document.querySelector('#outlook .fl-wr[data-area="chubu"]').click()`);
   ok(`[${url}] 「くわしく見る」の中の理由の行で中部を押すと、帯も中部`, s.area === 'chubu', s.area);
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
-  s = await after(p, `document.querySelector('.fl-ez-mk button[data-mk="j"]').click()`);   // 市場を替える（図が描き直され、札は同じ物が押されたまま書き直される）
-  ok(`[${url}] 図の市場を替えても、帯の札で選んだ九州のまま`, s.area === 'kyushu', s.area);
+  s = await after(p, `document.querySelector('.fl-ck [data-on="1-0"]').click()`);   // 出す市場を替える（図が描き直される）
+  ok(`[${url}] 出す市場のチェックを替えても、帯の札で選んだ九州のまま`, s.area === 'kyushu', s.area);
   await p.go(BASE + url + '?area=kansai'); s = await p.eval(STATE);
   ok(`[${url}?area=kansai] 住所の印で開くと、最初から関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head]));
   await p.close();

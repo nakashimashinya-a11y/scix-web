@@ -38,7 +38,7 @@ FILES = {"ja": "nakashima.html", "en": "en/nakashima.html", "zh": "zh-nakashima.
 COMPANY = {"ja": "company.html", "en": "en/company.html", "zh": "zh-company.html"}
 PHOTO = "/img/nakashima.png"
 LINKEDIN = "https://www.linkedin.com/in/dr-shinya-nakashima"
-MODIFIED = "2026-12-27"   # 頁の文を直したらこの日を替える（sitemap の lastmod と dateModified）
+MODIFIED = "2026-12-30"   # 頁の文を直したらこの日を替える（sitemap の lastmod と dateModified）
 PUBLISHED = "2026-12-19"
 # 頁に書かない語（言い切り・実績・取引の数字）。媒体の記事の題は媒体の字のままなので見ない
 NG = re.compile(r"第一人者|No\.?\s?1|日本一|業界初|唯一|成約|取扱高|取扱件数|先行買取|手数料|利回り|宅建|免許|管理センター|"
@@ -68,7 +68,7 @@ T = {
              "買う前に、書類と機械で確かめておく所です。測る・制御する技術の仕事を30年してきた目で話します。",
              "/column-buyer-check"),
             ("蓄電所を、どこに建てるか",
-             "音・災害・土地の決まり・保守・保険など、建てる場所で変わる危うさの見方です。",
+             "音・災害・土地の決まり・保守・保険など、建てる場所で変わるリスクの見方です。",
              "/guide-siting-risk"),
         ],
         tk_read="読む →",

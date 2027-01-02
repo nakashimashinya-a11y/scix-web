@@ -46,7 +46,7 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の変更�
 3. 引き渡しの日に「受け取る物の確認表」のシート「必須だけ」と「受け取りの署名」を刷って持って行き、1つずつ手で受け取ります。
 4. 引き渡しの後に契約と違う所を見つけたら、その日のうちに「不具合の通知書」の1枚目を送ります。
 
-## うちには要らない物の決め方
+## 自社に要らない物の見分け方
 | こういう時 | 要らない物 |
 |---|---|
 | 固定資産税も、地代も、電気代も、日で分けないと契約で決めた | 日割りの精算の計算表 |
@@ -61,8 +61,8 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の変更�
 - パスワードや暗証番号は、表にもメールにも書きません。別の安全な方法で受け渡します。
 - これらの書式は、契約書の代わりにはなりません。お金の扱い、直す期限、日割りの分け方は契約で決めます。契約の文は弁護士に確かめてください。
 
-## 次に見る頁
-| こんな時 | 次に見る頁 |
+## 次に見るページ
+| こんな時 | 次に見るページ |
 |---|---|
 | 買った会社が、運転を始める | [運転中の備えの1式](/template-unten) |
 | 契約の前に、確かめ残しが無いかを見る | [買う前の確認の1式](/template-kakunin) |
@@ -128,7 +128,7 @@ Excel の表は、「はじめに」の質問に答えると、要らない行�
 契約の申込みの後に替える時は、変更の紙を出す前に、軽い変更で済むかを電力会社にメールで聞きます。電力会社が「軽い変更」と認めた時を除いて、前の申込みは、原則として取り消されます（10社とも）。「電力会社への照会票」の「機器を替える前に聞く」を使います。
 
 ### 売買の契約書のひな形はありますか
-この1式には入っていません。[蓄電所の売買契約書のひな形](/template-keiyaku)に、一般的な見本が在ります。支払いの前に満たす条件の管理表は、契約に何を書くかを売り手と買い手で確かめる時に使えます。契約の文は、弁護士に確かめてください。
+この1式には入っていません。[蓄電所の売買契約書のひな形](/template-keiyaku)に、一般的な見本があります。支払いの前に満たす条件の管理表は、契約に何を書くかを売り手と買い手で確かめる時に使えます。契約の文は、弁護士に確かめてください。
 
 ### 土地の登記の書類もありますか
 土地の名義を変える登記の申請書は、法務局が記載例を配っています。出典の一覧から開けます。登記は司法書士に頼むのが普通です。
@@ -140,10 +140,10 @@ Excel の表は、「はじめに」の質問に答えると、要らない行�
 - [発電量調整供給兼基本契約の申込書の記入例（東北電力ネットワーク。手続きにかかる期間の目安と、「その他の変更」の欄。2026-12-28確認）](https://nw.tohoku-epco.co.jp/consignment/request/emit/pdf/2_006b.pdf)
 - [発電量調整供給兼基本契約申込書（連記式）（沖縄電力。「その他の変更（名義変更）」の欄がある様式。2026-12-28確認）](https://www.okiden.co.jp/shared/xlsx/business-support/service/consignment/powergeneration-flow/hatsudenryou_flow_31.xlsx)
 - [申込書（関西電力送配電。「その他の変更」の欄がある様式）](https://www.kansai-td.co.jp/application/excel/common_apply_05.xlsx)
-- [事業承継に関する届出書（中国電力ネットワーク。再エネの買取の頁の紙。蓄電所に使えるかは、窓口に聞きます）](https://www.energia.co.jp/nw/energy/kaitori/document/doc/jigyoshoukei_sohai.docx)
+- [事業承継に関する届出書（中国電力ネットワーク。再エネの買取のページの紙。蓄電所に使えるかは、窓口に聞きます）](https://www.energia.co.jp/nw/energy/kaitori/document/doc/jigyoshoukei_sohai.docx)
 - [低圧の発電の申込みの説明資料（四国電力送配電・2023年11月。PDFの26枚目に名義の変更の手順。高圧・特別高圧の紙は、窓口に聞きます）](https://www.yonden.co.jp/nw/assets/consignment_service/briefing_for_e-retailer/briefing_03.pdf)
 - [事業承継届出書 発電量調整供給契約申込者用（九州電力送配電）](https://www.kyuden.co.jp/var/rev0/0987/2983/td_vH3JphjF.docx)
-- [事業承継の手続きの頁（九州電力送配電。契約の申込みの前は、「接続検討申込者用」の紙）](https://www.kyuden.co.jp/td/renewable-energy/purchase/business.html)
+- [事業承継の手続きのページ（九州電力送配電。契約の申込みの前は、「接続検討申込者用」の紙）](https://www.kyuden.co.jp/td/renewable-energy/purchase/business.html)
 - [よくあるご質問（電力需給調整力取引所。札を出す会社を替える手続き）](https://www.eprx.or.jp/contact/jukyuchoseishijo/faq.html)
 - [需給調整市場に関する契約書 ひな型（電力需給調整力取引所・2026年3月14日の版。第26条に承継の決まり）](https://www.eprx.or.jp/outline/docs/keiyaku_260314.pdf)
 - [騒音規制法 第21条（電気の設備は、町への「引き継いだ届」が要らない。名前や住所が変わった時の国への届は、電気関係報告規則 第4条）](https://laws.e-gov.go.jp/law/343AC0000000098)
@@ -177,7 +177,7 @@ Excel の表は、「はじめに」の質問に答えると、要らない行�
 - [農地法 第3条・第5条](https://laws.e-gov.go.jp/law/327AC0000000229)
 - [農地法関係事務処理要領（農林水産省。工事が終わる前に事業者が替わる時の、計画の変更の承認）](https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-102.pdf)
 - [発電契約者からの申込みのお願いのよくある質問（東京電力パワーグリッド・2026年8月10日。2026年10月1日から、売る先が決まっていない申込みを受け付けない）](https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/pdf/20260810_faq.pdf)
-- [出力制御時の連絡先変更申込書などの様式の頁（北海道電力ネットワーク）](https://www.hepco.co.jp/network/con_service/app_consult_inquiry/index.html)
+- [出力制御時の連絡先変更申込書などの様式のページ（北海道電力ネットワーク）](https://www.hepco.co.jp/network/con_service/app_consult_inquiry/index.html)
 - [系統連系技術要件（東京電力パワーグリッド・2026年11月1日から。セキュリティ管理責任者を置く決まり）](https://www.tepco.co.jp/pg/consignment/notification/pdf/keitou_renkei20260911.pdf)
 - [重要土地等調査法の改正（令和8年法律第96号・2026年12月18日公布。始まる日は決まっていない）: 条文は e-Gov の「重要土地等調査法」の改正後の版で確認](https://laws.e-gov.go.jp/law/503AC0000000084)
 
@@ -222,7 +222,7 @@ Excel の表は、「はじめに」の質問に答えると、要らない行�
 - [動産及び債権の譲渡の対抗要件に関する民法の特例等に関する法律 第3条・第11条（機器をほかの人に譲った登記）](https://laws.e-gov.go.jp/law/410AC0000000104)
 - [独占禁止法 第10条・第16条（大きい会社や事業を買う時の届出）](https://laws.e-gov.go.jp/law/322AC0000000054)
 - [託送供給等約款の主な変更点（関西電力送配電・2026年10月1日から。充電の負担金の入金の3か月、申込みを変えた時の取り消し）](https://www.kansai-td.co.jp/consignment/disclosure/pdf/20260930_1.pdf)
-- [局地的な大規模需要に対する規律について（中部電力パワーグリッド・2026年10月1日から。4頁に、充電の負担金の入金の3か月）](https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/takuso_etc/etc_setsuzoku/etc_setsuzoku_22.pdf)
+- [局地的な大規模需要に対する規律について（中部電力パワーグリッド・2026年10月1日から。4ページに、充電の負担金の入金の3か月）](https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/takuso_etc/etc_setsuzoku/etc_setsuzoku_22.pdf)
 - [託送供給等約款の認可について（四国電力送配電・2026年7月22日。2026年10月1日から。充電の負担金の入金の3か月）](https://www.yonden.co.jp/nw/notice/__icsFiles/afieldfile/2026/07/21/20260722.pdf)
 - [容量確保契約約款 対象実需給年度2030 第26条（電力広域的運営推進機関・2026年7月30日）](https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_kakuhokeiyaku_2030.pdf)
 - [契約の申込みの時に出す、土地の書類のよくあるご質問（東京電力パワーグリッド・2026年11月の版。Q7 書類を出さずに予約が取り消されると、保証金は戻らない）](https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/pdf/20260918_faq.pdf)

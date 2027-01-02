@@ -12,6 +12,7 @@
   - 本文は scripts/data/newsroom/body/<id>.json に持つ（add が配信先の公開の頁を1回読んで取り出す。部品は scripts/newsroom_pages.py）。
   - 本文に載せない物（価格・単価・手数料・負担金の額・利回り・相場・関係者の名前と連絡先・住所・地番・座標・案件の番号と名前・
     取引の実績・先行買取 など）が1つでも当たった本は、頁にしない（一覧の行だけ・題のリンクは今までどおり配信先へ）。
+    売上ラボの頁（--page）を指す本の、当社が計算した売上の額だけは通す（2026-12-30・条件は newsroom_pages.py の LAB_*。計算の元の Excel と PDF は今までどおり止める）。
   - 図は配信先の画像を使わない。本文が指す自社の頁の図がある本だけ --image で決める（無ければ図なし）。
 載せるのは配信が済んだ本だけ（予約中・承認待ちの本を載せると、配信の前に題が出る＝解禁前の公開になる）。
 書かない物: 価格・手数料・利回り・実績（成約件数・取扱高・取引先名）・先行買取・個別の案件名（O16-7・O16-19）。
@@ -89,6 +90,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
 from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 import newsroom_files as NF  # noqa: E402  計算の元のファイル（Excel と PDF）の検査と置き場
+import company_name  # noqa: E402  当社の英語の社名の綴りを1つにする（2026-12-31）
 import eprx_credit  # noqa: E402  取引所（EPRX）の出典の字と免責事項
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import build_world_series as WS  # noqa: E402  連載「海外の蓄電池動向」の並び（/column-world-bess の頭）
@@ -177,14 +179,14 @@ L = {
         desc=("サイエンスエックスの報道資料室。プレスリリースの一覧（蓄電所の市場ノートなど）、会社概要と代表の略歴、"
               "ロゴ・写真と図表・データ（CSV）の使い方、取材・問い合わせの窓口を1か所にまとめています。"),
         h1="報道資料室", label="記者・編集者の方へ",
-        lead="サイエンスエックスのプレスリリース、会社概要、図表とデータの使い方、取材の窓口を、この頁にまとめました。",
+        lead="サイエンスエックスのプレスリリース、会社概要、図表とデータの使い方、取材の窓口を、このページにまとめました。",
         toc=[("releases", "プレスリリース"), ("company", "会社概要"), ("profile", "代表の略歴"), ("assets", "使える素材"),
              ("contact", "取材・問い合わせの窓口"), ("market", "蓄電所マーケット")],
-        rel_h="プレスリリース", rel_lead="配信したものを、新しいものから並べています。題を押すと、全文の頁が開きます（配信先の ValuePress!・PR TIMES の頁へのリンクも残しています）。",
-        read="{}で読む ↗", related="関係する頁を見る →", ja_only="", en_only="英語", list_name="サイエンスエックスのプレスリリース",
+        rel_h="プレスリリース", rel_lead="配信したものを、新しいものから並べています。題を押すと、全文のページが開きます（配信先の ValuePress!・PR TIMES のページへのリンクも残しています）。",
+        read="{}で読む ↗", related="関係するページを見る →", ja_only="", en_only="英語", list_name="サイエンスエックスのプレスリリース",
         none="まだありません。",
         med_h="メディアでの紹介",
-        med_lead="「編集部の記事」は、当社の発表をもとに媒体が書いた記事です。「当社の発表の掲載」は、当社の発表が、そのまま、または短く直して載った頁です。題を押すと、媒体の頁が開きます。",
+        med_lead="「編集部の記事」は、当社の発表をもとに媒体が書いた記事です。「当社の発表の掲載」は、当社の発表が、そのまま、または短く直して載ったページです。題を押すと、媒体のページが開きます。",
         med_top="当社の発表が載った媒体", med_kind={"article": "編集部の記事", "carried": "当社の発表の掲載"}, med_n={"article": "編集部の記事 {}本", "carried": "当社の発表の掲載 {}本"}, med_last="最新 {}",
         med_more="ほか{}本を見る", med_src="元の発表 →", med_src_en="元の発表 →", med_lang={"ja": "", "en": "英語"},
         co_h="会社概要", co_more=("会社案内を見る →", "/company"),
@@ -219,13 +221,13 @@ L = {
                  ("/img/nakashima.png", "代表 中島 晋也の写真（PNG）")],
         as_data_h="データ（CSV）",
         as_data=[("蓄電所の市場データ", "/research/data", [
-                    ("/research/data/jepx-spot-monthly.csv", "卸電気（JEPX）のエリア別の月平均と値差（月×エリア・全指標）"),
+                    ("/research/data/jepx-spot-monthly.csv", "卸電力（JEPX）のエリア別の月平均と値差（月×エリア・全指標）"),
                     ("/research/data/capacity-main-auction.csv", "容量市場（OCCTO）メインオークションのエリアプライス"),
                     ("/research/data/long-term-decarbonization-auction.csv", "長期脱炭素電源オークションの約定容量")]),
                  ("系統用蓄電池の売り案件 市場データ", "/market-data", [
                     ("/files/market-data/market-data-summary.csv", "集計（管内別・電圧区分・連系の見込みなど）"),
                     ("/files/market-data/market-data-weekly.csv", "販売中の件数と規模の、週ごとの推移")])],
-        ct_h="取材・問い合わせの窓口", ct_lead="次のことに応じます。",
+        ct_h="取材・問い合わせの窓口", ct_lead="次のご依頼をお受けします。",
         ct_items=["記事の元データの説明、図表の元の数表、必要な形（表のみ・エリア別の抜粋など）への整形",
                   "系統用蓄電池の制度・市場・売買についての取材と、媒体向けの寄稿",
                   'データ記事の更新のお知らせ（<a href="/feed.xml">RSS</a>）'],
@@ -602,7 +604,7 @@ def body_problems_for(b: dict, r: dict) -> list:
             out.append(f"{k} は YYYY-MM-DD")
     if re.fullmatch(r"\d{4}-\d\d-\d\d", b.get("posted") or "") and b["posted"] < (r.get("date") or ""):
         out.append("posted が配信の日より前")
-    for why in NP.body_problems(b):
+    for why in NP.body_problems(b, r.get("page")):
         out.append(f"載せない物: {why}")
     for x in b.get("blocks", []):
         for run in x.get("runs", []) if x.get("t") != "fig" else []:
@@ -1284,6 +1286,7 @@ def build(check: bool) -> int:
     drift = 0
     want = targets(d)
     for path, text in want.items():
+        text = company_name.text(text)                     # PR TIMES に配った前の本の字に残る、社名の前の綴り
         cur = open(path, encoding="utf-8").read() if os.path.isfile(path) else None
         if cur == text:
             continue

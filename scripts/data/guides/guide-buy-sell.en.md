@@ -6,7 +6,7 @@ h1: Buying and selling a battery storage plant in Japan — ways to buy, price, 
 description: Battery storage plants in Japan: four sale stages, four ways to buy, what sets price, transfer steps and checks.
 columns: en/column-trading, en/column-transfer, en/column-pricing, en/column-buyer-structures, en/column-project-price, en/column-buyer-check, en/column-financing, en/column-foreign-investor, en/column-options
 published: 2026-11-22
-modified: 2026-12-26
+modified: 2026-12-30
 ---
 
 ## @tldr
@@ -148,7 +148,7 @@ more: Read more → [You got a connection study reply but will not build — 3 p
 → [See projects for sale on Chikudensho Market](https://dealroom.scix.co.jp/en)
 → [Send us your criteria](/en/request) — we pick up to three matching projects and reply by email. No registration needed.
 
-**If you are selling** — send us five things: the location (prefecture and service area), the output, how you want to sell, the stage of the connection study response and the status of the cost contribution. Our first reply tells you whether we are likely to buy it ourselves or would introduce you to a buyer, and which documents are missing. There are no fees until a deal closes.
+**If you are selling** — a valuation request needs only your contact details, your asking price, the deal type and the timing. If you also know the location (prefecture and service area), the output, the stage of the connection study response and the status of the cost contribution, tell us those too. Our first reply tells you whether we are likely to buy it ourselves or would introduce you to a buyer, and which documents are missing. There are no fees until a deal closes.
 → [Contact us](/en/contact)
 
 ## @faq

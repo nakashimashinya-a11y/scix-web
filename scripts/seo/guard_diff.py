@@ -52,7 +52,8 @@
   - 14 日以内に変えたページは変えない。数え方はブリーフ 9 節と同じ build_brief.cooldown_pages(strict=True)
     （REPO の HEAD までのコミット＋変更台帳＝いま検査している未コミットの差分は数えない。コミットは、その頁だけの中身＝
     common.page_own_content〔title・description・見出し・本文の見える文字・リンク・dateModified。下の帯・パンくず・全頁共通の
-    区画・同期の区画・CSS と script は除く〕が変わった時だけ数える。変更台帳の変更は中身を見ずに全部数える）。見るのはマニフェストの files（編集した
+    区画・同期の区画・CSS と script は除く〕が変わった時だけ数える。20 頁以上を一度に直したコミットの中の言い替えだけの頁は数えない＝
+    build_brief.is_rewording。変更台帳の変更は中身を見ずに全部数える）。見るのはマニフェストの files（編集した
     ページ）。除くのは、元の commit の逆向きと確かめられた差し戻し（class=rollback。rollback_of が必須＝無ければ止める。
     足した行が元の commit で消えた行・消した行が元の commit で足した行であること。焼き直しの所をそろえるのは焼き直しが書くファイル
     （BAKE_PARTS）だけで、コラムなどは JSON-LD・<!--S:…-->・NEW バッジも比べる。そろえると差分が空なら確かめられない扱い。

@@ -1,7 +1,7 @@
 {
- "made_on": "2026-12-28",
- "jepx_day": "2026-12-29",
- "eprx_day": "2026-12-29",
+ "made_on": "2027-01-01",
+ "jepx_day": "2027-01-02",
+ "eprx_day": "2027-01-02",
  "url": "/research/flash",
  "title": "蓄電所の市場ノート 見通し",
  "week": {
@@ -12,33 +12,33 @@
  },
  "month": {
   "eprx": {
-   "from": "2026-12-01",
-   "to": "2026-12-29",
-   "days": 29
+   "from": "2027-01-01",
+   "to": "2027-01-02",
+   "days": 2
   },
   "jepx": {
-   "from": "2026-12-01",
-   "to": "2026-12-29",
-   "days": 29
+   "from": "2027-01-01",
+   "to": "2027-01-02",
+   "days": 2
   }
  },
  "moves": [
-  "需給調整市場（EPRX）では、12月1日〜29日の一次調整力（蓄電池向けの枠の分を含む全体）は、送配電会社が買う量100に対して、申し込みが156.5でした。値段（平均）は2.77円でした（速報値）。前月（2026年11月・全日）は、買う量100に対して申し込みが134.1、値段（平均）が2.90円でした。",
-  "三次調整力②の値段（平均）は4.78円でした（前月は3.79円）。",
-  "電気そのものを売り買いする卸電力市場（JEPX）では、12月1日〜29日の全国の値段（システムプライス）の平均は23.76円/kWhでした。4時間の値差（日ごとの差の平均）は、東京で14.14円、九州で13.88円でした。前月（2026年11月・全日）は、全国の値段が28.88円でした。東京の値差は17.83円、九州の値差は25.38円でした。"
+  "需給調整市場（EPRX）では、1月1日〜2日の一次調整力（蓄電池向けの枠の分を含む全体）は、送配電会社が買う量100に対して、申し込みが157.3でした（全国の合計）。値段（平均）は、東京の0.83円から北海道の7.88円まででした（速報値）。前月（2026年12月・全日）は、買う量100に対して申し込みが156.9、値段（平均）が四国の1.03円から北海道の6.87円まででした。",
+  "三次調整力②の値段（平均）は、四国の0.37円から北海道の42.08円まででした（前月は四国の0.38円から北海道の25.38円まで）。",
+  "電気そのものを売り買いする卸電力市場（JEPX）では、1月1日〜2日の値段の平均は、四国の14.21円/kWhから北海道の24.10円/kWhまででした。4時間の値差（日ごとの差の平均）は、東京で15.48円、九州で14.54円でした。前月（2026年12月・全日）の値段の平均は、四国の13.45円/kWhから北海道の28.04円/kWhまででした。東京の値差は14.24円、九州の値差は13.94円でした。"
  ],
  "figures": 11,
  "en": {
   "url": "/en/research/flash",
   "title": "Battery Storage Market Notes: Daily Outlook",
   "moves": [
-   "In the EPRX balancing market, for Dec 1–29, primary reserve (the whole of it, including the battery category) drew offers of 156.5 for every 100 the grid operator buys, at an average price of 2.77 yen (preliminary). Last month (November 2026, all days): offers of 134.1 for every 100 bought, at an average price of 2.90 yen.",
-   "Tertiary reserve 2 had an average price of 4.78 yen (last month: 3.79 yen).",
-   "On JEPX, the wholesale electricity market (where electricity itself is bought and sold), the national price (system price) averaged 23.76 yen/kWh for Dec 1–29. The 4-hour spread (average of daily spreads) was 14.14 yen in Tokyo and 13.88 yen in Kyushu. Last month (November 2026, all days), the national price averaged 28.88 yen. The spread was 17.83 yen in Tokyo and 25.38 yen in Kyushu."
+   "In the EPRX balancing market, for Jan 1–2, primary reserve (the whole of it, including the battery category) drew offers of 157.3 for every 100 the grid operator buys (national total). The average price ranged from 0.83 yen in Tokyo to 7.88 yen in Hokkaido (preliminary). Last month (December 2026, all days): offers of 156.9 for every 100 bought, with average prices from 1.03 yen in Shikoku to 6.87 yen in Hokkaido.",
+   "The average price of tertiary reserve 2 ranged from 0.37 yen in Shikoku to 42.08 yen in Hokkaido (last month: from 0.38 yen in Shikoku to 25.38 yen in Hokkaido).",
+   "On JEPX, the wholesale electricity market (where electricity itself is bought and sold), average prices for Jan 1–2 ranged from 14.21 yen/kWh in Shikoku to 24.10 yen/kWh in Hokkaido. The 4-hour spread (average of daily spreads) was 15.48 yen in Tokyo and 14.54 yen in Kyushu. Last month (December 2026, all days), average prices ranged from 13.45 yen/kWh in Shikoku to 28.04 yen/kWh in Hokkaido. The spread was 14.24 yen in Tokyo and 13.94 yen in Kyushu."
   ]
  },
  "outlook": {
-  "made_on": "2026-12-29",
+  "made_on": "2027-01-02",
   "url": "/research/flash#outlook",
   "en_url": "/en/research/flash#outlook"
  }

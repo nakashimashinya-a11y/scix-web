@@ -76,13 +76,13 @@
 <meta property="og:title" content="Citation &amp; Press Guide | Using ScienceX Data | Science X Inc.">
 <meta property="og:description" content="ScienceX figures, charts and tables may be used with a source credit. How to cite, downloads (CSV, PNG) and press contact.">
 <meta property="og:url" content="https://www.scix.co.jp/en/press">
-<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Citation &amp; Press Guide | Using ScienceX Data | Science X Inc.">
 <meta name="twitter:description" content="ScienceX figures, charts and tables may be used with a source credit. How to cite, downloads (CSV, PNG) and press contact.">
-<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -184,10 +184,10 @@
 {
  "@context": "https://schema.org",
  "@type": "Dataset",
- "@id": "https://www.scix.co.jp/en/press#dataset-shortage",
- "name": "Shortage-rate heatmap by product and area, April–June 2026 (preliminary)",
- "description": "Shortage rates of the balancing market (EPRX) by product and area, April–June 2026 (preliminary figures), as a CSV table. Line 1 of the file carries the source line. Free to use with attribution: the table may be used in articles, documents and internal reviews as long as the source is credited (see https://www.scix.co.jp/en/press).",
- "url": "https://www.scix.co.jp/en/column-area-data",
+ "@id": "https://www.scix.co.jp/en/press#dataset-jepx",
+ "name": "Wholesale prices (JEPX) by month and area",
+ "description": "Average JEPX spot prices and spreads by month and area, as a CSV table with a source column. A new month is added every month. Free to use with attribution: the table may be used in articles, documents and internal reviews as long as the source is credited (see https://www.scix.co.jp/en/press).",
+ "url": "https://www.scix.co.jp/en/research/data",
  "inLanguage": "en",
  "creator": {
   "@type": "Organization",
@@ -199,20 +199,20 @@
  "isAccessibleForFree": true,
  "license": "https://www.scix.co.jp/en/press#scope",
  "keywords": [
-  "balancing market",
-  "EPRX",
-  "capacity market",
-  "shortage rate",
+  "wholesale electricity market",
+  "JEPX",
+  "area price",
+  "spread",
   "battery storage",
   "by area"
  ],
- "temporalCoverage": "2026-04/2026-06",
+ "temporalCoverage": "2026-04/..",
  "spatialCoverage": "Japan",
  "distribution": [
   {
    "@type": "DataDownload",
    "encodingFormat": "text/csv",
-   "contentUrl": "https://www.scix.co.jp/files/press/area-data_%E4%B8%8D%E8%B6%B3%E7%8E%87%E3%83%92%E3%83%BC%E3%83%88%E3%83%9E%E3%83%83%E3%83%97_%E5%95%86%E5%93%81%C3%97%E3%82%A8%E3%83%AA%E3%82%A2_2026%E5%B9%B44-6%E6%9C%88.csv"
+   "contentUrl": "https://www.scix.co.jp/research/data/jepx-spot-monthly.csv"
   }
  ]
 }
@@ -222,9 +222,9 @@
  "@context": "https://schema.org",
  "@type": "Dataset",
  "@id": "https://www.scix.co.jp/en/press#dataset-capacity",
- "name": "Capacity market contract prices by area",
- "description": "Capacity market contract prices by area, as a CSV table. Line 1 of the file carries the source line. Free to use with attribution: the table may be used in articles, documents and internal reviews as long as the source is credited (see https://www.scix.co.jp/en/press).",
- "url": "https://www.scix.co.jp/en/column-area-data",
+ "name": "Capacity market main-auction prices by area",
+ "description": "Main-auction prices of the capacity market by area for every published delivery year from FY2024, as a CSV table with a source column. Free to use with attribution: the table may be used in articles, documents and internal reviews as long as the source is credited (see https://www.scix.co.jp/en/press).",
+ "url": "https://www.scix.co.jp/en/research/data",
  "inLanguage": "en",
  "creator": {
   "@type": "Organization",
@@ -236,57 +236,19 @@
  "isAccessibleForFree": true,
  "license": "https://www.scix.co.jp/en/press#scope",
  "keywords": [
-  "balancing market",
-  "EPRX",
   "capacity market",
-  "shortage rate",
+  "OCCTO",
+  "area price",
   "battery storage",
   "by area"
  ],
- "temporalCoverage": "2026-04/2026-06",
+ "temporalCoverage": "2024-04/..",
  "spatialCoverage": "Japan",
  "distribution": [
   {
    "@type": "DataDownload",
    "encodingFormat": "text/csv",
-   "contentUrl": "https://www.scix.co.jp/files/press/area-data_%E5%AE%B9%E9%87%8F%E5%B8%82%E5%A0%B4_%E3%82%A8%E3%83%AA%E3%82%A2%E5%88%A5%E7%B4%84%E5%AE%9A%E5%8D%98%E4%BE%A1.csv"
-  }
- ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Dataset",
- "@id": "https://www.scix.co.jp/en/press#dataset-combo",
- "name": "Area characteristics by combination of three markets",
- "description": "Area characteristics read from a combination of three markets (balancing market, capacity market, JEPX), as a CSV table. Line 1 of the file carries the source line. Free to use with attribution: the table may be used in articles, documents and internal reviews as long as the source is credited (see https://www.scix.co.jp/en/press).",
- "url": "https://www.scix.co.jp/en/column-area-data",
- "inLanguage": "en",
- "creator": {
-  "@type": "Organization",
-  "@id": "https://www.scix.co.jp/#organization",
-  "name": "ScienceX",
-  "legalName": "サイエンスエックス株式会社",
-  "url": "https://www.scix.co.jp/"
- },
- "isAccessibleForFree": true,
- "license": "https://www.scix.co.jp/en/press#scope",
- "keywords": [
-  "balancing market",
-  "EPRX",
-  "capacity market",
-  "shortage rate",
-  "battery storage",
-  "by area"
- ],
- "temporalCoverage": "2026-04/2026-06",
- "spatialCoverage": "Japan",
- "distribution": [
-  {
-   "@type": "DataDownload",
-   "encodingFormat": "text/csv",
-   "contentUrl": "https://www.scix.co.jp/files/press/area-data_3%E5%B8%82%E5%A0%B4%E3%81%AE%E7%B5%84%E3%81%BF%E5%90%88%E3%82%8F%E3%81%9B_%E3%82%A8%E3%83%AA%E3%82%A2%E7%89%B9%E6%80%A7.csv"
+   "contentUrl": "https://www.scix.co.jp/research/data/capacity-main-auction.csv"
   }
  ]
 }
@@ -334,53 +296,50 @@
     <section id="nature">
       <h2>3. What kind of number it is (before you cite)</h2>
       <ul>
-        <li><strong>Organization of published data</strong> (balancing-market results, price caps, capacity-market contract prices and the like) is our tabulation of values published by EPRX, OCCTO and the Agency for Natural Resources and Energy. The primary sources are listed at the end of each article. Balancing market figures (including the CSV and charts below): Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.</li>
+        <li><strong>Organization of published data</strong> (balancing-market results, price caps, capacity-market contract prices and the like) is our tabulation of values published by EPRX, OCCTO and the Agency for Natural Resources and Energy. The primary sources are listed at the end of each article. Balancing market figures (including the CSV and charts below): Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by Science X Inc.</li>
         <li><strong>Our observation</strong> (the median and range of asking prices for storage plants and the like) is a value obtained by bundling the projects we have seen into one value per project; it is not an official statistic. Where the count is small, please read it as a band.</li>
         <li><strong>Estimates</strong> (such as the amount that disappears when the price cap is lowered) are values with a range, built on stated assumptions. The articles give the range and the calculation specification. Please do not cite them as confirmed values.</li>
-        <li>We aim to update the data articles every quarter. When you cite, please use the update date at the end of the article as the date you accessed it.</li>
+        <li>We aim to review the market-data articles and charts every month. When you cite, please use the update date at the end of the article as the date you accessed it.</li>
       </ul>
     </section>
 
     <section id="download">
       <h2>4. Charts and data for download</h2>
-      <p><strong>Trading results in Japan's balancing market — Prices in the 9 areas</strong> ── <a target="_top" href="/en/column-area-data">article</a>. The tables as CSV. (The file names are in Japanese, as in the Japanese page.)</p>
+      <!-- PRESS:figs -->
+      <p><strong>Market figures (CSV)</strong> ── rebuilt every month with the newest month added.</p>
       <ul>
-        <li><a href="/files/press/area-data_不足率ヒートマップ_商品×エリア_2026年4-6月.csv" download>Shortage-rate heatmap by product and area (April–June 2026, preliminary)</a> (CSV; source on line 1)</li>
-        <li><a href="/files/press/area-data_容量市場_エリア別約定単価.csv" download>Capacity market contract prices by area</a> (CSV; source on line 1)</li>
-        <li><a href="/files/press/area-data_3市場の組み合わせ_エリア特性.csv" download>Area characteristics by combination of three markets</a> (CSV; source on line 1)</li>
+        <li><a href="/research/data/jepx-spot-monthly.csv" download>Wholesale prices (JEPX) by month and area</a> (CSV with sources; column names are in Japanese)</li>
+        <li><a href="/research/data/capacity-main-auction.csv" download>Capacity market main-auction prices by area, all delivery years</a> (CSV with sources; column names are in Japanese)</li>
+        <li><a href="/research/data/long-term-decarbonization-auction.csv" download>Long-term decarbonization auction: awarded capacity by year</a> (CSV with sources; column names are in Japanese)</li>
       </ul>
-      <p style="margin-top:20px"><strong>Balancing Market Price Cap Falls to ¥10 — What Disappears</strong> ── <a target="_top" href="/en/column-price-cap">article</a>. Two charts of the estimate (PNG, 2x resolution).</p>
-      <div class="press-fig"><a href="/img/press/price-cap-fig1.png" target="_blank" rel="noopener"><img src="/img/press/price-cap-fig1.png" alt="Fig. 1 — ΔkW payments that disappear under the ¥10 cap (annualized, by area, central estimate)" loading="lazy" width="360" height="200"></a><p><strong>Fig. 1 — ΔkW payments that disappear under the ¥10 cap (annualized, by area, central estimate)</strong>Tokyo is where the money is largest; Tohoku offline is where the share is largest. ScienceX estimate. <a href="/img/press/price-cap-fig1.png" target="_blank" rel="noopener">Open PNG</a></p></div>
-      <div class="press-fig"><a href="/img/press/price-cap-fig2.png" target="_blank" rel="noopener"><img src="/img/press/price-cap-fig2.png" alt="Fig. 2 — Monthly average national contract price for primary offline (by location of the resource; August through the 18th)" loading="lazy" width="360" height="200"></a><p><strong>Fig. 2 — Monthly average national contract price for primary offline (by location of the resource; August through the 18th)</strong>Even with the July notice of the ¥10 cap, prices fell below the cap before it applied. ScienceX tabulation. <a href="/img/press/price-cap-fig2.png" target="_blank" rel="noopener">Open PNG</a></p></div>
-      <p style="margin-top:20px"><strong>What Does It Cost to Buy a Battery Storage Plant in Japan?</strong> ── <a target="_top" href="/en/column-project-price">article</a>. Six charts (PNG, 2x resolution; ScienceX observation).</p>
-      <div class="press-fig"><a href="/img/press/project-price-fig1.png" target="_blank" rel="noopener"><img src="/img/press/project-price-fig1.png" alt="Fig. 1 | Asking-price band and disclosed acquisition prices" loading="lazy" width="360" height="200"></a><p><strong>Fig. 1 | Asking-price band and disclosed acquisition prices</strong>The band is the range and the vertical bar is the median (one value per project; high-voltage, 2 MW class; excl. tax; ScienceX observation). The gold dots are acquisition prices from timely disclosures, and all three sit inside the band. <a href="/img/press/project-price-fig1.png" target="_blank" rel="noopener">Open PNG</a></p></div>
-      <div class="press-fig"><a href="/img/press/project-price-fig2.png" target="_blank" rel="noopener"><img src="/img/press/project-price-fig2.png" alt="Fig. 2 | Price staircase (median asking price; high-voltage, 2 MW class; excl. tax; ScienceX observation)" loading="lazy" width="360" height="200"></a><p><strong>Fig. 2 | Price staircase (median asking price; high-voltage, 2 MW class; excl. tax; ScienceX observation)</strong>Stack the national-average construction cost from a government study group (FY2024: ¥68,000/kWh × 8 MWh = ¥540 million; excludes grid-connection contribution and subsidies) on ¥120 million for the rights and you get ¥660 million, almost the same as the ¥670 million median for turnkey handover. A project already connected adds ¥80 million on top of the turnkey price. <a href="/img/press/project-price-fig2.png" target="_blank" rel="noopener">Open PNG</a></p></div>
-      <div class="press-fig"><a href="/img/press/project-price-fig3.png" target="_blank" rel="noopener"><img src="/img/press/project-price-fig3.png" alt="Fig. 3 | Asking prices for turnkey handover (including already connected projects)" loading="lazy" width="360" height="200"></a><p><strong>Fig. 3 | Asking prices for turnkey handover (including already connected projects)</strong>Dots are medians and lines are ranges. Left: by service area. Right: by connection timing. The gold line is the overall median of ¥670 million. Hokuriku has 3 projects. <a href="/img/press/project-price-fig3.png" target="_blank" rel="noopener">Open PNG</a></p></div>
-      <div class="press-fig"><a href="/img/press/project-price-fig4.png" target="_blank" rel="noopener"><img src="/img/press/project-price-fig4.png" alt="Fig. 4 | Asking price per kW for extra-high-voltage rights (¥10,000/kW; median; excl. tax; ScienceX observation)" loading="lazy" width="360" height="200"></a><p><strong>Fig. 4 | Asking price per kW for extra-high-voltage rights (¥10,000/kW; median; excl. tax; ScienceX observation)</strong>The unit price moves with the connection fiscal year. Counts are small, so read it as a band. <a href="/img/press/project-price-fig4.png" target="_blank" rel="noopener">Open PNG</a></p></div>
-      <div class="press-fig"><a href="/img/press/project-price-fig5.png" target="_blank" rel="noopener"><img src="/img/press/project-price-fig5.png" alt="Fig. 5 | Conditions that separate the top of the band from the bottom" loading="lazy" width="360" height="200"></a><p><strong>Fig. 5 | Conditions that separate the top of the band from the bottom</strong>Words attached to the offers were counted and ranked by frequency (high-voltage turnkey handover and rights asking prices). <a href="/img/press/project-price-fig5.png" target="_blank" rel="noopener">Open PNG</a></p></div>
-      <div class="press-fig"><a href="/img/press/project-price-fig6.png" target="_blank" rel="noopener"><img src="/img/press/project-price-fig6.png" alt="Fig. 6 | Deadlines that matter to sellers" loading="lazy" width="360" height="200"></a><p><strong>Fig. 6 | Deadlines that matter to sellers</strong>Top: a clock for each project, counted from the date of the grid-connection study reply. Bottom: the regulatory calendar. The basis is in the table. <a href="/img/press/project-price-fig6.png" target="_blank" rel="noopener">Open PNG</a></p></div>
-      <p style="margin-top:20px">Number tables are also found in the <a target="_top" href="/market-data">market data</a> page (in Japanese; the number, scale and expected connection timing of projects on sale by service area, updated every morning) and in the <a target="_top" href="/en/column-construction-cost">construction cost article</a>. If you need an excerpt of a table or another cut (by area, by product and so on), please use the contact below.</p>
+      <p>For charts, see <a target="_top" href="/en/research/data">Market data</a>; for monthly balancing-market figures, see the <a target="_top" href="/en/research/">monthly issues</a>.</p>
+      <p style="margin-top:20px"><strong>What is the price cap in Japan&#x27;s balancing market? — ¥19.51, then ¥15, then ¥10, and what comes next</strong> ── <a target="_top" href="/en/column-price-cap">article</a> (PNG, 2x)</p>
+      <div class="press-fig"><a href="/img/press/price-cap-steps-en.png" target="_blank" rel="noopener"><img src="/img/press/price-cap-steps-en.png" alt="The steps of the price cap, and the national monthly average price in the battery-only category (Primary offline). The cap was ¥19.51 until 13 March 2026, ¥15 from 14 March and ¥10 from 1 September. Secondary 2 and Tertiary 1 are capped at ¥7.21. Prices: April 2026 ¥12.31, May ¥12.53, June ¥11.72, July ¥10.27, August ¥9.64, September ¥5.80, October ¥2.69, November ¥2.80 (preliminary), 1–20 December ¥2.22 (preliminary)." loading="lazy" width="360" height="193"></a><p><strong>The steps of the cap, and the price in the battery-only category (monthly average)</strong>ScienceX tabulation of published data<br><a href="/img/press/price-cap-steps-en.png" target="_blank" rel="noopener">Open PNG</a></p></div>
+      <p style="margin-top:20px"><strong>Trading results in Japan&#x27;s balancing market — Prices in the 9 areas (November and December 2026)</strong> ── <a target="_top" href="/en/column-area-data">article</a> (PNG, 2x)</p>
+      <div class="press-fig"><a href="/img/press/area-data-fig1-en.png" target="_blank" rel="noopener"><img src="/img/press/area-data-fig1-en.png" alt="Average prices in November 2026 in the nine areas (¥/kW per 30 min). Primary Reserve: Hokkaido 4.06, Tohoku 2.97, Tokyo 2.05, Chubu 2.50, Hokuriku 2.92, Kansai 3.10, Chugoku 2.36, Shikoku 1.13, Kyushu 4.43. Offline category: 5.48, 1.97, 1.19, 1.96, 3.35, 5.96, 4.38, 4.60, 2.08. Composite: 3.07, 3.26, 2.08, 2.08, 2.36, 1.97, 1.94, 0.89, 3.55. The cap is ¥10 for all." loading="lazy" width="360" height="239"></a><p><strong>November average prices in the 9 areas</strong>ScienceX tabulation of published data<br><a href="/img/press/area-data-fig1-en.png" target="_blank" rel="noopener">Open PNG</a></p></div>
+      <div class="press-fig"><a href="/img/press/area-data-fig3-en.png" target="_blank" rel="noopener"><img src="/img/press/area-data-fig3-en.png" alt="Three lines of national monthly average prices, April 2024 to November 2026. Primary Reserve moved between ¥2.19 and ¥4.83, composite between ¥2.39 and ¥3.72. The offline category stayed around ¥14 to ¥19 from ¥17.92 in May 2024, was ¥14.03 in March 2026, then fell from ¥12.31 in April to ¥2.80 in November. The cap went from ¥19.51 to ¥15 on 14 March 2026 and ¥10 on 1 September." loading="lazy" width="360" height="168"></a><p><strong>National average prices, month by month</strong>ScienceX tabulation of published data<br><a href="/img/press/area-data-fig3-en.png" target="_blank" rel="noopener">Open PNG</a></p></div>
+      <p style="margin-top:20px"><strong>What does it cost to buy a battery storage plant? ― 3 stages: rights, completed handover and connected</strong> ── <a target="_top" href="/en/column-project-price">article</a> (PNG, 2x)</p>
+      <div class="press-fig"><a href="/img/press/project-price-fig1-en.png" target="_blank" rel="noopener"><img src="/img/press/project-price-fig1-en.png" alt="Three bands on an axis of ¥0–900 million. Rights: ¥30–180 million, median ¥120 million (48 projects). Completed handover: ¥480–900 million, median ¥670 million (180 projects). Connected: ¥660–840 million, median ¥750 million (9 projects). Gold dots: Kirishima ¥120 million (on the rights band) and Miyama about ¥684 million (on the completed handover band)." loading="lazy" width="360" height="212"></a><p><strong>Bands of asking prices for high-voltage 2MW class plants</strong>ScienceX observation<br><a href="/img/press/project-price-fig1-en.png" target="_blank" rel="noopener">Open PNG</a></p></div>
+      <div class="press-fig"><a href="/img/press/project-price-fig2-en.png" target="_blank" rel="noopener"><img src="/img/press/project-price-fig2-en.png" alt="A 3-step staircase. Step 1 is rights at ¥120 million (land and the response). Stack ¥550 million of building costs (about ¥69,000 per kWh, covering equipment and works, substation equipment and the seller&#x27;s profit) to reach step 2, completed handover at ¥670 million. Once connected, ¥80 million is added to reach step 3, connected at ¥750 million." loading="lazy" width="360" height="200"></a><p><strong>The price staircase</strong>ScienceX observation<br><a href="/img/press/project-price-fig2-en.png" target="_blank" rel="noopener">Open PNG</a></p></div>
+      <!-- /PRESS:figs -->
+      <p style="margin-top:20px">Number tables are also found in the <a target="_top" href="/en/market-data">market data</a> page (the number, scale and expected connection timing of projects on sale by service area, updated every morning) and in the <a target="_top" href="/en/column-construction-cost">construction cost article</a>. If you need an excerpt of a table or another cut (by area, by product and so on), please use the contact below.</p>
     </section>
 
     <section id="embed">
       <h2>5. Embed code for the charts (for web articles and internal portals)</h2>
       <p>Paste the code below as it is, and the chart appears with a link to the original article and the source line. The charts are served from our server, so any replacement or correction is reflected automatically. For the daily price charts, see <a href="/en/research/embed">Put our market charts on your own site</a>.</p>
-      <p style="margin:10px 0 2px"><strong>Fig. 1 — ΔkW payments that disappear under the ¥10 cap (annualized, by area, central estimate)</strong></p>
-      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-price-cap"&gt;&lt;img src="https://www.scix.co.jp/img/press/price-cap-fig1.png" alt="Fig. 1 — ΔkW payments that disappear under the ¥10 cap (annualized, by area, central estimate)" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “Balancing Market Price Cap Falls to ¥10 — What Disappears”, &lt;a href="https://www.scix.co.jp/en/column-price-cap"&gt;https://www.scix.co.jp/en/column-price-cap&lt;/a&gt;&lt;/small&gt;</code>
-      <p style="margin:10px 0 2px"><strong>Fig. 2 — Monthly average national contract price for primary offline (by location of the resource; August through the 18th)</strong></p>
-      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-price-cap"&gt;&lt;img src="https://www.scix.co.jp/img/press/price-cap-fig2.png" alt="Fig. 2 — Monthly average national contract price for primary offline (by location of the resource; August through the 18th)" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “Balancing Market Price Cap Falls to ¥10 — What Disappears”, &lt;a href="https://www.scix.co.jp/en/column-price-cap"&gt;https://www.scix.co.jp/en/column-price-cap&lt;/a&gt;&lt;/small&gt;</code>
-      <p style="margin:10px 0 2px"><strong>Fig. 1 | Asking-price band and disclosed acquisition prices</strong></p>
-      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;&lt;img src="https://www.scix.co.jp/img/press/project-price-fig1.png" alt="Fig. 1 | Asking-price band and disclosed acquisition prices" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What Does It Cost to Buy a Battery Storage Plant in Japan?”, &lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;https://www.scix.co.jp/en/column-project-price&lt;/a&gt;&lt;/small&gt;</code>
-      <p style="margin:10px 0 2px"><strong>Fig. 2 | Price staircase (median asking price; high-voltage, 2 MW class; excl. tax; ScienceX observation)</strong></p>
-      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;&lt;img src="https://www.scix.co.jp/img/press/project-price-fig2.png" alt="Fig. 2 | Price staircase (median asking price; high-voltage, 2 MW class; excl. tax; ScienceX observation)" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What Does It Cost to Buy a Battery Storage Plant in Japan?”, &lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;https://www.scix.co.jp/en/column-project-price&lt;/a&gt;&lt;/small&gt;</code>
-      <p style="margin:10px 0 2px"><strong>Fig. 3 | Asking prices for turnkey handover (including already connected projects)</strong></p>
-      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;&lt;img src="https://www.scix.co.jp/img/press/project-price-fig3.png" alt="Fig. 3 | Asking prices for turnkey handover (including already connected projects)" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What Does It Cost to Buy a Battery Storage Plant in Japan?”, &lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;https://www.scix.co.jp/en/column-project-price&lt;/a&gt;&lt;/small&gt;</code>
-      <p style="margin:10px 0 2px"><strong>Fig. 4 | Asking price per kW for extra-high-voltage rights (¥10,000/kW; median; excl. tax; ScienceX observation)</strong></p>
-      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;&lt;img src="https://www.scix.co.jp/img/press/project-price-fig4.png" alt="Fig. 4 | Asking price per kW for extra-high-voltage rights (¥10,000/kW; median; excl. tax; ScienceX observation)" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What Does It Cost to Buy a Battery Storage Plant in Japan?”, &lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;https://www.scix.co.jp/en/column-project-price&lt;/a&gt;&lt;/small&gt;</code>
-      <p style="margin:10px 0 2px"><strong>Fig. 5 | Conditions that separate the top of the band from the bottom</strong></p>
-      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;&lt;img src="https://www.scix.co.jp/img/press/project-price-fig5.png" alt="Fig. 5 | Conditions that separate the top of the band from the bottom" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What Does It Cost to Buy a Battery Storage Plant in Japan?”, &lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;https://www.scix.co.jp/en/column-project-price&lt;/a&gt;&lt;/small&gt;</code>
-      <p style="margin:10px 0 2px"><strong>Fig. 6 | Deadlines that matter to sellers</strong></p>
-      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;&lt;img src="https://www.scix.co.jp/img/press/project-price-fig6.png" alt="Fig. 6 | Deadlines that matter to sellers" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What Does It Cost to Buy a Battery Storage Plant in Japan?”, &lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;https://www.scix.co.jp/en/column-project-price&lt;/a&gt;&lt;/small&gt;</code>
+      <!-- PRESS:embed -->
+      <p style="margin:10px 0 2px"><strong>The steps of the cap, and the price in the battery-only category (monthly average)</strong></p>
+      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-price-cap"&gt;&lt;img src="https://www.scix.co.jp/img/press/price-cap-steps-en.png" alt="The steps of the cap, and the price in the battery-only category (monthly average)" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What is the price cap in Japan&amp;#x27;s balancing market? — ¥19.51, then ¥15, then ¥10, and what comes next” &lt;a href="https://www.scix.co.jp/en/column-price-cap"&gt;https://www.scix.co.jp/en/column-price-cap&lt;/a&gt;&lt;br&gt;“Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX) / Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by Science X Inc.&lt;/small&gt;</code>
+      <p style="margin:10px 0 2px"><strong>November average prices in the 9 areas</strong></p>
+      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-area-data"&gt;&lt;img src="https://www.scix.co.jp/img/press/area-data-fig1-en.png" alt="November average prices in the 9 areas" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “Trading results in Japan&amp;#x27;s balancing market — Prices in the 9 areas (November and December 2026)” &lt;a href="https://www.scix.co.jp/en/column-area-data"&gt;https://www.scix.co.jp/en/column-area-data&lt;/a&gt;&lt;br&gt;“Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX) / Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by Science X Inc.&lt;/small&gt;</code>
+      <p style="margin:10px 0 2px"><strong>National average prices, month by month</strong></p>
+      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-area-data"&gt;&lt;img src="https://www.scix.co.jp/img/press/area-data-fig3-en.png" alt="National average prices, month by month" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “Trading results in Japan&amp;#x27;s balancing market — Prices in the 9 areas (November and December 2026)” &lt;a href="https://www.scix.co.jp/en/column-area-data"&gt;https://www.scix.co.jp/en/column-area-data&lt;/a&gt;&lt;br&gt;“Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX) / Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by Science X Inc.&lt;/small&gt;</code>
+      <p style="margin:10px 0 2px"><strong>Bands of asking prices for high-voltage 2MW class plants</strong></p>
+      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;&lt;img src="https://www.scix.co.jp/img/press/project-price-fig1-en.png" alt="Bands of asking prices for high-voltage 2MW class plants" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What does it cost to buy a battery storage plant? ― 3 stages: rights, completed handover and connected” &lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;https://www.scix.co.jp/en/column-project-price&lt;/a&gt;&lt;/small&gt;</code>
+      <p style="margin:10px 0 2px"><strong>The price staircase</strong></p>
+      <code class="press-embed">&lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;&lt;img src="https://www.scix.co.jp/img/press/project-price-fig2-en.png" alt="The price staircase" style="max-width:100%;height:auto"&gt;&lt;/a&gt;&lt;br&gt;&lt;small&gt;Source: Science X Inc., “What does it cost to buy a battery storage plant? ― 3 stages: rights, completed handover and connected” &lt;a href="https://www.scix.co.jp/en/column-project-price"&gt;https://www.scix.co.jp/en/column-project-price&lt;/a&gt;&lt;/small&gt;</code>
+      <!-- /PRESS:embed -->
     </section>
 
     <section id="contact">
@@ -390,7 +349,7 @@
 
     <div class="legal-meta">
       <div class="org">Science X Inc.</div>
-      Published: October 30, 2026 / Last updated: December 26, 2026
+      Published: October 30, 2026 / Last updated: December 30, 2026
     </div>
   </div>
 </section>
@@ -493,7 +452,7 @@
 </style>
 
 <!-- scix-eprx-terms:begin -->
-<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>Disclaimer of the Electric Power Reserve eXchange (EPRX), full text. Anyone who uses this page is deemed to have agreed to it</summary><div class="eprx-terms-b"><p>This page contains figures that ScienceX processed from data EPRX publishes on its website. Below is the full text of the EPRX disclaimer in Japanese, followed by a translation for reference. The Japanese text governs. “This website” in the disclaimer means the EPRX website.</p><div lang="ja"><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div><p>Translation for reference (the Japanese text governs)</p><p>The Electric Power Reserve eXchange, a general incorporated association (hereinafter “EPRX”), endeavors to ensure that the content published on this website is accurate. However, EPRX makes no representation or warranty whatsoever that the information on this website is complete or accurate. EPRX is also not liable for any damage arising from your use of, or inability to use, this information, or from your use of this website.</p><p>EPRX may change or discontinue the structure, terms of use, URLs, content and other elements of this website without notice. It may also suspend or discontinue the operation of this website without notice.</p><p>Note: To use the public data on this website for commercial purposes (excluding personal use and use within an organization), you must enter into an agreement with EPRX in advance. In addition, automated bulk collection of the data (scraping, etc.) always requires EPRX's prior consent. If you wish to use the data in these ways, please contact EPRX through its inquiry form.</p><p>Anyone who uses this page is deemed to have agreed to it.</p></div></details></div>
+<div class="eprx-terms-w" data-nosnippet><style>.eprx-terms-w{box-sizing:border-box;max-width:1024px;margin:28px auto 0;padding:0 24px;font-size:.8rem;line-height:1.8;color:#4A5568;text-align:left}.eprx-src{margin:0;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms summary{cursor:pointer;padding:6px 0;color:#4A5568;font-weight:400}.eprx-terms p{margin:0 0 8px;padding:0;color:#4A5568;font-size:inherit;line-height:inherit}.eprx-terms-b{padding:2px 0 6px 14px;border-left:3px solid #D2DCF2}main.e .eprx-terms-w{margin:4px 0 0;padding:0;font-size:.72rem;line-height:1.6}main.e .eprx-terms summary{padding:2px 0}</style><p class="eprx-src">Source: “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX)</p><details class="eprx-terms" id="eprx-terms" data-eprx-terms><summary>Disclaimer of the Electric Power Reserve eXchange (EPRX), full text. Anyone who uses this page is deemed to have agreed to it</summary><div class="eprx-terms-b"><p>This page contains figures that ScienceX processed from data EPRX publishes on its website. Below is the full text of the EPRX disclaimer in Japanese, followed by a translation for reference. The Japanese text governs. “This website” in the disclaimer means the EPRX website.</p><div lang="ja"><p>一般社団法人 電力需給調整力取引所（以下、「当法人」といいます。）は、当ウェブサイトに掲載されている内容について、正確であるよう努めております。しかしながら、当法人は、当ウェブサイトの情報が完全であり、または正確であるとの表示または保証は一切行いません。また、当法人は皆様がこれらの情報を使用されたこと、もしくは、ご使用になれなかったこと、また、当ウェブサイトをご利用になったことにより生じるいかなる損害についても責任を負うものではありません。</p><p>当法人は、当ウェブサイトの構成、利用条件、URLおよびコンテンツ等を、予告なしに変更または中止することがあります。また、当ウェブサイトの運営を予告なしに中断または中止することがあります。</p><p>ご注意　当ウェブサイトの公開データを商用目的（個人利用・組織内利用を除きます。）で利用する場合は、事前に当法人との間で契約を締結いただく必要があります。また、当該データについて自動的な大量取得（スクレイピング等）を行う場合は、必ず当法人の事前承諾が必要です。これらの利用をご希望の場合はお問合せフォームよりお問い合わせください。</p><p>ご利用の方は、これに同意いただいたものとします。</p></div><p>Translation for reference (the Japanese text governs)</p><p>The Electric Power Reserve eXchange, a general incorporated association (hereinafter “EPRX”), endeavors to ensure that the content published on this website is accurate. However, EPRX makes no representation or warranty whatsoever that the information on this website is complete or accurate. EPRX is also not liable for any damage arising from your use of, or inability to use, this information, or from your use of this website.</p><p>EPRX may change or discontinue the structure, terms of use, URLs, content and other elements of this website without notice. It may also suspend or discontinue the operation of this website without notice.</p><p>Note: To use the public data on this website for commercial purposes (excluding personal use and use within an organization), you must enter into an agreement with EPRX in advance. In addition, automated bulk collection of the data (scraping, etc.) always requires EPRX's prior consent. If you wish to use the data in these ways, please contact EPRX through its inquiry form.</p><p>Anyone who uses this page is deemed to have agreed to it.</p></div></details></div>
 <!-- scix-eprx-terms:end -->
 <footer class="scix-footer">
   <div class="scix-footer-inner">
@@ -531,7 +490,7 @@
         <!-- scix-ft-dest:end -->
         <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
       </div>
-      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+      <div class="scix-footer-copyright">&copy; 2025–2027 Science X Inc. All Rights Reserved.</div>
     </div>
   </div>
 </footer>

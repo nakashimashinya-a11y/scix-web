@@ -49,7 +49,7 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 
 const port = 9300 + Math.floor(Math.random() * 500);
 const udir = fs.mkdtempSync(path.join(os.tmpdir(), 'scix-seller-test-'));
-const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--use-mock-keychain', '--password-store=basic', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(chromeBin, ['--headless=new', '--disable-features=MacAppCodeSignClone', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--use-mock-keychain', '--password-store=basic', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 closeWithMe(chrome, udir);
 let wsUrl = '';
 for (let i = 0; i < 80 && !wsUrl; i++) { await sleep(250); try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl; } catch { /* まだ */ } }
@@ -84,6 +84,21 @@ const MARKET = `(() => { const c = document.body.cloneNode(true); c.querySelecto
   const w = /蓄電所マーケット|ベスマ|DealRoom|蓄电所市场|Chikudensho Market/gi;
   return { text: (document.body.innerText.match(w) || []).length, html: (c.outerHTML.match(w) || []).length, links: document.querySelectorAll('a[href*="dealroom"]').length }; })()`;
 const noMarket = async (at) => { const m = await evalJs(MARKET); ok(at + '当社の市場の名前と行き先が無い', !m.text && !m.html && !m.links, JSON.stringify(m)); };
+
+// ---- 0. 欄の中で Enter を押しただけでは送らない（2026-12-30・入力の途中で送られた、という声）。送信のボタンでは送れる ----
+for (const [url, form] of [['/contact', '#contactForm'], ['/en/contact', '#contactForm'], ['/zh-contact', '#contactForm'], ['/request', '#requestForm'], ['/en/request', '#requestForm'], ['/zh-request', '#requestForm'], ['/sourcing', '#sellForm'], ['/fund', '#invForm']]) {
+  await size(1280, false); await go(url); const at = `[${url} Enter] `, was = posted.length;
+  await evalJs(`(() => { const f = document.querySelector('${form}'); window.__sub = 0; f.addEventListener('submit', (e) => { window.__sub++; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+    f.querySelectorAll('[required]').forEach((e) => { if (e.type === 'radio' || e.type === 'checkbox') e.checked = true; else if (e.tagName === 'SELECT') e.selectedIndex = 1; else e.value = e.type === 'email' ? 'a@example.com' : 'テスト'; });
+    const i = [...f.querySelectorAll('input')].find((e) => /^(text|email|tel)$/.test(e.type) && e.offsetParent); i.focus(); })()`);
+  for (const type of ['rawKeyDown', 'char', 'keyUp']) await S('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, ...(type === 'char' ? { text: '\r' } : {}) });
+  await sleep(150);
+  ok(at + '欄の Enter では送らない', await evalJs('window.__sub') === 0 && posted.length === was, String(await evalJs('window.__sub')));
+  await evalJs(`document.querySelector('${form} button[type=submit]').click()`); await sleep(100);
+  ok(at + 'ボタンでは送れる', await evalJs(`window.__sub > 0 || !document.querySelector('${form}').checkValidity()`));
+}
+await evalJs('localStorage.clear(); sessionStorage.clear()');   // 入れた値の控えを、次の確かめに持ち込まない
+if (process.env.ONLY_ENTER) { console.log(`${pass}/${all}`); chrome.kill(); server.close(); process.exit(pass === all ? 0 : 1); }
 
 // ---- 1. 資料を頼む売る方へ渡す住所 ----
 for (const url of ['/contact?type=sell', '/en/contact?type=sell', '/zh-contact?type=sell', '/contact#sell', '/sell-form']) {
@@ -159,9 +174,15 @@ for (const [url, word] of [['/contact?type=sell', '市場に参加した年月']
     return { shown: !q('[data-ik=ym]').hidden, word: q('[data-ik=ymlabel]').textContent, req: q('[data-ik=yy]').required, kept: q('[data-ik=yy]').value + q('[data-ik=mm]').value, past: !q('[data-ik=yy] option[value="' + (new Date().getFullYear() - 2) + '"]').disabled }; })()`);
   ok(`[${url} 参加した月] 欄が出て必須・前の月は持ち越さない・過ぎた年を選べる`, r.shown && r.word === word && r.req && r.kept === '' && r.past, JSON.stringify(r));
 }
+// 価格の読み方（2026-12-30）: 「千万」「百万」と、円で書いた額も読む。読めない字は送る前に止める
+await size(1280, false); await go('/sourcing');
+{
+  const r = await evalJs(`(() => { const e = document.querySelector('input[name=price_man]'); return ['1億2千万', '１億2,000万円', '5百万円', '1億2千5百万', '120,000,000円', '12,000', '万', '1億2千', '応相談'].map((v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); return e.checkValidity(); }); })()`);
+  ok('価格: 読める字は通り、読めない字は止まる', JSON.stringify(r) === JSON.stringify([true, true, true, true, true, true, false, false, false]), JSON.stringify(r));
+}
 // ---- 3. 送る中身 ----
 const fill = `(() => { const set = (n, v) => { const e = document.querySelector('[name="' + n + '"]'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
-  set('name', '試験'); set('company', '個人'); set('email', 'test@example.test'); set('price_man', '１億2,000万円');
+  set('name', '試験'); set('company', '個人'); set('email', 'test@example.test'); set('price_man', '1億2千万');
   document.querySelector('input[name=price_tax][value="税込"]').click(); document.querySelector('input[name=stage][value=build]').click();
   document.querySelector('select[name=grid_stage]').value = '本回答あり'; document.querySelector('[data-ik=yy]').value = '2027'; document.querySelector('[data-ik=mm]').value = '06';
   return document.querySelector('form').checkValidity(); })()`;
@@ -181,7 +202,7 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
   await sleep(800); await noMarket(at + 'お礼の頁: ');
   ok(at + 'お礼の頁に、送った物と同じ受付番号と宛先が出る', await evalJs(`document.body.innerText.includes(${JSON.stringify(d['受付番号'] || '無し')}) && document.body.innerText.includes('test@example.test')`));
   // 控えのメール（2026-12-28）: 出た時だけ「お送りしました」と書く。出なかった・欄の無い時は「お送りしていません」のまま
-  const zl = url.startsWith('/en') ? 'en' : url.startsWith('/zh') ? 'zh' : 'ja', SENT = { ja: '控えを、このアドレスにメールでお送りしました', en: 'We have sent a copy of your submission', zh: '我们已将受理回执发送到此邮箱' }[zl], NOT = { ja: '自動メールはお送りしていません', en: 'We do not send an automatic', zh: '我们不会自动发送' }[zl];
+  const zl = url.startsWith('/en') ? 'en' : url.startsWith('/zh') ? 'zh' : 'ja', SENT = { ja: '控えを、ご記入のメールアドレスにお送りしました', en: 'We have emailed a copy of your submission', zh: '我们已将受理回执发送到您填写的邮箱' }[zl], NOT = { ja: '自動メールはお送りしていません', en: 'We do not send an automatic', zh: '我们不会自动发送' }[zl];
   ok(at + '控えのメールの言葉', d._lang === zl, String(d._lang));
   const has = (w) => evalJs(`document.body.innerText.includes(${JSON.stringify(w)})`);
   ok(at + 'お礼の頁: 控えを送ったと出る', await has(SENT) && !(await has(NOT)));
