@@ -101,12 +101,12 @@
       status: function (a, n) { return a + '・' + n + '件'; },
       topic: {
         jcstar: { head: function (n) { return '保証金まで支払済みの蓄電所、いま' + n + '件が売りに出ています'; },
-          lead: '★1が要るかは、契約申込みを受け付けた日（書類がそろい、保証金の入金を確かめた日）で決まります。高圧・特別高圧の線は2027年4月1日です（改定案）。',
+          lead: '★1が要るかは、契約申込みを受け付けた日（書類がそろい、保証金の入金を確かめた日）で決まります。高圧・特別高圧は、2027年4月1日の受付から要る予定です。',
           go: function (n) { return ['保証金まで支払済みの', '案件を見る（' + n + '件）→']; },
           // 建てる側の人への1つ（2026-12-29・日本語だけ）: JC-STAR を調べに来るのは、機器を選ぶ会社＝蓄電所を建てる・開発する側が多いと見て、帯に無かった「売りに出す」行き先を足す（試し）。
           //   言葉はマーケットの /sell-start の頁と同じ（利用料の額は書かない）
           sell: { h: ['蓄電所を建てる方へ。', 'つなぐ権利のままでも、', '完成してからでも、', '売りに出せます'],
-            p: ['出すのは無料、', '利用料は売れたときだけ。', '必須の欄は4つだけで、', '公開の前に直せます。'], go: '売りに出す流れを見る →' } },
+            p: ['出すのは無料、', '利用料は売れたときだけ。', '必須は5つだけで、', '公開の前に直せます。'], go: '売りに出す流れを見る →' } },
         balancing: { head: function (n) { return '需給調整市場に参加済みの蓄電所、いま' + n + '件が売りに出ています'; },
           lead: 'この記事の市場で、もう動いている蓄電所です（売主の資料による）。', go: function (n) { return '参加済みの案件を見る（' + n + '件）→'; } },
         tax: { head: function (n) { return ['完成してから受け取る蓄電所、', 'いま' + n + '件が売りに出ています']; },
@@ -133,7 +133,7 @@
       status: function (a, n) { return a + ': ' + n + ' project' + (n === 1 ? '' : 's'); },
       topic: {
         jcstar: { head: function (n) { return n + ' battery storage project' + (n === 1 ? '' : 's') + ' for sale with the grid deposit already paid'; },
-          lead: 'Whether ★1 is needed depends on the day the contract application is accepted (documents in order and the deposit confirmed). For high and extra-high voltage, the line is 1 April 2027 (draft revision).',
+          lead: 'Whether ★1 is needed depends on the day the contract application is accepted (documents in order and the deposit confirmed). For high and extra-high voltage, it is set to be required for applications accepted from 1 April 2027.',
           go: function (n) { return ['See the ' + n + ' project' + (n === 1 ? '' : 's') + ' with the deposit paid →']; } },
         balancing: { head: function (n) { return n + ' battery storage plant' + (n === 1 ? '' : 's') + ' already in the balancing market, for sale now'; },
           lead: 'These plants already run in the market this article explains (according to the seller\u2019s documents).', go: function (n) { return 'See the plants in the market (' + n + ') →'; } },
@@ -161,7 +161,7 @@
       status: function (a, n) { return a + '：' + n + '个'; },
       topic: {
         jcstar: { head: function (n) { return '保证金已支付的储能电站，现有' + n + '个在售'; },
-          lead: '是否需要★1，取决于合同申请的受理日（申请材料无误、保证金到账之日）。高压和特别高压以2027年4月1日为界（修订草案）。',
+          lead: '是否需要★1，取决于合同申请的受理日（申请材料无误、保证金到账之日）。高压和特别高压，预定从2027年4月1日受理的申请起需要。',
           go: function (n) { return ['查看保证金已支付的', '项目（' + n + '个）→']; } },
         balancing: { head: function (n) { return '已参与辅助服务市场的储能电站，现有' + n + '个在售'; },
           lead: '这些电站已在本文介绍的市场中运行（依据卖方资料）。', go: function (n) { return '查看已参与市场的项目（' + n + '个）→'; } },
