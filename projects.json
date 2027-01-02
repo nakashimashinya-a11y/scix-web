@@ -2,10 +2,10 @@
   "generatedAt": "2027-01-02",
   "schema": 3,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 284,
+  "projectCount": 285,
   "leadSummary": {
     "withMonths": 246,
-    "none": 38,
+    "none": 39,
     "excluded": {
       "paid": 90,
       "live": 8,
@@ -51,6 +51,23 @@
     }
   },
   "projects": [
+    {
+      "id": "HV-826",
+      "area": "九州",
+      "pref": "福岡県",
+      "voltage": "高圧",
+      "mw": null,
+      "mwh": 8.1,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "負担金確定",
+      "scheme": "完成渡し",
+      "firstSeen": "2027-01-02",
+      "updatedAt": null
+    },
     {
       "id": "HV-825",
       "area": "東京",
