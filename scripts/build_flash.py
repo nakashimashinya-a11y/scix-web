@@ -4902,6 +4902,20 @@ def js_put(js, pairs):
     return js
 
 
+def no_nat(data):
+    """頁の中の数から、全国の平均の値段（範囲の名 all）を外した写し。頁は9つの管区の値段だけを渡す（焼く側の計算と CSV には残る・2027-01-02）。"""
+    out = dict(data)
+    cut = lambda q: {k: v for k, v in q.items() if k != "all"}  # noqa: E731
+    if isinstance(out.get("hm"), dict):
+        out["hm"] = {c: cut(r) for c, r in out["hm"].items()}
+    if isinstance(out.get("areas"), dict):
+        out["areas"] = cut(out["areas"])
+    z = out.get("ez")
+    if isinstance(z, dict):
+        out["ez"] = dict(z, e={c: cut(r) for c, r in (z.get("e") or {}).items()}, j=cut(z.get("j") or {}))
+    return out
+
+
 def page_script(data):
     """頁の中の台本（図を描く）と、図の元の数字（JSON）。"""
     aj, ej = AREA_JS, EZ_JS
@@ -4910,7 +4924,7 @@ def page_script(data):
     if isinstance(data, dict) and (data.get("ez") or {}).get("k"):
         ej = js_put(ej, KIND_JS_EZ)
     return '<script type="application/json" id="fl-area-data">%s</script><script>%s</script>%s' % (
-        json.dumps(_finite(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/"), aj.strip(),
+        json.dumps(_finite(no_nat(data) if isinstance(data, dict) else data), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/"), aj.strip(),
         ("<script>%s</script>" % ej.strip()) if isinstance(data, dict) and data.get("ez") else "")
 
 
@@ -6137,7 +6151,7 @@ def embed_pages(d, figs):
                     inner = ('<div class="fl-cmp"></div>' + cmp_legend(lang, labs, bool(data.get("wq")), has["t"], has["w"], compact=True) +
                              '<noscript><p class="e-n">%s</p></noscript>' % esc("この図は、ページの中のプログラム（JavaScript）が描きます。" if J else "This chart is drawn by a small program in the page (JavaScript)."))
                     script = '<script type="application/json" id="fl-area-data">%s</script>\n<script>%s</script>\n' % (
-                        json.dumps(_finite(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/"), embed_area_js(name))
+                        json.dumps(_finite(no_nat(data)), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/"), embed_area_js(name))
                 else:
                     inner = '<p class="e-n" style="font-size:.9rem">%s</p>' % esc(
                         "きょうは、この待機の種類の管区ごとの見通しを出していません（過去の試しで幅が当たらなかった、または、きょうの見通しがまだ出ていない日です）。最新の図は、下の「出典」のリンク先にあります。" if J else
@@ -6321,10 +6335,16 @@ FLASH_PLAIN_EN = [
 FLASH_ONCE_JA = ["（発電情報公開システム＝発電所の停止の届け出の公開）"]
 
 
+# 管区の札の「全国では、休みの日の◯◯は、平日より◯円低めでした」を外す（2027-01-02）。その管区だけで数えた1文が後ろに在る所だけ＝読む人に要るのは、その管区で言えるかどうか
+NAT_DIFF = {"ja": re.compile(r"全国では、休みの日の[^<。]{2,14}は、平日より[^<。]{3,24}円[^<。]{1,4}でした。(?:20\d\d年[^<。]{4,60}大きさでした。)?(?=[^<。]{2,4}だけで数えると、)"),
+            "en": re.compile(r"Nationwide, [a-z0-9 ]{4,24} has been [\d.–]+ yen (?:lower|higher) on non-working days than on weekdays\. (?:[A-Z][^<]{4,60} alone showed [^<]{4,80}chance\. )?(?=Counted for [A-Z][a-z]+ alone, )")}
+
+
 def flash_plain(html, lang):
     """頁の字を言い換える（上の表）。FLASH_ONCE は最初の1回だけ残す。"""
     for pat, new in (FLASH_PLAIN_JA if lang == "ja" else FLASH_PLAIN_EN):
         html = pat.sub(new, html)
+    html = NAT_DIFF[lang].sub("", html)
     if lang == "ja":
         for note in FLASH_ONCE_JA:
             i = html.find(note)

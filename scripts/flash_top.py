@@ -42,7 +42,7 @@ W = {
         k_a="決まった値段", k_t="次の日の見通し", k_w="これから1週間の平均の見通し", k_b="10回のうち8回が入る幅", k_1="幅は、1つだけ残すと出ます", k_no="○ と点線が無い所は、見通しを出していません", past="これまで2週間", past_j="これまで3週間", fwd="これから1週間", unit="円", wk="平均 {v}円", wk_no=("見通しは", "出していません"),
         why="なぜこの値段？", why_d="種類ごとに、いちばん高い管区の訳", why_a="{a}の訳", hi="いちばん高い {a}", why_j="この値段は？", aria="{n}の1日ごとの値段。{x}", ax_a="いちばん新しい{d}は{v}円", ax_w="これから1週間の平均の見通しは{v}円",
         mech="送配電会社は、安い申し込みから順に買います。だから、買う量が増えるか申し込みが減ると、高い申し込みまで買われて、値段は上がります。",
-        mech_j="卸電力市場は、電気そのものを売り買いする市場です。値段は、30分ごとの値段の1日の平均です。", say="{d}の値段。{x}", say1="{c}は{r}（{a}）",
+        mech_j="卸電力市場は、電気そのものを売り買いする市場です。値段は、30分ごとの値段の1日の平均です。", say="{d}までの値段と見通し。{x}", say1="{c}は{r}（{k}・{a}）",
         h2="9つの管区を並べる", h2s="これまでの値段と、これからの見通し", h3="管区ごとの推移と見通し", h3s="これまで4週間と、これから1週間・目盛りはどの管区も同じ", lane="待機（円・1kW を30分）", lane_32="三次調整力②（円・1kW を30分）", lane_j="卸電力（円・1kWh）", nodata="数字がありません",
         nojs="この図は、ページの中のプログラム（JavaScript）が描きます。", tip="図を押すと、その管区が選ばれます。線の上にマウスを置くか指で触ると、その日の全部の値段が出ます。",
         foot="速報値。出典: {e}／日本卸電力取引所（JEPX）、当社集計。", foot_upd="更新 {t}"),
@@ -55,7 +55,7 @@ W = {
         k_a="Settled price", k_t="Next-day outlook", k_w="Outlook, average of the next 7 days", k_b="Range that holds 8 times in 10", k_1="Leave one market ticked to see ranges", k_no="No circle or dashed line = no outlook shown", past="Last 2 weeks", past_j="Last 3 weeks", fwd="Next 7 days", unit="yen", wk="average {v}", wk_no=("No outlook", "shown"),
         why="Why this price?", why_d="the dearest area for each type", why_a="{a}", hi="dearest: {a}", why_j="What is this price?", aria="{n}: price by day. {x}", ax_a="latest, {d}: {v} yen", ax_w="outlook for the 7-day average: {v} yen",
         mech="Grid companies buy the cheapest offers first. So when they need more, or fewer offers come in, dearer offers are bought too and the price rises.",
-        mech_j="The wholesale market is where electricity itself is bought and sold. The price is the day’s average of the 30-minute prices.", say="Prices for {d}. {x}", say1="{c}: {r} ({a})",
+        mech_j="The wholesale market is where electricity itself is bought and sold. The price is the day’s average of the 30-minute prices.", say="Prices and outlook up to {d}. {x}", say1="{c}: {r} ({k}; {a})",
         h2="Nine areas side by side", h2s="prices so far and the outlook", h3="Trend and outlook by area", h3s="last 4 weeks and next 7 days; every area uses the same scale", lane="Standby (yen per kW, 30 min)", lane_32="Tertiary 2 (yen per kW, 30 min)", lane_j="Wholesale (yen per kWh)", nodata="No data",
         nojs="This chart is drawn by a small program in the page (JavaScript).", tip="Tap a panel to choose that area. Hover or touch the lines to see every price for that day.",
         foot="Preliminary. Source: {e} / JEPX, aggregated by ScienceX.", foot_upd="Updated {t}"),
@@ -116,7 +116,8 @@ def two(t, lang):
                     break
         return out
     p = re.split(r"(?<=[.])\s+(?=[A-Z])", t)
-    return " ".join(p[:2])
+    n = 3 if len(p) > 2 and "upper price limit" in p[1] and p[2].startswith("Prices above ") else 2      # 上限より高い値段が図に出ている時は、その訳の1文まで
+    return " ".join(p[:n])
 
 
 # ---------------------------------------------------------------- 数
@@ -145,7 +146,7 @@ def pick(D, code, slug, day):
     n = gap(ld, day)
     if n <= 0:
         i = len(r[0]) - 1 + n
-        return (r[0][i], "set") if i >= 0 else (None, "")
+        return (r[0][i], "set") if i >= 0 and (code != "j" or num(r[0][i])) else (None, "")      # 卸電力の空きは、数が届いていないだけ（待機の「なし」とは違う）
     return (r[1][0], "out") if n == 1 and r[1] else (None, "")
 
 
@@ -168,7 +169,10 @@ def shown(D, code, slug, day):
     """地図の1つの管区に書く値と種類。見通しを出していない管区は、いちばん新しい決まった値段（"old"＝灰色のまま値だけ書く。2026-12-31 中島「なんで値段ない管区あるの？」）。"""
     v, kind = pick(D, code, slug, day)
     ld = cell(D, code, slug)[0]
-    return (v, kind) if kind or not ld else (pick(D, code, slug, ld)[0], "old")
+    if kind or not ld:
+        return v, kind
+    v, kind = pick(D, code, slug, ld)
+    return v, "old" if kind else ""
 
 
 # ---------------------------------------------------------------- 地図（/flash.js の head()・card()・why() と同じ式）
@@ -181,9 +185,9 @@ def kind_word(lang, D, code, slug, today):
 
 
 def span(D, code, day):
-    """地図に出ている数の、いちばん安い所といちばん高い所: [(値, 管区), (値, 管区)] か []。"""
-    v = [(shown(D, code, s, day)[0], i) for i, s in enumerate(SLUGS)]
-    v = [x for x in v if num(x[0])]
+    """いちばん安い所といちばん高い所: [(値, 管区), (値, 管区)] か []。頭の小さい字（あすの見通し など）と同じ種類の数だけで取る。灰色の数（きょうの値段）は、ほかに数が無い時だけ。"""
+    z = [shown(D, code, s, day) for s in SLUGS]
+    v = [(x[0], i) for i, x in enumerate(z) if num(x[0]) and x[1] != "old"] or [(x[0], i) for i, x in enumerate(z) if num(x[0])]
     return [(x[0], SLUGS[x[1]]) for x in (min(v, key=lambda x: (x[0], x[1])), min(v, key=lambda x: (-x[0], x[1])))] if v else []
 
 
@@ -255,7 +259,7 @@ def say(lang, D, on, slug, today):
     x = []
     for c in on:
         big, sub = span_text(D, c, slug, day_of(D, c, today))
-        x.append(w["say1"].format(c=D["n"][c], r=big, a=sub or "—"))
+        x.append(w["say1"].format(c=D["n"][c], r=big, a=sub or "—", k=kind_word(lang, D, c, slug, today)))
     days = [q for q in (day_of(D, c, today) for c in on) if q]
     return w["say"].format(d=dw(max(days), lang), x=("、" if lang == "ja" else "; ").join(x)) if days else ""
 

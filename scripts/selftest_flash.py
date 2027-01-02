@@ -231,17 +231,20 @@ def check_top(html, lang, d):
         day, h = ft.day_of(V, c, today), htmllib.unescape(ft.card(lang, V, c, "", today, True))
         lab, fil = re.findall(r'<text class="v"[^>]*>([^<]*)</text>', h), re.findall(r'<g class="sim-a[^"]*" data-i="\d" fill="([^"]*)"', h)
         assert len(lab) == len(fil) == 9, c
-        vs = []
+        vs, od = [], []
         for s_, t, f in zip(ft.SLUGS, lab, fil):
             v, kind = ft.shown(V, c, s_, day)
-            vs += [v] if ft.num(v) else []
+            if ft.num(v):
+                (od if kind == "old" else vs).append(v)
+            assert c != "j" or ft.num(v) or t == "—", (s_, "卸電力の空きは「なし」と書かない（買われた待機の話ではない）")
             assert t == ("%.2f" % v if ft.num(v) else V["w"]["none_m"] if kind else "—") and (f == "#E5E9F0") == (kind == "old" or not ft.num(v)), (c, s_, t, f)
             assert kind or not any(ft.num(x) for x in ft.cell(V, c, s_)[1][0]), (c, s_, "値段が在るのに空き")
+        vs = vs or od                                            # 頭の数は、頭の小さい字（あすの見通し など）と同じ種類の数だけ。灰色の数は、ほかに無い時だけ
         big = re.search(r"<strong>([^<]*)</strong>", h).group(1)
         if not vs:
             assert big == "—", (c, big)
             continue
-        # 頭の数は、地図に出ている数の、いちばん安い所〜高い所
+        # 頭の数は、その種類の数の、いちばん安い所〜高い所
         assert re.findall(r"\d+\.\d", big) == sorted({"%.1f" % min(vs), "%.1f" % max(vs)}, key=float), (c, big)
     jd = {x["date"]: x["areas"] for x in d["jepx"]["daily"]}
     assert V["j"]["ld"] == d["jepx"]["latest_day"] and all(V["j"]["a"][s][0][-1] == round(jd[V["j"]["ld"]][a]["avg"], 2) for a, s in b.AREA_SLUG.items()), "卸電力"
@@ -290,7 +293,8 @@ def check_page(html, lang, d, order=None):
     for k in ("lang", "today", "codes", "names", "sn", "slugs", "full", "short", "nat", "act"):
         assert k in P, k
     ez = P.get("ez") or {}
-    assert set(ez) >= {"e", "j", "t", "short"} and len(ez["j"]) == 10 and "None" not in html.split('id="easy"')[1].split('id="more"')[0], "ひと目での数字"
+    assert set(ez) >= {"e", "j", "t", "short"} and set(ez["j"]) == set(b.AREA_SLUG.values()) and "None" not in html.split('id="easy"')[1].split('id="more"')[0], "ひと目での数字"
+    assert not [1 for r in list(ez["e"].values()) + list((P.get("hm") or {}).values()) + [P.get("areas") or {}] if "all" in r], "頁の中の数に、全国の平均の値段が残っている"
     assert P["lang"] == lang and [a["k"] for a in P["act"]] == ["eprx-price", "eprx-ratio", "jepx-avg", "jepx-s4"], [a.get("k") for a in P["act"]]
     for k in ("eprx-price", "eprx-ratio", "jepx-avg", "jepx-s4"):
         assert html.count('data-k="%s"' % k) == 1, k
@@ -335,9 +339,9 @@ NAT_PRICE = {"ja": re.compile(r"全国(?:の平均|で|では|は|の値段)?[^�
 
 
 def no_nat_price(html, lang):
-    """「くわしく見る」まで含めた頁の字に、全国の平均の値段（◯円）を書かない（2027-01-02 中島「調整力の全国って意味あるの？」）。申し込み ÷ 買う量・量・電源ごとの平均は、値段の水準ではないので数えない。"""
+    """「くわしく見る」まで含めた頁の字に、全国の平均の値段（◯円）を書かない（2027-01-02）。申し込み ÷ 買う量・量・電源ごとの平均は、値段の水準ではないので数えない。"""
     t = htmllib.unescape(visible_text(body_of(html)))
-    hit = [m.group(0) for m in NAT_PRICE[lang].finditer(t) if not re.search("火力|蓄電池が|より|thermal|than", m.group(0))]
+    hit = [m.group(0) for m in NAT_PRICE[lang].finditer(t) if not re.search("火力|蓄電池が|thermal", m.group(0))]
     assert not hit, (lang, hit[:3])
 
 
@@ -1034,12 +1038,12 @@ def simple_tests(d):
         assert htmllib.unescape(td.split('<span class="fl-nat">')[1].split("</span>")[0]) == b.lead_text(x, L, lang, b.NAT)[0]
         assert ("これから7日" if J else "Next 7 days") in td and 'href="#schedule"' in td and 'href="#national"' in td and 'href="#outlook"' in td
         # 台本に渡す数字（test 6・7）
-        assert sorted(P["areas"]) == sorted(["all"] + list(b.AREA_SLUG.values())) and sorted(P["hm"]) == sorted(b.SIMPLE_ORDER)
+        assert sorted(P["areas"]) == sorted(b.AREA_SLUG.values()) and sorted(P["hm"]) == sorted(b.SIMPLE_ORDER)
         n_t = n_none = 0
         for c in P["hm"]:
-            assert sorted(P["hm"][c]) == sorted(["all"] + list(b.AREA_SLUG.values())), c
-            for a in [b.NAT] + list(b.AREA_SLUG):
-                slug = "all" if a == b.NAT else b.AREA_SLUG[a]
+            assert sorted(P["hm"][c]) == sorted(b.AREA_SLUG.values()), (c, "全国の値段は、頁の中の数にも入れない")
+            for a in b.AREA_SLUG:
+                slug = b.AREA_SLUG[a]
                 v = P["hm"][c][slug]
                 tom, nw = b._sh(L, c, a)
                 for k, on in (("t", tom), ("w", nw > 0)):
@@ -1050,12 +1054,8 @@ def simple_tests(d):
                         assert len(v[k]) == 3 and all(isinstance(z, (int, float)) for z in v[k]) and v[k][1] <= v[k][0] <= v[k][2], (c, a, k, v[k])
                         n_t += 1
                     assert (P["areas"][slug][c]["t"] is None) == (v["t"] is None) and (P["areas"][slug][c]["w"] == []) == (v["w"] is None), (c, a)
-                if a == b.NAT:
-                    want = [r["price"] for r in x["outlook"]["daily"][c]["recent"] if r["date"] == rd]
-                    want = want[0] if want else None
-                else:
-                    H = L["area_hist"][c][a]
-                    want = H["prices"][(datetime.date.fromisoformat(rd) - datetime.date.fromisoformat(H["from"])).days]
+                H = L["area_hist"][c][a]
+                want = H["prices"][(datetime.date.fromisoformat(rd) - datetime.date.fromisoformat(H["from"])).days]
                 assert v["y"] == want, (c, a, v["y"], want)
         assert n_t > 100 and n_none >= 4, (n_t, n_none)
         assert P["areas"]["tokyo"]["1-0"]["w"] == [] and P["areas"]["tokyo"]["1-0"]["t"][0] == L["area"]["1-0"]["東京"]["days"][0]["price"]["mid"]
@@ -1174,10 +1174,9 @@ def why_tests(x, lang, html, o, J_):
     assert "かっこの幅は" not in vt and "The range in brackets is" not in htmllib.unescape(visible_text(o + ac))
     assert ("文ではかっこの中の数字、図では薄い色の帯と縦の線が幅です。過去の試しで10回のうち約8回" if J else
             "the light band and vertical line in the charts, are the range: where the actual value fell about 8 times in 10") in htmllib.unescape(visible_text(ac)), "幅の読み方は決め方の段に1回"
-    # 予実の重ね: 全国は幅（[真ん中, 下, 上]）、管区は真ん中の点線。あすを出していない商品には重ねない。台帳に無い日は null
-    p = J_["areas"]["all"]["1-0"]
-    assert p["pk"] == "band" and len(p["p"]) == 28 and p["p"][0] == [2.0, 1.6, 2.5] and p["p"][-1] is None, p.get("p")
-    assert J_["areas"]["tokyo"]["1-0"]["pk"] == "line" and J_["areas"]["tokyo"]["1-0"]["p"][0] == 1.4
+    # 予実の重ね: 管区は真ん中の点線（全国の値段と幅は、頁に渡さない）。あすを出していない商品には重ねない
+    p = J_["areas"]["tokyo"]["1-0"]
+    assert "all" not in J_["areas"] and p["pk"] == "line" and len(p["p"]) == 28 and p["p"][0] == 1.4, p.get("p")
     assert "p" not in J_["areas"]["tokyo"]["3-1"], "あすを出していない商品（週だけ）には過去の「あす」を重ねない"
     assert ("その前の日に出した見通し（その日までのデータだけで計算し直した過去の試し）" if J else "outlook published the day before (past tests, recalculated from data up to each day)") in htmllib.unescape(ac)
     assert "fl-pb" not in html and "fl-pl" in html and 'id="track"' not in html, "台本が、前の日に出した見通しを点線で描く（全国の帯は無い）・成績の1文は数がそろうまで出さない"
@@ -1251,7 +1250,6 @@ def material_tests(d):
         h = b.render(y, lang, "2026-11-24", "2026-11", allf)[0]
         P = check_page(h, lang, y, ORDER_S)
         assert sched(h).count('class="fl-svg"') == 6, "欠けた値でも図は出る"
-        assert P["areas"]["all"]["1-0"]["p"][5] is None
     keep = b.svg_weather
     b.svg_weather = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
     try:
@@ -1334,7 +1332,6 @@ def robust_tests(d):
                 assert not any("p" in v for a in P["areas"].values() for v in a.values()), "台帳が無ければ予実を重ねない"
             if name == "area_hist":
                 assert all(P["hm"][c][s]["y"] is None for c in P["hm"] for s in b.AREA_SLUG.values()), "管区の実際が無ければ空ける"
-                assert all(P["hm"][c]["all"]["y"] is not None for c in P["hm"]), "全国は残る"
     # 予定の年表の横棒には、下の「発電所の停止」の図（これから14日）に出す号機を重ねない（同じ号機を2回出さない）。図に出ない停止は年表に残る
     y = with_simple(d)
     u = [x for x in y["outlook"]["context"]["outages"]["units"] if x["plant"] == "ある揚水発電所"][0]

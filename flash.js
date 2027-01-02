@@ -26,11 +26,11 @@
     var q = cell(c, s), n, i;
     if (!q.ld) return [null, ''];
     n = dn(day) - dn(q.ld);
-    if (n <= 0) { i = q.r[0].length - 1 + n; return i >= 0 ? [q.r[0][i], 'set'] : [null, '']; }
+    if (n <= 0) { i = q.r[0].length - 1 + n; return i >= 0 && (c !== 'j' || num(q.r[0][i])) ? [q.r[0][i], 'set'] : [null, '']; }      // 卸電力の空きは、数が届いていないだけ（待機の「なし」とは違う）
     return n === 1 && q.r[1] ? [q.r[1][0], 'out'] : [null, ''];
   }
   // 地図の1つの管区に書く値と種類。見通しを出していない管区は、いちばん新しい決まった値段（'old'＝灰色のまま値だけ書く）
-  function seen(c, s, day) { var v = pick(c, s, day), ld = cell(c, s).ld; return v[1] || !ld ? v : [pick(c, s, ld)[0], 'old']; }
+  function seen(c, s, day) { var v = pick(c, s, day), ld = cell(c, s).ld; if (v[1] || !ld) return v; v = pick(c, s, ld); return [v[0], v[1] ? 'old' : '']; }
   function dayOf(c) { var t = add(today, 1); return SL.some(function (s) { return pick(c, s, t)[1]; }) ? t : cell(c, SL[0]).ld; }
   function near1(day) { var n = dn(day) - dn(today); return n === 1 || n === 0; }
   function word(day) { var n = dn(day) - dn(today); return n === 1 ? D.w.w1 : n === 0 ? D.w.w0 : md(day); }
@@ -54,8 +54,8 @@
     return fill(ks.indexOf('out') >= 0 ? D.w.k_out : dn(d) - dn(today) === 1 ? D.w.k_set1 : D.w.k_day, { w: word(d) });
   }
   function span(c, day) {
-    var a = null, b = null;
-    SL.forEach(function (s) { var v = seen(c, s, day)[0]; if (!num(v)) return; if (!a || v < a[0]) a = [v, s]; if (!b || v > b[0]) b = [v, s]; });
+    var a = null, b = null, z = SL.map(function (s) { var v = seen(c, s, day); return [v[0], s, v[1]]; }).filter(function (v) { return num(v[0]); }), y = z.filter(function (v) { return v[2] !== 'old'; });      // 頭の小さい字と同じ種類の数だけ。灰色の数は、ほかに数が無い時だけ
+    (y.length ? y : z).forEach(function (v) { if (!a || v[0] < a[0]) a = [v[0], v[1]]; if (!b || v[0] > b[0]) b = [v[0], v[1]]; });
     return a ? [a, b] : null;
   }
   function spanText(c, s) {
@@ -90,7 +90,7 @@
     return o + '</svg></div>';
   }
   function note() { var z = cur.on.some(function (c) { var d = dayOf(c); return SL.some(function (s) { var v = seen(c, s, d); return v[1] && !num(v[0]); }); }); return D.w.note + (z ? (JA ? '' : ' ') + D.w.note0 : ''); }
-  function say() { var d = lastDay(); return d ? fill(D.w.say, { d: dw(d), x: cur.on.map(function (c) { var x = spanText(c, cur.area); return fill(D.w.say1, { c: D.n[c], r: x[0], a: x[1] || '—' }); }).join(JA ? '、' : '; ') }) : ''; }
+  function say() { var d = lastDay(); return d ? fill(D.w.say, { d: dw(d), x: cur.on.map(function (c) { var x = spanText(c, cur.area); return fill(D.w.say1, { c: D.n[c], r: x[0], a: x[1] || '—', k: kindWord(c, cur.area) }); }).join(JA ? '、' : '; ') }) : ''; }
   function why() {
     var w = D.w, g = [], es = cur.on.filter(function (c) { return c !== 'j'; }), all = cur.area === 'all', top;
     es.forEach(function (c) {
