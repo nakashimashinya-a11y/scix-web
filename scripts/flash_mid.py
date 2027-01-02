@@ -7,6 +7,7 @@
 上に在る管区・待機の種類・市場のボタンをそのまま使う（EZ_JS の redraw が window.flMid(cur) を呼ぶ）。題の1文は、数字から型で全部の組み合わせをここで作る（台本は選ぶだけ）。
 
 元は市場データの棚（state/market_data.sqlite・読むだけ）。守る線:
+  ・全国の値段は出さない（2027-01-02。蓄電所は1つの管区に建ち、受け取るのはその管区の値段）。管区を選んでいない時は、9つの管区を並べる（図1・図2＝9本の線・図3＝縦が管区）
   ・需給調整市場の30分ごとの値段は頁に渡さない。渡すのは1時間ごとの平均（図1の1日ぶん）・1日の平均（図2）・色の段（図3。値は渡さない）だけ（O01-21）
   ・棚が無い・古い・読めない時は、その図だけ抜けて頁は焼ける。黙らず1行出す
   ・日付は棚の日付を書く（頁の束 latest.json の日付と違う時も）
@@ -26,6 +27,7 @@ SHELF = os.environ.get("SCIX_FLASH_SHELF") or os.path.join(os.path.expanduser("~
 AREAS = ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州"]
 SLUGS = ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu"]
 SLUG = dict(zip(["全国"] + AREAS, ["all"] + SLUGS))
+NINE = list(zip(AREAS, SLUGS))
 NAME_EN = dict(zip(["全国"] + AREAS, ["Japan", "Hokkaido", "Tohoku", "Tokyo", "Chubu", "Hokuriku", "Kansai", "Chugoku", "Shikoku", "Kyushu"]))
 WD_JA, WD_EN = "月火水木金土日", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -247,6 +249,86 @@ def title1(lang, area, dy, p, u, sb, short):
     return "%s, %s: %s%s." % (day_word(dy, lang), NAME_EN[area], a, b), i
 
 
+def ends(pairs):
+    """[(管区, 値)] の、いちばん安い所と高い所: ((管区, 値), (管区, 値)) か None。"""
+    v = [(a, x) for a, x in pairs if x is not None]
+    return (min(v, key=lambda q: q[1]), max(v, key=lambda q: q[1])) if v else None
+
+
+def title1_all(lang, S, dy, c, short):
+    """図1の題（管区を選んでいない時）: 電気の値段の差がいちばん開いた時刻と、待機の1日の平均がいちばん高い管区・安い管区。返り: (文, 初めに選ぶ時刻)。"""
+    J = lang == "ja"
+    nm = lambda a: a if J else NAME_EN[a]  # noqa: E731
+    P = [(a, S["jp"][a][dy]) for a in AREAS if _full(S["jp"].get(a, {}).get(dy))]
+    gap = [max(p[k] for _a, p in P) - min(p[k] for _a, p in P) for k in range(48)] if P else [0] * 48
+    i = max(range(48), key=lambda k: (round(gap[k], 6), -k))
+    if gap[i] < 0.05:
+        a = "電気の値段は、どの管区もほぼ同じ" if J else "electricity cost about the same in every area"
+    else:
+        lo, hi = ends([(x, p[i]) for x, p in P])
+        a = ("電気の値段の差は%sがいちばん大きく、%sが%.1f円、%sが%.1f円" % (hm(i, lang), nm(hi[0]), hi[1], nm(lo[0]), lo[1])) if J else \
+            "electricity prices were furthest apart at %s (%s %.1f yen/kWh, %s %.1f)" % (hm(i, lang), nm(hi[0]), hi[1], nm(lo[0]), lo[1])
+    b = ""
+    D = S["ed"].get(c, {}) if S["el"] else {}
+    if any(dy in (D.get(x) or {}) for x in AREAS):
+        q = ends([(x, (lambda z: z[0] / z[1] if z and z[1] > 0 else None)((D.get(x) or {}).get(dy))) for x in AREAS])
+        if not q:
+            b = "待機（%s）は買われませんでした" % short if J else "no standby (%s) was bought" % short
+        elif q[1][1] - q[0][1] < 0.05:
+            b = "待機（%s）の1日の平均は、どの管区もほぼ同じでした" % short if J else "the day's average for standby (%s) was about the same in every area" % short
+        else:
+            b = ("待機（%s）の1日の平均は%sがいちばん高く、%sがいちばん安くなりました" % (short, nm(q[1][0]), nm(q[0][0]))) if J else \
+                "the day's average for standby (%s) was highest in %s and lowest in %s" % (short, nm(q[1][0]), nm(q[0][0]))
+    if J:
+        return "%s、%s%s。" % (day_word(dy, lang), a, "でした。" + b if b else "でした"), i
+    return "%s: %s%s." % (day_word(dy, lang), a, "; " + b if b else ""), i
+
+
+def title2_all(lang, what, n, q, m):
+    """図2の題（管区を選んでいない時）。q＝今月ここまでの平均の ends()。"""
+    J = lang == "ja"
+    if not q:
+        return ("%sの%sは、まだ買われた待機がありません。" % (m, what)) if J else "%s, %s: no standby has been bought so far." % (what, m)
+    (a, x), (b, y) = q
+    sofar = ("ここまで" if n > 5 else "ここまで%d日" % n) if J else ("" if n > 5 else " (%d day%s)" % (n, "" if n == 1 else "s"))
+    if y - x < 0.05:
+        return ("%sの%sは、%sの平均が、どの管区も%.2f円です。" % (m, what, sofar, x)) if J else "%s: the %s average so far%s is %.2f yen in every area." % (what, m, sofar, x)
+    return ("%sの%sは、%sの平均が、%sの%.2f円から%sの%.2f円までです。" % (m, what, sofar, a, x, b, y)) if J else \
+        "%s: the %s average so far%s runs from %.2f yen in %s to %.2f yen in %s." % (what, m, sofar, x, NAME_EN[a], y, NAME_EN[b])
+
+
+def hour_rows(H, c, xs):
+    """9つの管区 × 24時間の、並べた日の平均（買われなかった時間は None）。"""
+    out = []
+    for a in AREAS:
+        rows = [(H.get(c, {}).get(a, {}) or {}).get(x) or [None] * 24 for x in xs]
+        v = [[r[h] for r in rows if r[h] is not None] for h in range(24)]
+        out.append([sum(z) / len(z) if z else None for z in v])
+    return out
+
+
+def peaks_text(lang, what, M9):
+    """9つの管区の、平均でいちばん高い1時間: 「一次調整力がいちばん高い時間は、北海道・東北が17時台、…」。"""
+    J = lang == "ja"
+    g, flat = {}, []
+    for a, r in zip(AREAS, M9):
+        v = [(x, -h) for h, x in enumerate(r) if x is not None]
+        if not v:
+            continue
+        if max(v)[0] < min(v)[0] * 1.08:
+            flat.append(a)
+        else:
+            g.setdefault(-max(v)[1], []).append(a)
+    if not g and not flat:
+        return ("%sは、買われた待機がありません。" % what) if J else "%s: no standby was bought." % what
+    jn = (lambda q: "・".join(q)) if J else (lambda q: ", ".join(NAME_EN[x] for x in q))
+    p = [("%sが%d時台" % (jn(v), h)) if J else "%d:00–%d:00 in %s" % (h, h + 1, jn(v)) for h, v in sorted(g.items(), key=lambda q: (-len(q[1]), q[0]))]
+    f = (("%sは、どの時間もあまり変わりません" % jn(flat)) if J else "little change by hour in %s" % jn(flat)) if flat else ""
+    if not p:
+        return ("%sは、どの管区も、どの時間も値段があまり変わりません。" % what) if J else "%s: the price differs little by hour in every area." % what
+    return ("%sがいちばん高い時間は、%sです。%s" % (what, "、".join(p), f + "。" if f else "")) if J else "%s is dearest at %s.%s" % (what, "; ".join(p), " There is " + f + "." if f else "")
+
+
 def fig1(S, lang, codes, shorts):
     J = lang == "ja"
     if not S["jl"]:
@@ -256,13 +338,16 @@ def fig1(S, lang, codes, shorts):
     out = {"day": day_word(dy, lang), "iso": dy, "a": {}, "s": {}, "t": {}}
     un = 0
     for a, s in SLUG.items():
-        p = S["jp"].get(a, {}).get(dy)
-        if not _full(p):
-            continue
-        p = [round(x, 2) for x in p]
-        u, n = usual(S, a, dy)
-        un = max(un, n if u else 0)
-        r = {"p": p, "u": u}
+        if a == "全国":                                # 管区を選んでいない時: 値段は9つの管区の線（数は下の管区の物）。使う量と太陽光だけ、9つの管区の合計
+            r = {}
+        else:
+            p = S["jp"].get(a, {}).get(dy)
+            if not _full(p):
+                continue
+            p = [round(x, 2) for x in p]
+            u, n = usual(S, a, dy)
+            un = max(un, n if u else 0)
+            r = {"p": p, "u": u}
         if a == "全国":
             have = [x for x in AREAS if x not in miss]
             if len(have) >= MAJOR:                    # 遅れている管区があっても、届いた管区の合計を出し、除いた管区の名前を注に書く
@@ -286,6 +371,11 @@ def fig1(S, lang, codes, shorts):
             else:
                 r["n"] = "The %s figures for %s have not been published yet%s." % (day_word(dy, lang, False), NAME_EN[a], " (published up to %s)" % day_word(la, lang, False) if la else "")
         out["a"][s] = r
+        if a == "全国":
+            for c in codes:
+                t, r["i"] = title1_all(lang, S, dy, c, shorts[c])
+                out["t"].setdefault(c, {})[s] = t
+            continue
         for c in codes:
             sb = (S["ep"].get(c, {}).get(a, {}).get(dy)) if S["el"] else None
             t, i = title1(lang, a, dy, p, u, sb, shorts[c])
@@ -405,7 +495,7 @@ def figs_e(S, lang, codes, shorts):
         F = figs23(S, "e", lang, cs, shorts, last=x)
         if F:
             n = notes(lang, None, F, None)
-            F["n2"], F["n3"] = n["2e"], n["3e"]
+            F["n2"], F["n3"], F["n3a"] = n["2e"], n["3e"], n["3ae"]
             E["eg"].update({c: len(E["gs"]) for c in cs})
             E["gs"].append(F)
         else:
@@ -434,7 +524,7 @@ def figs23(S, mk, lang, codes, shorts, last=None):
     pdays = [x for x in sorted(have) if x[:7] == pym]
     pfull = len(pdays) == _d(_iso(ym + "-01", -1)).day                     # 前の月は、全部の日がそろう時だけ平均を書く
     out = {"x": xs, "d": [int(x[8:]) for x in xs], "w": [_d(x).weekday() for x in xs], "o": "".join("1" if is_off(x) else "0" for x in xs), "hd": "".join("1" if is_off(x) and _d(x).weekday() < 5 else "0" for x in xs), "m0": m0,
-           "m": mon_word(ym, lang), "pm": mon_word(pym, lang), "last": day_word(last, lang), "v": {}, "r": {}, "g": {}, "c": {}, "k": {}, "h": {}, "t2": {}, "t3": {}}
+           "m": mon_word(ym, lang), "pm": mon_word(pym, lang), "last": day_word(last, lang), "v": {}, "r": {}, "g": {}, "c": {}, "k": {}, "h": {}, "t2": {}, "t3": {}, "A": {}}
 
     def month_avg(c, a, ds):
         if mk == "e":
@@ -445,12 +535,17 @@ def figs23(S, mk, lang, codes, shorts, last=None):
         v = [z for z in v if z is not None]
         return sum(v) / len(v) if v else None
     for c in codes:
-        rows = {a: [H.get(c, {}).get(a, {}).get(x) or [None] * 24 for x in xs] for a in SLUG}
+        rows = {a: [H.get(c, {}).get(a, {}).get(x) or [None] * 24 for x in xs] for a in AREAS}
         es = edges(c)
-        if not any(z is not None for a in SLUG for r in rows[a] for z in r):
+        if not any(z is not None for a in AREAS for r in rows[a] for z in r):
             continue
         out["g"][c] = es
-        for a, s in SLUG.items():
+        w0 = (shorts[c] if mk == "e" else "電気の値段") if J else (shorts[c] if mk == "e" else "Electricity price")
+        M9 = hour_rows(H, c, xs)
+        al9 = [(z, -i, -h) for i, q in enumerate(M9) for h, z in enumerate(q) if z is not None]
+        out["A"][c] = {"t2": title2_all(lang, w0, len(xs) - m0, ends([(a, month_avg(c, a, xs[m0:])) for a in AREAS]), out["m"]), "t3": peaks_text(lang, w0, M9),
+                       "s": "|".join("".join(lv(z, es) for z in q) for q in M9), "k": [-max(al9)[1], -max(al9)[2]] if al9 else None}        # 管区を選んでいない時: 縦が9つの管区（値は渡さない）
+        for a, s in NINE:
             what = (("%sの%s" % (a, shorts[c] if mk == "e" else "電気の値段")) if J else ("%s, %s" % (NAME_EN[a], shorts[c] if mk == "e" else "electricity price")))
             vals = [dav(c, a, x) for x in xs]
             avg = month_avg(c, a, xs[m0:])
@@ -482,6 +577,8 @@ def words(lang, F1, E, Jx):
         "a2": "日を選ぶ（左右の矢印キーで1日ずつ）" if J else "Choose a day (left and right arrow keys)", "a3": "日と時間を選ぶ（矢印キーで動かします）" if J else "Choose a day and hour (arrow keys)",
         "wk": "平日" if J else "Weekday", "of": "土日・祝日" if J else "Weekend or holiday", "av": "の平均" if J else " average", "no": "買われた待機のない時間" if J else "No standby bought",
         "w3": "平均でいちばん高い3時間" if J else "Highest 3 hours on average", "un": "未満" if J else "under ", "ov": "以上" if J else " or more", "wd": list(WD_JA) if J else WD_EN, "mo": [] if J else MON_EN, "na": "まだそろっていません" if J else "Not all areas are in yet",
+        "h9": "高い管区" if J else "highest", "l9": "安い管区" if J else "lowest", "o9": "ほかの管区" if J else "Other areas", "s9": "9つの管区の合計" if J else "nine areas together", "a9": "管区と時間を選ぶ（矢印キーで動かします）" if J else "Choose an area and hour (arrow keys)",
+        "k9": "いちばん高い管区と、いちばん安い管区" if J else "The highest and the lowest area",
     }
     return w
 
@@ -498,6 +595,8 @@ def notes(lang, F1, E, Jx):
         else:
             n["1"] = "%s: the latest day for which both prices and electricity use have been published. " % F1["day"] + (
                 "“Usual” is the middle price at the same time of day on the %d %s in the 14 days before. " % (F1["un"], kind) if F1["un"] else "") + "1 GW is roughly the electricity 2.2 million average homes in Japan use, spread evenly over the year (our calculation from Ministry of the Environment statistics)."
+        n["1a"] = ("%sの分です。値段と、電気を使う量の両方が公表された、いちばん新しい日を出しています。色の付いた2本が、1日の平均でいちばん高い管区と、いちばん安い管区です。管区を選ぶと、ふだんの値段との差も出ます。" % F1["day"]) if J else \
+            "%s: the latest day for which both prices and electricity use have been published. The two coloured lines are the areas with the highest and lowest average for the day. Choose an area to see how it compares with its usual price." % F1["day"]
     for k, F in (("e", E), ("j", Jx)):
         if not F:
             continue
@@ -507,19 +606,21 @@ def notes(lang, F1, E, Jx):
         if J:
             n["2" + k] = "%sの分まで%s。%s1日の平均です。" % (F["last"], "（速報値）" if k == "e" else "", pre)
             n["3" + k] = "%sの分まで%s。%s縦が日、横が時間で、色が濃いほど高い時間です。色の分け方は、どの管区も同じです。" % (F["last"], "（速報値）" if k == "e" else "", pre)
+            n["3a" + k] = "%sまでの%d日の平均です%s。縦が管区、横が時間で、色が濃いほど高い時間です。管区を選ぶと、その管区の日ごとの表に替わります。" % (F["last"], len(F["x"]), "（速報値）" if k == "e" else "")
         else:
             n["2" + k] = "Up to %s%s. %sDaily averages." % (F["last"], " (preliminary)" if k == "e" else "", pre)
             n["3" + k] = "Up to %s%s. %sEach row is a day and each column an hour; darker means dearer. The colour steps are the same for every area." % (F["last"], " (preliminary)" if k == "e" else "", pre)
+            n["3a" + k] = "Average of the %d days up to %s%s. Each row is an area and each column an hour; darker means dearer. Choose an area to see it day by day." % (len(F["x"]), F["last"], " (preliminary)" if k == "e" else "")
     return n
 
 
 def how(lang):
     J = lang == "ja"
     if J:
-        return ("待機の値段は、買われた量が多い時ほど重く数えた平均です。電気の値段は、30分ごとの値段の単純な平均です。全国を選んだ時は、電気の値段は全国のシステムプライス、待機は全国の平均、使う量と太陽光は9つの管区の合計です（公表が遅れている管区がある日は、届いた管区だけの合計で、図の下に除いた管区を書きます）。"
+        return ("待機の値段は、買われた量が多い時ほど重く数えた平均です。電気の値段は、30分ごとの値段の単純な平均です。管区を選んでいない時は、値段は9つの管区の線を並べ、使う量と太陽光は9つの管区の合計を出します（公表が遅れている管区がある日は、届いた管区だけの合計で、図の下に除いた管区を書きます）。"
                 "日と時間の図の「高い3時間」は、並べた日の平均がいちばん高い、続いた3時間です。題のかっこの中は、その日のいちばん高い時間が、この3時間に入った日の数です。色の境は、全部の管区の値段から、きりのよい数で決めています。過去の値段で、先の値段を約束する物ではありません。"
                 "出典: %s（速報値）・日本卸電力取引所（JEPX）「スポット市場 取引結果」・各一般送配電事業者「エリア需給実績」。当社集計。" % eprx_credit.credit("ja"))
-    return ("Standby prices are averages weighted by the volume bought. Electricity prices are simple averages of the half-hourly prices. For Japan as a whole, electricity is the system price, standby is the national average, and use and solar are the sum of the nine areas (when an area is late, the sum of the areas that are in, with the missing area named under the chart). "
+    return ("Standby prices are averages weighted by the volume bought. Electricity prices are simple averages of the half-hourly prices. With no area chosen, prices are drawn as nine area lines, and use and solar are the sum of the nine areas (when an area is late, the sum of the areas that are in, with the missing area named under the chart). "
             "In the day-by-hour chart, the marked hours are the three consecutive hours with the highest average over the days shown; the count in the title is the number of days whose dearest hour fell in them. Colour steps are round numbers set from the prices of all areas. Past prices are not a promise of future prices. "
             "Sources: %s (preliminary); Japan Electric Power Exchange (JEPX), spot market trading results; each general transmission and distribution operator, area supply and demand results. Aggregated by ScienceX." % eprx_credit.credit("en"))
 
@@ -538,20 +639,20 @@ def build(d, lang, codes, shorts):
             got[k] = None
     if not any(got.values()):
         return None
-    return dict(got, ja=1 if lang == "ja" else 0, short=shorts, w=words(lang, got["f1"], got["e"], got["j"]), n=notes(lang, got["f1"], got["e"], got["j"]), col=LV_COL, tc=TYPE_COL,
+    return dict(got, ar=[[s, a if lang == "ja" else NAME_EN[a]] for a, s in NINE], ja=1 if lang == "ja" else 0, short=shorts, w=words(lang, got["f1"], got["e"], got["j"]), n=notes(lang, got["f1"], got["e"], got["j"]), col=LV_COL, tc=TYPE_COL,
                 fx={"e": {c: flash_top.TOP.get(c, flash_top.TOP["e"])[0] for c in codes}, "j": flash_top.TOP["j"][0], **FIX})
 
 
 def section(d, lang, codes, shorts):
-    """段の HTML（見出しから台本まで）。作れない日は空。題は、全国・一次調整力（ボタンの初めの形）を焼いておき、台本が選んだ物に替える。"""
+    """段の HTML（見出しから台本まで）。作れない日は空。題は、9つの管区・一次調整力（ボタンの初めの形）を焼いておき、台本が選んだ物に替える。"""
     M = build(d, lang, codes, shorts)
     if not M:
         return ""
     J = lang == "ja"
     c0 = "1-0" if "1-0" in codes else codes[0]
     f1, e = M["f1"], M["e"]
-    t = {"1": ((f1 or {}).get("t", {}).get(c0) or {}).get("all", ""), "2": ((e or {}).get("t2", {}).get(c0) or {}).get("all", ""), "3": ((e or {}).get("t3", {}).get(c0) or {}).get("all", "")}
-    nt = {"1": M["n"].get("1", ""), "2": M["n"].get("2e", ""), "3": M["n"].get("3e", "")}
+    t = {"1": ((f1 or {}).get("t", {}).get(c0) or {}).get("all", ""), "2": ((e or {}).get("A", {}).get(c0) or {}).get("t2", ""), "3": ((e or {}).get("A", {}).get(c0) or {}).get("t3", "")}
+    nt = {"1": M["n"].get("1a", ""), "2": M["n"].get("2e", ""), "3": M["n"].get("3ae", "")}
     fig = lambda k, inner: '<figure class="mg mg%s" id="mid-f%s"%s><figcaption class="mt" id="mid-t%s">%s</figcaption>%s<div class="ml" id="mid-l%s"></div><p class="mn" id="mid-n%s">%s</p></figure>' % (  # noqa: E731
         k, k, "" if t[k] else " hidden", k, esc(t[k]), inner, k, k, esc(nt[k]))
     js = json.dumps(M, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
@@ -571,6 +672,55 @@ def section(d, lang, codes, shorts):
         '<details class="fl-kd"><summary>%s</summary><p>%s</p></details>' % (esc("数の出し方と出典" if J else "How the numbers are made, and sources"), esc(how(lang))),
         '<script type="application/json" id="fl-mid-data">%s</script>' % js,
         '<script>%s</script>' % (js_groups(JS) if (e or {}).get("eg") else JS).strip()])
+
+
+def hours(d, lang, codes, shorts):
+    """「1日のどの時間が高いか」の図: 待機の種類ごとの小さな表（縦＝9つの管区・横＝24時間・色が濃いほど高い）と1文。棚が無ければ None。返り: {"html", "fact", "note"}。値は渡さず色の段だけ（O01-21）。"""
+    S = shelf(d, codes)
+    E = figs_e(S, lang, codes, shorts) if S and S["el"] else None
+    if not E:
+        return None
+    J = lang == "ja"
+    G = {c: (E if c not in (E.get("eg") or {}) else E["gs"][E["eg"][c]] if E["eg"][c] >= 0 else None) for c in codes}
+    o, L, CW, RH, T, yl = [], (44 if J else 58), 9.6, 13, 4, {}
+    for c in codes:
+        F = G[c]
+        if not F or c not in F["A"]:
+            continue
+        rows, es, cols, P = F["A"][c]["s"].split("|"), F["g"][c], LV_COL[c], {}
+        t, dots = [], ""
+        for i, q in enumerate(rows):
+            t.append('<text x="%d" y="%.1f" text-anchor="end">%s</text>' % (L - 5, T + RH * i + 9.8, esc(AREAS[i] if J else NAME_EN[AREAS[i]])))
+            for h, z in enumerate(q):
+                if z == ".":
+                    dots += '<circle cx="%.1f" cy="%.1f" r="1.1"/>' % (L + CW * (h + .5), T + RH * (i + .5))
+                else:
+                    P.setdefault(int(z), []).append("M%.1f %dh%.1fv%dh-%.1fz" % (L + CW * h, T + RH * i, CW - .8, RH - 1, CW - .8))
+        yb = T + RH * 9
+        for h in (0, 6, 12, 18, 24):
+            t.append('<text x="%.1f" y="%d" text-anchor="%s">%s</text>' % (L + CW * h, yb + 12, "start" if h == 0 else "end" if h == 24 else "middle", ("%d時" % h) if J else "%d:00" % h))
+        y2, sw = yb + 20, 24 * CW / 7
+        for k in range(7):
+            t.append('<rect x="%.1f" y="%d" width="%.1f" height="7" fill="%s" stroke="#C9CDD3" stroke-width=".5"/>' % (L + sw * k, y2, sw, cols[k]))
+            if k:
+                t.append('<text x="%.1f" y="%d" text-anchor="middle">%s</text>' % (L + sw * k, y2 + 18, ("%d円" % es[k - 1]) if J else "%d" % es[k - 1]))
+        yl[c] = F["A"][c]["t3"]
+        o.append('<div class="fl-hc" data-c="%s"><p style="color:%s">%s</p><svg viewBox="0 0 %d %d" role="img" aria-label="%s" font-size="10.5" fill="#3B4556">%s<g fill="#9AA4B2">%s</g>%s</svg></div>' % (
+            c, flash_top.COL[c][1], esc(shorts[c]), L + int(24 * CW) + 4, y2 + 22, esc(F["A"][c]["t3"]), "".join('<path fill="%s" d="%s"/>' % (cols[k], "".join(v)) for k, v in sorted(P.items())), dots, "".join(t)))
+    if not o:
+        return None
+    F = G[next(c for c in codes if c in yl)]
+    return {"html": '<div class="fl-hrs">%s</div>' % "".join(o), "fact": ("" if J else " ").join(yl[c] for c in ("1-0", "3-2") if c in yl), "note":
+            ("%sまでの%d日の平均です（速報値）。点は、買われた待機のない時間です。色の境の数は、図の下に書いています（円・1kW を30分）。" % (F["last"], len(F["x"]))) if J else
+            "Average of the %d days up to %s (preliminary). A dot means no standby was bought in that hour. The colour steps are marked under each chart (yen per kW per 30 min)." % (len(F["x"]), F["last"])}
+
+
+HOURS_CSS = """
+.fl-hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px 18px;margin:8px 0 6px}
+.fl-hrs p{margin:0 0 2px;font-size:.9rem;font-weight:800;line-height:1.4}
+.fl-hrs svg{display:block;width:100%;height:auto}
+.fl-hrs svg text{font-family:"Noto Sans JP","Hiragino Sans",sans-serif}
+"""
 
 
 def js_groups(js):
@@ -644,9 +794,9 @@ JS = r"""
 
   // 図1: 1日を、同じ時間の目盛りで縦に3段
   var g1=null;
-  function f1(){var F=M.f1,A=F&&F.a[cur.area],fig=id('mid-f1'),h=id('mid-c1');fig.hidden=!A;if(!A)return;
-    id('mid-t1').textContent=(F.t[cur.code]||{})[cur.area]||'';
-    var sb=(F.s[cur.code]||{})[cur.area]||null,w=wid(h),n=w<520,LM=n?34:44,RM=8,pwid=w-LM-RM,P1=n?130:158,P2=n?74:88,P3=n?92:108,cap=20,gap=10,hasM=!!A.m,y1=cap,y2=y1+P1+gap+cap,y3=y2+P2+gap+cap,bot=hasM?y3+P3:y2+P2,H=bot+22,s=svg(h,w,H),k,i;
+  function f1(){var F=M.f1,A=F&&F.a[cur.area],all9=cur.area==='all',fig=id('mid-f1'),h=id('mid-c1');fig.hidden=!A;if(!A)return;
+    id('mid-t1').textContent=(F.t[cur.code]||{})[cur.area]||'';id('mid-n1').textContent=M.n[all9?'1a':'1']||'';
+    var sb=(F.s[cur.code]||{})[cur.area]||null,S9=all9?nine(function(s){return (F.s[cur.code]||{})[s];}):null,P9=all9?nine(function(s){return (F.a[s]||{}).p;}):null,w=wid(h),n=w<520,LM=n?34:44,RM=8,pwid=w-LM-RM,P1=n?130:158,P2=n?74:88,P3=n?92:108,cap=20,gap=10,hasM=!!A.m,y1=cap,y2=y1+P1+gap+cap,y3=y2+P2+gap+cap,bot=hasM?y3+P3:y2+P2,H=bot+22,s=svg(h,w,H),k,i;
     function X(t){return LM+t/24*pwid;}
     function KX(k){return X(k/2+0.25);}
     function pan(y,ht,top,t){tx(s,2,y-7,t,{a:'start',fs:n?11:12,fw:700,fill:C.n});[0,0.5,1].forEach(function(r){var yy=y+ht-ht*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),tk(top*r),{a:'end',fs:10});});
@@ -657,35 +807,46 @@ JS = r"""
     if(u){var pts=[],a,b,r;for(k=0;k<48;k++){pts.push([KX(k),A.p[k],u[k]]);if(k<47){a=A.p[k]-u[k];b=A.p[k+1]-u[k+1];if(a*b<0){r=a/(a-b);pts.push([KX(k)+r*(KX(k+1)-KX(k)),u[k]+r*(u[k+1]-u[k]),u[k]+r*(u[k+1]-u[k])]);}}}
       [['dn',Math.min],['up',Math.max]].forEach(function(z){var fw=pts.map(function(q){return [q[0],Y(z[1](q[1],q[2]))];}),bk=pts.map(function(q){return [q[0],Y(q[2])];}).reverse();el('path',{d:line(fw)+'L'+line(bk).slice(1)+'Z',fill:C[z[0]]},s);});
       el('path',{d:line(u.map(function(v,k){return [KX(k),Y(v)];})),fill:'none',stroke:C.u,'stroke-width':1.5,'stroke-dasharray':'5 3'},s);}
-    el('path',{d:line(A.p.map(function(v,k){return [KX(k),Y(v)];})),fill:'none',stroke:C.p,'stroke-width':2.2,'stroke-linejoin':'round'},s);
+    if(all9)nl(s,P9,KX,Y,C.p,y1,y1+P1);
+    else el('path',{d:line(A.p.map(function(v,k){return [KX(k),Y(v)];})),fill:'none',stroke:C.p,'stroke-width':2.2,'stroke-linejoin':'round'},s);
     // 中: 待機の値段（1時間ごとの平均）
-    var bars=[],t2=1;if(sb){t2=M.fx.e[cur.code]||10;}
+    var bars=[],t2=1;if(sb||(S9&&S9.a.length)){t2=M.fx.e[cur.code]||10;}
     pan(y2,P2,t2,(n?M.short[cur.code]+(JA?'（待機）の値段・円/kW・30分':' standby, yen/kW·30 min'):W.s+(JA?'｜':' | ')+M.short[cur.code]));
-    if(sb){for(i=0;i<24;i++){if(!ok(sb[i])){el('circle',{cx:X(i+0.5),cy:y2+P2-4,r:1.6,fill:'#9AA4B2'},s);bars.push(null);continue;}var bh=Math.max(1.5,Math.min(1,sb[i]/t2)*P2),bw=Math.min(24,pwid/24-2);bars.push(el('path',{d:rb(X(i+0.5)-bw/2,y2+P2-bh,bw,bh),fill:mix(tc(cur.code),255,.42)},s));}}
+    if(S9&&S9.a.length)nl(s,S9,function(i){return X(i+0.5);},function(v){return y2+P2-Math.min(1,v/t2)*P2;},tc(cur.code),y2,y2+P2);
+    else if(sb){for(i=0;i<24;i++){if(!ok(sb[i])){el('circle',{cx:X(i+0.5),cy:y2+P2-4,r:1.6,fill:'#9AA4B2'},s);bars.push(null);continue;}var bh=Math.max(1.5,Math.min(1,sb[i]/t2)*P2),bw=Math.min(24,pwid/24-2);bars.push(el('path',{d:rb(X(i+0.5)-bw/2,y2+P2-bh,bw,bh),fill:mix(tc(cur.code),255,.42)},s));}}
     else tx(s,LM+pwid/2,y2+P2/2+4,W.nd,{fs:12});
     // 下: 電気を使う量と、太陽光の発電
     var t3=1,q1=id('mid-q1');q1.hidden=!A.n;q1.textContent=!A.n?'':(JA?'電気を使う量と太陽光の発電: ':'Electricity use and solar output: ')+(A.n||'');
     if(hasM){t3=cur.area==='all'?M.fx.ma:M.fx.m;var Y3=function(v){return y3+P3-v/t3*P3;};
-      tx(s,2,y3-7,W.m,{a:'start',fs:n?11:12,fw:700,fill:C.n});[0,0.5,1].forEach(function(r){var yy=y3+P3-P3*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),JA?tk(t3*r):String(+(t3*r/100).toFixed(1)),{a:'end',fs:10});});
+      tx(s,2,y3-7,W.m+(all9?(JA?'｜':' | ')+W.s9:''),{a:'start',fs:n?11:12,fw:700,fill:C.n});[0,0.5,1].forEach(function(r){var yy=y3+P3-P3*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),JA?tk(t3*r):String(+(t3*r/100).toFixed(1)),{a:'end',fs:10});});
       for(k=3;k<24;k+=3)if(!n||k%6===0)el('line',{x1:X(k),x2:X(k),y1:y3,y2:y3+P3,stroke:C.g,'stroke-width':1},s);
       var so=A.o.map(function(v,k){return [KX(k),Y3(v)];});el('path',{d:'M'+KX(0).toFixed(1)+' '+(y3+P3)+'L'+line(so).slice(1)+'L'+KX(47).toFixed(1)+' '+(y3+P3)+'Z',fill:C.o},s);
       el('path',{d:line(so),fill:'none',stroke:C.ol,'stroke-width':1.3},s);el('path',{d:line(A.m.map(function(v,k){return [KX(k),Y3(v)];})),fill:'none',stroke:C.m,'stroke-width':2.2,'stroke-linejoin':'round'},s);}
     for(k=0;k<=24;k+=n?6:3)tx(s,X(k),bot+15,JA?k+'時':k+':00',{fs:10.5,a:k===0?'start':k===24?'end':'middle'});
-    var vl=el('path',{fill:'none',stroke:C.n,'stroke-width':1.5},s),c1=el('circle',{r:4.5,fill:C.p,stroke:'#fff','stroke-width':2},s),c3=hasM?el('circle',{r:4.5,fill:C.m,stroke:'#fff','stroke-width':2},s):null;
+    var vl=el('path',{fill:'none',stroke:C.n,'stroke-width':1.5},s),c1=all9?null:el('circle',{r:4.5,fill:C.p,stroke:'#fff','stroke-width':2},s),c3=hasM?el('circle',{r:4.5,fill:C.m,stroke:'#fff','stroke-width':2},s):null;
     var key='1'+cur.area;if(at.k1!==key){at.k1=key;at.i1=A.i;}
-    function show(){var i=at.i1,x=KX(i),hh=Math.floor(i/2),o=[],d;vl.setAttribute('d',[[y1,P1],[y2,P2]].concat(hasM?[[y3,P3]]:[]).map(function(q){return 'M'+x.toFixed(1)+' '+q[0]+'v'+q[1];}).join(''));c1.setAttribute('cx',x);c1.setAttribute('cy',Y(A.p[i]));if(c3){c3.setAttribute('cx',x);c3.setAttribute('cy',Y3(A.m[i]));}
+    function show(){var i=at.i1,x=KX(i),hh=Math.floor(i/2),o=[],d;vl.setAttribute('d',[[y1,P1],[y2,P2]].concat(hasM?[[y3,P3]]:[]).map(function(q){return 'M'+x.toFixed(1)+' '+q[0]+'v'+q[1];}).join(''));if(c1){c1.setAttribute('cx',x);c1.setAttribute('cy',Y(A.p[i]));}if(c3){c3.setAttribute('cx',x);c3.setAttribute('cy',Y3(A.m[i]));}
       bars.forEach(function(b,k){if(b)b.setAttribute('fill',k===hh?tc(cur.code):mix(tc(cur.code),255,.42));});
       function row(a,b){o.push([a,b]);}
-      row(W.bp,yn(A.p[i],JA?'/kWh':'/kWh'));if(u){d=Math.round((A.p[i]-u[i])*100)/100;row(W.bd,Math.abs(d)<0.005?W.eq:yn(Math.abs(d))+(JA?' ':' ')+(d>0?W.hi:W.lo));}
-      row(W.bs+(JA?'（'+hh+'時台）':' ('+hr(hh)+')'),sb?(ok(sb[hh])?yn(sb[hh]):W.nb):W.ny);var ny=cur.area==='all'?W.na:W.ny;row(W.bm,hasM?pw(A.m[i]):ny);row(W.bo,hasM?pw(A.o[i]):ny);
+      function two(t,Q,k,un,no){var e=hl(Q,k);if(!e){row(t,no);return;}row(t+(JA?'・':', ')+W.h9,e[1][1]+' '+yn(e[1][0],un));if(e[0][0]!==e[1][0])row(t+(JA?'・':', ')+W.l9,e[0][1]+' '+yn(e[0][0],un));}
+      if(all9)two(W.bp,P9,i,'/kWh',W.ny);else row(W.bp,yn(A.p[i],JA?'/kWh':'/kWh'));if(u){d=Math.round((A.p[i]-u[i])*100)/100;row(W.bd,Math.abs(d)<0.005?W.eq:yn(Math.abs(d))+(JA?' ':' ')+(d>0?W.hi:W.lo));}
+      if(all9)two(W.bs+(JA?'（'+hh+'時台）':' ('+hr(hh)+')'),S9,hh,'',S9.a.length?W.nb:W.ny);else row(W.bs+(JA?'（'+hh+'時台）':' ('+hr(hh)+')'),sb?(ok(sb[hh])?yn(sb[hh]):W.nb):W.ny);var ny=cur.area==='all'?W.na:W.ny;row(W.bm,hasM?pw(A.m[i]):ny);row(W.bo,hasM?pw(A.o[i]):ny);
       var t=hhmm(i)+(JA?'〜':'–')+hhmm(i+1);id('mid-x1').innerHTML='<p class="h">'+t+'</p>'+o.map(function(q){return '<div class="r"><span>'+esc(q[0])+'</span><b>'+esc(q[1])+'</b></div>';}).join('');
       sl(h,W.as,0,47,i,t+' '+o.map(function(q){return q[0]+' '+q[1];}).join(JA?'、':', '));}
     g1={show:show,n:48,pick:function(x){return Math.max(0,Math.min(47,Math.floor((x*w-LM)/pwid*48)));}};show();
-    id('mid-l1').innerHTML='<span>'+sw('height:0;border-top:3px solid '+C.p)+W.bp+'</span>'+(u?'<span>'+sw('width:22px;height:0;border-radius:0;border-top:2px dashed '+C.u)+W.u+'</span><span>'+sw('background:'+C.up)+W.up+'</span><span>'+sw('background:'+C.dn)+W.dn+'</span>':'')+'<span>'+sw('background:'+mix(tc(cur.code),255,.42))+W.bs+'</span>'+(hasM?'<span>'+sw('height:0;border-top:3px solid '+C.m)+W.bm+'</span><span>'+sw('background:'+C.o+';border-top:2px solid '+C.ol)+W.bo+'</span>':'');}
+    id('mid-l1').innerHTML=(all9?'<span>'+sw('height:0;border-top:3px solid '+C.p)+W.bp+(JA?'・':' · ')+W.k9+'</span><span>'+sw('height:0;border-top:3px solid '+tc(cur.code))+W.bs+(JA?'・':' · ')+W.k9+'</span><span>'+sw('height:0;border-top:2px solid #A9B0BD')+W.o9+'</span>'+(hasM?'<span>'+sw('height:0;border-top:3px solid '+C.m)+W.bm+'</span><span>'+sw('background:'+C.o+';border-top:2px solid '+C.ol)+W.bo+'</span>':''):'')||'<span>'+sw('height:0;border-top:3px solid '+C.p)+W.bp+'</span>'+(u?'<span>'+sw('width:22px;height:0;border-radius:0;border-top:2px dashed '+C.u)+W.u+'</span><span>'+sw('background:'+C.up)+W.up+'</span><span>'+sw('background:'+C.dn)+W.dn+'</span>':'')+'<span>'+sw('background:'+mix(tc(cur.code),255,.42))+W.bs+'</span>'+(hasM?'<span>'+sw('height:0;border-top:3px solid '+C.m)+W.bm+'</span><span>'+sw('background:'+C.o+';border-top:2px solid '+C.ol)+W.bo+'</span>':'');}
+  // 9つの管区（管区を選んでいない時）: いちばん高い管区と安い管区（並べた値の平均で決める。lastOnly＝最後の値で）だけ色を付け、ほかは灰色の細い線
+  function nine(get,lastOnly){var a=M.ar.map(function(q){return [q[0],q[1],get(q[0])];}).filter(function(q){return q[2]&&q[2].some(ok);}),hi=null,lo=null;
+    a.forEach(function(q){var v=q[2].filter(ok),m=lastOnly?q[2][q[2].length-1]:v.reduce(function(x,y){return x+y;},0)/v.length;if(!ok(m))return;q.m=m;if(!hi||m>hi.m)hi=q;if(!lo||m<lo.m)lo=q;});return {a:a,hi:hi,lo:lo};}
+  function hl(Q,k){var a=null,b=null;Q.a.forEach(function(q){var v=q[2][k];if(!ok(v))return;if(!a||v<a[0])a=[v,q[1]];if(!b||v>b[0])b=[v,q[1]];});return a?[a,b]:null;}
+  function nl(s,Q,X,Y,c,y0,y1){var two=Q.hi&&Q.lo&&Q.hi!==Q.lo,at_=function(q){return two&&(q===Q.hi||q===Q.lo);};
+    Q.a.slice().sort(function(a,b){return (at_(a)?1:0)-(at_(b)?1:0);}).forEach(function(q){var d='',pen=false;q[2].forEach(function(v,i){if(!ok(v)){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+(pen?'':'h.1');pen=true;});el('path',{d:d,fill:'none',stroke:at_(q)?c:'#A9B0BD','stroke-width':at_(q)?2.2:1.1,'stroke-linejoin':'round','stroke-linecap':'round','data-s':q[0]},s);});
+    if(!two)return;var z=function(q){for(var i=q[2].length-1;i>=0;i--)if(ok(q[2][i]))return [X(i),Y(q[2][i])];},a=z(Q.hi),b=z(Q.lo),ya=Math.max(y0+10,a[1]-5),yb=Math.min(y1-3,b[1]+13);if(yb-ya<12){ya=Math.max(y0+10,ya-6);yb=ya+13;}
+    [[a,ya,Q.hi[1]],[b,yb,Q.lo[1]]].forEach(function(q){var t=tx(s,q[0][0],q[1],q[2],{a:'end',fs:11,fw:800,fill:mix(c,0,.35)});t.setAttribute('stroke','#fff');t.setAttribute('stroke-width','3.5');t.setAttribute('paint-order','stroke');});}
   function rb(x,y,w,h){var r=Math.min(3,w/2,h);return 'M'+x.toFixed(1)+' '+(y+h).toFixed(1)+'v'+(-(h-r)).toFixed(1)+'q0 '+(-r)+' '+r+' '+(-r)+'h'+(w-2*r).toFixed(1)+'q'+r+' 0 '+r+' '+r+'v'+(h-r).toFixed(1)+'z';}
   function sl(h,lab,a,b,v,t){h.setAttribute('role','slider');h.setAttribute('aria-label',lab);h.setAttribute('aria-valuemin',a);h.setAttribute('aria-valuemax',b);h.setAttribute('aria-valuenow',v);h.setAttribute('aria-valuetext',t);}
 
-  function src(){var F=cur.mk==='e'?M.e:M.j,c=cur.mk==='e'?cur.code:'j';return F&&F.v[c]&&F.v[c][cur.area]?{F:F,c:c,v:F.v[c][cur.area],r:F.r[c][cur.area],t2:F.t2[c][cur.area],t3:F.t3[c][cur.area],s:F.c[c][cur.area],g:F.g[c],k:F.k[c][cur.area],h:F.h[c][cur.area]}:null;}
+  function src(){var F=cur.mk==='e'?M.e:M.j,c=cur.mk==='e'?cur.code:'j';if(cur.area==='all')return F&&F.A[c]?{F:F,c:c,all:1,v:F.x.map(function(){return null;}),r:null,t2:F.A[c].t2,t3:F.A[c].t3,s:F.A[c].s,g:F.g[c],k:F.A[c].k,h:-1}:null;return F&&F.v[c]&&F.v[c][cur.area]?{F:F,c:c,v:F.v[c][cur.area],r:F.r[c][cur.area],t2:F.t2[c][cur.area],t3:F.t3[c][cur.area],s:F.c[c][cur.area],g:F.g[c],k:F.k[c][cur.area],h:F.h[c][cur.area]}:null;}
   function unit(){return cur.mk==='e'?(JA?'円/kW・30分':'yen/kW·30 min'):(JA?'円/kWh':'yen/kWh');}
   function divide(s,F,x,y0,y1,L){if(!F.m0)return;el('line',{x1:x,x2:x,y1:y0,y2:y1,stroke:'#7D8694','stroke-width':1},s);}
   // 図2: 今月の毎日の値段と、先月の平均
@@ -695,34 +856,37 @@ JS = r"""
     function Y(z){return y0+P-z/top*P;}function X(i){return LM+(i+0.5)*sl_;}
     tx(s,2,11,unit(),{a:'start',fs:10.5});
     [0,0.5,1].forEach(function(r){el('line',{x1:LM,x2:w-RM,y1:Y(top*r),y2:Y(top*r),stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,Y(top*r)+4,tk(top*r),{a:'end',fs:10});});
-    var bw=Math.max(3,Math.min(24,sl_-2)),B=v.map(function(z,i){if(!ok(z)){el('circle',{cx:X(i),cy:y0+P-4,r:1.6,fill:'#9AA4B2'},s);return null;}var bh=Math.max(1.5,z/top*P);return el('path',{d:rb(X(i)-bw/2,y0+P-bh,bw,bh),fill:F.o.charAt(i)==='1'?of:dc},s);});
+    var Q9=q.all?nine(function(k){return F.v[q.c][k];},true):null;if(Q9)nl(s,Q9,X,function(z){return Y(Math.min(z,top));},dc,y0,y0+P);
+    var bw=Math.max(3,Math.min(24,sl_-2)),B=q.all?[]:v.map(function(z,i){if(!ok(z)){el('circle',{cx:X(i),cy:y0+P-4,r:1.6,fill:'#9AA4B2'},s);return null;}var bh=Math.max(1.5,z/top*P);return el('path',{d:rb(X(i)-bw/2,y0+P-bh,bw,bh),fill:F.o.charAt(i)==='1'?of:dc},s);});
     if(ok(q.r)){el('line',{x1:LM,x2:w-RM,y1:Y(q.r),y2:Y(q.r),stroke:'#fff','stroke-width':3,opacity:.6},s);el('line',{x1:LM,x2:w-RM,y1:Y(q.r),y2:Y(q.r),stroke:'#222B3A','stroke-width':1.8,'stroke-dasharray':'6 4'},s);}
     var st=sl_>=17?1:sl_>=9?2:5;for(i=0;i<N;i++)if((F.m0?i<F.m0?i%st===0:(F.d[i]-1)%st===0:(F.d[i]-1)%st===0))tx(s,X(i),y0+P+14,F.d[i],{fs:10,fill:dcol(F,i)});
     if(F.m0){var dx=LM+F.m0*sl_;divide(s,F,dx,y0-4,y0+P+30);tx(s,dx-5,y0+P+29,F.pm,{a:'end',fs:10.5,fw:700});tx(s,dx+5,y0+P+29,F.m,{a:'start',fs:10.5,fw:700});}
     var mk=el('path',{fill:'none',stroke:C.n,'stroke-width':2},s),lb=tx(s,0,0,'',{fs:11.5,fw:800,fill:C.n});lb.setAttribute('stroke','#fff');lb.setAttribute('stroke-width','4');lb.setAttribute('paint-order','stroke');
     var key=cur.mk;if(at.k2!==key){at.k2=key;at.i2=N-1;}
-    function show(){var i=at.i2,z=v[i],y=ok(z)?Y(z):y0+P-8;mk.setAttribute('d','M'+(X(i)-bw/2-1.5)+' '+(y0+P)+'V'+(y-1.5)+'H'+(X(i)+bw/2+1.5)+'V'+(y0+P)+'Z');lb.textContent=ok(z)?f2(z):'';var tw=17;lb.setAttribute('x',Math.max(LM+tw,Math.min(w-RM-tw,X(i))));lb.setAttribute('y',y-6);
+    function show(){var i=at.i2,z=v[i],e9,t9;if(q.all){e9=hl(Q9,i);mk.setAttribute('d','M'+X(i).toFixed(1)+' '+y0+'V'+(y0+P));t9=dayw(F,i)+' '+(e9?W.h9+' '+e9[1][1]+' '+yn(e9[1][0])+(JA?'・':' · ')+W.l9+' '+e9[0][1]+' '+yn(e9[0][0]):W.nb)+(F.o.charAt(i)==='1'?(JA?'・':' · ')+W.of:'');id('mid-x2').textContent=t9;sl(h,W.a2,0,N-1,i,t9);return;}
+      var y=ok(z)?Y(z):y0+P-8;mk.setAttribute('d','M'+(X(i)-bw/2-1.5)+' '+(y0+P)+'V'+(y-1.5)+'H'+(X(i)+bw/2+1.5)+'V'+(y0+P)+'Z');lb.textContent=ok(z)?f2(z):'';var tw=17;lb.setAttribute('x',Math.max(LM+tw,Math.min(w-RM-tw,X(i))));lb.setAttribute('y',y-6);
       var t=dayw(F,i)+' '+(ok(z)?yn(z):W.nb)+(F.o.charAt(i)==='1'?(JA?'・':' · ')+W.of:'');id('mid-x2').textContent=t;sl(h,W.a2,0,N-1,i,t);}
     g2={show:show,n:N,pick:function(x){return Math.max(0,Math.min(N-1,Math.floor((x*w-LM)/sl_)));}};show();
-    id('mid-l2').innerHTML='<span>'+sw('background:'+dc)+W.wk+'</span><span>'+sw('background:'+of)+W.of+'</span>'+(ok(q.r)?'<span>'+sw('width:22px;height:0;border-radius:0;border-top:2px dashed #222B3A')+F.pm+W.av+' '+yn(q.r)+'</span>':'');}
+    if(q.all)id('mid-l2').innerHTML='<span>'+sw('height:0;border-top:3px solid '+dc)+W.k9+'</span><span>'+sw('height:0;border-top:2px solid #A9B0BD')+W.o9+'</span>';
+    else id('mid-l2').innerHTML='<span>'+sw('background:'+dc)+W.wk+'</span><span>'+sw('background:'+of)+W.of+'</span>'+(ok(q.r)?'<span>'+sw('width:22px;height:0;border-radius:0;border-top:2px dashed #222B3A')+F.pm+W.av+' '+yn(q.r)+'</span>':'');}
 
   // 図3: 日×時間の色の表（段だけを持つ）
   var g3=null;
   function rg(g,l){var a=l>0?g[l-1]:null,b=l<g.length?g[l]:null;return JA?(a===null?b+'円'+W.un:b===null?a+'円'+W.ov:a+'〜'+b+'円'):(a===null?W.un+b+' yen':b===null?a+' yen'+W.ov:a+'–'+b+' yen');}
-  function f3(){var q=src(),fig=id('mid-f3'),h=id('mid-c3');fig.hidden=!q;if(!q)return;id('mid-t3').textContent=q.t3;id('mid-n3').textContent=M.n['3'+cur.mk]||'';
-    var F=q.F,N=F.x.length,w=wid(h),n=w<430,LM=n?34:44,RM=4,ch=n?14:Math.max(13,Math.min(18,Math.floor(300/N))),y0=26,cw=(w-LM-RM)/24,H=y0+N*ch+20,s=svg(h,w,H),i,k,l,D={},L=q.g.length,c;
+  function f3(){var q=src(),fig=id('mid-f3'),h=id('mid-c3');fig.hidden=!q;if(!q)return;id('mid-t3').textContent=q.t3;id('mid-n3').textContent=M.n['3'+cur.mk]||'';if(q.all)id('mid-n3').textContent=q.F.n3a||M.n['3a'+cur.mk]||'';
+    var F=q.F,N=q.all?M.ar.length:F.x.length,w=wid(h),n=w<430,LM=q.all?(JA?44:58):n?34:44,RM=4,ch=q.all?24:n?14:Math.max(13,Math.min(18,Math.floor(300/N))),y0=26,cw=(w-LM-RM)/24,H=y0+N*ch+20,s=svg(h,w,H),i,k,l,D={},L=q.g.length,c;
     for(i=0;i<N;i++){for(k=0;k<24;k++){c=q.s.charAt(i*25+k);if(c==='.'){el('circle',{cx:LM+(k+0.5)*cw,cy:y0+(i+0.5)*ch,r:1.3,fill:'#9AA4B2'},s);continue;}D[c]=(D[c]||'')+'M'+(LM+k*cw).toFixed(1)+' '+(y0+i*ch)+'h'+(cw-1).toFixed(1)+'v'+(ch-1)+'h'+(-(cw-1)).toFixed(1)+'z';}
-      tx(s,LM-5,y0+(i+0.5)*ch+3.8,F.d[i]+' '+W.wd[F.w[i]].slice(0,n?2:3),{a:'end',fs:n?9:9.5,fw:F.o.charAt(i)==='1'?800:400,fill:dcol(F,i)});}
+      if(q.all)tx(s,LM-5,y0+(i+0.5)*ch+4,M.ar[i][1],{a:'end',fs:11});else tx(s,LM-5,y0+(i+0.5)*ch+3.8,F.d[i]+' '+W.wd[F.w[i]].slice(0,n?2:3),{a:'end',fs:n?9:9.5,fw:F.o.charAt(i)==='1'?800:400,fill:dcol(F,i)});}
     for(l=0;l<=L;l++)if(D[l])el('path',{d:D[l],fill:col(l,L)},s);
-    if(F.m0)el('line',{x1:2,x2:w-RM,y1:y0+F.m0*ch-0.5,y2:y0+F.m0*ch-0.5,stroke:C.n,'stroke-width':1.5},s);
+    if(F.m0&&!q.all)el('line',{x1:2,x2:w-RM,y1:y0+F.m0*ch-0.5,y2:y0+F.m0*ch-0.5,stroke:C.n,'stroke-width':1.5},s);
     if(q.h>=0){var xa=LM+q.h*cw,xb=LM+(q.h+3)*cw-1;el('path',{d:'M'+xa+' '+(y0-3)+'v-5H'+xb+'v5',fill:'none',stroke:C.n,'stroke-width':2},s);var tw=JA?66:78;tx(s,Math.max(LM+tw,Math.min(w-RM-tw,(xa+xb)/2)),y0-12,W.w3,{fs:10.5,fw:700,fill:C.n});}
     for(k=0;k<=24;k+=n?6:3)tx(s,LM+k*cw,H-5,JA?k+'時':k+':00',{fs:10.5,a:k===24?'end':k===0?'start':'middle'});
     var mk=el('rect',{width:cw+1,height:ch+1,fill:'none',style:'filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)',stroke:C.n,'stroke-width':2.2},s);
     var key=cur.mk+q.c+cur.area;if(at.k3!==key){at.k3=key;at.i3=q.k?q.k.slice():[N-1,17];}
     function show(){var a=at.i3,c=q.s.charAt(a[0]*25+a[1]);mk.setAttribute('x',LM+a[1]*cw-1);mk.setAttribute('y',y0+a[0]*ch-1);
-      var top=q.k&&q.k[0]===a[0]&&q.k[1]===a[1];id('mid-x3').textContent=dayw(F,a[0])+' '+hr(a[1])+(JA?'は ':': ')+(c==='.'?W.nb:rg(q.g,+c))+(top?(JA?'（いちばん高い時間）':' (the dearest hour)'):'');}
+      var top=q.k&&q.k[0]===a[0]&&q.k[1]===a[1];id('mid-x3').textContent=(q.all?M.ar[a[0]][1]:dayw(F,a[0]))+' '+hr(a[1])+(JA?'は ':': ')+(c==='.'?W.nb:rg(q.g,+c))+(top?(JA?'（いちばん高い時間）':' (the dearest hour)'):'');}
     g3={show:show,n:N,pick2:function(x,y){return [Math.max(0,Math.min(N-1,Math.floor((y*H-y0)/ch))),Math.max(0,Math.min(23,Math.floor((x*w-LM)/cw)))];}};
-    h.setAttribute('role','group');h.setAttribute('aria-label',W.a3);show();
+    h.setAttribute('role','group');h.setAttribute('aria-label',q.all?W.a9:W.a3);show();
     var lg='';for(l=0;l<=L;l++)lg+='<span>'+sw('background:'+col(l,L)+';border:1px solid #B7BDC7')+esc(rg(q.g,l))+'</span>';
     if(q.s.indexOf('.')>=0)lg+='<span>'+sw('width:5px;height:5px;border-radius:3px;background:#9AA4B2')+W.no+'</span>';id('mid-l3').innerHTML=lg;}
   function col(l,L){var K=M.col[cur.mk==='e'?cur.code:'j'];return K[L>=K.length-1?l:Math.round(l*(K.length-1)/L)];}
