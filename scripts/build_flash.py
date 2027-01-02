@@ -5363,7 +5363,7 @@ def top_data(d, L, lang, codes, short):
             tom = s.get("tom") if (s.get("days") or [(None,)])[0][0] == flash_top.add(ld, 1) else None      # 次の日の見通しは、いちばん新しい決まった日のすぐ次の日の物だけ
             row[slug] = [v, t3(tom) if tom else None, t3(s["weeks"][0][1]) if s.get("weeks") else None, _ez(sum(w7) / len(w7)) if w7 else None]
             rs = [r for r in dig(W, "by_code", c, a, "reasons") or [] if isinstance(r, dict) and r.get("side") == "price"]
-            x = flash_top.two(rs[0].get("short_" + lang), lang) if rs else ""
+            x = flash_top.two(rs[0].get("short_" + lang), lang, rs[0].get(lang)) if rs else ""
             if x and _clean(lang, x):
                 wy[slug] = x
         if any(num_ok(x) for r in row.values() for x in r[0]):

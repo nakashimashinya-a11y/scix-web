@@ -103,8 +103,8 @@ def tint(code, v):
     return "#%02x%02x%02x" % tuple(sim_earn.rnd((x + (255 - x) * .9) * (1 - t) + x * .68 * t) for x in c)
 
 
-def two(t, lang):
-    """文の頭の2文（（ ）の中の「。」では切らない）。"""
+def two(t, lang, more=""):
+    """文の頭の2文（（ ）の中の「。」では切らない）。more＝くわしい文。英語で上限の話をする時は、上限より高い値段が図に出ている訳の1文を、くわしい文から添える。"""
     t = (t or "").strip()
     if lang == "ja":
         out, dep, n = "", 0, 0
@@ -117,8 +117,9 @@ def two(t, lang):
                     break
         return out
     p = re.split(r"(?<=[.])\s+(?=[A-Z])", t)
-    n = 3 if len(p) > 2 and "upper price limit" in p[1] and p[2].startswith("Prices above ") else 2      # 上限より高い値段が図に出ている時は、その訳の1文まで
-    return " ".join(p[:n])
+    out = p[:2]
+    q = re.search(r"Prices above [\d.]+ yen are [^.]*\.", more or t)
+    return " ".join(out + ([q.group(0)] if q and "upper price limit" in " ".join(out) else []))
 
 
 # ---------------------------------------------------------------- 数
