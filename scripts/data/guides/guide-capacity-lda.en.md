@@ -6,7 +6,7 @@ h1: Capacity Market, LDA, Tolling and Full Merchant — How a Battery's Long-Ter
 description: Japan capacity market prices, LTDA (LDA) 20-year income and award rates, tolling and full merchant contracts for grid batteries, in one guide.
 columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-capacity-market-rules, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
 published: 2026-11-22
-modified: 2027-01-01
+modified: 2027-01-02
 ---
 
 ## @tldr
@@ -19,7 +19,7 @@ modified: 2027-01-01
 
 The capacity market is run by the Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO) to secure future supply capability (kW) in advance. Unlike JEPX, where energy (kWh) itself is bought and sold, and the balancing market, where balancing capacity (ΔkW) is traded, it buys "the existence, in a specified year, of the generating and discharging capability that will be needed." A resource is paid for being available as supply capability and standing ready, whether or not it actually runs.
 
-At its center is the main auction, held four years before the delivery year. Batteries can take part if their counted capacity (expected capacity) is 1,000 kW or more and they can keep delivering for 3 hours or more. Prices are set by bidding, and within an area most winners are paid the same price (from fiscal 2030, when the highest winning bid is above the reference price, winners who bid above it are paid their own bid). Contracts are in principle for one year. Existing and new resources compete on the same footing.
+At its center is the main auction, held four years before the delivery year. Batteries can take part if their counted capacity (expected capacity) is 1,000 kW or more and they can keep delivering for 3 hours or more. Prices are set by bidding, and within an area most winners are paid the same price (from fiscal 2030, when the highest winning bid is above the reference price, only the winners who bid at or below it are paid the reference price instead). Contracts are in principle for one year. Existing and new resources compete on the same footing.
 
 more: Read more: [How capacity market clearing prices have moved — a market that pays for "power you can deliver" years ahead](/en/column-capacity-market)
 
@@ -53,26 +53,19 @@ more: Read more: [What does "merchant" mean? — battery storage plants whose in
 
 ## How capacity market clearing prices have moved, and the gap between areas
 
-Main auction prices have swung widely. The average per kW for a year (the overall average unit price, after the deduction for transitional measures) fell to about a third in Round 2, then rose four rounds in a row:
+Main auction prices have swung widely. What a plant is paid depends on its area, so the prices are shown by area. In Round 1 (fiscal 2024), every area was at ¥14,137 per kW a year. In Round 2, Hokkaido and Kyushu fell to ¥5,242 and the other 7 areas to ¥3,495. After that, every area rose four rounds in a row.
 
-| Round | Delivery year | Overall average unit price |
-|---|---|---|
-| Round 1 | FY2024 | ¥9,534/kW |
-| Round 2 | FY2025 | ¥3,109/kW |
-| Round 3 | FY2026 | ¥5,226/kW |
-| Round 4 | FY2027 | ¥7,847/kW |
-| Round 5 | FY2028 | ¥11,134/kW |
-| Round 6 | FY2029 | ¥13,303/kW |
+@fig: capacity-area
 
-In Round 6, whose results came out on January 20, 2026, the overall average unit price of ¥13,303/kW was above even Round 5's ¥11,134. The total contracted amount, approximately ¥2.2094 trillion, is the highest on record.
+In Round 6 (fiscal 2029), whose results came out on January 20, 2026, Hokkaido, Tohoku, Tokyo and Kyushu were above their Round 1 price. Chubu, Hokuriku, Kansai, Chugoku and Shikoku were still ¥1,749 below it. The total contracted amount, approximately ¥2.2094 trillion, is the highest on record.
 
-For Round 7 (fiscal 2030), bids closed in October 2026, and the results, due in December, were pushed back to some time in January (OCCTO, 18 December 2026). From this round the reference price (index price) is ¥20,911 (¥10,075 last time) and the price cap is ¥31,366.5. When the highest winning bid is above the reference price, winners who bid above it are paid their own bid, and winners who bid at or below it are paid the reference price. The transitional measures ended from fiscal 2030.
+For Round 7 (fiscal 2030), bids closed in October 2026, and the results, due in December, were pushed back to some time in January (OCCTO, 18 December 2026). From this round the reference price (index price) is ¥20,911 (¥10,075 last time) and the price cap is ¥31,366.5. When the highest winning bid is above the reference price, winners who bid above it are paid the clearing price of their area, and winners who bid at or below it are paid the reference price. The transitional measures ended from fiscal 2030.
 
 Prices split by area. In Round 5, the highest areas (Hokkaido, Tohoku and Tokyo) were pinned to the price cap of ¥14,812/kW and the lowest (Hokuriku, Kansai, Chugoku and Shikoku) cleared at ¥8,785/kW, a gap of ¥6,027 (about 70%). In Round 6 the areas split into four blocks: Kyushu ¥15,112/kW, Tohoku and Tokyo ¥15,111/kW, Hokkaido ¥14,972/kW, and Chubu, Hokuriku, Kansai, Chugoku and Shikoku ¥12,388/kW; the gap between the highest and the lowest narrowed to ¥2,724 (about 20%). Because capacity market revenue is a fixed income per kW, the gap in unit price feeds straight through as a gap in annual revenue.
 
 A battery is not counted at its full output. The share counted (the adjustment factor) depends on how long it can keep delivering: a 4-hour battery counts as 61–91% of its output, depending on area and month (Tokyo 61–81%). A 2 MW, 4-hour plant that wins at the fiscal 2027 additional auction price (¥10,361/kW in every area) receives ¥1.13–1.47 million a month, depending on area.
 
-Sources: OCCTO clearing results for each round / Round 6 (published January 20, 2026; corrected January 23) / Agency for Natural Resources and Energy, "On the Capacity Market" (January 23, 2026, Document 3-3). Round 7 (fiscal 2030) reference price, cap and pricing rule: OCCTO, main auction guidelines and demand curve for fiscal 2030 (30 July 2026); the delay of results: OCCTO notice of 18 December 2026.
+Sources: OCCTO clearing results for each round / Round 6 (published January 20, 2026; corrected January 23) / Agency for Natural Resources and Energy, "On the Capacity Market" (January 23, 2026, Document 3-3). Prices are the area prices set by the auction, before the cuts to some plants' pay that applied up to fiscal 2029 (transitional measures). Round 7 (fiscal 2030) reference price, cap and pricing rule: OCCTO, main auction guidelines and demand curve for fiscal 2030 (30 July 2026) and briefing (July 2026); the delay of results: OCCTO notice of 18 December 2026.
 
 more: Read more: [How capacity market clearing prices have moved](/en/column-capacity-market) / [How much can a battery storage plant receive from the capacity market? — a 4-hour battery counts as 60–90% of its output](/en/column-capacity-market-battery)
 
@@ -109,7 +102,7 @@ more: Read more: [What is a tolling agreement?](/en/column-long-term-contract)
 ## What to watch
 
 - Winning in the capacity market comes with promises. If you notify planned stops in advance, up to 180 days a year (8,640 half-hour slots) cost nothing. Stops beyond that, and stops notified after the deadline (counted five times over), cut the amount you are paid; the cuts are capped at 110% of a year's amount ([](/en/column-capacity-market-rules)).
-- The main auction uses single-year contracts, so the clearing price moves every year; sharp falls such as the average going from ¥9,534 in Round 1 to ¥3,109 in Round 2 have actually happened. A design that leans revenue on the capacity market alone is high-risk; it only works on the premise of stacking with JEPX and the balancing market ([How capacity market clearing prices have moved](/en/column-capacity-market)).
+- The main auction uses single-year contracts, so the clearing price moves every year; sharp falls such as ¥14,137 in Round 1 to ¥3,495 in Round 2 (¥5,242 in Hokkaido and Kyushu) have actually happened. A design that leans revenue on the capacity market alone is high-risk; it only works on the premise of stacking with JEPX and the balancing market ([How capacity market clearing prices have moved](/en/column-capacity-market)).
 - Winning the LDA is not guaranteed. In Round 2 only about 20% of the battery capacity that was bid won, and the biggest differentiators are obtaining the connection study response in advance and low interconnection costs. With 6 continuous hours required from Round 3, 3–4 hour LiB batteries find it difficult to take part ([What is the LDA?](/en/column-lda)).
 - Full merchant income also moves when market rules change. The price cap for Primary Reserve, Secondary Reserve 1 and the composite product fell from 19.51 yen to 15 yen (14 March 2026) and to 10 yen (for delivery from 1 September 2026). Whether to change it again will be decided by watching the market; nothing has been decided yet. Plans should also count the case where the cap changes ([What does "merchant" mean?](/en/column-merchant)).
 - Tolling presumes that the payer of the fixed fee (a major utility, gas company, etc.) is investment-grade equivalent or backed by a parent guarantee. Weak credit means no long-term debt ([What is a tolling agreement?](/en/column-long-term-contract)).
@@ -140,7 +133,7 @@ more: Read more: [The capacity market's main auction and the LDA — which can a
 An arrangement in which the owner hands a storage asset's capacity and dispatch rights to a counterparty (the offtaker) for a fixed fee, and the offtaker takes on the market-price risk. In Japan it is used almost interchangeably with "offtake contract." The 7 Japanese agreements that published a term all run about 20 years. Another 4 did not publish one (as of December 2026).
 
 ### How have Japan's capacity market clearing prices moved?
-The overall average unit price (after the deduction for transitional measures) was ¥9,534/kW in Round 1 (delivery year FY2024), ¥3,109 in Round 2, ¥5,226 in Round 3, ¥7,847 in Round 4, ¥11,134 in Round 5 and ¥13,303/kW in Round 6 (delivery year FY2029). After a sharp fall in Round 2, prices rose four rounds in a row, and the total contracted amount in Round 6, approximately ¥2.2094 trillion, is the highest on record. Round 7 (fiscal 2030) results are expected in January 2027.
+In Round 1 (fiscal 2024), every area was at ¥14,137 per kW a year. In Round 2, Hokkaido and Kyushu fell to ¥5,242 and the other 7 areas to ¥3,495. After that, every area rose four rounds in a row. Round 6 (fiscal 2029) came to ¥15,112 in Kyushu, ¥15,111 in Tohoku and Tokyo, ¥14,972 in Hokkaido, and ¥12,388 in Chubu, Hokuriku, Kansai, Chugoku and Shikoku. The total contracted amount in Round 6, approximately ¥2.2094 trillion, is the highest on record. Round 7 (fiscal 2030) results are expected in January 2027.
 
 ### Has any area cleared at the capacity market price cap?
 Yes. In Round 5, Hokkaido, Tohoku and Tokyo cleared at the price cap of ¥14,812/kW, while the lowest areas, Hokuriku, Kansai, Chugoku and Shikoku, cleared at ¥8,785/kW, a gap of ¥6,027 (about 70%). In Round 6 the gap between the highest and the lowest narrowed to ¥2,724 (about 20%).
