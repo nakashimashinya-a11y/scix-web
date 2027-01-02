@@ -81,9 +81,13 @@
     function ans(a, val, df, w) { return '<b class="n">' + esc(C.N[a]) + '</b> <strong>' + esc(val) + '</strong> ' + df + '<span class="w">' + esc(w) + '</span>'; }
     // 売り買いする時間を、前の日までの7日の平均の値段で決めた管区か（卸だけを選んだ時と、選んだ市場の中で、その動かし方がその月にいちばん多くなった時）
     function solo(S, q) { var p = S.sets.indexOf('0001'), a = [], i; for (i = 0; i < 9; i++) a.push(q >= 0 && S.days.every(function (d) { return d.a[i].i.charAt(q) === d.a[i].i.charAt(p); })); return a; }
-    function back(M, a) { return M.solo && M.solo[a] ? 7 : 1; }
+    // その日の売り買いの時間を、何日の平均の値段で決めたか（待機も売った日と、上の solo の管区は7日・ほかの市場も選んだ時の、卸だけで動かした日は1日）
+    function stby(M, j, a) { return /[1-5a-e]/.test(M.days[j].a[a][0]); }
+    function back(M, a, j) { return (M.solo && M.solo[a]) || stby(M, j, a) ? 7 : 1; }
+    // その時に見えていた、いちばん新しい値段が何日前の物か。2026年3月13日までは1週間分（土曜〜金曜）の待機をまとめて前の週の火曜に申し込んだので、待機も売った日は3〜9日前
+    function seen(M, j, a) { var d = M.days[j].d; return d < '2026-03-14' && stby(M, j, a) ? (new Date(Date.parse(d)).getUTCDay() + 1) % 7 + 3 : 1; }
     // 電気の売り買いがマイナスの日に、訳を1行。時間を決めた時に見ていた値段で同じ時間に売り買いしたら黒字だった日（＝当てが外れた日）だけに出す。ほかの訳の日・前の値段がそろわない日には出さない
-    // Y＝時間を決めるのに見た30分ごとの値段（前の日。back が 7 の管区は、前の日までの7日の平均）。1回の充電で買う電気は、1回に売れる電気の BUY 倍（充電と送電で減る分・送電で減る分は管区で違う。北海道→九州）
+    // Y＝時間を決めるのに見た30分ごとの値段（見えていた最後の日〔seen〕から back 日ぶんの平均）。1回の充電で買う電気は、1回に売れる電気の BUY 倍（充電と送電で減る分・送電で減る分は管区で違う。北海道→九州）
     var BUY = [1.264, 1.271, 1.251, 1.252, 1.247, 1.258, 1.26, 1.256, 1.245];
     function trade(M, j, a) { var x = M.days[j].a[a], s = 0, k; if (M.bk) return M.bk[j][a][3]; if (hasN(M, j, a)) return 0; for (k = 0; k < 48; k++) if ('CD'.indexOf(x[0].charAt(k)) >= 0) s += x[1][k]; return s; }
     function lossy(M, j, a) { var t = trade(M, j, a); return t < 0 && rnd(-t / 1000) > 0; }
@@ -255,7 +259,7 @@
     function dayOpts(M, j) { return M.days.map(function (x, k) { return '<option value="' + k + '"' + (k === j ? ' selected' : '') + '>' + esc(dt(x.d, C.dopt) ) + '</option>'; }).join(''); }
     function monOpts(ms, ym) { return ms.map(function (m) { return '<option value="' + m + '"' + (m === ym ? ' selected' : '') + '>' + esc(dt(m + '-01', C.mopt)) + '</option>'; }).join(''); }
     function fills(v, top) { return v.map(function (x) { var t = Math.max(0, Math.min(1, (x || 0) / top)); return '#' + [[249, 176], [227, 36], [240, 126]].map(function (c) { return ('0' + rnd(c[0] + (c[1] - c[0]) * t).toString(16)).slice(-2); }).join('').toUpperCase(); }); }
-    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['nb', nb], ['doing', doing], ['dayVal', dayVal], ['moneyMan', moneyMan], ['yen', yen], ['vals', vals], ['sum', sum], ['top', top], ['best', best], ['sc', sc], ['scP', scP], ['scB', scB], ['lossHTML', lossHTML], ['lossy', lossy], ['back', back], ['solo', solo], ['BUY', BUY], ['tag', tag], ['curHTML', curHTML], ['chart', chart], ['keyHTML', keyHTML], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
+    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['nb', nb], ['doing', doing], ['dayVal', dayVal], ['moneyMan', moneyMan], ['yen', yen], ['vals', vals], ['sum', sum], ['top', top], ['best', best], ['sc', sc], ['scP', scP], ['scB', scB], ['lossHTML', lossHTML], ['lossy', lossy], ['back', back], ['seen', seen], ['solo', solo], ['BUY', BUY], ['tag', tag], ['curHTML', curHTML], ['chart', chart], ['keyHTML', keyHTML], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
       ['parts', parts], ['stack', stack], ['scC', scC], ['mean', mean], ['rows', rows], ['readHTML', readHTML], ['hours', hours], ['dmixHTML', dmixHTML], ['dayOpts', dayOpts], ['monOpts', monOpts], ['fills', fills], ['conv', conv], ['split', split], ['kn', kn], ['topOf', topOf], ['yn', yn], ['bidDay', bidDay], ['bidVals', bidVals], ['bidAns', bidAns], ['bidGrid', bidGrid], ['bidSum', bidSum], ['bidCell', bidCell]].forEach(function (x) { K[x[0]] = x[1]; });
     return K;
   }
@@ -318,9 +322,9 @@
     V.line = function () { if (j < 0 || !S.day) return; var f = document.activeElement === $('.dy-ch .pl'); chart(); if (f) $('.dy-ch .pl').focus({ preventScroll: true }); };
     // 売り買いがマイナスの日の訳（時間を決めるのに見た日の値段。月の初めは前の月のファイルからも読む。1日でも足りなければ出さない）
     function why() {
-      var M0 = S.M, j0 = j, a0 = S.a, n = K.back(M0, a0), D = [], F = [], i, d;
+      var M0 = S.M, j0 = j, a0 = S.a, n = K.back(M0, a0, j), s0 = K.seen(M0, j, a0), D = [], F = [], i, d;
       if (!/[Ca-e]/.test(M0.days[j].a[a0][0]) || !K.lossy(M0, j0, a0)) return;
-      for (i = 1; i <= n; i++) { d = new Date(Date.parse(M0.days[j].d) - i * 864e5).toISOString().slice(0, 10); D.push(d); if (F.indexOf(d.slice(0, 7)) < 0) F.push(d.slice(0, 7)); }
+      for (i = s0; i < s0 + n; i++) { d = new Date(Date.parse(M0.days[j].d) - i * 864e5).toISOString().slice(0, 10); D.push(d); if (F.indexOf(d.slice(0, 7)) < 0) F.push(d.slice(0, 7)); }
       if (F.some(function (m) { return app.months().indexOf(m) < 0; })) return;
       Promise.all(F.map(function (m) { return app.get('sim/' + m + '-jepx'); })).then(function (Q) {
         if (S.M !== M0 || j !== j0 || S.a !== a0) return;
