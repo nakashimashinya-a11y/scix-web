@@ -126,7 +126,7 @@ order: 16
 ### 市場の値段と売上
 - [需給調整市場のΔkW上限価格について（電力需給調整力取引所・2026年7月30日）](https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf)
 - [第二十三次中間とりまとめ 13ページ（上限を下げる順番。総合資源エネルギー調査会 制度検討作業部会・2026年3月）](https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000309512)
-- [2MW の蓄電所は、どこで、いくら稼げるか（当社の計算・2026年12月27日更新）](/column-bess-earnings)
+- [2MW の蓄電所は、どこで、いくら稼げるか（当社の計算・2027年1月2日更新）](/column-bess-earnings)
 
 ### 電力会社の手続き
 - [発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月。11〜15ページ・22〜23ページ）](https://www.occto.or.jp/assets/access_nagare_20260928.pdf)
