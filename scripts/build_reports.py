@@ -68,6 +68,7 @@ def modified_of(path, issued, text=None):
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  head / FOOTER / CSS / ld / crumbs / nav_crumbs / ORG を共用する
 import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
+import report_star  # noqa: E402  号の頭の物語（2027年1月号から）
 import flash_top  # noqa: E402  市場リサーチの行き先3つの名前と左の列
 import sim_earn  # noqa: E402  見た目と台本の住所の印（ver）
 import research_tool  # noqa: E402  入口の「過去の月を選んで見る」（図は作業域の c56build.py が毎月 scripts/data/research_tool.json に書く）
@@ -274,6 +275,12 @@ def find_months():
             em, ep = os.path.join(d, f"{NAME}_{key}_en.md"), os.path.join(d, f"{NAME}_{key}_en.pdf")
             if os.path.isfile(em) and os.path.isfile(ep) and fig_sources(m, "figs_en"):
                 m["en_md"], m["en_pdf"] = em, ep
+            m["star"], why = report_star.load(d, key)
+            if m["star"]:                                # 公開してはいけない語が物語に在れば、この号だけを飛ばす（全部の号の焼き直しを止めない）
+                why = "・".join(star_hits(m))
+            if why:                                      # 物語の無い号を、古い形で出さない（2026-12-31 中島「月報全然つまらない」）。ほかの号は続ける
+                print(f"NG {key}: 頭の物語が使えない（{why}）＝この号は頁にしない", file=sys.stderr)
+                continue
             out.append(m)
     return sorted(out, key=lambda m: m["key"], reverse=True)
 
@@ -307,6 +314,11 @@ def safety_scan(m, md_text, pdf_txt, lang="ja"):
             for mt in re.finditer(pat, text):
                 hits.append(f"{m['key']} {lang} {label}: {why}: 「{mt.group(0)[:40]}」")
     return hits
+
+
+def star_hits(m):
+    """号の頭の物語（日英の文と絵の説明）に、公開してはいけない語が在れば、その一覧。"""
+    return safety_scan(m, report_star.text(m["star"]["ja"]), "") + safety_scan(m, report_star.text(m["star"]["en"]), "", "en")
 
 
 def parse_md(text, lang="ja"):
@@ -540,10 +552,14 @@ def latest_json(m, doc, md_text, en_doc=None, en_md=""):
     ja, _ = pick(doc, "出典:", r"需給調整市場（EPRX）.*(?:応札倍率|買う量100に対して)", r"卸(?:電気|電力(?:市場)?)（JEPX）",   # 2026-12-01 やさしい言葉の版も・2026-12-30 から md は「卸電力」
                  r"対象の月: 需給調整市場（EPRX）は\s*(\d{4}年\d{1,2}月)", md_text)
     out = {"key": m["key"], "issued": doc["issued"], "title": f"{NAME} {y}年{int(mo)}月号", "url": f"/research/{m['key']}", **ja}
+    if m.get("star"):                                    # 頭の物語の題（読む側は、無ければ今までどおり title）
+        out["headline"] = m["star"]["ja"]["title"]
     if en_doc:
         en, _ = pick(en_doc, "Source", r"balancing market \(EPRX\).*(?:bid ratio|[Ff]or every 100)", r"wholesale (?:electricity|power)(?: market)? \(JEPX\)",
                      r"balancing market \(EPRX\) uses preliminary values for ([A-Z][a-z]+ \d{4})", en_md)
         out["en"] = {"title": en_doc["title"], "url": f"/en/research/{m['key']}", **en}
+        if m.get("star"):
+            out["en"]["headline"] = m["star"]["en"]["title"]
     return json.dumps(out, ensure_ascii=False, indent=1) + "\n"
 
 
@@ -817,11 +833,15 @@ def render_month(m, doc, figs, page_imgs, has_en=False, nav=None):
     if key >= TITLE_V2_FROM:   # 号の名前は発行の月・中身は前月の数字（data_month）＝数字の月で探す人に分かるよう、題と説明に数字の月を書く。h1 は号の名前のまま
         title = f"{title_h}（{data_month_ja(key)}の数字）｜需給調整市場・卸電力市場・容量市場｜サイエンスエックス"
         desc = (f"{title_h}（{data_month_ja(key)}の数字）。" + (moves[0] if moves else doc["intro"]))[:160]
+    star = (m.get("star") or {}).get("ja")
+    if star:
+        title = f"{star['title']}｜{title_h}｜サイエンスエックス"
+        desc = report_star.desc(star, 160)
     pdf_name = f"scix-bess-monthly-{key}.pdf"
     mod = modified_of(path, doc["issued"])
     jsonld = "\n".join([
         bmd.ld({"@context": "https://schema.org", "@type": "Report", "@id": BASE + path + "#report", "url": BASE + path,
-                "name": title_h, "description": desc, "inLanguage": "ja", "datePublished": doc["issued"],
+                "name": title_h, **({"headline": star["title"]} if star else {}), "description": desc, "inLanguage": "ja", "datePublished": doc["issued"],
                 "dateModified": mod, "author": bmd.ORG, "publisher": PUBLISHER,
                 "encoding": {"@type": "MediaObject", "contentUrl": f"{BASE}{path}/{pdf_name}", "encodingFormat": "application/pdf"}}),
         bmd.ld(issue_dataset(path, title_h, desc, doc["issued"], mod, "ja", f"{BASE}{path}/{pdf_name}", key)),
@@ -849,17 +869,24 @@ def render_month(m, doc, figs, page_imgs, has_en=False, nav=None):
   <a class="btn-secondary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る</a>
 </div></section>
 """ % DR2_REGISTER
-    body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場ノート", "/research"), (title_h, path)])}
-<section class="hero"><div class="container">
+    meta = f'サイエンスエックス株式会社　発行 {jp_date(doc["issued"])}　A4・全{page_count(m)}ページ'
+    inner = chr(10).join(secs)
+    if star:
+        top = report_star.hero(star, "ja", title_h, meta, f"{path}/{pdf_name}", f"{NAME}_{key}.pdf", "/research")
+        inner = report_star.body(star, "ja", path, img_dims, EARN_ROAD["ja"].strip()) + "\n" + report_star.fold("ja", doc["intro"], inner)
+    else:
+        top = f"""<section class="hero"><div class="container">
   <div class="section-label">毎月発行・出典つき</div>
   <h1>{esc(title_h)}</h1>
   <p>{esc(doc["intro"])}</p>
-  <p class="md-note">サイエンスエックス株式会社　発行 {jp_date(doc["issued"])}　A4・全{page_count(m)}ページ</p>
+  <p class="md-note">{meta}</p>
   <div class="rp-btns"><a class="btn-primary" href="{path}/{pdf_name}" download="{NAME}_{key}.pdf">PDF をダウンロード</a>
   <a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/research">これまでの号</a></div>
-</div></section>
+</div></section>"""
+    body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場ノート", "/research"), (title_h, path)])}
+{top}
 <div class="container rp-msw">{month_strip(nav, key)}</div>
-{chr(10).join(secs)}
+{inner}
 {gallery}
 {reading_section("ja", key)}
 {data_section("ja", key)}
@@ -868,9 +895,12 @@ def render_month(m, doc, figs, page_imgs, has_en=False, nav=None):
 </body>
 </html>
 """
-    head = page_head(title, desc, path, jsonld, f"/en/research/{key}" if has_en else None).replace("</style>", READ_CSS + "</style>", 1)
-    og = pick_og(figs)
-    if og:
+    head = page_head(title, desc, path, jsonld, f"/en/research/{key}" if has_en else None).replace("</style>", READ_CSS + ((ROAD_CSS + report_star.CSS) if star else "") + "</style>", 1)
+    og = None if star else pick_og(figs)
+    if star:
+        f, p, _ = report_star.cover(star)
+        head = put_og(head, f"{BASE}{path}/{f}", *png_size(p))
+    elif og:
         head = put_og(head, f"{BASE}{path}/f{og[0]}.png", og[1], og[2])
     return head + body, desc
 
@@ -887,11 +917,14 @@ def render_month_en(m, doc, figs, nav=None):
     desc = f"{title_h}. " + (moves[0] if moves else doc["intro"])
     if len(desc) > 155:  # 検索結果の description は155字まで。語の切れ目で切る
         desc = desc[:154].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+    star = (m.get("star") or {}).get("en")
+    if star:
+        title, desc = f"{star['title']} | {ym} | ScienceX", report_star.desc(star, 155)
     pdf_name = f"scix-bess-monthly-{key}-en.pdf"
     mod = modified_of(path, doc["issued"])
     jsonld = "\n".join([
         bmd.ld({"@context": "https://schema.org", "@type": "Report", "@id": BASE + path + "#report", "url": BASE + path,
-                "name": title_h, "description": desc, "inLanguage": "en", "datePublished": doc["issued"],
+                "name": title_h, **({"headline": star["title"]} if star else {}), "description": desc, "inLanguage": "en", "datePublished": doc["issued"],
                 "dateModified": mod, "author": EN_ORG, "publisher": EN_PUBLISHER,
                 "encoding": {"@type": "MediaObject", "contentUrl": f"{BASE}{path}/{pdf_name}", "encodingFormat": "application/pdf"}}),
         bmd.ld(issue_dataset(path, title_h, desc, doc["issued"], mod, "en", f"{BASE}{path}/{pdf_name}", key)),
@@ -915,17 +948,24 @@ def render_month_en(m, doc, figs, nav=None):
   <a class="btn-secondary" href="https://dealroom.scix.co.jp/en" target="_top">Browse projects on Chikudensho Market</a>
 </div></section>
 """ % DR2_REGISTER_EN
-    body = f"""{bmd.nav_crumbs([("Home", "/en"), ("Reports", "/en/research"), (title_h, path)])}
-<section class="hero"><div class="container">
+    meta = f'Science X Inc. &middot; Published {en_date(doc["issued"])} &middot; A4, {page_count(m, True)} pages'
+    inner = chr(10).join(secs)
+    if star:
+        top = report_star.hero(star, "en", title_h, meta, f"{path}/{pdf_name}", pdf_name, "/en/research")
+        inner = report_star.body(star, "en", path, img_dims, EARN_ROAD["en"].strip()) + "\n" + report_star.fold("en", doc["intro"], inner)
+    else:
+        top = f"""<section class="hero"><div class="container">
   <div class="section-label">Monthly &middot; Sources cited</div>
   <h1>{esc(title_h)}</h1>
   <p>{esc(doc["intro"])}</p>
-  <p class="md-note">Science X Inc. &middot; Published {en_date(doc["issued"])} &middot; A4, {page_count(m, True)} pages</p>
+  <p class="md-note">{meta}</p>
   <div class="rp-btns"><a class="btn-primary" href="{path}/{pdf_name}" download="{pdf_name}">Download the PDF</a>
   <a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/en/research">All reports</a></div>
-</div></section>
+</div></section>"""
+    body = f"""{bmd.nav_crumbs([("Home", "/en"), ("Reports", "/en/research"), (title_h, path)])}
+{top}
 <div class="container rp-msw">{month_strip(nav, key, "en")}</div>
-{chr(10).join(secs)}
+{inner}
 {reading_section("en", key)}
 {data_section("en", key)}
 {cite}
@@ -933,9 +973,12 @@ def render_month_en(m, doc, figs, nav=None):
 </body>
 </html>
 """
-    head = page_head_en(title, desc, path, jsonld, f"/research/{key}").replace("</style>", READ_CSS + "</style>", 1)
-    og = pick_og(figs)
-    if og:
+    head = page_head_en(title, desc, path, jsonld, f"/research/{key}").replace("</style>", READ_CSS + ((ROAD_CSS + report_star.CSS) if star else "") + "</style>", 1)
+    og = None if star else pick_og(figs)
+    if star:
+        f, p, _ = report_star.cover(star)
+        head = put_og(head, f"{BASE}{path}/{f}", *png_size(p))
+    elif og:
         head = put_og(head, f"{BASE}{path}/f{og[0]}.png", og[1], og[2])
     return head + body, desc
 
@@ -1047,7 +1090,7 @@ def entry_page(lang, rows):
     """入口の中身（パンくずと下の帯の間）。案内の箱は頁の終わり（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）。写真つきの帯（/market-strip.js）が差された時は、台本がこの箱を隠す（data-mk-end）。"""
     J = lang == "ja"
     e, base = ENTRY[lang], "/research" if J else "/en/research"
-    li = "".join('<li><a class="t" href="%s/%s">%s</a><span class="d">%s</span></li>' % (base, r["key"], esc(r["title_h"]), (
+    li = "".join('<li><a class="t" href="%s/%s">%s</a><span class="d">%s</span></li>' % (base, r["key"], esc(r["title_h"] + (("　" if J else ": ") + r["headline"] if r.get("headline") else "")), (
         "%s・発行 %s・PDF あり" % (esc(data_label_ja(r["key"])), jp_date(r["issued"])) if J else "%s &middot; published %s &middot; PDF" % (esc(data_label_en(r["key"])), en_date(r["issued"])))) for r in rows)
     return f"""<section class="hero rs-hero"><div class="container"><h1>{esc(e["h1"])}</h1><p>{esc(e["lead"])}</p></div></section>
 <section class="md rs-top"><div class="container rp-body">
@@ -1140,10 +1183,19 @@ def home_card(m, doc, figs, lang="ja"):
         back_href, label = "/en/research", "Market Notes"
         flash_href, flash_l = "/en/research/flash", "Daily Outlook"
     credit = ("需給調整市場の数字: " if lang == "ja" else "Balancing market figures: ") + eprx_credit.credit(lang)
+    star = (m.get("star") or {}).get(lang)
+    items = moves
+    if star:                                             # 物語の号: 題・頭の文・段の見出し・表紙の絵
+        f, p, alt = report_star.cover(star)
+        label, title = title, star["title"]
+        lead = " ".join(report_star.paras(star["lead"]) + report_star.paras(star["note"]))
+        items = [x["h"] for x in star["sections"]][:3]
     flash_link = (f'<a href="{flash_href}" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none">{flash_l}</a>'
                   if os.path.exists(os.path.join(ROOT, flash_href.lstrip("/"), "index.html")) else "")
     fig = (f'<a class="rp-home-fig" href="{base}#s{sec_f["num"]}"><img src="{base}/f{fn}.png" alt="{esc(cap_f)}"{img_dims(figs[fn])} loading="lazy">{esc(cap_f)}</a>'
            if fn in figs and sec_f else "")
+    if star:
+        fig = f'<a class="rp-home-fig" href="{base}"><img src="{base}/{f}" alt="{esc(alt)}"{img_dims(p)} loading="lazy"></a>'
     return (f"""{HOME_MARK[0]}
 {HOME_CSS}
 <section class="rp-home" id="monthly-report"><div class="container"><div class="rp-home-in">
@@ -1151,7 +1203,7 @@ def home_card(m, doc, figs, lang="ja"):
     <div class="section-label">{label}</div>
     <h2 class="section-title" style="margin-bottom:10px"><a href="{base}" style="color:inherit;text-decoration:none">{esc(title)}</a></h2>
     <p class="rp-home-lead">{esc(lead)}</p>
-    <ul>{"".join(f"<li>{esc(t)}</li>" for t in moves)}</ul>
+    <ul>{"".join(f"<li>{esc(t)}</li>" for t in items)}</ul>
     <p class="rp-home-lead" style="font-size:.8rem;margin:0 0 14px">{esc(credit)}</p>
     <p class="rp-home-btns"><a class="btn-primary" href="{base}">{btn}</a><a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="{pdf}" download>{pdf_l}</a><a href="{back_href}" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none">{back}</a>{flash_link}</p>
   </div>
@@ -1262,13 +1314,15 @@ def main():
             files[f"{d}/scix-bess-monthly-{m['key']}.pdf"] = open(m["pdf"], "rb").read()
             for n, p in figs.items():
                 files[f"{d}/f{n}.png"] = shrink_png.shrink(open(p, "rb").read(), os.path.join(ROOT, d, f"f{n}.png"))
+            for f, p in (report_star.files(m["star"]["ja"]) if m["star"] else {}).items():
+                files[f"{d}/{f}"] = shrink_png.shrink(open(p, "rb").read(), os.path.join(ROOT, d, f))
             for n, p in page_imgs.items():
                 files[f"{d}/p{n}.png"] = shrink_png.shrink(open(p, "rb").read(), os.path.join(ROOT, d, f"p{n}.png"))
             s1 = moves_sec(doc)
             moves = [t for k, t in (s1["items"] if s1 else []) if k == "li" and not t.startswith("出典:")]
             y, mo = m["key"].split("-")
             rows.append({"key": m["key"], "issued": doc["issued"], "title_h": f"{NAME} {y}年{int(mo)}月号",
-                         "lead": " ".join(moves[:2]) or doc["intro"]})
+                         "lead": " ".join(moves[:2]) or doc["intro"], "headline": ((m["star"] or {}).get("ja") or {}).get("title", "")})
         files["research/index.html"] = render_index(rows, any(m["en_md"] for m in months)).encode("utf-8")
         latest = months[0]                                # find_months は新しい月が先（2026-11-05 バックナンバーを足したら [-1] は一番古い4月号になる。最新月が一番上に来るようにする）
         set_fig_map(latest)
@@ -1290,12 +1344,14 @@ def main():
             files[f"{d}/index.html"] = html_.encode("utf-8")
             for name, crows, src in CSV_OUT:
                 files[f"{d}/{name}"] = csv_bytes(crows, src, m["key"], "en")
+            for f, p in (report_star.files(m["star"]["en"]) if m["star"] else {}).items():
+                files[f"{d}/{f}"] = shrink_png.shrink(open(p, "rb").read(), os.path.join(ROOT, d, f))
             files[f"{d}/scix-bess-monthly-{m['key']}-en.pdf"] = open(m["en_pdf"], "rb").read()
             for n, p in figs.items():
                 files[f"{d}/f{n}.png"] = shrink_png.shrink(open(p, "rb").read(), os.path.join(ROOT, d, f"f{n}.png"))
             s1 = moves_sec(doc)
             moves = [t for k, t in (s1["items"] if s1 else []) if k == "li" and not t.startswith("Source")]
-            en_rows.append({"key": m["key"], "issued": doc["issued"], "title_h": doc["title"], "lead": " ".join(moves[:2]) or doc["intro"]})
+            en_rows.append({"key": m["key"], "issued": doc["issued"], "title_h": doc["title"], "lead": " ".join(moves[:2]) or doc["intro"], "headline": ((m["star"] or {}).get("en") or {}).get("title", "")})
         if en_rows:
             files["en/research/index.html"] = render_index_en(en_rows).encode("utf-8")
             le = [m for m in months if m["en_md"]][0]     # 英語版のある最新の月
