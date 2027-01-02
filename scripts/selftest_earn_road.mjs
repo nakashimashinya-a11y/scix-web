@@ -257,6 +257,17 @@ for (const [slug, topic] of Object.entries(TOPICS)) for (const lang of ['ja', 'e
     }
     ok(at + '価格の字が無い・横に広がらない', !s.price && s.sw <= s.W && s.l >= 0 && s.r <= s.W, JSON.stringify(s));
     if (lang === 'en') ok(at + '日本語の字が無い', !s.ja, s.head + s.lead);
+    {
+      // 建てる側の人への1つ（2026-12-29）: jcstar の日本語だけに1つ・帯のいちばん上・行き先は /sell-start・利用料の額も件数も書かない・携帯の幅で横に広がらない
+      const v = await p.eval(`(() => { const e = document.querySelector('section.ear'), b = [...e.querySelectorAll('.ear-sell')], a = b[0] && b[0].querySelector('a.ear-sell-go'); if (!b.length) return { n: 0 };
+        const r = b[0].getBoundingClientRect(), q = a.getBoundingClientRect(), h = b[0].querySelector('.ear-sell-h'); return { n: b.length, first: e.querySelector('.ear-sell, .ear-h') === b[0], href: a.getAttribute('href'), t: b[0].textContent, as: b[0].querySelectorAll('a').length,
+          in: r.left >= 0 && r.right <= innerWidth && q.left >= r.left && q.right <= r.right && q.height >= 40, parts: [h, b[0].querySelector('.ear-sell-p')].map((e) => [...e.querySelectorAll('.ear-hp')].map((x) => Math.round(x.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)))) }; })()`);
+      if (topic === 'jcstar' && lang === 'ja') {
+        ok(at + '建てる側の人への案内が、帯のいちばん上に1つ・行き先は /sell-start', v.n === 1 && v.first && v.as === 1 && v.href === 'https://dealroom.scix.co.jp/sell-start', JSON.stringify(v));
+        ok(at + '案内の言葉: 出すのは無料・利用料は売れたときだけ（額・割合・件数を書かない）', /出すのは無料、利用料は売れたときだけ/.test(v.t) && !/[0-9０-９]+\s*(?:%|％|円|万|億|件)|実績|最高値|必ず/.test(v.t), v.t);
+        ok(at + '案内が箱の中に収まる・塊の途中で折れない・押す所の高さが40以上', v.in && v.parts.length === 2 && v.parts.every((w) => w.length === 4 && w.every((k) => k === 1)), JSON.stringify(v));
+      } else ok(at + '建てる側の人への案内は出さない（jcstar の日本語だけ）', v.n === 0, JSON.stringify(v));
+    }
     if (topic === 'tax') {
       // 税の帯の言葉（2026-12-23）: 「この案件で税制が使える」と読める字を出さない・税の期限に見える年月を書かない（本文の期限は国の確認の2029年3月31日と、確認から5年）・国の確認が先に要る事と、動いている物は対象外の事を書く
       const TXT = { ja: [/税理士さん/, /受け取る前に国の確認/, /動いている蓄電所は、対象外/], en: [/tax accountant/, /government confirmation before you take delivery/, /already operating do not qualify/], zh: [/税理士/, /接收设备之前获得国家的确认/, /已经在运行的储能电站，不属于对象/] };
@@ -288,6 +299,8 @@ if (mine()) {
   ok('[話題] GA4 market_click は placement=topic-band・印は頁の印', r.length === 3 && r.every((x) => x === 'topic-band:col-jcstar'), JSON.stringify(r));
   const g = await p.eval(`({ href: document.querySelector('section.ear a.ear-go').href, link: window.__ev.map((e) => e.link_path) })`);
   ok('[話題 jcstar] 押すと、絞り込みの印を残したまま出所の印が付く（?stage=deposit&src=…）・link_path は今の決まりのまま', g.href === 'https://dealroom.scix.co.jp/?stage=deposit&src=col-jcstar' && JSON.stringify(g.link) === JSON.stringify(['/deal', '/', '/register']), JSON.stringify(g));
+  const sl = await p.eval(`(() => { const a = document.querySelector('section.ear a.ear-sell-go'); window.__ev = []; a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return { href: a.href, ev: window.__ev.map((e) => [e.placement, e.src_mark, e.link_path]) }; })()`);
+  ok('[話題 jcstar] 建てる側の案内を押すと、出所の印が付き、market_click が1回（topic-band・col-jcstar・/sell-start）', sl.href === 'https://dealroom.scix.co.jp/sell-start?src=col-jcstar' && JSON.stringify(sl.ev) === JSON.stringify([['topic-band', 'col-jcstar', '/sell-start']]), JSON.stringify(sl));
   const only = await p.eval(`(${JSON.stringify(fs.readdirSync(ROOT).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)))}).filter((x) => window.SCIX_EARN_PAGE(x, false) === 'topic')`);
   ok('[話題] 出すコラムは決めた16本だけ', JSON.stringify(only.sort()) === JSON.stringify(Object.keys(TOPICS).map((x) => '/' + x).sort()) && only.length === 16, JSON.stringify(only));
   await p.close();
