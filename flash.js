@@ -209,7 +209,7 @@
   }
   function big() {
     var c = cur.on[0], s = cur.area, box = $('.fl-ln');
-    if (!box) return;
+    if (!box || !c) return;      // 1つもチェックが無い時は描かない（箱が隠れた時の描き直しから呼ばれる）
     var w = Math.max(280, Math.round(box.clientWidth)), h = Math.max(230, Math.round(box.clientHeight || 0));
     big.w = w; big.h = Math.round(box.clientHeight); box.innerHTML = s === 'all' ? nine(c, w, h) : svg(c, s, w, h);
   }
