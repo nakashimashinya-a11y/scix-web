@@ -67,7 +67,7 @@
       var key = m.slice(0, 4), cap = m.charAt(4) === '1', n0 = S.sets_ng0.indexOf(key), q = !ng && n0 >= 0 ? 15 + n0 : S.sets.indexOf(key), by = {}, o = {}, k;
       S.days.forEach(function (d) { by[d.d] = d; });
       for (k in M) o[k] = M[k];
-      o.bk = split(M, S, q);
+      o.bk = split(M, S, q); o.solo = solo(S, q);
       if (!cap) o.cap_man = {};
       o.days = M.days.filter(function (x) { return by[x.d]; }).map(function (x) {
         return { d: x.d, hol: x.hol, a: x.a.map(function (y, i) {
@@ -79,13 +79,17 @@
     }
     // ---------------- 答え1行（管区・額・全部の市場とのちがい・いつの何番目か）
     function ans(a, val, df, w) { return '<b class="n">' + esc(C.N[a]) + '</b> <strong>' + esc(val) + '</strong> ' + df + '<span class="w">' + esc(w) + '</span>'; }
-    // 電気の売り買いがマイナスの日に、訳を1行。前の日の値段で同じ時間に売り買いしたら黒字だった日（＝当てが外れた日）だけに出す。ほかの訳の日・前の日の値段が無い日には出さない
-    // Y＝前の日の30分ごとの値段。1回の充電で買う電気は、1回に売れる電気の 1.25〜1.27倍（充電と送電で減る分）なので、多い方で見る
+    // 売り買いする時間を、前の日までの7日の平均の値段で決めた管区か（卸だけを選んだ時と、選んだ市場の中で、その動かし方がその月にいちばん多くなった時）
+    function solo(S, q) { var p = S.sets.indexOf('0001'), a = [], i; for (i = 0; i < 9; i++) a.push(q >= 0 && S.days.every(function (d) { return d.a[i].i.charAt(q) === d.a[i].i.charAt(p); })); return a; }
+    function back(M, a) { return M.solo && M.solo[a] ? 7 : 1; }
+    // 電気の売り買いがマイナスの日に、訳を1行。時間を決めた時に見ていた値段で同じ時間に売り買いしたら黒字だった日（＝当てが外れた日）だけに出す。ほかの訳の日・前の値段がそろわない日には出さない
+    // Y＝時間を決めるのに見た30分ごとの値段（前の日。back が 7 の管区は、前の日までの7日の平均）。1回の充電で買う電気は、1回に売れる電気の BUY 倍（充電と送電で減る分・送電で減る分は管区で違う。北海道→九州）
+    var BUY = [1.264, 1.271, 1.251, 1.252, 1.247, 1.258, 1.26, 1.256, 1.245];
     function trade(M, j, a) { var x = M.days[j].a[a], s = 0, k; if (M.bk) return M.bk[j][a][3]; if (hasN(M, j, a)) return 0; for (k = 0; k < 48; k++) if ('CD'.indexOf(x[0].charAt(k)) >= 0) s += x[1][k]; return s; }
     function lossy(M, j, a) { var t = trade(M, j, a); return t < 0 && rnd(-t / 1000) > 0; }
     function lossHTML(M, j, a, Y) {
       var c = M.days[j].a[a][0], s = 0, k, q; if (!Y || !lossy(M, j, a)) return '';
-      for (k = 0; k < 48; k++) { q = c.charAt(k); if (q === 'D') s += Y[k]; else if (q === 'C' || neg(q)) s -= Y[k] * 1.271; }
+      for (k = 0; k < 48; k++) { q = c.charAt(k); if (q === 'D') s += Y[k]; else if (q === 'C' || neg(q)) s -= Y[k] * BUY[a]; }
       return s > 0 ? esc(C.loss) : '';
     }
     // ---------------- 1日の図（同じ時刻の目盛りで重ねる: していた事の帯・電気の値段・30分ごとの稼ぎの棒）。高さはどの日も同じ H・目盛りはその月の中で動かない
@@ -251,7 +255,7 @@
     function dayOpts(M, j) { return M.days.map(function (x, k) { return '<option value="' + k + '"' + (k === j ? ' selected' : '') + '>' + esc(dt(x.d, C.dopt) ) + '</option>'; }).join(''); }
     function monOpts(ms, ym) { return ms.map(function (m) { return '<option value="' + m + '"' + (m === ym ? ' selected' : '') + '>' + esc(dt(m + '-01', C.mopt)) + '</option>'; }).join(''); }
     function fills(v, top) { return v.map(function (x) { var t = Math.max(0, Math.min(1, (x || 0) / top)); return '#' + [[249, 176], [227, 36], [240, 126]].map(function (c) { return ('0' + rnd(c[0] + (c[1] - c[0]) * t).toString(16)).slice(-2); }).join('').toUpperCase(); }); }
-    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['nb', nb], ['doing', doing], ['dayVal', dayVal], ['moneyMan', moneyMan], ['yen', yen], ['vals', vals], ['sum', sum], ['top', top], ['best', best], ['sc', sc], ['scP', scP], ['scB', scB], ['lossHTML', lossHTML], ['lossy', lossy], ['tag', tag], ['curHTML', curHTML], ['chart', chart], ['keyHTML', keyHTML], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
+    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['nb', nb], ['doing', doing], ['dayVal', dayVal], ['moneyMan', moneyMan], ['yen', yen], ['vals', vals], ['sum', sum], ['top', top], ['best', best], ['sc', sc], ['scP', scP], ['scB', scB], ['lossHTML', lossHTML], ['lossy', lossy], ['back', back], ['solo', solo], ['BUY', BUY], ['tag', tag], ['curHTML', curHTML], ['chart', chart], ['keyHTML', keyHTML], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
       ['parts', parts], ['stack', stack], ['scC', scC], ['mean', mean], ['rows', rows], ['readHTML', readHTML], ['hours', hours], ['dmixHTML', dmixHTML], ['dayOpts', dayOpts], ['monOpts', monOpts], ['fills', fills], ['conv', conv], ['split', split], ['kn', kn], ['topOf', topOf], ['yn', yn], ['bidDay', bidDay], ['bidVals', bidVals], ['bidAns', bidAns], ['bidGrid', bidGrid], ['bidSum', bidSum], ['bidCell', bidCell]].forEach(function (x) { K[x[0]] = x[1]; });
     return K;
   }
@@ -312,13 +316,17 @@
     }
     // 電気の値段が後から届いた時: 開いた日の線と、一覧の1行の値段だけ
     V.line = function () { if (j < 0 || !S.day) return; var f = document.activeElement === $('.dy-ch .pl'); chart(); if (f) $('.dy-ch .pl').focus({ preventScroll: true }); };
-    // 売り買いがマイナスの日の訳（前の日の値段は、月の1日だけ前の月のファイルから）
+    // 売り買いがマイナスの日の訳（時間を決めるのに見た日の値段。月の初めは前の月のファイルからも読む。1日でも足りなければ出さない）
     function why() {
-      var M0 = S.M, j0 = j, a0 = S.a, d = new Date(Date.parse(M0.days[j].d) - 864e5).toISOString().slice(0, 10), ym = d.slice(0, 7);
-      if (app.months().indexOf(ym) < 0 || !/[Ca-e]/.test(M0.days[j].a[a0][0]) || !K.lossy(M0, j0, a0)) return;
-      app.get('sim/' + ym + '-jepx').then(function (Q) {
+      var M0 = S.M, j0 = j, a0 = S.a, n = K.back(M0, a0), D = [], F = [], i, d;
+      if (!/[Ca-e]/.test(M0.days[j].a[a0][0]) || !K.lossy(M0, j0, a0)) return;
+      for (i = 1; i <= n; i++) { d = new Date(Date.parse(M0.days[j].d) - i * 864e5).toISOString().slice(0, 10); D.push(d); if (F.indexOf(d.slice(0, 7)) < 0) F.push(d.slice(0, 7)); }
+      if (F.some(function (m) { return app.months().indexOf(m) < 0; })) return;
+      Promise.all(F.map(function (m) { return app.get('sim/' + m + '-jepx'); })).then(function (Q) {
         if (S.M !== M0 || j !== j0 || S.a !== a0) return;
-        var y = Q.days.filter(function (x) { return x.d === d; })[0], t = y ? K.lossHTML(M0, j, a0, y.a[a0]) : ''; loss.innerHTML = t; loss.hidden = !t;
+        var P = {}, t = ''; Q.forEach(function (q) { q.days.forEach(function (x) { P[x.d] = x.a[a0]; }); });
+        if (D.every(function (d) { return P[d]; })) t = K.lossHTML(M0, j, a0, P[D[0]].map(function (_, k) { return D.reduce(function (s, d) { return s + P[d][k]; }, 0) / n; }));
+        loss.innerHTML = t; loss.hidden = !t;
       }).catch(function () { /* 訳の1行だけ出ない */ });
     }
     V.day = function () { return j; };

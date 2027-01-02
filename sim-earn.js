@@ -203,7 +203,7 @@
       root.setAttribute('aria-busy', 'true');
       return Promise.all([get(ym), pl ? get('sim/' + ym).catch(function () { return null; }) : get('sim/' + ym)]).then(function (x) {      // 全部の市場の時は、色分けが読めなくても1色で出す
         if (me !== busy) return false;
-        var d = x[0], s = x[1]; if (!pl) d = K.conv(d, s, m, ng); else if (s && !d.bk) d.bk = K.split(d, s, s.sets.indexOf('1111'));
+        var d = x[0], s = x[1]; if (!pl) d = K.conv(d, s, m, ng); else if (s && !d.bk) { d.bk = K.split(d, s, s.sets.indexOf('1111')); d.solo = K.solo(s, s.sets.indexOf('1111')); }
         S.raw = x[0]; S.M = d; S.key = k; root.removeAttribute('aria-busy'); fit(); V.list(); addr();
         get('sim/' + ym + '-jepx').then(function (J) { if (S.ym !== ym || S.J === J) return; J.ym = ym; S.J = J; if (S.M && S.M.ym === ym) V.line(); }).catch(quiet);      // 電気の値段は後から（読めなければ線だけ出ない）
         return true;
