@@ -359,7 +359,7 @@ SERIES = [
         ("om-fire", "flame", "火事", "Fire", "火灾"),
         ("bess-insurance", "doc", "保険", "Insurance", "保险"),
         ("bess-insurance-amount", "calc", "保険金額", "Sum insured", "保险金额"),
-        ("bess-insurance-bi", "timer", "休業", "Lost revenue", "营业中断"),
+        ("bess-insurance-bi", "timer", "休業補償", "Lost revenue", "营业中断"),
         ("bess-insurance-claim", "list", "請求", "Claims", "理赔"),
         ("hazard-eal", "drop", "水害", "Flood", "水灾"),
         ("hazard-eal-calc", "bars", "円にする", "In yen", "换算"),
